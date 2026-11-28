@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جهان‌گردی مجازی | انجمن ایرانیان سوندبی‌بری</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
+<style>
+/* جهان‌گردی مجازی — پیش‌نمایش با هشت شهر در ایران، آسیای میانه و اروپا
+   رنگ‌ها: لاجوردی تیره (پانویس سایت)، فیروزه‌ای کاشی، طلایی، کرم آجری */
+:root{--lajevard:#0f2347;--lajevard2:#17336a;--firouze:#1fa3a8;--tala:#e0a83a;--ajor:#f5ead7;--glass:rgba(255,255,255,.13);--line:rgba(255,255,255,.22)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:16px/1.7 Vazirmatn,Tahoma,sans-serif;color:#fff;min-height:100vh;overflow-x:clip;
+  background:radial-gradient(1200px 600px at 80% -10%,#24508f 0%,transparent 60%),radial-gradient(900px 500px at 0% 110%,#0f6d74 0%,transparent 55%),var(--lajevard)}
+a{color:var(--tala)}
+.wrap{max-width:1400px;margin:auto;padding-inline:max(4vw,16px)}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-block:18px 6px}
+h1{margin:0;font-size:clamp(24px,3.6vw,38px);font-weight:800;line-height:1.2}
+h1 small{display:block;font-size:15px;font-weight:500;color:var(--ajor);opacity:.85}
+.lang{display:flex;gap:6px;background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:4px}
+.lang button{font:inherit;font-size:14px;border:0;border-radius:999px;padding:6px 16px;min-height:38px;background:transparent;color:#fff;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--tala);color:var(--lajevard);font-weight:700}
+button:focus-visible,.pin:focus-visible{outline:3px solid var(--tala);outline-offset:2px}
+
+.card{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:16px 18px;backdrop-filter:blur(10px)}
+.atlas{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin-block:10px 14px}
+.atlas svg{width:100%;height:auto;display:block}
+.regions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{font:500 15px Vazirmatn;min-height:44px;padding:6px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:#fff;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--tala);color:var(--lajevard);font-weight:700;border-color:var(--tala)}
+.cities{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.city{font:inherit;text-align:start;min-height:56px;padding:8px 12px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;cursor:pointer}
+.city small{display:block;font-size:12px;opacity:.75}
+.city[aria-pressed=true]{background:var(--firouze);border-color:#7fe0e3}
+.lbl{font-size:13px;color:var(--ajor);margin:0 0 6px}
+.pin{cursor:pointer}
+.pin circle{fill:var(--lajevard);stroke:var(--tala);stroke-width:2.5}
+.pin.on circle{fill:var(--tala);stroke:#fff}
+.pin text{fill:#fff;font:600 12px Vazirmatn;paint-order:stroke;stroke:var(--lajevard);stroke-width:4px}
+.pin.on text{fill:var(--tala)}
+
+.stops{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-block:2px 8px}
+.stop{flex:0 0 auto;scroll-snap-align:start;display:flex;align-items:center;gap:10px;min-height:56px;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:8px 14px;color:#fff;font:500 15px Vazirmatn;cursor:pointer}
+.stop b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--lajevard2);border:1px solid var(--tala);font-size:14px}
+.stop[aria-current=true]{background:var(--tala);color:var(--lajevard)}
+.stop[aria-current=true] b{background:var(--lajevard);color:var(--tala)}
+.stop small{display:block;font-size:12px;opacity:.75}
+
+main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;padding-block:8px 24px}
+.stage{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.35);background:#0a1830;aspect-ratio:16/9;min-height:320px}
+#pano,#photo{position:absolute;inset:0;width:100%;height:100%}
+#photo{display:none}
+#photo img{width:100%;height:100%;object-fit:cover;animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.14) translate(-2%,-1%)}}
+@media (prefers-reduced-motion:reduce){#photo img{animation:none}}
+.badge{position:absolute;top:14px;inset-inline-start:14px;z-index:5;background:rgba(15,35,71,.78);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:13px}
+.hint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:5;font-size:13px;background:rgba(15,35,71,.72);border-radius:999px;padding:4px 14px;white-space:nowrap;pointer-events:none;transition:opacity .6s}
+.loading{position:absolute;inset:0;display:grid;place-items:center;z-index:4;font-size:15px;color:var(--ajor);pointer-events:none;text-align:center;padding:20px}
+.ctrls{position:absolute;bottom:12px;inset-inline-end:12px;z-index:6;display:flex;gap:8px}
+.ctrl{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(15,35,71,.8);color:#fff;font:700 18px Vazirmatn;cursor:pointer}
+aside{display:flex;flex-direction:column;gap:14px}
+.card h2{margin:0 0 4px;font-size:22px;line-height:1.3}
+.era{color:var(--tala);font-size:14px;margin-bottom:8px}
+.card p{margin:0 0 10px;font-size:15.5px}
+.facts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px;padding:0;list-style:none}
+.facts li{font-size:13px;background:rgba(31,163,168,.25);border:1px solid rgba(31,163,168,.6);border-radius:999px;padding:2px 10px}
+.audio{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--ajor);border-top:1px dashed var(--line);padding-top:10px}
+.audio .dot{width:34px;height:34px;flex:none;border-radius:50%;border:2px solid var(--tala);display:grid;place-items:center;color:var(--tala)}
+.credit{font-size:12.5px;opacity:.75;margin-top:8px}
+.quiz .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.quiz button{font:500 15px Vazirmatn;min-height:44px;padding:6px 16px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:#fff;cursor:pointer}
+.quiz button.ok{background:#1f8f5a;border-color:#38c486}.quiz button.no{background:#8f2b2b;border-color:#d65b5b}
+#qres{min-height:26px;margin-top:6px}
+.note{font-size:13px;opacity:.7;padding-block:6px 28px}
+footer{background:#0a1a36;border-top:1px solid var(--line);padding:16px;font-size:13px;text-align:center;color:var(--ajor)}
+.pnlm-hotspot-base.hs{width:30px;height:30px;border-radius:50%;background:var(--tala);border:3px solid #fff;box-shadow:0 0 0 6px rgba(224,168,58,.35);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(224,168,58,.05)}}
+.pnlm-tooltip span{font-family:Vazirmatn!important;direction:rtl}
+.pnlm-load-box,.pnlm-about-msg{display:none!important}
+@media (max-width:900px){main,.atlas{grid-template-columns:minmax(0,1fr)}aside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (max-width:600px){aside{grid-template-columns:minmax(0,1fr)}.stage{aspect-ratio:4/5}.hint{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1 id="title">جهان‌گردی مجازی<small id="subtitle">از اصفهان تا سمرقند و استکهلم، بی‌سفر و بی‌بلیت</small></h1>
+  <div class="lang" role="group" aria-label="زبان">
+    <button id="bFa" aria-pressed="true">فارسی</button>
+    <button id="bSv" aria-pressed="false">Svenska</button>
+  </div>
+</header>
+
+<section class="atlas">
+  <div class="card">
+    <svg viewBox="0 0 640 300" role="img" aria-label="نقشهٔ شهرها">
+      <defs><pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(255,255,255,.06)"/></pattern></defs>
+      <rect width="640" height="300" rx="14" fill="url(#g)"/>
+      <ellipse cx="135" cy="105" rx="125" ry="92" fill="rgba(31,163,168,.10)"/>
+      <ellipse cx="555" cy="178" rx="62" ry="38" fill="rgba(224,168,58,.10)"/>
+      <ellipse cx="460" cy="240" rx="58" ry="40" fill="rgba(255,255,255,.08)"/>
+      <path d="M69 115 C160 150 300 120 448 232 M448 232 C500 200 520 185 556 181" fill="none" stroke="rgba(224,168,58,.35)" stroke-width="2" stroke-dasharray="4 7"/>
+      <text id="rgEu" x="40" y="215" fill="rgba(255,255,255,.45)" font-size="13" font-family="Vazirmatn">اروپا</text>
+      <text id="rgCa" x="525" y="135" fill="rgba(255,255,255,.45)" font-size="13" font-family="Vazirmatn">آسیای میانه</text>
+      <text id="rgIr" x="395" y="290" fill="rgba(255,255,255,.45)" font-size="13" font-family="Vazirmatn">ایران</text>
+      <g id="pins"></g>
+    </svg>
+  </div>
+  <div class="card">
+    <p class="lbl" id="lblRegion">سرزمین را برگزینید</p>
+    <div class="regions" id="regions"></div>
+    <p class="lbl" id="lblCity">شهر</p>
+    <div class="cities" id="cities"></div>
+  </div>
+</section>
+
+<nav class="stops" id="stops" aria-label="ایستگاه‌ها"></nav>
+
+<main>
+  <div class="stage">
+    <div id="pano"></div>
+    <div id="photo"><img id="photoImg" alt=""></div>
+    <div class="loading" id="loading"></div>
+    <div class="badge" id="badge"></div>
+    <div class="hint" id="hint"></div>
+    <div class="ctrls">
+      <button class="ctrl" id="prev" aria-label="ایستگاه قبلی">›</button>
+      <button class="ctrl" id="next" aria-label="ایستگاه بعدی">‹</button>
+    </div>
+  </div>
+  <aside>
+    <div class="card" id="info"></div>
+    <div class="card quiz" id="quiz"></div>
+  </aside>
+</main>
+<p class="note" id="note"></p>
+</div>
+<footer id="foot">انجمن ایرانیان سوندبی‌بری، ۲۰۲۶</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+<script>
+{
+/* ---------- داده‌ها: هر شهر = چند ایستگاه. برای افزودن شهر تازه فقط همین بخش را گسترش دهید ---------- */
+const P=(path,n,haov,ratio)=>({type:'pano',path,n,haov,ratio});
+const F=n=>({type:'photo',n:encodeURIComponent(n.replace(/ /g,'_'))});
+
+const REGIONS=[
+ {id:'iran',fa:'ایران',sv:'Iran'},
+ {id:'ca',fa:'آسیای میانه',sv:'Centralasien'},
+ {id:'eu',fa:'اروپا',sv:'Europa'}
+];
+
+const CITIES=[
+/* ================= ایران ================= */
+{id:'esfahan',r:'iran',x:448,y:232,lx:-34,ly:4,fa:'اصفهان',sv:'Isfahan',
+ q:{fa:'سی‌وسه‌پل به نام کدام سردار شاه عباس هم خوانده می‌شود؟',sv:'Vilken fältherre har gett Si-o-se Pol dess andra namn?',o:{fa:['الله‌وردی‌خان','گنجعلی‌خان','امام‌قلی‌خان'],sv:['Allahverdi Khan','Ganjali Khan','Emamqoli Khan']},a:0},
+ stops:[
+ {...P('f/f2','Naqsh-e_Jahan_Square_panorama.jpg',200,4580/31908),by:'Wikimedia Commons',
+  fa:{name:'میدان نقش جهان',era:'دورهٔ صفوی، از ۱۵۹۸ میلادی',text:'شاه عباس یکم پس از برگزیدن اصفهان به پایتختی، این میدان را ساخت. میدانی به درازای نزدیک به ۵۶۰ متر که هم بازار بود، هم جای جشن و هم میدان چوگان. چهار بنای بزرگ گرداگرد آن ایستاده‌اند: سردر قیصریه، عالی‌قاپو، مسجد شیخ لطف‌الله و مسجد شاه.',facts:['ثبت جهانی یونسکو، ۱۹۷۹','حدود ۵۶۰ × ۱۶۰ متر','میدان چوگان'],hs:'سردر قیصریه و بازار بزرگ'},
+  sv:{name:'Naqsh-e Jahan-torget',era:'Safavidtiden, från 1598',text:'Shah Abbas I lät bygga torget när Isfahan blev huvudstad. Det är nästan 560 meter långt och var på en gång marknad, festplats och polobana. Fyra stora byggnader omger det: Qeysarieh-portalen, Ali Qapu, Sheikh Lotfollah och Shahmoskén.',facts:['UNESCO-världsarv 1979','ca 560 × 160 m','Polobana'],hs:'Qeysarieh-portalen och stora basaren'}},
+ {...P('9/90','Panorama_of_Naqsh-i_Jahan_Square%2C_Isfahan_at_blue_hour_%282019%2C_edited%29.jpg',180,3477/17386),by:'Zahra Gharaati (redigerad av Aristeas), CC BY-SA',
+  fa:{name:'نقش جهان در شامگاه',era:'سردر مسجد شاه، ساخت از ۱۶۱۱ میلادی',text:'در «ساعت آبی»، پس از فرو رفتن خورشید، کاشی‌های فیروزه‌ای و لاجوردی سردر بیش از هر وقت دیگر می‌درخشند. کاشی‌کاری این بنا به شیوهٔ «هفت‌رنگ» است. محور بنا کمی چرخیده، در حالی که سردر با میدان هم‌راستا مانده است؛ یکی از هوشمندانه‌ترین راه‌حل‌های معماری ایرانی.',facts:['کاشی هفت‌رنگ','معمار: علی‌اکبر اصفهانی','چرخش محور بنا'],hs:'سردر و گنبد'},
+  sv:{name:'Torget i skymningen',era:'Shahmoskéns portal, påbörjad 1611',text:'Under den ”blå timmen” lyser portalens turkosa och lapisblå kakel som mest. Kaklet är av typen haft-rang (”sju färger”). Byggnaden är något vriden mot torget medan portalen följer torgets linje – en av den iranska arkitekturens mest eleganta lösningar.',facts:['Sjufärgat kakel','Arkitekt: Ali Akbar Isfahani','Vriden byggnadsaxel'],hs:'Portalen och kupolen'}},
+ {...P('6/64','Si-o-se_Pol%2C_Isfahan%2C_Ir%C3%A1n%2C_2016-09-19%2C_DD_07-15_HDR_PAN.jpg',160,1930/10134),by:'Diego Delso, CC BY-SA 4.0',
+  fa:{name:'سی‌وسه‌پل',era:'دورهٔ صفوی، ۱۵۹۹ تا ۱۶۰۲ میلادی',text:'این پل را الله‌وردی‌خان، سردار شاه عباس، ساخت. درازای آن نزدیک به ۲۹۸ متر است و بلندترین پل روی زاینده‌رود به شمار می‌آید. پل دو طبقه دارد: بالا برای گذر و راهروهای زیرین برای نشستن کنار آب.',facts:['۳۳ دهانه','حدود ۲۹۸ متر','دو طبقه'],hs:'دهانه‌های پل'},
+  sv:{name:'Si-o-se Pol',era:'Safavidtiden, 1599–1602',text:'Bron byggdes av Allahverdi Khan, Shah Abbas fältherre. Den är nästan 298 meter lång – den längsta över floden Zayandeh. Den övre våningen är för trafik, gångarna nedanför för att sitta nära vattnet.',facts:['33 valv','ca 298 m','Två våningar'],hs:'Brons valv'}},
+ {...F('Khaju Bridje at night.jpg'),by:'Wikimedia Commons',
+  fa:{name:'پل خواجو',era:'دورهٔ صفوی، حدود ۱۶۵۰ میلادی',text:'پل خواجو را شاه عباس دوم ساخت. هم پل است و هم بند: دریچه‌های زیر آن آب را بالا نگه می‌داشتند تا باغ‌های کنار رود آبیاری شوند. شب‌ها مردم زیر طاق‌هایش آواز می‌خوانند.',facts:['۲۴ دهانه','حدود ۱۳۳ متر','پل و بند']},
+  sv:{name:'Khaju-bron',era:'Safavidtiden, omkring 1650',text:'Khaju-bron byggdes av Shah Abbas II. Den är både bro och damm: luckorna höll vattnet uppe för att bevattna trädgårdarna. På kvällarna sjunger människor under valven.',facts:['24 valv','ca 133 m','Bro och damm']}},
+ {...F('Chehel Sotoun isfahan.jpg'),by:'Wikimedia Commons',
+  fa:{name:'کاخ چهل‌ستون',era:'دورهٔ صفوی، پایان ساخت ۱۶۴۷ میلادی',text:'ایوان کاخ بیست ستون چوبی بلند دارد که بازتابشان در استخر، شمار ستون‌ها را چهل نشان می‌دهد. اینجا جای پذیرایی از سفیران بود. این عکس سقف تالار اصلی را نشان می‌دهد.',facts:['۲۰ ستون، ۴۰ بازتاب','نگاره‌های دیواری','باغ ایرانی، یونسکو ۲۰۱۱']},
+  sv:{name:'Chehel Sotoun-palatset',era:'Safavidtiden, färdigt 1647',text:'Verandans tjugo träpelare speglas i dammen och blir fyrtio – därav namnet. Här tog man emot utländska sändebud. Bilden visar taket i huvudsalen.',facts:['20 pelare, 40 speglingar','Väggmålningar','UNESCO 2011']}}
+ ]},
+{id:'shiraz',r:'iran',x:455,y:254,lx:0,ly:24,fa:'شیراز',sv:'Shiraz',
+ q:{fa:'در نقش رستم آرامگاه چند پادشاه هخامنشی کنده شده است؟',sv:'Hur många akemenidiska kungagravar finns i Naqsh-e Rostam?',o:{fa:['چهار','دو','هفت'],sv:['Fyra','Två','Sju']},a:0},
+ stops:[
+ {...F('Persépolis, Irán, 2016-09-24, DD 64-68 PAN.jpg'),by:'Diego Delso, CC BY-SA 4.0',
+  fa:{name:'تخت جمشید',era:'هخامنشی، از حدود ۵۱۸ پیش از میلاد',text:'داریوش بزرگ ساخت این کاخ‌شهر را بر دامنهٔ کوه رحمت آغاز کرد و جانشینانش آن را گسترش دادند. پلکان آپادانا با نقش نمایندگان سرزمین‌هایی که پیشکش می‌آورند، یکی از نامدارترین نقش‌برجسته‌های جهان باستان است. در ۳۳۰ پیش از میلاد اسکندر آن را به آتش کشید.',facts:['ثبت جهانی یونسکو، ۱۹۷۹','پلکان آپادانا','دروازهٔ ملل']},
+  sv:{name:'Persepolis',era:'Akemeniderna, från ca 518 f.Kr.',text:'Dareios den store påbörjade palatsstaden vid foten av berget Rahmat och hans efterträdare byggde ut den. Apadanatrappans reliefer med folk som bär gåvor hör till antikens mest kända. År 330 f.Kr. brändes staden av Alexander.',facts:['UNESCO-världsarv 1979','Apadanatrappan','Alla nationers port']}},
+ {...P('d/d3','Naghsh-e_rostam%2C_Ir%C3%A1n%2C_2016-09-24%2C_DD_20-24_PAN.jpg',140,4844/18256),by:'Diego Delso, CC BY-SA 4.0',
+  fa:{name:'نقش رستم',era:'هخامنشی و ساسانی',text:'حدود ۱۲ کیلومتری تخت جمشید، چهار آرامگاه پادشاهان هخامنشی در دل صخره کنده شده‌اند و زیر آن‌ها شش نقش‌برجستهٔ ساسانی دیده می‌شود. روبه‌روی صخره بنای سنگی «کعبهٔ زرتشت» ایستاده که کاربردش هنوز روشن نیست.',facts:['۴ آرامگاه شاهی','۶ نقش ساسانی','کعبهٔ زرتشت'],hs:'آرامگاه‌های صخره‌ای'},
+  sv:{name:'Naqsh-e Rostam',era:'Akemenider och sasanider',text:'Omkring 12 km från Persepolis är fyra akemenidiska kungagravar uthuggna i klippan, med sex sasanidiska reliefer under dem. Framför klippan står stenbyggnaden ”Zarathustras kub”, vars syfte fortfarande är oklart.',facts:['4 kungagravar','6 sasanidiska reliefer','Zarathustras kub'],hs:'Klippgravarna'}},
+ {...F('Hafez StarTrail 2.jpg'),by:'Mshayati, Wikimedia Commons',
+  fa:{name:'آرامگاه حافظ',era:'بنای کنونی ۱۹۳۵ میلادی',text:'حافظ در ۱۳۱۵ در شیراز زاده شد و در ۱۳۹۰ در همین شهر درگذشت. بنای امروزی آرامگاه را آندره گدار فرانسوی طراحی کرد: سایبانی با هشت ستون و گنبدی کاشی‌کاری‌شده که شب‌ها زیبایی‌اش دوچندان است.',facts:['طراح: آندره گدار','هشت ستون','باغ مصلی']},
+  sv:{name:'Hafez grav',era:'Nuvarande byggnad 1935',text:'Hafez föddes i Shiraz 1315 och dog där 1390. Dagens gravmonument ritades av fransmannen André Godard: en paviljong med åtta pelare och en kakelklädd kupol som är som vackrast på kvällen.',facts:['Arkitekt: André Godard','Åtta pelare','Musallaträdgården']}},
+ {...F('Eram Garden باغ ارم شیراز 01.jpg'),by:'Wikimedia Commons',
+  fa:{name:'باغ ارم',era:'باغ ایرانی',text:'باغ ارم یکی از نامدارترین باغ‌های ایرانی است، در کرانهٔ شمالی رودخانهٔ خشک شیراز. امروز باغ گیاه‌شناسی دانشگاه شیراز است و در کنار دیگر باغ‌های ایرانی در فهرست میراث جهانی جای دارد.',facts:['باغ ایرانی، یونسکو ۲۰۱۱','عمارت قوام','باغ گیاه‌شناسی']},
+  sv:{name:'Eramträdgården',era:'Persisk trädgård',text:'Eram är en av Irans mest kända trädgårdar, vid Torra flodens norra strand i Shiraz. I dag är den Shiraz universitets botaniska trädgård och ingår i världsarvet ”Den persiska trädgården”.',facts:['UNESCO 2011','Qavams hus','Botanisk trädgård']}}
+ ]},
+{id:'yazd',r:'iran',x:470,y:236,lx:30,ly:-8,fa:'یزد',sv:'Yazd',
+ q:{fa:'بادگیر باغ دولت‌آباد چند متر بلندی دارد؟',sv:'Hur högt är vindtornet i Dowlatabad-trädgården?',o:{fa:['حدود ۳۴ متر','حدود ۱۲ متر','حدود ۶۰ متر'],sv:['Ca 34 m','Ca 12 m','Ca 60 m']},a:0},
+ stops:[
+ {...F('Jardín de Dolat-Abad, Yazd, Irán, 2016-09-21, DD 42.jpg'),by:'Diego Delso, CC BY-SA 4.0',
+  fa:{name:'باغ دولت‌آباد',era:'سدهٔ هجدهم میلادی',text:'بادگیر این باغ با ۳۳٫۸ متر بلندی، بلندترین بادگیر خشتی جهان است. باد را از بالا می‌گیرد، از روی آب حوض می‌گذراند و هوای خنک را به تالار می‌فرستد؛ کولری بی‌برق در دل کویر.',facts:['بادگیر ۳۳٫۸ متری','باغ ایرانی، یونسکو ۲۰۱۱','آب قنات']},
+  sv:{name:'Dowlatabad-trädgården',era:'1700-talet',text:'Trädgårdens vindtorn är 33,8 meter högt – världens högsta av lera. Det fångar vinden uppifrån, leder den över en vattenbassäng och skickar sval luft in i salen: en luftkonditionering utan el mitt i öknen.',facts:['Vindtorn 33,8 m','UNESCO 2011','Qanat-vatten']}},
+ {...F('Iran - Yazd - Amir Chakmaq Complex.jpg'),by:'Wikimedia Commons',
+  fa:{name:'مجموعهٔ امیرچخماق',era:'تیموری، سدهٔ پانزدهم میلادی',text:'این مجموعه را امیر جلال‌الدین چخماق، فرمانروای یزد در روزگار تیموریان، همراه همسرش ساخت. نمای سه‌طبقه با طاق‌نماهای قرینه، شب‌ها با چراغ روشن می‌شود و نماد شهر یزد است. شهر تاریخی یزد در ۲۰۱۷ به فهرست میراث جهانی پیوست.',facts:['دورهٔ تیموری','طاق‌نماهای قرینه','یزد، یونسکو ۲۰۱۷']},
+  sv:{name:'Amir Chakhmaq-komplexet',era:'Timuridtiden, 1400-talet',text:'Komplexet byggdes av Amir Jalaleddin Chakhmaq, Yazds guvernör under timuriderna, tillsammans med hans hustru. Den treplansfasaden med symmetriska nischer lyses upp på kvällen och är Yazds symbol. Den historiska staden Yazd blev världsarv 2017.',facts:['Timuridtiden','Symmetriska nischer','UNESCO 2017']}}
+ ]},
+/* ================= آسیای میانه ================= */
+{id:'samarkand',r:'ca',x:566,y:181,lx:6,ly:-14,fa:'سمرقند',sv:'Samarkand',
+ q:{fa:'الغ‌بیگ، سازندهٔ یکی از مدرسه‌های ریگستان، بیشتر به چه دانشی نامدار است؟',sv:'Vilken vetenskap är Ulugh Beg mest känd för?',o:{fa:['ستاره‌شناسی','پزشکی','شیمی'],sv:['Astronomi','Medicin','Kemi']},a:0},
+ stops:[
+ {...P('7/79','Registan_three_madrasahs_Samarkand.jpg',120,2209/5248),by:'Wikimedia Commons',
+  fa:{name:'میدان ریگستان',era:'سده‌های پانزدهم تا هفدهم میلادی',text:'ریگستان، دل سمرقند کهن، با سه مدرسهٔ بزرگ قاب گرفته شده: مدرسهٔ الغ‌بیگ در سمت چپ، طلاکاری در میانه و شیردار در سمت راست. کاشی‌کاری این بناها بستگی نزدیکی با هنر ایرانی دارد و سمرقند در فهرست میراث جهانی است.',facts:['سه مدرسه','کاشی‌کاری فیروزه‌ای','یونسکو ۲۰۰۱'],hs:'مدرسهٔ طلاکاری'},
+  sv:{name:'Registantorget',era:'1400–1600-talen',text:'Registan, det gamla Samarkands hjärta, ramas in av tre stora madrasor: Ulugh Beg till vänster, Tilya-Kori i mitten och Sher-Dor till höger. Kaklet är nära besläktat med persisk konst och Samarkand är ett världsarv.',facts:['Tre madrasor','Turkost kakel','UNESCO 2001'],hs:'Tilya-Kori-madrasan'}},
+ {...F('Ulugh-beg Madrassa courtyard.JPG'),by:'Alaexis, Wikimedia Commons',
+  fa:{name:'مدرسهٔ الغ‌بیگ',era:'۱۴۱۷ تا ۱۴۲۰ میلادی',text:'الغ‌بیگ، نوهٔ تیمور، فرمانروایی دانشمند بود. در مدرسه‌اش گذشته از دانش‌های دینی، ستاره‌شناسی و ریاضی هم آموزش داده می‌شد. رصدخانهٔ او در سمرقند یکی از دقیق‌ترین فهرست‌های ستارگان در سده‌های میانه را فراهم آورد.',facts:['کهن‌ترین مدرسهٔ ریگستان','ستاره‌شناسی و ریاضی','رصدخانهٔ الغ‌بیگ']},
+  sv:{name:'Ulugh Begs madrasa',era:'1417–1420',text:'Ulugh Beg, Timurs sonson, var både härskare och vetenskapsman. I hans madrasa undervisades även i astronomi och matematik. Hans observatorium i Samarkand tog fram en av medeltidens mest exakta stjärnkataloger.',facts:['Registans äldsta madrasa','Astronomi och matematik','Observatorium']}}
+ ]},
+{id:'bukhara',r:'ca',x:546,y:181,lx:-14,ly:24,fa:'بخارا',sv:'Buchara',
+ q:{fa:'کدام شاعر بزرگ فارسی‌گو در دربار سامانیان در بخارا می‌زیست؟',sv:'Vilken stor persisk poet levde vid samanidernas hov i Buchara?',o:{fa:['رودکی','سعدی','مولوی'],sv:['Rudaki','Saadi','Rumi']},a:0},
+ stops:[
+ {...F('UZ Bukhara Samanid-mausoleum.jpg'),by:'Wikimedia Commons',
+  fa:{name:'آرامگاه سامانیان',era:'سدهٔ دهم میلادی',text:'آرامگاه اسماعیل سامانی کهن‌ترین آرامگاه گنبددار بازمانده در جهان اسلام است. سامانیان پشتیبان زبان و ادب فارسی بودند و رودکی در دربارشان شعر می‌سرود. این بنای کوچک با آجرچینی‌اش شاهکار است؛ گویی آجر را بافته‌اند. ریگ و گل آن را پوشانده بود و به همین سبب از ویرانی مغولان در ۱۲۲۰ جان سالم به در برد.',facts:['آجرچینی بافته','پیش از ۹۴۳ میلادی','پناه ادب فارسی']},
+  sv:{name:'Samanidernas mausoleum',era:'900-talet',text:'Ismail Samanis mausoleum är den äldsta bevarade kupolgraven i den islamiska världen. Samaniderna främjade persiskt språk och litteratur – Rudaki diktade vid deras hov. Tegelmönstren ser nästan vävda ut. Byggnaden var täckt av sand och lera och undgick därför mongolernas förstörelse 1220.',facts:['”Vävt” tegel','Före 943','Persisk litteratur']}},
+ {...P('f/f9','Inner_courtyard_of_Kalyan_Mosque.jpg',160,3211/10457),by:'Erik Albers, Wikimedia Commons',
+  fa:{name:'مجموعهٔ پای کلان',era:'منار: ۱۱۲۷ میلادی',text:'«پای کلان» یعنی «پای بزرگ»، و منظور منار کلان است؛ مناری آجری به بلندی ۴۵٫۶ متر که قرن‌ها نشانهٔ راه کاروان‌ها بود. می‌گویند چنگیزخان چنان شیفتهٔ آن شد که فرمان داد ویرانش نکنند. این تصویر حیاط بزرگ مجموعه را نشان می‌دهد.',facts:['منار ۴۵٫۶ متری','آجرکاری سلجوقی','بخارا، یونسکو ۱۹۹۳'],hs:'منار کلان'},
+  sv:{name:'Po-i-Kalyan',era:'Minareten: 1127',text:'Po-i-Kalyan betyder ”vid foten av den store” – den store är Kalyanminareten, ett 45,6 meter högt tegeltorn som i århundraden visade karavanerna vägen. Enligt legenden blev Djingis khan så imponerad att han skonade den. Bilden visar den stora gården.',facts:['Minaret 45,6 m','Seldjukiskt tegel','UNESCO 1993'],hs:'Kalyanminareten'}},
+ {...F('2012 Bukhara 7515821196.jpg'),by:'Adam Jones, Wikimedia Commons',
+  fa:{name:'بخارا از فراز ارگ',era:'شهر کهن',text:'از بالای ارگ، دژ کهن فرمانروایان بخارا، شهر در نور غروب دیده می‌شود: گنبدها، بازارهای سرپوشیده و حوض‌هایی که روزگاری آب شهر را فراهم می‌کردند. بخارا قرن‌ها یکی از بزرگ‌ترین کانون‌های دانش و بازرگانی راه ابریشم بود.',facts:['ارگ بخارا','راه ابریشم','بازارهای سرپوشیده']},
+  sv:{name:'Buchara från Arken',era:'Gamla staden',text:'Från Arken, emirernas gamla fästning, ser man staden i kvällsljus: kupoler, täckta basarer och dammar som en gång försörjde staden med vatten. I århundraden var Buchara ett av Sidenvägens stora centrum för lärdom och handel.',facts:['Arkfästningen','Sidenvägen','Täckta basarer']}}
+ ]},
+/* ================= اروپا ================= */
+{id:'stockholm',r:'eu',x:190,y:39,lx:0,ly:-14,fa:'استکهلم',sv:'Stockholm',
+ q:{fa:'کشتی واسا در کدام سال در نخستین سفرش غرق شد؟',sv:'Vilket år sjönk Vasa på sin jungfruresa?',o:{fa:['۱۶۲۸','۱۷۲۸','۱۵۲۸'],sv:['1628','1728','1528']},a:0},
+ stops:[
+ {...F('Skeppsbrokajen Gamla Stan from Skeppsholmen Stockholm 2016 01.jpg'),by:'Wikimedia Commons',
+  fa:{name:'گاملا استان (شهر کهن)',era:'از سدهٔ سیزدهم میلادی',text:'استکهلم از همین جزیرهٔ کوچک آغاز شد. کوچه‌های تنگ سنگفرش، خانه‌های رنگارنگ بازرگانان و کاخ سلطنتی که در سدهٔ هجدهم، پس از سوختن دژ «سه تاج»، ساخته شد. این عکس اسکله‌ی اسکپسبرو را از جزیرهٔ اسکپسهولمن نشان می‌دهد.',facts:['سدهٔ سیزدهم','کاخ سلطنتی','میدان استورتوری']},
+  sv:{name:'Gamla stan',era:'Från 1200-talet',text:'Stockholm började på denna lilla ö: smala kullerstensgränder, färgglada köpmanshus och Kungliga slottet, byggt på 1700-talet efter att slottet Tre Kronor brunnit. Bilden visar Skeppsbrokajen sedd från Skeppsholmen.',facts:['1200-talet','Kungliga slottet','Stortorget']}},
+ {...F('Vasa - A fully intact 17th century war ship that was salvaged (24489442299).jpg'),by:'Jorge Láscar, CC BY 2.0',
+  fa:{name:'موزهٔ واسا',era:'کشتی: ۱۶۲۸ میلادی',text:'کشتی جنگی واسا در ۱۶۲۸ در نخستین سفرش، تنها چند صد متر دورتر از ساحل، غرق شد. در ۱۹۶۱ تقریباً سالم از آب بیرون آورده شد و امروز پربازدیدترین موزهٔ اسکاندیناوی است؛ تنها کشتی سدهٔ هفدهمی که این‌چنین سالم مانده است.',facts:['۶۴ توپ','بیرون آوردن: ۱۹۶۱','موزه از ۱۹۹۰']},
+  sv:{name:'Vasamuseet',era:'Skeppet: 1628',text:'Regalskeppet Vasa sjönk 1628 på sin jungfruresa, bara några hundra meter från land. År 1961 bärgades hon nästan intakt och i dag är museet det mest besökta i Skandinavien – det enda så välbevarade 1600-talsskeppet i världen.',facts:['64 kanoner','Bärgad 1961','Museum sedan 1990']}}
+ ]},
+{id:'rome',r:'eu',x:147,y:165,lx:0,ly:24,fa:'رم',sv:'Rom',
+ q:{fa:'کولوسئوم در زمان کدام امپراتوران ساخته شد؟',sv:'Under vilka kejsare byggdes Colosseum?',o:{fa:['وسپاسیان و تیتوس','آگوستوس','نرون'],sv:['Vespasianus och Titus','Augustus','Nero']},a:0},
+ stops:[
+ {...P('6/66','Roma-colosseo01.jpg',120,2308/5796),by:'Wikimedia Commons (Flickr)',
+  fa:{name:'کولوسئوم',era:'حدود ۷۰ تا ۸۰ میلادی',text:'بزرگ‌ترین آمفی‌تئاتر جهان روم را وسپاسیان آغاز کرد و پسرش تیتوس به پایان رساند. ده‌ها هزار تماشاگر در آن جای می‌گرفتند. سازهٔ طاق‌دار سنگی آن الگوی ورزشگاه‌های امروزی شد.',facts:['آمفی‌تئاتر فلاویان','ده‌ها هزار تماشاگر','نماد رم'],hs:'نمای بیرونی'},
+  sv:{name:'Colosseum',era:'Ca 70–80 e.Kr.',text:'Den romerska världens största amfiteater påbörjades av Vespasianus och fullbordades av sonen Titus. Tiotusentals åskådare fick plats. Dess valvkonstruktion av sten blev förebild för dagens arenor.',facts:['Flaviska amfiteatern','Tiotusentals åskådare','Roms symbol'],hs:'Fasaden'}},
+ {...F('Colosseum in Rome, Italy - April 2007.jpg'),by:'Diliff, CC BY-SA',
+  fa:{name:'کولوسئوم در غروب',era:'نمای شامگاهی',text:'در نور غروب، طاق‌های سه طبقهٔ پایینی و دیوار بلند بیرونی به خوبی دیده می‌شوند. هر طبقه ستون‌هایی به شیوه‌ای جداگانه دارد: دوریک، ایونیک و کورنتی؛ درسی زنده از معماری کلاسیک.',facts:['سه شیوهٔ ستون','طاق‌های پیاپی','سنگ تراورتن']},
+  sv:{name:'Colosseum i skymningen',era:'Kvällsvy',text:'I kvällsljuset syns de tre valvvåningarna och den höga ytterväggen tydligt. Varje våning har sin pelarordning – dorisk, jonisk och korintisk – en levande lektion i klassisk arkitektur.',facts:['Tre pelarordningar','Valvrader','Travertin']}}
+ ]},
+{id:'paris',r:'eu',x:69,y:115,lx:0,ly:-14,fa:'پاریس',sv:'Paris',
+ q:{fa:'«فریز کمانداران» در موزهٔ لوور از کدام کاخ ایرانی آمده است؟',sv:'Från vilket persiskt palats kommer ”Bågskyttefrisen” i Louvren?',o:{fa:['کاخ داریوش در شوش','تخت جمشید','کاخ گلستان'],sv:['Dareios palats i Susa','Persepolis','Golestanpalatset']},a:0},
+ stops:[
+ {...P('a/a2','Louvre_Courtyard%2C_Looking_West.jpg',160,5730/15359),by:'Benh Lieu Song, CC BY-SA',
+  fa:{name:'موزهٔ لوور',era:'کاخ از سدهٔ شانزدهم، موزه از ۱۷۹۳',text:'لوور روزگاری کاخ پادشاهان فرانسه بود و امروز یکی از بزرگ‌ترین موزه‌های جهان است. برای ما ایرانیان دیدنی‌ترین بخش آن تالار ایران باستان است: «فریز کمانداران» با آجرهای لعابدار از کاخ داریوش در شوش، و لوح قانون حمورابی که در شوش پیدا شد.',facts:['فریز کمانداران شوش','لوح حمورابی','هرم شیشه‌ای'],hs:'هرم شیشه‌ای'},
+  sv:{name:'Louvren',era:'Palats från 1500-talet, museum sedan 1793',text:'Louvren var en gång de franska kungarnas palats och är i dag ett av världens största museer. För iranier är salen för det forntida Iran mest sevärd: ”Bågskyttefrisen” i glaserat tegel från Dareios palats i Susa och Hammurabis lagstele som hittades i Susa.',facts:['Bågskyttefrisen','Hammurabis lag','Glaspyramiden'],hs:'Glaspyramiden'}},
+ {...F('Cour Carrée, Louvre Museum, 2 April 2009.jpg'),by:'Benh Lieu Song, CC BY-SA',
+  fa:{name:'حیاط چهارگوش لوور',era:'کهن‌ترین بخش کاخ',text:'«کور کاره» کهن‌ترین بخش کاخ لوور است و نمای سنگی آن با پیکره‌ها و کتیبه‌ها، تاریخ چند سده معماری فرانسه را در خود دارد. شب‌ها با نورپردازی، حیاط آرام و باشکوهی است.',facts:['کهن‌ترین بخش','نماهای رنسانس','نورپردازی شبانه']},
+  sv:{name:'Cour Carrée',era:'Palatsets äldsta del',text:'Cour Carrée är Louvrens äldsta del. Stenfasaderna med skulpturer och inskrifter bär flera sekler av fransk arkitekturhistoria. På kvällen, i belysning, är gården stilla och storslagen.',facts:['Äldsta delen','Renässansfasader','Kvällsbelysning']}}
+ ]}
+];
+
+const UI={
+ fa:{title:'جهان‌گردی مجازی',sub:'از اصفهان تا سمرقند و استکهلم، بی‌سفر و بی‌بلیت',region:'سرزمین را برگزینید',city:'شهر',
+  rg:['اروپا','آسیای میانه','ایران'],load:'در حال بارگذاری تصویر…',fail:'تصویر بارگذاری نشد. اتصال اینترنت را بررسی کنید.',
+  hintP:'برای نگاه کردن به اطراف، تصویر را بکشید',hintF:'عکس ثابت؛ نمای پانوراما بعداً افزوده می‌شود',
+  badgeP:'نمای پانوراما',badgeF:'عکس',audio:'روایت صوتی این ایستگاه (در نسخهٔ نهایی)',credit:'عکس: ',stop:'ایستگاه',of:'از',stops:'ایستگاه',
+  quizT:'پرسش این شهر',right:'درست است!',wrong:'نادرست. پاسخ درست: ',again:'دوباره',
+  note:'این صفحه پیش‌نمایش است. عکس‌ها از ویکی‌مدیا کامنز با مجوز آزاد هستند و فعلاً از همان‌جا بارگذاری می‌شوند. در نسخهٔ نهایی همهٔ عکس‌ها و گفتارها روی سایت انجمن نگه داشته می‌شوند.',foot:'انجمن ایرانیان سوندبی‌بری، ۲۰۲۶'},
+ sv:{title:'Virtuell resa',sub:'Från Isfahan till Samarkand och Stockholm – utan biljett',region:'Välj region',city:'Stad',
+  rg:['Europa','Centralasien','Iran'],load:'Bilden laddas…',fail:'Bilden kunde inte laddas. Kontrollera internetanslutningen.',
+  hintP:'Dra för att se dig omkring',hintF:'Stillbild – panoramavy läggs till senare',
+  badgeP:'Panoramavy',badgeF:'Foto',audio:'Ljudberättelse för stoppet (i slutversionen)',credit:'Foto: ',stop:'Stopp',of:'av',stops:'stopp',
+  quizT:'Fråga om staden',right:'Rätt!',wrong:'Fel. Rätt svar: ',again:'Igen',
+  note:'Detta är en förhandsvisning. Bilderna kommer från Wikimedia Commons med fri licens och laddas tills vidare därifrån. I slutversionen ligger alla bilder och ljud på föreningens egen webbplats.',foot:'Iranska föreningen i Sundbyberg, 2026'}
+};
+
+/* ---------- برنامه ---------- */
+const TH='https://upload.wikimedia.org/wikipedia/commons/thumb/';
+const FP=n=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+n+'?width=2560';
+const PAGE=n=>'https://commons.wikimedia.org/wiki/File:'+n;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lang='fa',city=CITIES[0],cur=0,viewer=null;
+const fd=s=>lang==='fa'?String(s).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]):String(s);
+
+function renderAtlas(){
+  $('pins').innerHTML=CITIES.map(c=>{const on=c===city;return `<g class="pin${on?' on':''}" data-c="${c.id}" tabindex="0" role="button" aria-label="${esc(c[lang])}"><circle cx="${c.x}" cy="${c.y}" r="${on?9:6.5}"/><text x="${c.x+c.lx}" y="${c.y+c.ly}" text-anchor="middle">${esc(c[lang])}</text></g>`}).join('');
+  $('regions').innerHTML=REGIONS.map(r=>`<button class="chip" data-r="${r.id}" aria-pressed="${r.id===city.r}">${esc(r[lang])}</button>`).join('');
+  $('cities').innerHTML=CITIES.filter(c=>c.r===city.r).map(c=>`<button class="city" data-c="${c.id}" aria-pressed="${c===city}">${esc(c[lang])}<small>${fd(c.stops.length)} ${esc(UI[lang].stops)}</small></button>`).join('');
+}
+function renderStops(){
+  $('stops').innerHTML=city.stops.map((s,i)=>`<button class="stop" data-i="${i}" aria-current="${i===cur}"><b>${fd(i+1)}</b><span>${esc(s[lang].name)}<small>${s.type==='pano'?UI[lang].badgeP:UI[lang].badgeF}</small></span></button>`).join('');
+}
+function renderInfo(){
+  const s=city.stops[cur],t=s[lang],u=UI[lang];
+  $('info').innerHTML=`<div class="era">${esc(city[lang])} · ${esc(u.stop)} ${fd(cur+1)} ${esc(u.of)} ${fd(city.stops.length)}</div><h2>${esc(t.name)}</h2><div class="era">${esc(fd(t.era))}</div><p>${esc(fd(t.text))}</p><ul class="facts">${t.facts.map(f=>`<li>${esc(fd(f))}</li>`).join('')}</ul><div class="audio"><span class="dot">&#9654;</span>${esc(u.audio)}</div><div class="credit">${esc(u.credit)}<a href="${PAGE(s.n)}" target="_blank" rel="noopener">${esc(s.by)}</a></div>`;
+  $('badge').textContent=s.type==='pano'?u.badgeP:u.badgeF;
+}
+function renderQuiz(){
+  const q=city.q,u=UI[lang];
+  $('quiz').innerHTML=`<div class="era">${esc(u.quizT)}</div><h2 style="font-size:18px;margin:0">${esc(q[lang])}</h2><div class="opts">${q.o[lang].map((o,i)=>`<button data-a="${i}">${esc(fd(o))}</button>`).join('')}</div><div id="qres" aria-live="polite"></div>`;
+}
+function hint(){const h=$('hint');h.textContent=city.stops[cur].type==='pano'?UI[lang].hintP:UI[lang].hintF;h.style.opacity=1;clearTimeout(hint.t);hint.t=setTimeout(()=>h.style.opacity=0,5000)}
+function loadPano(s,ws){
+  if(!ws.length){$('loading').textContent=UI[lang].fail;return}
+  if(viewer){viewer.destroy();viewer=null}
+  const v=Math.min(s.haov*s.ratio,120);
+  viewer=pannellum.viewer('pano',{type:'equirectangular',panorama:TH+s.path+'/'+s.n+'/'+ws[0]+'px-'+s.n,autoLoad:true,
+    haov:s.haov,vaov:v,minPitch:-v/2,maxPitch:v/2,minYaw:-s.haov/2,maxYaw:s.haov/2,
+    hfov:Math.min(80,s.haov*.45),minHfov:30,maxHfov:Math.min(110,s.haov*.6),
+    autoRotate:-2,autoRotateInactivityDelay:6000,showControls:false,compass:false,
+    hotSpots:s[lang].hs?[{pitch:0,yaw:0,type:'info',text:s[lang].hs,cssClass:'pnlm-hotspot-base hs'}]:[]});
+  viewer.on('load',()=>$('loading').style.display='none');
+  viewer.on('error',()=>loadPano(s,ws.slice(1)));
+}
+function show(i){
+  cur=(i+city.stops.length)%city.stops.length;const s=city.stops[cur];
+  $('loading').style.display='grid';$('loading').textContent=UI[lang].load;
+  if(s.type==='pano'){$('photo').style.display='none';$('pano').style.display='block';loadPano(s,[3840,2560,1920,1280])}
+  else{
+    if(viewer){viewer.destroy();viewer=null}
+    $('pano').style.display='none';$('photo').style.display='block';
+    const img=$('photoImg');img.alt=s[lang].name;
+    img.onload=()=>$('loading').style.display='none';img.onerror=()=>$('loading').textContent=UI[lang].fail;
+    img.src=FP(s.n);
+  }
+  renderStops();renderInfo();hint();
+}
+function pickCity(id){const c=CITIES.find(x=>x.id===id);if(!c)return;city=c;renderAtlas();renderQuiz();show(0)}
+function setLang(l){
+  lang=l;const u=UI[l];const h=document.documentElement;h.lang=l;h.dir=l==='fa'?'rtl':'ltr';
+  $('bFa').setAttribute('aria-pressed',l==='fa');$('bSv').setAttribute('aria-pressed',l==='sv');
+  $('title').firstChild.textContent=u.title;$('subtitle').textContent=u.sub;$('lblRegion').textContent=u.region;$('lblCity').textContent=u.city;
+  $('rgEu').textContent=u.rg[0];$('rgCa').textContent=u.rg[1];$('rgIr').textContent=u.rg[2];
+  $('note').textContent=u.note;$('foot').textContent=u.foot;
+  $('prev').textContent=l==='fa'?'›':'‹';$('next').textContent=l==='fa'?'‹':'›';
+  renderAtlas();renderQuiz();show(cur);
+}
+$('bFa').onclick=()=>setLang('fa');$('bSv').onclick=()=>setLang('sv');
+$('prev').onclick=()=>show(cur-1);$('next').onclick=()=>show(cur+1);
+$('stops').addEventListener('click',e=>{const b=e.target.closest('.stop');if(b)show(+b.dataset.i)});
+$('regions').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b)pickCity(CITIES.find(c=>c.r===b.dataset.r).id)});
+$('cities').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)pickCity(b.dataset.c)});
+$('pins').addEventListener('click',e=>{const g=e.target.closest('.pin');if(g)pickCity(g.dataset.c)});
+$('pins').addEventListener('keydown',e=>{const g=e.target.closest('.pin');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pickCity(g.dataset.c)}});
+$('quiz').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-a]');if(!b)return;const q=city.q,a=+b.dataset.a;
+  $('quiz').querySelectorAll('button[data-a]').forEach(x=>{x.disabled=true;if(+x.dataset.a===q.a)x.classList.add('ok')});
+  if(a!==q.a)b.classList.add('no');
+  $('qres').textContent=a===q.a?UI[lang].right:UI[lang].wrong+fd(q.o[lang][q.a]);
+});
+setLang('fa');
+}
+</script>
+</body>
+</html>
