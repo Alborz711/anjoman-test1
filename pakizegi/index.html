@@ -31,6 +31,8 @@ h2{font-size:clamp(24px,3vw,34px);font-weight:800}
 .hero .sv{font-size:18px;opacity:.85;margin:4px 0 14px;direction:ltr;text-align:right}
 .hero p{max-width:34em;margin:0 0 10px;opacity:.95}
 .hero svg{width:100%;height:auto;display:block}
+.hero svg[hidden]{display:none}
+.hero .ban{width:100%;height:auto;display:block;border-radius:24px;box-shadow:0 12px 32px rgba(0,0,0,.28)}
 .back{display:inline-block;margin-bottom:16px;color:#fff;opacity:.85;text-decoration:none;font-size:14px}
 .back:hover{opacity:1;text-decoration:underline}
 /* filter */
@@ -66,13 +68,19 @@ h2{font-size:clamp(24px,3vw,34px);font-weight:800}
 /* svanen */
 .svan{background:light-dark(#e6efe8,#14221b)}
 .svan .intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:14px}
-.badge{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:18px}
-.badge h3{font-size:18px;margin-bottom:6px}
+.badge{background:light-dark(#fff4d4,#2c2612);border:1px solid light-dark(#f0d98a,#5a4a1c);border-inline-start:6px solid var(--lemon);border-radius:20px;padding:18px}
+.badge h3{font-size:18px;margin-bottom:6px;color:light-dark(#7a5a00,var(--lemon))}
 table{width:100%;border-collapse:collapse;margin-top:22px;background:var(--glass);border-radius:16px;overflow:hidden}
 th,td{padding:12px 14px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
 th{background:var(--leaf);color:#fff;font-weight:700}
 td:first-child{font-weight:700;white-space:nowrap}
 td .p{direction:ltr;unicode-bidi:isolate;display:inline-block;background:light-dark(#fff,#0f1a15);border:1px solid var(--line);border-radius:8px;padding:1px 8px;margin:2px 0 2px 4px;font-size:14px}
+td .p.c0{background:light-dark(#ffe3d8,#3a2219);border-color:light-dark(#f6c3ae,#6a3a2a)}
+td .p.c1{background:light-dark(#dfeaff,#18233a);border-color:light-dark(#b9cdf3,#2e4470)}
+td .p.c2{background:light-dark(#fff2c4,#332b12);border-color:light-dark(#f0dc8c,#5e4f1e)}
+td .p.c3{background:light-dark(#ece0ff,#271d3a);border-color:light-dark(#cfbaf2,#4a3870)}
+td .p.c4{background:light-dark(#dcf3e6,#16301f);border-color:light-dark(#aedfc2,#2c5a3e)}
+td .p.c5{background:light-dark(#ffe0ec,#3a1a26);border-color:light-dark(#f4b8cf,#6a3048)}
 .link{display:inline-block;margin-top:16px;color:var(--leaf2);font-weight:700}
 footer{background:var(--navy);color:#dfe6f7;text-align:center;font-size:14px}
 footer a{color:#fff}
@@ -93,7 +101,8 @@ footer a{color:#fff}
       <p>خانه‌ای پاکیزه با چند مادهٔ ساده، ارزان و کم‌خطر که در هر فروشگاه سوئد پیدا می‌شوند. برای هر ماده، همهٔ کاربردهایش یک‌جا آمده است: کجا به کار می‌آید، با چه نسبتی، و هشدارهای آن.</p>
       <p>اگر شویندهٔ آماده می‌خرید، در بخش پایانی ببینید چرا نشان Svanen اهمیت دارد.</p>
     </div>
-    <svg viewBox="0 0 520 320" role="img" aria-label="قفسه‌ای با بطری سرکه، جعبهٔ جوش‌شیرین، لیمو و صابون">
+    <img class="ban" src="tasvir/pakizegi/banner.jpg" width="1400" height="788" alt="پاک‌کننده‌های دوستدار محیط زیست: صابون سبز، دستمال میکروفایبر، لیمو و نمک، سرکه، جوش‌شیرین و جوهر لیمو">
+    <svg hidden viewBox="0 0 520 320" aria-hidden="true">
       <defs>
         <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#e8f6ff" stop-opacity=".9"/><stop offset="1" stop-color="#bfe3f5" stop-opacity=".7"/></linearGradient>
         <linearGradient id="lm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe46b"/><stop offset="1" stop-color="#e9ad12"/></linearGradient>
@@ -281,8 +290,9 @@ grid.innerHTML=kit.map(c=>`
   </div>
 </article>`).join('');
 
+let ci=0;
 document.getElementById('prod').innerHTML=prods.map(r=>
- `<tr><td>${esc(r[0])}</td><td>${r[1].map(x=>`<span class="p">${esc(x)}</span>`).join(' ')}</td></tr>`).join('');
+ `<tr><td>${esc(r[0])}</td><td>${r[1].map(x=>`<span class="p c${(ci++)%6}">${esc(x)}</span>`).join(' ')}</td></tr>`).join('');
 
 chips.addEventListener('click',e=>{
  const b=e.target.closest('.chip');if(!b)return;
@@ -292,6 +302,12 @@ chips.addEventListener('click',e=>{
   c.classList.toggle('dim',!!on&&!c.dataset.a.split(' ').includes(on));
   c.querySelectorAll('li').forEach(li=>li.classList.toggle('on',!!on&&li.dataset.a===on));
  });
+ /* رفتن به نخستین کارتی که این کاربرد را دارد، یا به آغاز جعبه‌ابزار برای «همه» */
+ const t=on?[...grid.querySelectorAll('.card')].find(c=>c.dataset.a.split(' ').includes(on)):grid;
+ if(t){
+  const bar=document.querySelector('.bar'),y=t.getBoundingClientRect().top+scrollY-(bar?bar.offsetHeight:0)-12;
+  scrollTo({top:Math.max(0,y),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+ }
 });
 }
 </script>
