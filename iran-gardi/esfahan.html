@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ایران‌گردی مجازی | اصفهان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
+<style>
+/* پیش‌نمایش «ایران‌گردی مجازی» — مسیر اصفهان
+   رنگ‌ها: لاجوردی تیره (رنگ پانویس سایت)، فیروزه‌ای کاشی، طلایی، کرم آجری */
+:root{
+  --lajevard:#0f2347; --lajevard2:#17336a; --firouze:#1fa3a8; --tala:#e0a83a;
+  --ajor:#f5ead7; --ink:#1b2333; --glass:rgba(255,255,255,.14); --line:rgba(255,255,255,.22);
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:16px/1.7 Vazirmatn,Tahoma,sans-serif;color:#fff;
+  background:radial-gradient(1200px 600px at 80% -10%,#24508f 0%,transparent 60%),
+             radial-gradient(900px 500px at 0% 110%,#0f6d74 0%,transparent 55%),var(--lajevard);
+  min-height:100vh;overflow-x:clip}
+a{color:var(--tala)}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+  padding:18px max(4vw,16px) 8px}
+h1{margin:0;font-size:clamp(24px,3.6vw,38px);font-weight:800;line-height:1.2}
+h1 small{display:block;font-size:15px;font-weight:500;color:var(--ajor);opacity:.85}
+.lang{display:flex;gap:6px;background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:4px}
+.lang button{font:inherit;font-size:14px;border:0;border-radius:999px;padding:6px 16px;min-height:38px;
+  background:transparent;color:#fff;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--tala);color:var(--lajevard);font-weight:700}
+.lang button:focus-visible,.stop:focus-visible,.ctrl:focus-visible{outline:3px solid var(--tala);outline-offset:2px}
+
+main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;padding:10px max(4vw,16px) 28px;max-width:1400px;margin:auto}
+.stage{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);
+  box-shadow:0 20px 50px rgba(0,0,0,.35);background:#0a1830;aspect-ratio:16/9;min-height:320px}
+#pano,#photo{position:absolute;inset:0;width:100%;height:100%}
+#photo{display:none;background:#0a1830}
+#photo img{width:100%;height:100%;object-fit:cover;animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.14) translate(-2%,-1%)}}
+@media (prefers-reduced-motion:reduce){#photo img{animation:none}}
+.badge{position:absolute;top:14px;inset-inline-start:14px;z-index:5;background:rgba(15,35,71,.78);
+  backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:13px}
+.hint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:5;font-size:13px;
+  background:rgba(15,35,71,.72);border-radius:999px;padding:4px 14px;white-space:nowrap;pointer-events:none;transition:opacity .6s}
+.loading{position:absolute;inset:0;display:grid;place-items:center;z-index:4;font-size:15px;color:var(--ajor);pointer-events:none}
+.ctrls{position:absolute;bottom:12px;inset-inline-end:12px;z-index:6;display:flex;gap:8px}
+.ctrl{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(15,35,71,.8);color:#fff;
+  font:700 18px Vazirmatn;cursor:pointer}
+
+aside{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:16px 18px;backdrop-filter:blur(10px)}
+.card h2{margin:0 0 4px;font-size:22px;line-height:1.3}
+.era{color:var(--tala);font-size:14px;margin-bottom:8px}
+.card p{margin:0 0 10px;font-size:15.5px}
+.facts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px;padding:0;list-style:none}
+.facts li{font-size:13px;background:rgba(31,163,168,.25);border:1px solid rgba(31,163,168,.6);border-radius:999px;padding:2px 10px}
+.audio{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--ajor);border-top:1px dashed var(--line);padding-top:10px}
+.audio span.dot{width:34px;height:34px;flex:none;border-radius:50%;border:2px solid var(--tala);display:grid;place-items:center;color:var(--tala)}
+.credit{font-size:12.5px;opacity:.75;margin-top:8px}
+
+/* نقشه */
+.map svg{width:100%;height:auto;display:block}
+.map h3{margin:0 0 6px;font-size:16px}
+.pin{cursor:pointer}
+.pin circle.o{fill:var(--lajevard);stroke:var(--tala);stroke-width:2.5;transition:r .2s}
+.pin.on circle.o{fill:var(--tala)}
+.pin text{fill:#fff;font:600 12px Vazirmatn;paint-order:stroke;stroke:var(--lajevard);stroke-width:4px}
+
+/* فهرست ایستگاه‌ها */
+.stops{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px max(4vw,16px) 8px;max-width:1400px;margin:auto}
+.stop{flex:0 0 auto;scroll-snap-align:start;display:flex;align-items:center;gap:10px;min-height:56px;
+  background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:8px 14px;color:#fff;font:500 15px Vazirmatn;cursor:pointer}
+.stop b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--lajevard2);border:1px solid var(--tala);font-size:14px}
+.stop[aria-current=true]{background:var(--tala);color:var(--lajevard)}
+.stop[aria-current=true] b{background:var(--lajevard);color:var(--tala)}
+.stop small{display:block;font-size:12px;opacity:.75}
+
+/* پرسش پایانی */
+.quiz{max-width:1400px;margin:0 auto 30px;padding:0 max(4vw,16px)}
+.quiz .card{display:grid;gap:10px}
+.quiz .opts{display:flex;flex-wrap:wrap;gap:8px}
+.quiz button{font:500 15px Vazirmatn;min-height:44px;padding:6px 16px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:#fff;cursor:pointer}
+.quiz button.ok{background:#1f8f5a;border-color:#38c486}.quiz button.no{background:#8f2b2b;border-color:#d65b5b}
+.note{max-width:1400px;margin:0 auto;padding:0 max(4vw,16px) 30px;font-size:13px;opacity:.7}
+footer{background:#0a1a36;border-top:1px solid var(--line);padding:16px max(4vw,16px);font-size:13px;text-align:center;color:var(--ajor)}
+
+/* نقطه‌های راهنمای داخل تصویر */
+.pnlm-hotspot-base.hs{width:30px;height:30px;border-radius:50%;background:var(--tala);border:3px solid #fff;
+  box-shadow:0 0 0 6px rgba(224,168,58,.35);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(224,168,58,.05)}}
+.pnlm-tooltip span{font-family:Vazirmatn!important;direction:rtl}
+.pnlm-load-box,.pnlm-about-msg{display:none!important}
+
+@media (max-width:900px){main{grid-template-columns:minmax(0,1fr)}aside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (max-width:600px){aside{grid-template-columns:minmax(0,1fr)}.stage{aspect-ratio:4/5}.hint{font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">ایران‌گردی مجازی: اصفهان<small id="subtitle">اصفهان نصف جهان، بی‌سفر و بی‌بلیت</small></h1>
+  <div class="lang" role="group" aria-label="زبان">
+    <button id="bFa" aria-pressed="true">فارسی</button>
+    <button id="bSv" aria-pressed="false">Svenska</button>
+  </div>
+</header>
+
+<nav class="stops" id="stops" aria-label="ایستگاه‌ها"></nav>
+
+<main>
+  <div>
+    <div class="stage">
+      <div id="pano"></div>
+      <div id="photo"><img id="photoImg" alt=""></div>
+      <div class="loading" id="loading">در حال بارگذاری تصویر…</div>
+      <div class="badge" id="badge"></div>
+      <div class="hint" id="hint"></div>
+      <div class="ctrls">
+        <button class="ctrl" id="prev" aria-label="ایستگاه قبلی">›</button>
+        <button class="ctrl" id="next" aria-label="ایستگاه بعدی">‹</button>
+      </div>
+    </div>
+  </div>
+  <aside>
+    <div class="card" id="info"></div>
+    <div class="card map">
+      <h3 id="mapTitle">نقشهٔ مسیر</h3>
+      <svg viewBox="0 0 320 230" role="img" aria-label="نقشهٔ ساده‌شدهٔ مرکز اصفهان">
+        <rect x="0" y="0" width="320" height="230" rx="14" fill="rgba(255,255,255,.06)"/>
+        <path d="M-5 170 C60 150 110 175 160 178 S260 196 330 186" fill="none" stroke="#1fa3a8" stroke-width="12" stroke-linecap="round" opacity=".85"/>
+        <text x="250" y="214" fill="#9fe3e5" font-size="11" font-family="Vazirmatn" id="riverLbl">زاینده‌رود</text>
+        <path d="M118 40 L118 165" stroke="rgba(255,255,255,.28)" stroke-width="5" stroke-dasharray="2 6" stroke-linecap="round"/>
+        <text x="96" y="30" fill="rgba(255,255,255,.55)" font-size="10" font-family="Vazirmatn" id="cbLbl">چهارباغ</text>
+        <g id="pins"></g>
+      </svg>
+    </div>
+  </aside>
+</main>
+
+<section class="quiz">
+  <div class="card" id="quiz"></div>
+</section>
+
+<p class="note" id="note">این صفحه پیش‌نمایش است. عکس‌ها از ویکی‌مدیا کامنز با مجوز آزاد هستند و فعلاً از همان‌جا بارگذاری می‌شوند. در نسخهٔ نهایی همهٔ عکس‌ها و گفتارها روی سایت انجمن نگه داشته می‌شوند.</p>
+<footer id="foot">انجمن ایرانیان سوندبی‌بری، ۲۰۲۶</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+<script>
+{
+const W='https://upload.wikimedia.org/wikipedia/commons/thumb/';
+const thumb=(p,n,w)=>W+p+'/'+n+'/'+w+'px-'+n;
+const FP=n=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+n+'?width=2560';
+const PAGE=n=>'https://commons.wikimedia.org/wiki/File:'+n;
+
+const STOPS=[
+ {id:'naqsh',type:'pano',p:'f/f2',n:'Naqsh-e_Jahan_Square_panorama.jpg',haov:200,ratio:4580/31908,x:205,y:70,
+  fa:{name:'میدان نقش جهان',era:'دورهٔ صفوی، از ۱۵۹۸ میلادی',
+   text:'شاه عباس یکم پس از برگزیدن اصفهان به پایتختی، این میدان را ساخت. میدانی به درازای نزدیک به ۵۶۰ متر که هم بازار بود، هم جای جشن و هم میدان چوگان. دروازه‌های سنگی چوگان هنوز در دو سر میدان دیده می‌شوند. چهار بنای بزرگ گرداگرد آن ایستاده‌اند: سردر قیصریه در شمال، عالی‌قاپو در باختر، مسجد شیخ لطف‌الله در خاور و مسجد شاه در جنوب.',
+   facts:['ثبت جهانی یونسکو، ۱۹۷۹','حدود ۵۶۰ × ۱۶۰ متر','میدان چوگان'],hs:'سردر قیصریه و بازار بزرگ'},
+  sv:{name:'Naqsh-e Jahan-torget',era:'Safavidtiden, från 1598',
+   text:'Shah Abbas I lät bygga torget när Isfahan blev huvudstad. Det är nästan 560 meter långt och var på en gång marknad, festplats och polobana – de gamla målstolparna av sten står kvar i torgets båda ändar. Fyra stora byggnader omger det: Qeysarieh-portalen i norr, Ali Qapu i väster, Sheikh Lotfollah i öster och Shahmoskén i söder.',
+   facts:['UNESCO-världsarv 1979','ca 560 × 160 m','Polobana'],hs:'Qeysarieh-portalen och stora basaren'},
+  by:'Wikimedia Commons'},
+ {id:'shab',type:'pano',p:'9/90',n:'Panorama_of_Naqsh-i_Jahan_Square%2C_Isfahan_at_blue_hour_%282019%2C_edited%29.jpg',haov:180,ratio:3477/17386,x:212,y:96,
+  fa:{name:'نقش جهان در شامگاه',era:'سردر مسجد شاه، ساخت از ۱۶۱۱ میلادی',
+   text:'در «ساعت آبی»، پس از فرو رفتن خورشید، کاشی‌های فیروزه‌ای و لاجوردی سردر مسجد شاه بیش از هر وقت دیگر می‌درخشند. کاشی‌کاری این بنا به شیوهٔ «هفت‌رنگ» است و معمار آن استاد علی‌اکبر اصفهانی بوده است. محور بنا کمی چرخیده تا رو به قبله باشد، در حالی که سردر با میدان هم‌راستا مانده است. این یکی از هوشمندانه‌ترین راه‌حل‌های معماری ایرانی است.',
+   facts:['کاشی هفت‌رنگ','معمار: علی‌اکبر اصفهانی','چرخش محور بنا'],hs:'سردر و گنبد'},
+  sv:{name:'Torget i skymningen',era:'Shahmoskéns portal, påbörjad 1611',
+   text:'Under den ”blå timmen”, strax efter solnedgången, lyser portalens turkosa och lapisblå kakel som mest. Kaklet är av typen haft-rang (”sju färger”) och arkitekten var mästare Ali Akbar Isfahani. Byggnaden är något vriden i förhållande till torget medan portalen följer torgets linje – en av den iranska arkitekturens mest eleganta lösningar.',
+   facts:['Sjufärgat kakel','Arkitekt: Ali Akbar Isfahani','Vriden byggnadsaxel'],hs:'Portalen och kupolen'},
+  by:'Zahra Gharaati (redigerad av Aristeas), CC BY-SA'},
+ {id:'siose',type:'pano',p:'6/64',n:'Si-o-se_Pol%2C_Isfahan%2C_Ir%C3%A1n%2C_2016-09-19%2C_DD_07-15_HDR_PAN.jpg',haov:160,ratio:1930/10134,x:96,y:168,
+  fa:{name:'سی‌وسه‌پل',era:'دورهٔ صفوی، ۱۵۹۹ تا ۱۶۰۲ میلادی',
+   text:'این پل را الله‌وردی‌خان، سردار شاه عباس، ساخت و به همین سبب «پل الله‌وردی‌خان» هم نامیده می‌شود. درازای آن نزدیک به ۲۹۸ متر است و بلندترین پل روی زاینده‌رود به شمار می‌آید. پل دو طبقه دارد: طبقهٔ بالا برای گذر و راهروهای زیرین برای نشستن کنار آب. در سال‌های کم‌آبی رود خشک می‌شود و پل بر بستر خالی می‌ایستد.',
+   facts:['۳۳ دهانه','حدود ۲۹۸ متر','دو طبقه'],hs:'دهانه‌های پل'},
+  sv:{name:'Si-o-se Pol',era:'Safavidtiden, 1599–1602',
+   text:'Bron byggdes av Allahverdi Khan, Shah Abbas fältherre, och kallas därför även Allahverdi Khan-bron. Den är nästan 298 meter lång – den längsta över floden Zayandeh. Bron har två våningar: den övre för trafik och gångar nedanför för att sitta nära vattnet. Under torra år torkar floden ut och bron står på en tom flodbädd.',
+   facts:['33 valv','ca 298 m','Två våningar'],hs:'Brons valv'},
+  by:'Diego Delso, CC BY-SA 4.0'},
+ {id:'khaju',type:'photo',n:'Khaju_Bridje_at_night.jpg',x:252,y:188,
+  fa:{name:'پل خواجو',era:'دورهٔ صفوی، حدود ۱۶۵۰ میلادی',
+   text:'پل خواجو را شاه عباس دوم ساخت. این بنا هم پل است و هم بند: دریچه‌های زیر آن آب را بالا نگه می‌داشتند تا باغ‌های کنار رود آبیاری شوند. در میانهٔ پل «شاه‌نشین» قرار دارد، جایی که شاه از آن به رود و مردم نگاه می‌کرد. شب‌ها مردم زیر طاق‌های آن آواز می‌خوانند. صدای آن طاق‌ها خود دیدنی و شنیدنی است.',
+   facts:['۲۴ دهانه','حدود ۱۳۳ متر','پل و بند'],hs:''},
+  sv:{name:'Khaju-bron',era:'Safavidtiden, omkring 1650',
+   text:'Khaju-bron byggdes av Shah Abbas II. Den är både bro och damm: luckorna under den höll vattnet uppe för att bevattna trädgårdarna längs floden. Mitt på bron finns en paviljong där shahen kunde betrakta floden och folket. På kvällarna sjunger människor under valven – akustiken där är en upplevelse i sig.',
+   facts:['24 valv','ca 133 m','Bro och damm'],hs:''},
+  by:'Wikimedia Commons'},
+ {id:'chehel',type:'photo',n:'Chehel_Sotoun_isfahan.jpg',x:166,y:72,
+  fa:{name:'کاخ چهل‌ستون',era:'دورهٔ صفوی، پایان ساخت ۱۶۴۷ میلادی',
+   text:'ایوان کاخ بیست ستون چوبی بلند دارد. بازتاب آن‌ها در استخر روبه‌رو شمار ستون‌ها را چهل نشان می‌دهد و نام کاخ از همین است. اینجا جای پذیرایی از سفیران بود. دیوارهای تالار با نگاره‌های بزرگ رویدادهای تاریخی پوشیده شده و این عکس سقف تالار اصلی را نشان می‌دهد. باغ چهل‌ستون بخشی از «باغ ایرانی» در فهرست میراث جهانی است.',
+   facts:['۲۰ ستون، ۴۰ بازتاب','نگاره‌های دیواری','باغ ایرانی، یونسکو ۲۰۱۱'],hs:''},
+  sv:{name:'Chehel Sotoun-palatset',era:'Safavidtiden, färdigt 1647',
+   text:'Palatsets veranda har tjugo höga träpelare. Deras spegelbild i dammen gör dem till fyrtio – därav namnet ”Fyrtio pelare”. Här tog man emot utländska sändebud. Salens väggar täcks av stora målningar av historiska händelser, och bilden visar taket i huvudsalen. Trädgården ingår i världsarvet ”Den persiska trädgården”.',
+   facts:['20 pelare, 40 speglingar','Väggmålningar','UNESCO 2011'],hs:''},
+  by:'Wikimedia Commons'}
+];
+
+const UI={
+ fa:{title:'ایران‌گردی مجازی: اصفهان',sub:'اصفهان نصف جهان، بی‌سفر و بی‌بلیت',map:'نقشهٔ مسیر',river:'زاینده‌رود',cb:'چهارباغ',
+  load:'در حال بارگذاری تصویر…',fail:'تصویر بارگذاری نشد. اتصال اینترنت را بررسی کنید.',
+  hintP:'برای نگاه کردن به اطراف، تصویر را بکشید یا بچرخانید',hintF:'عکس ثابت؛ نمای ۳۶۰ درجه بعداً افزوده می‌شود',
+  badgeP:'نمای پانوراما',badgeF:'عکس',audio:'روایت صوتی این ایستگاه (در نسخهٔ نهایی)',credit:'عکس: ',
+  stop:'ایستگاه',of:'از',quizT:'پرسش پایان مسیر',
+  note:'این صفحه پیش‌نمایش است. عکس‌ها از ویکی‌مدیا کامنز با مجوز آزاد هستند و فعلاً از همان‌جا بارگذاری می‌شوند. در نسخهٔ نهایی همهٔ عکس‌ها و گفتارها روی سایت انجمن نگه داشته می‌شوند.',
+  foot:'انجمن ایرانیان سوندبی‌بری، ۲۰۲۶',right:'درست است!',wrong:'نادرست. پاسخ درست: '},
+ sv:{title:'Virtuell resa: Isfahan',sub:'”Isfahan är halva världen” – utan biljett',map:'Karta över rutten',river:'Zayandeh',cb:'Chaharbagh',
+  load:'Bilden laddas…',fail:'Bilden kunde inte laddas. Kontrollera internetanslutningen.',
+  hintP:'Dra eller vrid för att se dig omkring',hintF:'Stillbild – 360°-vy läggs till senare',
+  badgeP:'Panoramavy',badgeF:'Foto',audio:'Ljudberättelse för stoppet (i slutversionen)',credit:'Foto: ',
+  stop:'Stopp',of:'av',quizT:'Fråga efter rutten',
+  note:'Detta är en förhandsvisning. Bilderna kommer från Wikimedia Commons med fri licens och laddas tills vidare därifrån. I slutversionen ligger alla bilder och ljud på föreningens egen webbplats.',
+  foot:'Iranska föreningen i Sundbyberg, 2026',right:'Rätt!',wrong:'Fel. Rätt svar: '}
+};
+const QUIZ=[
+ {fa:'سی‌وسه‌پل به نام کدام سردار شاه عباس هم خوانده می‌شود؟',sv:'Vilken av Shah Abbas fältherrar har gett Si-o-se Pol dess andra namn?',
+  o:{fa:['الله‌وردی‌خان','گنجعلی‌خان','امام‌قلی‌خان'],sv:['Allahverdi Khan','Ganjali Khan','Emamqoli Khan']},a:0},
+ {fa:'چرا کاخ را «چهل‌ستون» می‌نامند؟',sv:'Varför kallas palatset ”Fyrtio pelare”?',
+  o:{fa:['بازتاب بیست ستون در استخر','چهل سال ساختش طول کشید','چهل اتاق دارد'],sv:['Tjugo pelare speglas i dammen','Det tog fyrtio år att bygga','Det har fyrtio rum']},a:0},
+ {fa:'پل خواجو جز پل بودن، چه کار دیگری می‌کرد؟',sv:'Vad gjorde Khaju-bron förutom att vara en bro?',
+  o:{fa:['بند آب برای آبیاری باغ‌ها','آسیاب گندم','کاروانسرا'],sv:['Damm för att bevattna trädgårdar','Vetekvarn','Karavanseraj']},a:0}
+];
+
+let lang='fa',cur=0,viewer=null,qi=0;
+const $=id=>document.getElementById(id);
+const fd=s=>lang==='fa'?String(s).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]):String(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function renderStops(){
+  $('stops').innerHTML=STOPS.map((s,i)=>`<button class="stop" data-i="${i}" aria-current="${i===cur}"><b>${fd(i+1)}</b><span>${esc(s[lang].name)}<small>${s.type==='pano'?UI[lang].badgeP:UI[lang].badgeF}</small></span></button>`).join('');
+  $('pins').innerHTML=STOPS.map((s,i)=>`<g class="pin${i===cur?' on':''}" data-i="${i}" tabindex="0" role="button" aria-label="${esc(s[lang].name)}"><circle class="o" cx="${s.x}" cy="${s.y}" r="${i===cur?11:9}"/><text x="${s.x}" y="${s.y+4}" text-anchor="middle" font-size="11" fill="${i===cur?'#0f2347':'#fff'}" stroke="none" style="stroke:none">${fd(i+1)}</text><text x="${s.x}" y="${s.y-15}" text-anchor="middle">${esc(s[lang].name)}</text></g>`).join('');
+}
+function renderInfo(){
+  const s=STOPS[cur],t=s[lang],u=UI[lang];
+  $('info').innerHTML=`<div class="era">${esc(u.stop)} ${fd(cur+1)} ${esc(u.of)} ${fd(STOPS.length)}</div><h2>${esc(t.name)}</h2><div class="era">${esc(fd(t.era))}</div><p>${esc(fd(t.text))}</p><ul class="facts">${t.facts.map(f=>`<li>${esc(fd(f))}</li>`).join('')}</ul><div class="audio"><span class="dot">&#9654;</span>${esc(u.audio)}</div><div class="credit">${esc(u.credit)}<a href="${PAGE(s.n)}" target="_blank" rel="noopener">${esc(s.by)}</a></div>`;
+  $('badge').textContent=s.type==='pano'?u.badgeP:u.badgeF;
+}
+function showHint(){const h=$('hint');h.textContent=STOPS[cur].type==='pano'?UI[lang].hintP:UI[lang].hintF;h.style.opacity=1;clearTimeout(showHint.t);showHint.t=setTimeout(()=>h.style.opacity=0,5000)}
+
+function loadPano(s,widths){
+  if(!widths.length){$('loading').textContent=UI[lang].fail;return}
+  if(viewer){viewer.destroy();viewer=null}
+  const vaov=Math.min(s.haov*s.ratio,120);
+  viewer=pannellum.viewer('pano',{type:'equirectangular',panorama:thumb(s.p,s.n,widths[0]),autoLoad:true,
+    haov:s.haov,vaov:vaov,vOffset:0,minPitch:-vaov/2,maxPitch:vaov/2,minYaw:-s.haov/2,maxYaw:s.haov/2,
+    hfov:Math.min(80,s.haov*0.45),minHfov:30,maxHfov:Math.min(110,s.haov*0.6),
+    autoRotate:-2,autoRotateInactivityDelay:6000,showControls:false,compass:false,mouseZoom:true,
+    hotSpots:s[lang].hs?[{pitch:0,yaw:0,type:'info',text:s[lang].hs,cssClass:'pnlm-hotspot-base hs'}]:[]});
+  viewer.on('load',()=>$('loading').style.display='none');
+  viewer.on('error',()=>loadPano(s,widths.slice(1)));
+}
+function go(i){
+  cur=(i+STOPS.length)%STOPS.length;const s=STOPS[cur];
+  $('loading').style.display='grid';$('loading').textContent=UI[lang].load;
+  if(s.type==='pano'){$('photo').style.display='none';$('pano').style.display='block';loadPano(s,[3840,2560,1920,1280])}
+  else{
+    if(viewer){viewer.destroy();viewer=null}
+    $('pano').style.display='none';$('photo').style.display='block';
+    const img=$('photoImg');img.alt=s[lang].name;
+    img.onload=()=>$('loading').style.display='none';img.onerror=()=>$('loading').textContent=UI[lang].fail;
+    img.src=FP(s.n);
+  }
+  renderStops();renderInfo();showHint();
+}
+function renderQuiz(){
+  const q=QUIZ[qi],u=UI[lang];
+  $('quiz').innerHTML=`<div class="era">${esc(u.quizT)} (${fd(qi+1)} ${esc(u.of)} ${fd(QUIZ.length)})</div><h2 style="font-size:19px;margin:0">${esc(q[lang])}</h2><div class="opts">${q.o[lang].map((o,i)=>`<button data-a="${i}">${esc(o)}</button>`).join('')}</div><div id="qres" aria-live="polite"></div>`;
+}
+$('quiz').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-a]');if(!b)return;const q=QUIZ[qi],a=+b.dataset.a;
+  [...$('quiz').querySelectorAll('button[data-a]')].forEach(x=>{x.disabled=true;if(+x.dataset.a===q.a)x.classList.add('ok')});
+  if(a!==q.a)b.classList.add('no');
+  $('qres').textContent=a===q.a?UI[lang].right:UI[lang].wrong+q.o[lang][q.a];
+  setTimeout(()=>{qi=(qi+1)%QUIZ.length;renderQuiz()},2600);
+});
+
+function setLang(l){
+  lang=l;const u=UI[l];document.documentElement.lang=l==='fa'?'fa':'sv';document.documentElement.dir=l==='fa'?'rtl':'ltr';
+  $('bFa').setAttribute('aria-pressed',l==='fa');$('bSv').setAttribute('aria-pressed',l==='sv');
+  $('title').firstChild.textContent=u.title;$('subtitle').textContent=u.sub;$('mapTitle').textContent=u.map;
+  $('riverLbl').textContent=u.river;$('cbLbl').textContent=u.cb;$('note').textContent=u.note;$('foot').textContent=u.foot;
+  $('prev').textContent=l==='fa'?'›':'‹';$('next').textContent=l==='fa'?'‹':'›';
+  go(cur);renderQuiz();
+}
+$('bFa').onclick=()=>setLang('fa');$('bSv').onclick=()=>setLang('sv');
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+$('stops').addEventListener('click',e=>{const b=e.target.closest('.stop');if(b)go(+b.dataset.i)});
+$('pins').addEventListener('click',e=>{const g=e.target.closest('.pin');if(g)go(+g.dataset.i)});
+$('pins').addEventListener('keydown',e=>{const g=e.target.closest('.pin');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go(+g.dataset.i)}});
+go(0);renderQuiz();
+}
+</script>
+</body>
+</html>
