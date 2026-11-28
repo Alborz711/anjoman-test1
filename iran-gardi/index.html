@@ -87,10 +87,10 @@ footer{background:#0a1a36;border-top:1px solid var(--line);padding:16px;font-siz
 <div class="wrap">
 <header>
   <h1 id="title">جهان‌گردی مجازی<small id="subtitle">از اصفهان تا سمرقند و استکهلم، بی‌سفر و بی‌بلیت</small></h1>
-  <div class="lang" role="group" aria-label="زبان">
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><a class="chip" id="back" href="../index.html" style="text-decoration:none;display:inline-flex;align-items:center">بازگشت به سایت</a><div class="lang" role="group" aria-label="زبان">
     <button id="bFa" aria-pressed="true">فارسی</button>
     <button id="bSv" aria-pressed="false">Svenska</button>
-  </div>
+  </div></div>
 </header>
 
 <section class="atlas">
@@ -329,7 +329,7 @@ function setLang(l){
   $('bFa').setAttribute('aria-pressed',l==='fa');$('bSv').setAttribute('aria-pressed',l==='sv');
   $('title').firstChild.textContent=u.title;$('subtitle').textContent=u.sub;$('lblRegion').textContent=u.region;$('lblCity').textContent=u.city;
   $('rgEu').textContent=u.rg[0];$('rgCa').textContent=u.rg[1];$('rgIr').textContent=u.rg[2];
-  $('note').textContent=u.note;$('foot').textContent=u.foot;
+  $('note').textContent=u.note;$('back').textContent=l==='fa'?'بازگشت به سایت':'Tillbaka till webbplatsen';$('foot').textContent=u.foot;
   $('prev').textContent=l==='fa'?'›':'‹';$('next').textContent=l==='fa'?'‹':'›';
   renderAtlas();renderQuiz();show(cur);
 }
