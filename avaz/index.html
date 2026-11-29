@@ -72,7 +72,7 @@ h2::after{content:"";flex:1;height:1px;background:linear-gradient(to left,transp
 <script>
 (function(){
 /* [file, name, colour A, colour B, ready]  - to add a recording: put <file>.mp3 in this folder and set ready to 1 */
-var G1=[["shur","شور","#7a1f3d","#c2416b",1,"shur.webp"],["mahur","ماهور","#8a5a00","#e2a516",0],["homayun","همایون","#3a1f6b","#7b4fc4",0],["segah","سه‌گاه","#0d5c63","#1fa3a8",1,"segah.webp"],["chahargah","چهارگاه","#7a2e0e","#d0662b",1,"chahargah.webp"],["nava","نوا","#1f4f2a","#4c9a55",0],["rastpanjgah","راست‌پنجگاه","#123a6b","#3a7bd5",0]];
+var G1=[["shur","شور","#7a1f3d","#c2416b",1,"shur.webp"],["mahur","ماهور","#8a5a00","#e2a516",0],["homayun","همایون","#3a1f6b","#7b4fc4",1,"homayun.webp"],["segah","سه‌گاه","#0d5c63","#1fa3a8",1,"segah.webp"],["chahargah","چهارگاه","#7a2e0e","#d0662b",1,"chahargah.webp"],["nava","نوا","#1f4f2a","#4c9a55",0],["rastpanjgah","راست‌پنجگاه","#123a6b","#3a7bd5",0]];
 var G2=[["abuata","ابوعطا","#5c1a5c","#b04fb0",0],["bayattork","بیات ترک","#2b4a12","#7aa83a",0],["afshari","افشاری","#6b1a1a","#c24a3a",0],["dashti","دشتی","#0f4f4a","#2f9e8a",0],["esfahan","بیات اصفهان","#1a2f6b","#4f6fc4",0]];
 var D="۰۱۲۳۴۵۶۷۸۹";function fa(n){return String(n).replace(/\d/g,function(d){return D[d]})}
 function fmt(t){if(!isFinite(t))return fa("0:00");var m=Math.floor(t/60),s=Math.floor(t%60);return fa(m+":"+(s<10?"0":"")+s)}
