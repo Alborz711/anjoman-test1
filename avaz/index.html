@@ -43,6 +43,12 @@ h2::after{content:"";flex:1;height:1px;background:linear-gradient(to left,transp
 .c.on.playing .art:hover .bigp,.c.on.playing .art .bigp:focus-visible{opacity:1}
 .c.wide{grid-column:span 2}
 .c.wide .b{display:none}
+.art .ov{position:absolute;inset-inline:12px;inset-block-end:6px;z-index:2;opacity:0;transition:opacity .3s}
+.c.on .art .ov{opacity:1}
+.art .ov .bar{height:6px;background:#ffffff40;box-shadow:0 0 0 1px #0004}
+.art .ov .bar:hover{height:9px;margin-top:-3px}
+.art .ov .bar i{background:linear-gradient(to right,#fff,var(--gold2))}
+.art .ov .tm{position:absolute;inset-block-end:12px;inset-inline-start:0;font-size:12px;opacity:1;color:#fff;text-shadow:0 1px 3px #000;direction:ltr}
 .c.wide .art{border-radius:18px}
 .art.ph b{inset-block-end:auto;inset-block-start:6px}
 .c .b{padding:10px 12px 12px}
@@ -81,14 +87,14 @@ var au=document.getElementById("au"),cur=null;
 function build(list,host,kind){list.forEach(function(it){
  var ok=!!it[4],c=document.createElement("div");c.className="c"+(ok?"":" soon");
  var ph=ok;if(ph)c.className+=" wide";
- var art=ph?'<div class="art ph" style="'+(it[5]?'--img:url(\''+it[5]+'\')':'background:radial-gradient(circle at 50% 45%,transparent 0 18%,#ffffff14 18.5% 19.5%,transparent 20% 30%,#ffffff14 30.5% 31.5%,transparent 32%),repeating-conic-gradient(from 0deg at 50% 45%,#ffffff0d 0 12deg,transparent 12deg 24deg),linear-gradient(145deg,'+it[2]+','+it[3]+')')+'"><canvas></canvas><em>'+kind+'</em><b>'+it[1]+'</b><button type="button" class="bigp" aria-label="پخش '+it[1]+'">'+P+'</button></div>':'<div class="art" style="--a:'+it[2]+';--b:'+it[3]+'"><em>'+kind+'</em><b>'+it[1]+'</b></div>';
+ var art=ph?'<div class="art ph" style="'+(it[5]?'--img:url(\''+it[5]+'\')':'background:radial-gradient(circle at 50% 45%,transparent 0 18%,#ffffff14 18.5% 19.5%,transparent 20% 30%,#ffffff14 30.5% 31.5%,transparent 32%),repeating-conic-gradient(from 0deg at 50% 45%,#ffffff0d 0 12deg,transparent 12deg 24deg),linear-gradient(145deg,'+it[2]+','+it[3]+')')+'"><canvas></canvas><em>'+kind+'</em><b>'+it[1]+'</b><button type="button" class="bigp" aria-label="پخش '+it[1]+'">'+P+'</button><div class="ov"><div class="tm">'+fa("0:00")+'</div><div class="bar" tabindex="0" role="slider" aria-label="پیشرفت '+it[1]+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div></div></div>':'<div class="art" style="--a:'+it[2]+';--b:'+it[3]+'"><em>'+kind+'</em><b>'+it[1]+'</b></div>';
  c.innerHTML=art+'<div class="b"><h3>'+kind+' '+it[1]+'</h3><div class="pl"><button type="button" class="btn" aria-label="پخش '+it[1]+'"'+(ok?'':' disabled')+'>'+P+'</button><div class="pr"><div class="bar" tabindex="'+(ok?0:-1)+'" role="slider" aria-label="پیشرفت '+it[1]+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><div class="tm">'+(ok?fa("0:00"):"به‌زودی")+'</div></div></div></div>';
  if(!ok)return;host.appendChild(c);
  var o={c:c,btn:c.querySelector(".btn"),fill:c.querySelector(".bar i"),bar:c.querySelector(".bar"),tm:c.querySelector(".tm"),f:it[0]};
  o.btn.onclick=function(){toggle(o)};
  o.big=c.querySelector(".bigp");o.cv=c.querySelector("canvas");
  if(o.big){o.big.onclick=function(e){e.stopPropagation();toggle(o)};c.querySelector(".art").onclick=function(){toggle(o)}}
- o.bar.onclick=function(e){if(cur!==o||!au.duration)return;var r=o.bar.getBoundingClientRect();au.currentTime=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width))*au.duration};
+ o.bar.onclick=function(e){e.stopPropagation();if(cur!==o||!au.duration)return;var r=o.bar.getBoundingClientRect();au.currentTime=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width))*au.duration};
  o.bar.onkeydown=function(e){if(cur!==o||!au.duration)return;if(e.key==="ArrowRight"){au.currentTime=Math.min(au.duration,au.currentTime+10);e.preventDefault()}else if(e.key==="ArrowLeft"){au.currentTime=Math.max(0,au.currentTime-10);e.preventDefault()}};
 })}
 build(G1,document.getElementById("g1"),"دستگاه");
@@ -111,7 +117,7 @@ function viz(){
   var o=cur;if(!o||!o.cv)return;var cv=o.cv,r=cv.getBoundingClientRect(),dp=window.devicePixelRatio||1,W=Math.round(r.width*dp),H=Math.round(r.height*dp);
   if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
   var x=cv.getContext("2d");x.clearRect(0,0,W,H);
-  var n=48,gap=W/n,bw=gap*.6,maxH=H*.55,base=H-4*dp;
+  var n=48,gap=W/n,bw=gap*.6,maxH=H*.55,base=H-8*dp;
   if(an)an.getByteFrequencyData(buf);
   var g=x.createLinearGradient(0,base,0,base-maxH);g.addColorStop(0,"rgba(226,176,74,.95)");g.addColorStop(1,"rgba(255,217,138,.55)");x.fillStyle=g;
   for(var i=0;i<n;i++){
