@@ -755,6 +755,34 @@ html[dir="ltr"] .ft-news input{border-radius:12px 0 0 12px}html[dir="ltr"] .ft-n
 .jbox:not(.nbox){background:linear-gradient(135deg,#6cab25,#3f7a12)}
 </style>
 <script>function bsImg(i,u){if(!i.dataset.f){i.dataset.f=1;i.src=u}else{i.style.display="none"}}</script>
+<style>
+/* footer: «دستگاه‌های موسیقی ایرانی» submenu styled like the petal submenu */
+.ft .ft-dg>ul li{position:relative;margin:0 0 4px;font-size:12px;white-space:nowrap}
+.ft .ft-dg>ul li:last-child{margin:0}
+.ft .ft-dg>ul a{position:relative;display:block;min-width:92px;height:22px;padding:0 10px;padding-inline-start:46px;margin-inline-start:6px;
+ color:#22303b;font-weight:700;font-size:12px;line-height:22px;white-space:nowrap;text-decoration:none;border-radius:999px;
+ background:
+  /* brush streaks at the fade edge */
+  linear-gradient(to var(--to),color-mix(in srgb,var(--pc) 85%,transparent) 0 18px,color-mix(in srgb,var(--pc) 55%,transparent) 30px,transparent 46px) top/100% 30% no-repeat,
+  linear-gradient(to var(--to),color-mix(in srgb,var(--pc) 85%,transparent) 0 22px,color-mix(in srgb,var(--pc) 40%,transparent) 38px,transparent 50px) 0 40%/100% 25% no-repeat,
+  linear-gradient(to var(--to),color-mix(in srgb,var(--pc) 85%,transparent) 0 16px,color-mix(in srgb,var(--pc) 50%,transparent) 28px,transparent 42px) bottom/100% 40% no-repeat,
+  /* glassy white body */
+  linear-gradient(180deg,#ffffffe6,#ffffffa6);
+ -webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%);
+ border:1px solid #ffffffcc;box-shadow:inset 0 1px 0 #fff,0 2px 6px #00000022;transition:transform .18s,box-shadow .18s}
+[dir=rtl] .ft .ft-dg>ul a{--to:left}
+[dir=ltr] .ft .ft-dg>ul a{--to:right}
+/* the colored dot, overlapping the start of the pill */
+.ft .ft-dg>ul a::before{content:"";position:absolute;top:50%;inset-inline-start:-6px;width:26px;height:26px;margin-top:-13px;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#ffffffb0 0,#fff0 45%),linear-gradient(150deg,color-mix(in srgb,var(--pc) 70%,#fff),var(--pc) 60%,color-mix(in srgb,var(--pc) 80%,#000));
+ opacity:.95;border:1px solid #ffffffb0;box-shadow:0 2px 6px color-mix(in srgb,var(--pc) 45%,#0003)}
+.ft .ft-dg>ul a:hover,.ft .ft-dg>ul a:focus-visible{background-color:transparent;border-radius:999px;transform:translateX(-3px);box-shadow:inset 0 1px 0 #fff,0 4px 12px color-mix(in srgb,var(--pc) 40%,#0002)}
+[dir=ltr] .ft .ft-dg>ul a:hover,[dir=ltr] .ft .ft-dg>ul a:focus-visible{transform:translateX(3px)}
+.ft .ft-dg>ul a:focus-visible{outline:2px solid var(--pc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.ft .ft-dg>ul a{transition:none}}
+.ft .ft-dg>ul li{padding:0}
+.ft .ft-dg>ul.ftp{width:max-content;max-width:100%}.ft .ft-dg>ul a{text-align:center}
+</style>
 </head>
 <body>
 <div id="home0" class="bn">
@@ -2757,11 +2785,11 @@ pos();window.addEventListener("resize",pos);
 var fa=document.querySelector('footer.ft a[href="dastgah/index.html"]');
 if(fa){
  var st=document.createElement("style");
- st.textContent='.ft .ft-dg>ul{display:none;margin:6px 0 4px;padding:0 14px 0 0;list-style:none;border-inline-start:0}.ft .ft-dg.open>ul{display:block}.ft .ft-dg>ul li{position:relative;margin:0 0 4px;padding-inline-start:14px}.ft .ft-dg>ul li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--pc)}.ft .ft-dg>ul a{font-size:.92em}';
+ st.textContent='.ft .ft-dg>ul{display:none;margin:8px 0 4px;padding:0 10px 0 0;list-style:none;border-inline-start:0}.ft .ft-dg.open>ul{display:block}';
  document.head.appendChild(st);
  var cols=["#94bf12","#11959b","#6a52cf","#dc3d92","#f27a10","#1f9ce0"];
  var li=fa.parentNode;li.className="ft-dg";
- var ul=document.createElement("ul");
+ var ul=document.createElement("ul");ul.className="ftp";
  function fli(href,fa2,sv2,poet,c){return '<li style="--pc:'+c+'"><a href="'+href+'"'+(poet?' data-poet="'+poet+'"':'')+' data-fa="'+fa2+'" data-sv="'+sv2+'">'+(sv?sv2:fa2)+'</a></li>'}
  ul.innerHTML=fli("dastgah/index.html",FA,SV,"",cols[0])+G.map(function(g,k){return fli("#snd-gd-"+g[0],g[2],g[3],FA,cols[(k+1)%6])}).join("");
  li.appendChild(ul);fa.setAttribute("aria-expanded","false");
