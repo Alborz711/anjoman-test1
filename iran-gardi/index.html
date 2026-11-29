@@ -86,7 +86,7 @@ footer{background:#0a1a36;border-top:1px solid var(--line);padding:16px;font-siz
 <body>
 <div class="wrap">
 <header>
-  <h1 id="title">جهان‌گردی مجازی<small id="subtitle">از اصفهان تا سمرقند و استکهلم، بی‌سفر و بی‌بلیت</small></h1>
+  <h1 id="title">جهان‌گردی مجازی<small id="subtitle">از اصفهان تا توکیو و ژوهانسبورگ، بی‌سفر و بی‌بلیت</small></h1>
   <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><a class="chip" id="back" href="../index.html" style="text-decoration:none;display:inline-flex;align-items:center">بازگشت به سایت</a><div class="lang" role="group" aria-label="زبان">
     <button id="bFa" aria-pressed="true">فارسی</button>
     <button id="bSv" aria-pressed="false">Svenska</button>
@@ -95,16 +95,15 @@ footer{background:#0a1a36;border-top:1px solid var(--line);padding:16px;font-siz
 
 <section class="atlas">
   <div class="card">
-    <svg viewBox="0 0 640 300" role="img" aria-label="نقشهٔ شهرها">
+    <svg viewBox="0 0 640 320" role="img" aria-label="نقشهٔ شهرها">
       <defs><pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(255,255,255,.06)"/></pattern></defs>
-      <rect width="640" height="300" rx="14" fill="url(#g)"/>
-      <ellipse cx="135" cy="105" rx="125" ry="92" fill="rgba(31,163,168,.10)"/>
-      <ellipse cx="555" cy="178" rx="62" ry="38" fill="rgba(224,168,58,.10)"/>
-      <ellipse cx="460" cy="240" rx="58" ry="40" fill="rgba(255,255,255,.08)"/>
-      <path d="M69 115 C160 150 300 120 448 232 M448 232 C500 200 520 185 556 181" fill="none" stroke="rgba(224,168,58,.35)" stroke-width="2" stroke-dasharray="4 7"/>
-      <text id="rgEu" x="40" y="215" fill="rgba(255,255,255,.45)" font-size="13" font-family="Vazirmatn">اروپا</text>
-      <text id="rgCa" x="525" y="135" fill="rgba(255,255,255,.45)" font-size="13" font-family="Vazirmatn">آسیای میانه</text>
-      <text id="rgIr" x="395" y="290" fill="rgba(255,255,255,.45)" font-size="13" font-family="Vazirmatn">ایران</text>
+      <rect width="640" height="320" rx="14" fill="url(#g)"/>
+      <line x1="10" x2="630" y1="202.0" y2="202.0" stroke="rgba(255,255,255,.14)" stroke-dasharray="3 6"/>
+      <text id="rgEu" x="118.8" y="22.8" text-anchor="middle" fill="rgba(255,255,255,.42)" font-size="13" font-family="Vazirmatn">اروپا</text>
+      <text id="rgCa" x="330.6" y="70.4" text-anchor="middle" fill="rgba(255,255,255,.42)" font-size="13" font-family="Vazirmatn">آسیای میانه</text>
+      <text id="rgIr" x="260.0" y="140.4" text-anchor="middle" fill="rgba(255,255,255,.42)" font-size="13" font-family="Vazirmatn">ایران</text>
+      <text id="rgAs" x="507.1" y="56.4" text-anchor="middle" fill="rgba(255,255,255,.42)" font-size="13" font-family="Vazirmatn">آسیا</text>
+      <text id="rgAf" x="168.2" y="216.0" text-anchor="middle" fill="rgba(255,255,255,.42)" font-size="13" font-family="Vazirmatn">آفریقا</text>
       <g id="pins"></g>
     </svg>
   </div>
@@ -149,12 +148,14 @@ const F=n=>({type:'photo',n:encodeURIComponent(n.replace(/ /g,'_'))});
 const REGIONS=[
  {id:'iran',fa:'ایران',sv:'Iran'},
  {id:'ca',fa:'آسیای میانه',sv:'Centralasien'},
- {id:'eu',fa:'اروپا',sv:'Europa'}
+ {id:'eu',fa:'اروپا',sv:'Europa'},
+ {id:'asia',fa:'آسیا',sv:'Asien'},
+ {id:'af',fa:'آفریقا',sv:'Afrika'}
 ];
 
 const CITIES=[
 /* ================= ایران ================= */
-{id:'esfahan',r:'iran',x:448,y:232,lx:-34,ly:4,fa:'اصفهان',sv:'Isfahan',
+{id:'esfahan',r:'iran',lon:51.67,lat:32.65,fa:'اصفهان',sv:'Isfahan',
  q:{fa:'سی‌وسه‌پل به نام کدام سردار شاه عباس هم خوانده می‌شود؟',sv:'Vilken fältherre har gett Si-o-se Pol dess andra namn?',o:{fa:['الله‌وردی‌خان','گنجعلی‌خان','امام‌قلی‌خان'],sv:['Allahverdi Khan','Ganjali Khan','Emamqoli Khan']},a:0},
  stops:[
  {...P('f/f2','Naqsh-e_Jahan_Square_panorama.jpg',200,4580/31908),by:'Wikimedia Commons',
@@ -173,7 +174,7 @@ const CITIES=[
   fa:{name:'کاخ چهل‌ستون',era:'دورهٔ صفوی، پایان ساخت ۱۶۴۷ میلادی',text:'ایوان کاخ بیست ستون چوبی بلند دارد که بازتابشان در استخر، شمار ستون‌ها را چهل نشان می‌دهد. اینجا جای پذیرایی از سفیران بود. این عکس سقف تالار اصلی را نشان می‌دهد.',facts:['۲۰ ستون، ۴۰ بازتاب','نگاره‌های دیواری','باغ ایرانی، یونسکو ۲۰۱۱']},
   sv:{name:'Chehel Sotoun-palatset',era:'Safavidtiden, färdigt 1647',text:'Verandans tjugo träpelare speglas i dammen och blir fyrtio – därav namnet. Här tog man emot utländska sändebud. Bilden visar taket i huvudsalen.',facts:['20 pelare, 40 speglingar','Väggmålningar','UNESCO 2011']}}
  ]},
-{id:'shiraz',r:'iran',x:455,y:254,lx:0,ly:24,fa:'شیراز',sv:'Shiraz',
+{id:'shiraz',r:'iran',lon:52.53,lat:29.6,fa:'شیراز',sv:'Shiraz',
  q:{fa:'در نقش رستم آرامگاه چند پادشاه هخامنشی کنده شده است؟',sv:'Hur många akemenidiska kungagravar finns i Naqsh-e Rostam?',o:{fa:['چهار','دو','هفت'],sv:['Fyra','Två','Sju']},a:0},
  stops:[
  {...F('Persépolis, Irán, 2016-09-24, DD 64-68 PAN.jpg'),by:'Diego Delso, CC BY-SA 4.0',
@@ -189,7 +190,7 @@ const CITIES=[
   fa:{name:'باغ ارم',era:'باغ ایرانی',text:'باغ ارم یکی از نامدارترین باغ‌های ایرانی است، در کرانهٔ شمالی رودخانهٔ خشک شیراز. امروز باغ گیاه‌شناسی دانشگاه شیراز است و در کنار دیگر باغ‌های ایرانی در فهرست میراث جهانی جای دارد.',facts:['باغ ایرانی، یونسکو ۲۰۱۱','عمارت قوام','باغ گیاه‌شناسی']},
   sv:{name:'Eramträdgården',era:'Persisk trädgård',text:'Eram är en av Irans mest kända trädgårdar, vid Torra flodens norra strand i Shiraz. I dag är den Shiraz universitets botaniska trädgård och ingår i världsarvet ”Den persiska trädgården”.',facts:['UNESCO 2011','Qavams hus','Botanisk trädgård']}}
  ]},
-{id:'yazd',r:'iran',x:470,y:236,lx:30,ly:-8,fa:'یزد',sv:'Yazd',
+{id:'yazd',r:'iran',lon:54.37,lat:31.9,fa:'یزد',sv:'Yazd',
  q:{fa:'بادگیر باغ دولت‌آباد چند متر بلندی دارد؟',sv:'Hur högt är vindtornet i Dowlatabad-trädgården?',o:{fa:['حدود ۳۴ متر','حدود ۱۲ متر','حدود ۶۰ متر'],sv:['Ca 34 m','Ca 12 m','Ca 60 m']},a:0},
  stops:[
  {...F('Jardín de Dolat-Abad, Yazd, Irán, 2016-09-21, DD 42.jpg'),by:'Diego Delso, CC BY-SA 4.0',
@@ -200,7 +201,7 @@ const CITIES=[
   sv:{name:'Amir Chakhmaq-komplexet',era:'Timuridtiden, 1400-talet',text:'Komplexet byggdes av Amir Jalaleddin Chakhmaq, Yazds guvernör under timuriderna, tillsammans med hans hustru. Den treplansfasaden med symmetriska nischer lyses upp på kvällen och är Yazds symbol. Den historiska staden Yazd blev världsarv 2017.',facts:['Timuridtiden','Symmetriska nischer','UNESCO 2017']}}
  ]},
 /* ================= آسیای میانه ================= */
-{id:'samarkand',r:'ca',x:566,y:181,lx:6,ly:-14,fa:'سمرقند',sv:'Samarkand',
+{id:'samarkand',r:'ca',lon:66.97,lat:39.65,fa:'سمرقند',sv:'Samarkand',
  q:{fa:'الغ‌بیگ، سازندهٔ یکی از مدرسه‌های ریگستان، بیشتر به چه دانشی نامدار است؟',sv:'Vilken vetenskap är Ulugh Beg mest känd för?',o:{fa:['ستاره‌شناسی','پزشکی','شیمی'],sv:['Astronomi','Medicin','Kemi']},a:0},
  stops:[
  {...P('7/79','Registan_three_madrasahs_Samarkand.jpg',120,2209/5248),by:'Wikimedia Commons',
@@ -210,7 +211,7 @@ const CITIES=[
   fa:{name:'مدرسهٔ الغ‌بیگ',era:'۱۴۱۷ تا ۱۴۲۰ میلادی',text:'الغ‌بیگ، نوهٔ تیمور، فرمانروایی دانشمند بود. در مدرسه‌اش گذشته از دانش‌های دینی، ستاره‌شناسی و ریاضی هم آموزش داده می‌شد. رصدخانهٔ او در سمرقند یکی از دقیق‌ترین فهرست‌های ستارگان در سده‌های میانه را فراهم آورد.',facts:['کهن‌ترین مدرسهٔ ریگستان','ستاره‌شناسی و ریاضی','رصدخانهٔ الغ‌بیگ']},
   sv:{name:'Ulugh Begs madrasa',era:'1417–1420',text:'Ulugh Beg, Timurs sonson, var både härskare och vetenskapsman. I hans madrasa undervisades även i astronomi och matematik. Hans observatorium i Samarkand tog fram en av medeltidens mest exakta stjärnkataloger.',facts:['Registans äldsta madrasa','Astronomi och matematik','Observatorium']}}
  ]},
-{id:'bukhara',r:'ca',x:546,y:181,lx:-14,ly:24,fa:'بخارا',sv:'Buchara',
+{id:'bukhara',r:'ca',lon:64.42,lat:39.77,fa:'بخارا',sv:'Buchara',
  q:{fa:'کدام شاعر بزرگ فارسی‌گو در دربار سامانیان در بخارا می‌زیست؟',sv:'Vilken stor persisk poet levde vid samanidernas hov i Buchara?',o:{fa:['رودکی','سعدی','مولوی'],sv:['Rudaki','Saadi','Rumi']},a:0},
  stops:[
  {...F('UZ Bukhara Samanid-mausoleum.jpg'),by:'Wikimedia Commons',
@@ -224,7 +225,7 @@ const CITIES=[
   sv:{name:'Buchara från Arken',era:'Gamla staden',text:'Från Arken, emirernas gamla fästning, ser man staden i kvällsljus: kupoler, täckta basarer och dammar som en gång försörjde staden med vatten. I århundraden var Buchara ett av Sidenvägens stora centrum för lärdom och handel.',facts:['Arkfästningen','Sidenvägen','Täckta basarer']}}
  ]},
 /* ================= اروپا ================= */
-{id:'stockholm',r:'eu',x:190,y:39,lx:0,ly:-14,fa:'استکهلم',sv:'Stockholm',
+{id:'stockholm',r:'eu',lon:18.07,lat:59.33,fa:'استکهلم',sv:'Stockholm',
  q:{fa:'کشتی واسا در کدام سال در نخستین سفرش غرق شد؟',sv:'Vilket år sjönk Vasa på sin jungfruresa?',o:{fa:['۱۶۲۸','۱۷۲۸','۱۵۲۸'],sv:['1628','1728','1528']},a:0},
  stops:[
  {...F('Skeppsbrokajen Gamla Stan from Skeppsholmen Stockholm 2016 01.jpg'),by:'Wikimedia Commons',
@@ -234,7 +235,7 @@ const CITIES=[
   fa:{name:'موزهٔ واسا',era:'کشتی: ۱۶۲۸ میلادی',text:'کشتی جنگی واسا در ۱۶۲۸ در نخستین سفرش، تنها چند صد متر دورتر از ساحل، غرق شد. در ۱۹۶۱ تقریباً سالم از آب بیرون آورده شد و امروز پربازدیدترین موزهٔ اسکاندیناوی است؛ تنها کشتی سدهٔ هفدهمی که این‌چنین سالم مانده است.',facts:['۶۴ توپ','بیرون آوردن: ۱۹۶۱','موزه از ۱۹۹۰']},
   sv:{name:'Vasamuseet',era:'Skeppet: 1628',text:'Regalskeppet Vasa sjönk 1628 på sin jungfruresa, bara några hundra meter från land. År 1961 bärgades hon nästan intakt och i dag är museet det mest besökta i Skandinavien – det enda så välbevarade 1600-talsskeppet i världen.',facts:['64 kanoner','Bärgad 1961','Museum sedan 1990']}}
  ]},
-{id:'rome',r:'eu',x:147,y:165,lx:0,ly:24,fa:'رم',sv:'Rom',
+{id:'rome',r:'eu',lon:12.5,lat:41.9,fa:'رم',sv:'Rom',
  q:{fa:'کولوسئوم در زمان کدام امپراتوران ساخته شد؟',sv:'Under vilka kejsare byggdes Colosseum?',o:{fa:['وسپاسیان و تیتوس','آگوستوس','نرون'],sv:['Vespasianus och Titus','Augustus','Nero']},a:0},
  stops:[
  {...P('6/66','Roma-colosseo01.jpg',120,2308/5796),by:'Wikimedia Commons (Flickr)',
@@ -244,7 +245,7 @@ const CITIES=[
   fa:{name:'کولوسئوم در غروب',era:'نمای شامگاهی',text:'در نور غروب، طاق‌های سه طبقهٔ پایینی و دیوار بلند بیرونی به خوبی دیده می‌شوند. هر طبقه ستون‌هایی به شیوه‌ای جداگانه دارد: دوریک، ایونیک و کورنتی؛ درسی زنده از معماری کلاسیک.',facts:['سه شیوهٔ ستون','طاق‌های پیاپی','سنگ تراورتن']},
   sv:{name:'Colosseum i skymningen',era:'Kvällsvy',text:'I kvällsljuset syns de tre valvvåningarna och den höga ytterväggen tydligt. Varje våning har sin pelarordning – dorisk, jonisk och korintisk – en levande lektion i klassisk arkitektur.',facts:['Tre pelarordningar','Valvrader','Travertin']}}
  ]},
-{id:'paris',r:'eu',x:69,y:115,lx:0,ly:-14,fa:'پاریس',sv:'Paris',
+{id:'paris',r:'eu',lon:2.35,lat:48.86,fa:'پاریس',sv:'Paris',
  q:{fa:'«فریز کمانداران» در موزهٔ لوور از کدام کاخ ایرانی آمده است؟',sv:'Från vilket persiskt palats kommer ”Bågskyttefrisen” i Louvren?',o:{fa:['کاخ داریوش در شوش','تخت جمشید','کاخ گلستان'],sv:['Dareios palats i Susa','Persepolis','Golestanpalatset']},a:0},
  stops:[
  {...P('a/a2','Louvre_Courtyard%2C_Looking_West.jpg',160,5730/15359),by:'Benh Lieu Song, CC BY-SA',
@@ -253,18 +254,151 @@ const CITIES=[
  {...F('Cour Carrée, Louvre Museum, 2 April 2009.jpg'),by:'Benh Lieu Song, CC BY-SA',
   fa:{name:'حیاط چهارگوش لوور',era:'کهن‌ترین بخش کاخ',text:'«کور کاره» کهن‌ترین بخش کاخ لوور است و نمای سنگی آن با پیکره‌ها و کتیبه‌ها، تاریخ چند سده معماری فرانسه را در خود دارد. شب‌ها با نورپردازی، حیاط آرام و باشکوهی است.',facts:['کهن‌ترین بخش','نماهای رنسانس','نورپردازی شبانه']},
   sv:{name:'Cour Carrée',era:'Palatsets äldsta del',text:'Cour Carrée är Louvrens äldsta del. Stenfasaderna med skulpturer och inskrifter bär flera sekler av fransk arkitekturhistoria. På kvällen, i belysning, är gården stilla och storslagen.',facts:['Äldsta delen','Renässansfasader','Kvällsbelysning']}}
+ ]},
+/* ================= اروپا (افزوده) ================= */
+{id:'prague',r:'eu',lon:14.42,lat:50.08,fa:'پراگ',sv:'Prag',
+ q:{fa:'پل کارل در پراگ روی کدام رود است؟',sv:'Vilken flod korsar Karlsbron i Prag?',o:{fa:['ولتاوا','دانوب','الب'],sv:['Moldau','Donau','Elbe']},a:0},
+ stops:[
+ {...P('7/7b','Prague_Panorama_-_Oct_2010.jpg',170,3576/16840),by:'Wikimedia Commons',
+  fa:{name:'نمای پراگ و قلعهٔ پراگ',era:'از سدهٔ نهم میلادی',text:'از کرانهٔ رود ولتاوا، قلعهٔ پراگ بر فراز تپه دیده می‌شود؛ یکی از بزرگ‌ترین مجموعه‌های قلعه‌ای جهان که قرن‌ها جایگاه پادشاهان بوهم بود. مرکز تاریخی پراگ با برج‌ها و بام‌های سفالی‌اش در فهرست میراث جهانی است.',facts:['قلعهٔ پراگ','رود ولتاوا','یونسکو ۱۹۹۲'],hs:'قلعهٔ پراگ'},
+  sv:{name:'Prag och Pragborgen',era:'Från 800-talet',text:'Från Moldaus strand syns Pragborgen på kullen – ett av världens största borgkomplex och i århundraden de böhmiska kungarnas säte. Prags historiska centrum med sina torn och tegeltak är ett världsarv.',facts:['Pragborgen','Moldau','UNESCO 1992'],hs:'Pragborgen'}},
+ {...F('Prague skyline at dawn.jpg'),by:'Petar Milošević, Wikimedia Commons',
+  fa:{name:'پل کارل در سپیده‌دم',era:'ساخت از ۱۳۵۷ میلادی',text:'پل سنگی کارل به فرمان کارل چهارم ساخته شد و قرن‌ها تنها پل روی ولتاوا بود. سی پیکرهٔ سنگی دو سوی آن را آراسته‌اند. این عکس منظرهٔ سپیده‌دم را از روی پل به سوی شهر کهن نشان می‌دهد.',facts:['ساخت از ۱۳۵۷','۳۰ پیکره','برج‌های دروازه']},
+  sv:{name:'Karlsbron i gryningen',era:'Påbörjad 1357',text:'Stenbron byggdes på order av Karl IV och var i århundraden den enda bron över Moldau. Trettio stenstatyer kantar den. Bilden visar gryningen sedd från bron mot Gamla stan.',facts:['Påbörjad 1357','30 statyer','Brotorn']}}
+ ]},
+{id:'budapest',r:'eu',lon:19.04,lat:47.5,fa:'بوداپست',sv:'Budapest',
+ q:{fa:'بوداپست از به هم پیوستن کدام دو شهر پدید آمد؟',sv:'Vilka två städer slogs ihop till Budapest?',o:{fa:['بودا و پست','بودا و وین','پست و براتیسلاوا'],sv:['Buda och Pest','Buda och Wien','Pest och Bratislava']},a:0},
+ stops:[
+ {...F('HUN-2015-Budapest-Hungarian Parliament (Budapest) 2015-02.jpg'),by:'Godot13, Wikimedia Commons',
+  fa:{name:'ساختمان پارلمان مجارستان',era:'۱۸۸۵ تا ۱۹۰۴ میلادی',text:'این ساختمان نوگوتیک با گنبد بلندش در کرانهٔ دانوب، بزرگ‌ترین ساختمان مجارستان است. طراحش ایمره اشتایندل بود. شب‌ها نورپردازی آن در آب دانوب بازتاب می‌شود.',facts:['معمار: ایمره اشتایندل','کرانهٔ دانوب','سبک نوگوتیک']},
+  sv:{name:'Ungerns parlamentsbyggnad',era:'1885–1904',text:'Den nygotiska byggnaden med sin höga kupol vid Donau är Ungerns största. Arkitekt var Imre Steindl. På kvällen speglas belysningen i floden.',facts:['Arkitekt: Imre Steindl','Vid Donau','Nygotik']}},
+ {...P('d/d8','Budapest_from_Gellert_Hill_MC.jpg',150,1335/6000),by:'Wikimedia Commons',
+  fa:{name:'بوداپست از تپهٔ گلرت',era:'دو شهر، یک پایتخت',text:'از تپهٔ گلرت، دانوب و پل‌هایش دیده می‌شوند که بودای تپه‌ای را در غرب به پستِ هموار در شرق می‌پیوندند. این دو شهر همراه اوبودا در ۱۸۷۳ یکی شدند. کرانه‌های دانوب در بوداپست میراث جهانی است.',facts:['یکی شدن: ۱۸۷۳','پل‌های دانوب','یونسکو ۱۹۸۷'],hs:'رود دانوب'},
+  sv:{name:'Budapest från Gellértberget',era:'Två städer, en huvudstad',text:'Från Gellértberget ser man Donau och broarna som förenar det kuperade Buda i väster med det flata Pest i öster. Städerna slogs ihop med Óbuda 1873. Donaus stränder i Budapest är ett världsarv.',facts:['Sammanslagning 1873','Donaubroarna','UNESCO 1987'],hs:'Donau'}}
+ ]},
+{id:'madrid',r:'eu',lon:-3.7,lat:40.42,fa:'مادرید',sv:'Madrid',
+ q:{fa:'کاخ سلطنتی مادرید امروز بیشتر برای چه به کار می‌رود؟',sv:'Vad används Kungliga slottet i Madrid främst till i dag?',o:{fa:['مراسم رسمی کشور','زندگی خانوادهٔ سلطنتی','پارلمان'],sv:['Statsceremonier','Kungafamiljens bostad','Parlament']},a:0},
+ stops:[
+ {...F('Palacio Real (Madrid) 07.jpg'),by:'Wikimedia Commons',
+  fa:{name:'کاخ سلطنتی مادرید',era:'سدهٔ هجدهم میلادی',text:'این کاخ بزرگ اقامتگاه رسمی پادشاه اسپانیاست، اما خانوادهٔ سلطنتی در آن زندگی نمی‌کنند و از آن برای مراسم رسمی کشور استفاده می‌شود. تالارهای آن با نقاشی‌ها و فرش‌ها و ساعت‌های تاریخی آراسته شده‌اند.',facts:['اقامتگاه رسمی','مراسم رسمی','موزهٔ جنگ‌افزار']},
+  sv:{name:'Kungliga slottet',era:'1700-talet',text:'Det stora slottet är den spanske kungens officiella residens, men kungafamiljen bor inte där – det används för statsceremonier. Salarna är fyllda av målningar, mattor och historiska ur.',facts:['Officiellt residens','Statsceremonier','Rustkammare']}},
+ {...F('Palacio de Comunicaciones - 47.jpg'),by:'Wikimedia Commons',
+  fa:{name:'کاخ سیبلس',era:'آغاز سدهٔ بیستم',text:'این بنای سپید باشکوه کنار میدان سیبلس روزگاری ادارهٔ مرکزی پست بود و امروز شهرداری مادرید و مرکزی فرهنگی است. از بام آن چشم‌انداز زیبایی از خیابان‌های مرکز شهر دیده می‌شود.',facts:['میدان سیبلس','شهرداری امروز','بام دیدنی']},
+  sv:{name:'Cibelespalatset',era:'Tidigt 1900-tal',text:'Den vita praktbyggnaden vid Plaza de Cibeles var en gång huvudpostkontor och är i dag Madrids stadshus och kulturhus. Från taket har man en vacker utsikt över stadens centrum.',facts:['Plaza de Cibeles','Stadshus i dag','Takterrass']}}
+ ]},
+{id:'amsterdam',r:'eu',lon:4.9,lat:52.37,fa:'آمستردام',sv:'Amsterdam',
+ q:{fa:'آبراه‌های سدهٔ هفدهمی آمستردام در کدام سال میراث جهانی شدند؟',sv:'Vilket år blev Amsterdams 1600-talskanaler världsarv?',o:{fa:['۲۰۱۰','۱۹۸۰','۲۰۲۰'],sv:['2010','1980','2020']},a:0},
+ stops:[
+ {...F('Amsterdam Canals - July 2006.jpg'),by:'Diliff, CC BY-SA 3.0',
+  fa:{name:'آبراه‌های آمستردام',era:'عصر طلایی هلند، سدهٔ هفدهم',text:'سه آبراه اصلی هرنگراخت، کایزرسگراخت و پرینسنگراخت در سدهٔ هفدهم کنده شدند و چون کمربندهایی گرد شهر را گرفته‌اند. خانه‌های باریک و بلند بازرگانان با شیروانی‌های گوناگون در دو سوی آن‌ها صف کشیده‌اند.',facts:['کمربند آبراه‌ها','خانه‌های بازرگانان','یونسکو ۲۰۱۰']},
+  sv:{name:'Amsterdams kanaler',era:'Nederländernas guldålder, 1600-talet',text:'De tre huvudkanalerna Herengracht, Keizersgracht och Prinsengracht grävdes på 1600-talet och omger staden som bälten. Smala, höga köpmanshus med olika gavlar kantar dem.',facts:['Kanalbältet','Köpmanshus','UNESCO 2010']}},
+ {...F('KeizersgrachtReguliersgrachtAmsterdam.jpg'),by:'Massimo Catarinella, Wikimedia Commons',
+  fa:{name:'کایزرسگراخت در شامگاه',era:'آبراه امپراتور',text:'کایزرسگراخت یا «آبراه امپراتور» پهن‌ترین آبراه از سه آبراه اصلی است. در شامگاه، چراغ پل‌ها و خانه‌ها روی آب می‌افتد و شهر رنگ دیگری می‌گیرد.',facts:['پهن‌ترین آبراه','پل‌های چراغانی','شامگاه']},
+  sv:{name:'Keizersgracht i skymningen',era:'Kejsarkanalen',text:'Keizersgracht, ”Kejsarkanalen”, är den bredaste av de tre huvudkanalerna. I skymningen speglas broarnas och husens ljus i vattnet.',facts:['Bredaste kanalen','Belysta broar','Skymning']}}
+ ]},
+{id:'london',r:'eu',lon:-0.13,lat:51.5,fa:'لندن',sv:'London',
+ q:{fa:'«استوانهٔ کوروش» امروز در کدام موزه نگهداری می‌شود؟',sv:'I vilket museum finns Kyroscylindern i dag?',o:{fa:['موزهٔ بریتانیا، لندن','موزهٔ لوور، پاریس','موزهٔ ملی ایران'],sv:['British Museum, London','Louvren, Paris','Irans nationalmuseum']},a:0},
+ stops:[
+ {...F('Palace of Westminster, London - Feb 2007.jpg'),by:'Diliff, Wikimedia Commons',
+  fa:{name:'کاخ وست‌مینستر',era:'بازسازی پس از آتش‌سوزی ۱۸۳۴',text:'کاخ وست‌مینستر، جایگاه پارلمان بریتانیا، پس از آتش‌سوزی بزرگ ۱۸۳۴ به سبک نوگوتیک از نو ساخته شد. برج الیزابت که مردم آن را «بیگ بن» می‌نامند، در شامگاه بر کرانهٔ تیمز می‌درخشد. «بیگ بن» در اصل نام ناقوس بزرگ آن است.',facts:['پارلمان بریتانیا','برج الیزابت','یونسکو ۱۹۸۷']},
+  sv:{name:'Westminsterpalatset',era:'Ombyggt efter branden 1834',text:'Westminsterpalatset, säte för Storbritanniens parlament, byggdes om i nygotisk stil efter storbranden 1834. Elizabeth Tower – som folk kallar ”Big Ben” – lyser i skymningen vid Themsen. ”Big Ben” är egentligen namnet på den stora klockan.',facts:['Brittiska parlamentet','Elizabeth Tower','UNESCO 1987']}},
+ {...F('Palace of Westminster from the dome on Methodist Central Hall.jpg'),by:'Colin, CC BY-SA 4.0',
+  fa:{name:'وست‌مینستر از بالا',era:'نمای هوایی',text:'از بالای گنبد تالار متدیست، بام‌ها و برج‌های بی‌شمار کاخ وست‌مینستر و پیچ رود تیمز دیده می‌شود. چند گام آن‌سوتر، در موزهٔ بریتانیا، «استوانهٔ کوروش» نگهداری می‌شود؛ یکی از نامدارترین یادگارهای ایران باستان.',facts:['رود تیمز','برج ویکتوریا','پیوند با ایران: استوانهٔ کوروش']},
+  sv:{name:'Westminster ovanifrån',era:'Flygvy',text:'Från kupolen på Methodist Central Hall syns Westminsterpalatsets otaliga tak och torn och Themsens krök. I British Museum, inte långt därifrån, finns Kyroscylindern – ett av det forntida Irans mest berömda föremål.',facts:['Themsen','Victoria Tower','Iranlänk: Kyroscylindern']}}
+ ]},
+{id:'milan',r:'eu',lon:9.19,lat:45.46,fa:'میلان',sv:'Milano',
+ q:{fa:'ساخت کلیسای جامع میلان کمابیش چه مدت طول کشید؟',sv:'Ungefär hur lång tid tog det att bygga Milanos katedral?',o:{fa:['نزدیک به شش سده','پنجاه سال','ده سال'],sv:['Nästan sex sekler','Femtio år','Tio år']},a:0},
+ stops:[
+ {...F('Milan Cathedral from Piazza del Duomo.jpg'),by:'Wikimedia Commons',
+  fa:{name:'کلیسای جامع میلان (دوئومو)',era:'آغاز ساخت ۱۳۸۶ میلادی',text:'دوئومو یکی از بزرگ‌ترین بناهای گوتیک جهان است و ساختش نزدیک به شش سده طول کشید. نمای مرمرین آن با صدها پیکره و مناره‌های تیز، قلب میلان را در میدان دوئومو می‌سازد.',facts:['آغاز ۱۳۸۶','سبک گوتیک','مرمر صورتی‌فام']},
+  sv:{name:'Milanos katedral (Duomo)',era:'Påbörjad 1386',text:'Duomo är en av världens största gotiska byggnader och det tog nästan sex sekler att bygga den. Marmorfasaden med hundratals statyer och spiror är Milanos hjärta vid Piazza del Duomo.',facts:['Påbörjad 1386','Gotik','Rosa marmor']}},
+ {...F('View west along Duomo roof, Milan.jpg'),by:'Wikimedia Commons',
+  fa:{name:'روی بام دوئومو',era:'جنگلی از مناره‌ها',text:'بازدیدکنندگان می‌توانند از پله یا آسانسور به بام کلیسا بروند و میان مناره‌های سنگی قدم بزنند. در روزهای روشن، از آنجا کوه‌های آلپ هم دیده می‌شوند.',facts:['گشت روی بام','مناره‌های سنگی','چشم‌انداز آلپ']},
+  sv:{name:'På Duomos tak',era:'En skog av spiror',text:'Besökare kan ta trappan eller hissen upp på taket och vandra bland stenspirorna. En klar dag syns till och med Alperna.',facts:['Takvandring','Stenspiror','Utsikt mot Alperna']}}
+ ]},
+{id:'istanbul',r:'eu',lon:28.98,lat:41.01,fa:'استانبول',sv:'Istanbul',
+ q:{fa:'ایاصوفیه در کدام سال گشایش یافت؟',sv:'Vilket år invigdes Hagia Sofia?',o:{fa:['۵۳۷ میلادی','۱۴۵۳ میلادی','۳۳۰ میلادی'],sv:['537','1453','330']},a:0},
+ stops:[
+ {...F('Hagia Sophia Mars 2013.jpg'),by:'Arild Vågen, Wikimedia Commons',
+  fa:{name:'ایاصوفیه',era:'گشایش ۵۳۷ میلادی',text:'ایاصوفیه را دو دانشمند یونانی، ایزیدور ملطی و آنتمیوس ترالسی، در روزگار یوستینیانوس طراحی کردند و در ۵۳۷ گشایش یافت. گنبد عظیم آن قرن‌ها شگفتی جهان بود و الگوی بسیاری از بناهای پس از خود شد.',facts:['گشایش ۵۳۷','گنبد عظیم','میراث جهانی']},
+  sv:{name:'Hagia Sofia',era:'Invigd 537',text:'Hagia Sofia ritades av de grekiska vetenskapsmännen Isidoros från Miletos och Anthemios från Tralles under Justinianus och invigdes 537. Den väldiga kupolen var i århundraden ett under och blev förebild för många senare byggnader.',facts:['Invigd 537','Väldig kupol','Världsarv']}},
+ {...F('Central nave - Hagia Sophia (8291196158).jpg'),by:'Wikimedia Commons',
+  fa:{name:'درون ایاصوفیه',era:'زیر گنبد',text:'درون بنا، نور از ردیف پنجره‌های پای گنبد می‌تابد؛ چنان که گنبد گویی روی حلقه‌ای از نور معلق است. کاشی‌ها، سنگ‌های رنگارنگ و موزاییک‌های طلایی از دوره‌های گوناگون کنار هم مانده‌اند.',facts:['حلقهٔ پنجره‌ها','موزاییک طلایی','سنگ‌های رنگین']},
+  sv:{name:'Inne i Hagia Sofia',era:'Under kupolen',text:'Inne i byggnaden faller ljuset genom fönsterraden vid kupolens fot, så att kupolen tycks sväva på en ring av ljus. Kakel, färgad sten och guldmosaiker från olika epoker finns sida vid sida.',facts:['Fönsterring','Guldmosaik','Färgad sten']}}
+ ]},
+{id:'moscow',r:'eu',lon:37.62,lat:55.75,fa:'مسکو',sv:'Moskva',
+ q:{fa:'نام کلیسای رنگارنگ پیازی‌گنبد میدان سرخ چیست؟',sv:'Vad heter den färgglada kyrkan med lökkupoler på Röda torget?',o:{fa:['کلیسای سن‌باسیل','نوتردام','سنت پیتر'],sv:['Vasilijkatedralen','Notre-Dame','Peterskyrkan']},a:0},
+ stops:[
+ {...P('1/1f','Panorama_360_Red_Square.jpg',360,3036/17756),by:'Wikimedia Commons',
+  fa:{name:'میدان سرخ (۳۶۰ درجه)',era:'قلب مسکو',text:'این تنها نمای کامل ۳۶۰ درجهٔ این مسیر است: به هر سو بچرخید. برج اسپاسکایای کرملین، کلیسای رنگارنگ سن‌باسیل، دیوارهای کرملین و ساختمان سرخ موزهٔ تاریخ گرداگرد میدان ایستاده‌اند. کرملین و میدان سرخ با هم میراث جهانی‌اند.',facts:['نمای کامل ۳۶۰','کلیسای سن‌باسیل','یونسکو ۱۹۹۰'],hs:'برج اسپاسکایا'},
+  sv:{name:'Röda torget (360°)',era:'Moskvas hjärta',text:'Detta är ruttens enda fulla 360°-vy: vänd dig åt alla håll. Kremls Spasskajatorn, den färgglada Vasilijkatedralen, Kremlmuren och Historiska museets röda byggnad omger torget. Kreml och Röda torget är tillsammans ett världsarv.',facts:['Full 360°-vy','Vasilijkatedralen','UNESCO 1990'],hs:'Spasskajatornet'}},
+ {...F('Gran Palacio del Kremlin, Moscú, Rusia, 2016-10-03, DD 28-29 HDR.jpg'),by:'Diego Delso, CC BY-SA 4.0',
+  fa:{name:'کاخ بزرگ کرملین',era:'سدهٔ نوزدهم میلادی',text:'این کاخ با ۱۲۵ متر درازا و ۴۷ متر بلندی، روزگاری اقامتگاه تزارها در مسکو بود. امروز برای مراسم رسمی به کار می‌رود و نمای آن شب‌ها بر فراز رود مسکو نورانی است.',facts:['۱۲۵ متر درازا','اقامتگاه تزارها','رود مسکو']},
+  sv:{name:'Stora Kremlpalatset',era:'1800-talet',text:'Palatset är 125 meter långt och 47 meter högt och var en gång tsarernas residens i Moskva. I dag används det för statsceremonier och fasaden lyser på kvällen över Moskvafloden.',facts:['125 m långt','Tsarernas residens','Moskvafloden']}}
+ ]},
+/* ================= آسیا ================= */
+{id:'tokyo',r:'asia',lon:139.69,lat:35.69,fa:'توکیو',sv:'Tokyo',
+ q:{fa:'کوه فوجی چند متر بلندی دارد؟',sv:'Hur högt är berget Fuji?',o:{fa:['۳۷۷۶ متر','۵۶۷۱ متر','۲۴۰۰ متر'],sv:['3776 m','5671 m','2400 m']},a:0},
+ stops:[
+ {...F('Skyscrapers of Shinjuku 2009 January (revised).jpg'),by:'Wikimedia Commons',
+  fa:{name:'شینجوکو و کوه فوجی',era:'توکیوی امروز',text:'آسمان‌خراش‌های شینجوکو و در پس آن‌ها کوه فوجی، بلندترین کوه ژاپن با ۳۷۷۶ متر بلندی. فوجی از مرکز توکیو تنها در روزهای بسیار صاف زمستان دیده می‌شود.',facts:['آسمان‌خراش‌های شینجوکو','فوجی ۳۷۷۶ متر','روزهای صاف زمستان']},
+  sv:{name:'Shinjuku och Fuji',era:'Dagens Tokyo',text:'Shinjukus skyskrapor och bakom dem berget Fuji, Japans högsta berg med 3 776 meter. Från centrala Tokyo syns Fuji bara på mycket klara vinterdagar.',facts:['Shinjukus skyskrapor','Fuji 3 776 m','Klara vinterdagar']}},
+ {...P('8/83','Tokyo_from_the_top_of_the_SkyTree_%28cropped%29.JPG',160,1294/5999),by:'Wikimedia Commons',
+  fa:{name:'توکیو از فراز اسکای‌تری',era:'بلندترین برج ژاپن',text:'از برج تلویزیونی اسکای‌تری با ۶۳۴ متر بلندی، شهر بی‌پایان توکیو تا افق گسترده است؛ یکی از پرجمعیت‌ترین شهرهای جهان، با رودها، پل‌ها و محله‌هایی که هر کدام شهری‌اند.',facts:['اسکای‌تری ۶۳۴ متر','افق بی‌پایان','رود سومیدا'],hs:'افق شهر'},
+  sv:{name:'Tokyo från Skytree',era:'Japans högsta torn',text:'Från det 634 meter höga tv-tornet Skytree breder det ändlösa Tokyo ut sig mot horisonten – en av världens folkrikaste städer, med floder, broar och stadsdelar som var för sig är städer.',facts:['Skytree 634 m','Ändlös horisont','Sumidafloden'],hs:'Stadens horisont'}}
+ ]},
+{id:'beijing',r:'asia',lon:116.4,lat:39.9,fa:'پکن',sv:'Peking',
+ q:{fa:'چند امپراتور در شهر ممنوعه زندگی کردند؟',sv:'Hur många kejsare bodde i Förbjudna staden?',o:{fa:['۲۴','۷','۵۰'],sv:['24','7','50']},a:0},
+ stops:[
+ {...F('20090528 Beijing Forbidden City 7727.jpg'),by:'Wikimedia Commons',
+  fa:{name:'شهر ممنوعه',era:'دودمان‌های مینگ و چینگ',text:'شهر ممنوعه، بزرگ‌ترین مجموعهٔ کاخ جهان، قرن‌ها خانهٔ امپراتوران چین بود؛ ۲۴ امپراتور تا ۱۹۲۴ در آن زیستند. «ممنوعه» بود چون هیچ‌کس بی‌اجازهٔ امپراتور نمی‌توانست به آن درآید یا از آن بیرون رود. امروز موزهٔ کاخ است.',facts:['۲۴ امپراتور','موزهٔ کاخ','یونسکو ۱۹۸۷']},
+  sv:{name:'Förbjudna staden',era:'Ming- och Qingdynastierna',text:'Förbjudna staden, världens största palatskomplex, var i århundraden de kinesiska kejsarnas hem – 24 kejsare bodde här fram till 1924. Den var ”förbjuden” eftersom ingen fick komma in eller ut utan kejsarens tillstånd. I dag är den Palatsmuseet.',facts:['24 kejsare','Palatsmuseet','UNESCO 1987']}},
+ {...F('1996 -248-7 Beijing Forbidden City (5069074132).jpg'),by:'Dan Lundberg, Wikimedia Commons',
+  fa:{name:'دیوار نُه اژدها',era:'کاشی لعابدار',text:'بخشی از «دیوار نُه اژدها» در شهر ممنوعه، ساخته از کاشی‌های لعابدار رنگارنگ. اژدها در فرهنگ چین نشانهٔ امپراتور و نیروی آسمانی است و عدد نُه نشانهٔ والاترین جایگاه.',facts:['کاشی لعابدار','نُه اژدها','نماد امپراتور']},
+  sv:{name:'Niodrakarsmuren',era:'Glaserat tegel',text:'En del av Niodrakarsmuren i Förbjudna staden, gjord av färgglatt glaserat tegel. I kinesisk kultur symboliserar draken kejsaren och himmelsk kraft, och talet nio den högsta rangen.',facts:['Glaserat tegel','Nio drakar','Kejsarsymbol']}}
+ ]},
+{id:'delhi',r:'asia',lon:77.21,lat:28.61,fa:'دهلی',sv:'Delhi',
+ q:{fa:'معماران آرامگاه همایون اهل کجا بودند؟',sv:'Varifrån kom arkitekterna bakom Humayuns grav?',o:{fa:['ایران','یونان','چین'],sv:['Iran','Grekland','Kina']},a:0},
+ stops:[
+ {...P('d/d2','Tomb_of_Humayun%2C_Delhi.jpg',110,1788/5294),by:'Muhammad Mahdi Karim, Wikimedia Commons',
+  fa:{name:'آرامگاه همایون',era:'سفارش ۱۵۶۹–۱۵۷۰ میلادی',text:'آرامگاه همایون، امپراتور گورکانی هند، به سفارش همسرش بیگه بیگم ساخته شد و طراحانش معمارانی ایرانی بودند: میرک میرزا غیاث و پسرش سید محمد. این نخستین آرامگاه باغ‌دار در شبه‌قاره است و راه را برای تاج‌محل گشود.',facts:['معماران ایرانی','نخستین آرامگاه باغ‌دار','یونسکو ۱۹۹۳'],hs:'گنبد مرمر سپید'},
+  sv:{name:'Humayuns grav',era:'Beställd 1569–1570',text:'Graven efter mogulkejsaren Humayun beställdes av hans hustru Bega Begum och ritades av iranska arkitekter: Mirak Mirza Ghiyas och hans son Sayyid Muhammad. Det är subkontinentens första trädgårdsgrav och banade väg för Taj Mahal.',facts:['Iranska arkitekter','Första trädgårdsgraven','UNESCO 1993'],hs:'Vit marmorkupol'}},
+ {...F("Humayun's Tomb, Delhi, India 2019.jpg"),by:'Eatcha, CC BY 4.0',
+  fa:{name:'باغ چهارباغ آرامگاه',era:'باغ ایرانی در هند',text:'آرامگاه در میان باغی چهارباغ، به شیوهٔ باغ‌های ایرانی، با جوی‌ها و راه‌های قرینه ساخته شده است. سنگ سرخ و مرمر سپید در نمای آن کنار هم نشسته‌اند؛ آمیزه‌ای از هنر ایرانی و هندی.',facts:['چهارباغ','سنگ سرخ و مرمر','هنر ایرانی و هندی']},
+  sv:{name:'Gravens chahar bagh',era:'En persisk trädgård i Indien',text:'Graven ligger mitt i en chahar bagh, en fyrdelad trädgård i persisk stil med symmetriska kanaler och gångar. Röd sandsten och vit marmor möts i fasaden – en blandning av iransk och indisk konst.',facts:['Chahar bagh','Röd sten och marmor','Iransk-indisk konst']}}
+ ]},
+{id:'bangkok',r:'asia',lon:100.5,lat:13.75,fa:'بانکوک',sv:'Bangkok',
+ q:{fa:'«وات آرون» به چه معناست؟',sv:'Vad betyder ”Wat Arun”?',o:{fa:['معبد سپیده‌دم','معبد ماه','کاخ بزرگ'],sv:['Gryningens tempel','Månens tempel','Stora palatset']},a:0},
+ stops:[
+ {...F('Templo Wat Arun, Bangkok, Tailandia, 2013-08-22, DD 37.jpg'),by:'Diego Delso, CC BY-SA',
+  fa:{name:'وات آرون (معبد سپیده‌دم)',era:'کرانهٔ غربی رود چائوپرایا',text:'وات آرون بر کرانهٔ غربی رود چائوپرایا، روبه‌روی کاخ بزرگ، نامدارترین نماد بانکوک است. برج بلند میانی آن با هزاران تکهٔ چینی و صدف رنگارنگ پوشیده شده و در نور آفتاب می‌درخشد.',facts:['برج پوشیده از چینی','رود چائوپرایا','نماد بانکوک']},
+  sv:{name:'Wat Arun (Gryningens tempel)',era:'Chao Phrayas västra strand',text:'Wat Arun på Chao Phrayas västra strand, mitt emot Stora palatset, är Bangkoks mest kända symbol. Det höga centrala tornet är täckt av tusentals bitar färgat porslin och snäckskal som glittrar i solen.',facts:['Porslinsklätt torn','Chao Phraya','Bangkoks symbol']}},
+ {...F('Bangkok along the Chao Phraya and Wat Arun (15068304635).jpg'),by:'Wikimedia Commons',
+  fa:{name:'رود چائوپرایا',era:'شاهرگ شهر',text:'رود چائوپرایا قرن‌ها راه اصلی رفت‌وآمد و بازرگانی بانکوک بوده است. هنوز هم قایق‌ها و کشتی‌های مسافربری بر آن در رفت‌وآمدند و معبدها و کاخ‌ها در دو سوی آن صف کشیده‌اند.',facts:['قایق‌های مسافربری','کاخ و معبد','بازار کنار آب']},
+  sv:{name:'Chao Phraya-floden',era:'Stadens livsnerv',text:'Chao Phraya har i århundraden varit Bangkoks viktigaste väg för resor och handel. Båtar och färjor trafikerar den fortfarande och tempel och palats kantar dess stränder.',facts:['Färjor','Palats och tempel','Marknader vid vattnet']}}
+ ]},
+/* ================= آفریقا ================= */
+{id:'johannesburg',r:'af',lon:28.05,lat:-26.2,fa:'ژوهانسبورگ',sv:'Johannesburg',
+ q:{fa:'ژوهانسبورگ پس از کشف چه چیزی بنیاد نهاده شد؟',sv:'Vad upptäcktes som ledde till att Johannesburg grundades?',o:{fa:['طلا','نفت','الماس'],sv:['Guld','Olja','Diamanter']},a:0},
+ stops:[
+ {...F('Johannesburg CBD.jpg'),by:'Evan Bench, CC BY 2.0',
+  fa:{name:'مرکز ژوهانسبورگ',era:'بنیاد ۱۸۸۶ میلادی',text:'ژوهانسبورگ در ۱۸۸۶ پس از کشف طلا در رشته‌کوه ویتواترزراند پدید آمد و به همین سبب «شهر طلا» نامیده می‌شود. امروز بزرگ‌ترین شهر آفریقای جنوبی است. در این عکس پل نلسون ماندلا بر فراز ایستگاه قطار دیده می‌شود.',facts:['شهر طلا','پل نلسون ماندلا','بزرگ‌ترین شهر کشور']},
+  sv:{name:'Johannesburgs centrum',era:'Grundat 1886',text:'Johannesburg uppstod 1886 efter guldfynden i Witwatersrand och kallas därför ”guldstaden”. I dag är det Sydafrikas största stad. På bilden syns Nelson Mandela-bron över järnvägsstationen.',facts:['Guldstaden','Nelson Mandela-bron','Landets största stad']}},
+ {...F('Downtown Johannesburg (5610609927).jpg'),by:'Wikimedia Commons',
+  fa:{name:'آسمان‌خراش‌های ژوهانسبورگ',era:'شهر امروز',text:'آسمان‌خراش‌های مرکز شهر نشان‌دهندهٔ رشد سریع ژوهانسبورگ در سدهٔ بیستم‌اند؛ شهری که از اردوگاه جویندگان طلا به یکی از بزرگ‌ترین مراکز اقتصادی آفریقا بدل شد.',facts:['مرکز اقتصادی','رشد سریع','سدهٔ بیستم']},
+  sv:{name:'Johannesburgs skyskrapor',era:'Dagens stad',text:'Skyskraporna i centrum visar Johannesburgs snabba tillväxt under 1900-talet – från guldgrävarläger till ett av Afrikas största ekonomiska centrum.',facts:['Ekonomiskt centrum','Snabb tillväxt','1900-talet']}}
  ]}
 ];
 
 const UI={
- fa:{title:'جهان‌گردی مجازی',sub:'از اصفهان تا سمرقند و استکهلم، بی‌سفر و بی‌بلیت',region:'سرزمین را برگزینید',city:'شهر',
-  rg:['اروپا','آسیای میانه','ایران'],load:'در حال بارگذاری تصویر…',fail:'تصویر بارگذاری نشد. اتصال اینترنت را بررسی کنید.',
+ fa:{title:'جهان‌گردی مجازی',sub:'از اصفهان تا توکیو و ژوهانسبورگ، بی‌سفر و بی‌بلیت',region:'سرزمین را برگزینید',city:'شهر',
+  rg:['اروپا','آسیای میانه','ایران','آسیا','آفریقا'],load:'در حال بارگذاری تصویر…',fail:'تصویر بارگذاری نشد. اتصال اینترنت را بررسی کنید.',
   hintP:'برای نگاه کردن به اطراف، تصویر را بکشید',hintF:'عکس ثابت؛ نمای پانوراما بعداً افزوده می‌شود',
   badgeP:'نمای پانوراما',badgeF:'عکس',audio:'روایت صوتی این ایستگاه (در نسخهٔ نهایی)',credit:'عکس: ',stop:'ایستگاه',of:'از',stops:'ایستگاه',
   quizT:'پرسش این شهر',right:'درست است!',wrong:'نادرست. پاسخ درست: ',again:'دوباره',
   note:'این صفحه پیش‌نمایش است. عکس‌ها از ویکی‌مدیا کامنز با مجوز آزاد هستند و فعلاً از همان‌جا بارگذاری می‌شوند. در نسخهٔ نهایی همهٔ عکس‌ها و گفتارها روی سایت انجمن نگه داشته می‌شوند.',foot:'انجمن ایرانیان سوندبی‌بری، ۲۰۲۶'},
- sv:{title:'Virtuell resa',sub:'Från Isfahan till Samarkand och Stockholm – utan biljett',region:'Välj region',city:'Stad',
-  rg:['Europa','Centralasien','Iran'],load:'Bilden laddas…',fail:'Bilden kunde inte laddas. Kontrollera internetanslutningen.',
+ sv:{title:'Virtuell resa',sub:'Från Isfahan till Tokyo och Johannesburg – utan biljett',region:'Välj region',city:'Stad',
+  rg:['Europa','Centralasien','Iran','Asien','Afrika'],load:'Bilden laddas…',fail:'Bilden kunde inte laddas. Kontrollera internetanslutningen.',
   hintP:'Dra för att se dig omkring',hintF:'Stillbild – panoramavy läggs till senare',
   badgeP:'Panoramavy',badgeF:'Foto',audio:'Ljudberättelse för stoppet (i slutversionen)',credit:'Foto: ',stop:'Stopp',of:'av',stops:'stopp',
   quizT:'Fråga om staden',right:'Rätt!',wrong:'Fel. Rätt svar: ',again:'Igen',
@@ -280,8 +414,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 let lang='fa',city=CITIES[0],cur=0,viewer=null;
 const fd=s=>lang==='fa'?String(s).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]):String(s);
 
+const PX=c=>Math.round((20+(c.lon+20)/170*600)*10)/10,PY=c=>Math.round((20+(65-c.lat)/100*280)*10)/10;
 function renderAtlas(){
-  $('pins').innerHTML=CITIES.map(c=>{const on=c===city;return `<g class="pin${on?' on':''}" data-c="${c.id}" tabindex="0" role="button" aria-label="${esc(c[lang])}"><circle cx="${c.x}" cy="${c.y}" r="${on?9:6.5}"/><text x="${c.x+c.lx}" y="${c.y+c.ly}" text-anchor="middle">${esc(c[lang])}</text></g>`}).join('');
+  $('pins').innerHTML=[...CITIES.filter(c=>c!==city),city].map(c=>{const on=c===city,x=PX(c),y=PY(c);return `<g class="pin${on?' on':''}" data-c="${c.id}" tabindex="0" role="button" aria-label="${esc(c[lang])}"><title>${esc(c[lang])}</title><circle cx="${x}" cy="${y}" r="${on?8:5}"/>${on?`<text x="${x}" y="${y-14}" text-anchor="middle">${esc(c[lang])}</text>`:''}</g>`}).join('');
   $('regions').innerHTML=REGIONS.map(r=>`<button class="chip" data-r="${r.id}" aria-pressed="${r.id===city.r}">${esc(r[lang])}</button>`).join('');
   $('cities').innerHTML=CITIES.filter(c=>c.r===city.r).map(c=>`<button class="city" data-c="${c.id}" aria-pressed="${c===city}">${esc(c[lang])}<small>${fd(c.stops.length)} ${esc(UI[lang].stops)}</small></button>`).join('');
 }
@@ -328,7 +463,7 @@ function setLang(l){
   lang=l;const u=UI[l];const h=document.documentElement;h.lang=l;h.dir=l==='fa'?'rtl':'ltr';
   $('bFa').setAttribute('aria-pressed',l==='fa');$('bSv').setAttribute('aria-pressed',l==='sv');
   $('title').firstChild.textContent=u.title;$('subtitle').textContent=u.sub;$('lblRegion').textContent=u.region;$('lblCity').textContent=u.city;
-  $('rgEu').textContent=u.rg[0];$('rgCa').textContent=u.rg[1];$('rgIr').textContent=u.rg[2];
+  $('rgEu').textContent=u.rg[0];$('rgCa').textContent=u.rg[1];$('rgIr').textContent=u.rg[2];$('rgAs').textContent=u.rg[3];$('rgAf').textContent=u.rg[4];
   $('note').textContent=u.note;$('back').textContent=l==='fa'?'بازگشت به سایت':'Tillbaka till webbplatsen';$('foot').textContent=u.foot;
   $('prev').textContent=l==='fa'?'›':'‹';$('next').textContent=l==='fa'?'‹':'›';
   renderAtlas();renderQuiz();show(cur);
