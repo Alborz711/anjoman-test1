@@ -104,6 +104,7 @@ footer{background:#0a1a36;border-top:1px solid var(--line);padding:16px;font-siz
       <text id="rgIr" x="260.0" y="140.4" text-anchor="middle" fill="rgba(255,255,255,.42)" font-size="13" font-family="Vazirmatn">ایران</text>
       <text id="rgAs" x="507.1" y="56.4" text-anchor="middle" fill="rgba(255,255,255,.42)" font-size="13" font-family="Vazirmatn">آسیا</text>
       <text id="rgAf" x="168.2" y="216.0" text-anchor="middle" fill="rgba(255,255,255,.42)" font-size="13" font-family="Vazirmatn">آفریقا</text>
+      <text id="rgOc" x="560.0" y="262.0" text-anchor="middle" fill="rgba(255,255,255,.42)" font-size="13" font-family="Vazirmatn">اقیانوسیه</text>
       <g id="pins"></g>
     </svg>
   </div>
@@ -150,7 +151,8 @@ const REGIONS=[
  {id:'ca',fa:'آسیای میانه',sv:'Centralasien'},
  {id:'eu',fa:'اروپا',sv:'Europa'},
  {id:'asia',fa:'آسیا',sv:'Asien'},
- {id:'af',fa:'آفریقا',sv:'Afrika'}
+ {id:'af',fa:'آفریقا',sv:'Afrika'},
+ {id:'oc',fa:'اقیانوسیه',sv:'Oceanien'}
 ];
 
 const CITIES=[
@@ -223,6 +225,16 @@ const CITIES=[
  {...F('2012 Bukhara 7515821196.jpg'),by:'Adam Jones, Wikimedia Commons',
   fa:{name:'بخارا از فراز ارگ',era:'شهر کهن',text:'از بالای ارگ، دژ کهن فرمانروایان بخارا، شهر در نور غروب دیده می‌شود: گنبدها، بازارهای سرپوشیده و حوض‌هایی که روزگاری آب شهر را فراهم می‌کردند. بخارا قرن‌ها یکی از بزرگ‌ترین کانون‌های دانش و بازرگانی راه ابریشم بود.',facts:['ارگ بخارا','راه ابریشم','بازارهای سرپوشیده']},
   sv:{name:'Buchara från Arken',era:'Gamla staden',text:'Från Arken, emirernas gamla fästning, ser man staden i kvällsljus: kupoler, täckta basarer och dammar som en gång försörjde staden med vatten. I århundraden var Buchara ett av Sidenvägens stora centrum för lärdom och handel.',facts:['Arkfästningen','Sidenvägen','Täckta basarer']}}
+ ]},
+{id:'kabul',r:'ca',lon:69.18,lat:34.53,fa:'کابل',sv:'Kabul',
+ q:{fa:'بابر، که آرامگاهش در کابل است، بنیادگذار کدام دودمان بود؟',sv:'Vilken dynasti grundade Babur, som ligger begravd i Kabul?',o:{fa:['گورکانیان هند','صفویان','تیموریان'],sv:['Moguldynastin','Safaviderna','Timuriderna']},a:0},
+ stops:[
+ {...F('Bagh-e Babur garden in Kabul 02.jpg'),by:'Ninaras, Wikimedia Commons',
+  fa:{name:'باغ بابر',era:'سدهٔ شانزدهم میلادی',text:'ظهیرالدین محمد بابر، بنیادگذار دودمان گورکانیان هند، خواست که در کابل به خاک سپرده شود. باغ پلکانی او به شیوهٔ چهارباغ ایرانی ساخته شده است: جوی‌ها و راه‌های قرینه که از دامنهٔ کوه پایین می‌آیند. باغ پس از سال‌ها جنگ، در دههٔ ۲۰۰۰ دوباره بازسازی شد.',facts:['آرامگاه بابر','چهارباغ ایرانی','باغ پلکانی']},
+  sv:{name:'Baburs trädgård',era:'1500-talet',text:'Zahir al-Din Muhammad Babur, grundare av Moguldynastin i Indien, ville begravas i Kabul. Hans terrasserade trädgård följer den persiska chahar bagh-modellen med symmetriska kanaler och gångar nedför sluttningen. Efter många års krig restaurerades trädgården på 2000-talet.',facts:['Baburs grav','Persisk chahar bagh','Terrasserad trädgård']}},
+ {...F('Kabul Baghe Babur mosque.jpg'),by:'Sven Dirks, CC BY-SA 3.0',
+  fa:{name:'مسجد مرمرین شاه‌جهان',era:'سدهٔ هفدهم میلادی',text:'شاه‌جهان، سازندهٔ تاج‌محل و از نوادگان بابر، در باغ نیای خود مسجد کوچکی از مرمر سپید ساخت. این بنای ظریف نشان می‌دهد که کابل برای گورکانیان هند همچنان شهری گرامی بود.',facts:['مرمر سپید','ساختهٔ شاه‌جهان','نوادهٔ بابر']},
+  sv:{name:'Shah Jahans marmormoské',era:'1600-talet',text:'Shah Jahan, som lät bygga Taj Mahal och var Baburs ättling, byggde en liten moské av vit marmor i sin förfaders trädgård. Den eleganta byggnaden visar att Kabul förblev en kär stad för moguldynastin.',facts:['Vit marmor','Byggd av Shah Jahan','Baburs ättling']}}
  ]},
 /* ================= اروپا ================= */
 {id:'stockholm',r:'eu',lon:18.07,lat:59.33,fa:'استکهلم',sv:'Stockholm',
@@ -336,6 +348,66 @@ const CITIES=[
   fa:{name:'کاخ بزرگ کرملین',era:'سدهٔ نوزدهم میلادی',text:'این کاخ با ۱۲۵ متر درازا و ۴۷ متر بلندی، روزگاری اقامتگاه تزارها در مسکو بود. امروز برای مراسم رسمی به کار می‌رود و نمای آن شب‌ها بر فراز رود مسکو نورانی است.',facts:['۱۲۵ متر درازا','اقامتگاه تزارها','رود مسکو']},
   sv:{name:'Stora Kremlpalatset',era:'1800-talet',text:'Palatset är 125 meter långt och 47 meter högt och var en gång tsarernas residens i Moskva. I dag används det för statsceremonier och fasaden lyser på kvällen över Moskvafloden.',facts:['125 m långt','Tsarernas residens','Moskvafloden']}}
  ]},
+{id:'berlin',r:'eu',lon:13.4,lat:52.52,fa:'برلین',sv:'Berlin',
+ q:{fa:'دروازهٔ براندنبورگ در چه سالی ساخته شد؟',sv:'När byggdes Brandenburger Tor?',o:{fa:['۱۷۸۸ تا ۱۷۹۱','۱۸۷۱ تا ۱۸۷۵','۱۹۳۶'],sv:['1788–1791','1871–1875','1936']},a:0},
+ stops:[
+ {...F('Brandenburger Tor abends.jpg'),by:'Thomas Wolf, Wikimedia Commons',
+  fa:{name:'دروازهٔ براندنبورگ',era:'ساخت ۱۷۸۸ تا ۱۷۹۱ میلادی',text:'این دروازهٔ نوکلاسیک را کارل گوتهارد لانگهانس طراحی کرد و بر فراز آن ارابهٔ چهاراسبهٔ ایزدبانوی پیروزی ایستاده است. در سال‌های جدایی آلمان، دروازه درست کنار دیوار برلین بود و پس از فرو ریختن دیوار در ۱۹۸۹، نماد یگانگی دوبارهٔ آلمان شد.',facts:['معمار: لانگهانس','ارابهٔ چهاراسبه','نماد یگانگی آلمان']},
+  sv:{name:'Brandenburger Tor',era:'Byggd 1788–1791',text:'Den nyklassiska porten ritades av Carl Gotthard Langhans och kröns av en fyrspann med segergudinnan. Under Tysklands delning stod porten precis vid Berlinmuren, och efter murens fall 1989 blev den symbolen för Tysklands återförening.',facts:['Arkitekt: Langhans','Kvadrigan','Symbol för återföreningen']}},
+ {...F('Cityscape Berlin.jpg'),by:'Thomas Wolf, Wikimedia Commons',
+  fa:{name:'چشم‌انداز برلین',era:'پایتخت آلمان',text:'برلین بزرگ‌ترین شهر آلمان و از ۱۹۹۰ پایتخت آلمان یگانه است. شهری پر از موزه، پارک و رود و کانال که تاریخ پرفرازونشیب سدهٔ بیستم در جای‌جای آن دیده می‌شود.',facts:['پایتخت آلمان','بزرگ‌ترین شهر آلمان','رود اشپره']},
+  sv:{name:'Berlins stadsbild',era:'Tysklands huvudstad',text:'Berlin är Tysklands största stad och sedan 1990 huvudstad i det återförenade Tyskland – en stad full av museer, parker, floder och kanaler där 1900-talets dramatiska historia syns överallt.',facts:['Tysklands huvudstad','Största staden','Floden Spree']}}
+ ]},
+{id:'hamburg',r:'eu',lon:9.99,lat:53.55,fa:'هامبورگ',sv:'Hamburg',
+ q:{fa:'اشپایشرشتات هامبورگ در چه سالی میراث جهانی یونسکو شد؟',sv:'Vilket år blev Hamburgs Speicherstadt världsarv?',o:{fa:['۲۰۱۵','۱۹۸۰','۲۰۰۱'],sv:['2015','1980','2001']},a:0},
+ stops:[
+ {...F('Hamburg, Speicherstadt, Wasserschloss -- 2016 -- 3209-15.jpg'),by:'Wikimedia Commons',
+  fa:{name:'اشپایشرشتات (شهر انبارها)',era:'ساخت ۱۸۸۳ تا ۱۹۲۷ میلادی',text:'بزرگ‌ترین مجموعهٔ انبارهای به‌هم‌پیوستهٔ جهان، با ساختمان‌های آجری سرخ بر بیش از صد هزار پایهٔ چوبی کنار کانال‌ها. روزگاری بزرگ‌ترین انبار فرش شرقی جهان اینجا بود و هنوز هم بازرگانان فرش ایرانی در آن کار می‌کنند.',facts:['یونسکو ۲۰۱۵','انبار فرش ایرانی','آجر سرخ و کانال']},
+  sv:{name:'Speicherstadt',era:'Byggd 1883–1927',text:'Världens största sammanhängande lagerhuskomplex, med röda tegelbyggnader på över hundratusen träpålar längs kanalerna. Här låg en gång världens största lager av orientaliska mattor, och iranska matthandlare arbetar här än i dag.',facts:['UNESCO 2015','Lager för persiska mattor','Tegel och kanaler']}},
+ {...F('Hamburg, Speicherstadt, Block P -- 2016 -- 3330-6.jpg'),by:'Wikimedia Commons',
+  fa:{name:'شب در شهر انبارها',era:'کانال‌ها و پل‌ها',text:'شب‌ها نورپردازی، دیوارهای آجری و پل‌های آهنی را در آب کانال‌ها بازتاب می‌دهد. کالاها از کشتی‌ها مستقیم با جرثقیل به طبقه‌های انبار بالا برده می‌شدند.',facts:['نورپردازی شبانه','پل‌های آهنی','بندر هامبورگ']},
+  sv:{name:'Speicherstadt om natten',era:'Kanaler och broar',text:'På kvällen speglas de upplysta tegelväggarna och järnbroarna i kanalerna. Varorna lyftes direkt från fartygen upp till lagervåningarna med vinschar.',facts:['Kvällsbelysning','Järnbroar','Hamburgs hamn']}}
+ ]},
+{id:'warsaw',r:'eu',lon:21.01,lat:52.23,fa:'ورشو',sv:'Warszawa',
+ q:{fa:'در ۱۹۴۲ پناهندگان لهستانی از راه کدام بندر ایران به این کشور رسیدند؟',sv:'Genom vilken iransk hamn kom polska flyktingar till Iran 1942?',o:{fa:['بندر انزلی','بندر عباس','بوشهر'],sv:['Bandar Anzali','Bandar Abbas','Bushehr']},a:0},
+ stops:[
+ {...F('Old Town Market Square, Warsaw 22.jpg'),by:'Simon Burchell, Wikimedia Commons',
+  fa:{name:'میدان بازار شهر کهن',era:'بازسازی پس از ۱۹۴۵',text:'شهر کهن ورشو در جنگ جهانی دوم تقریباً یکسره ویران شد و پس از جنگ، با کمک نقاشی‌ها و اسناد قدیمی، خانه به خانه از نو ساخته شد. یونسکو آن را نمونه‌ای کم‌مانند از بازسازی کامل یک شهر تاریخی می‌داند.',facts:['یونسکو ۱۹۸۰','بازسازی پس از جنگ','خانه‌های رنگارنگ']},
+  sv:{name:'Gamla stans torg',era:'Återuppbyggt efter 1945',text:'Warszawas gamla stad förstördes nästan helt under andra världskriget och byggdes efter kriget upp hus för hus med hjälp av gamla målningar och dokument. UNESCO ser den som ett unikt exempel på en helt återuppbyggd historisk stad.',facts:['UNESCO 1980','Återuppbyggd efter kriget','Färgglada hus']}},
+ {...F('2018-07-08 Old Town Market Square in Warsaw.jpg'),by:'Maksym Kozlenko, Wikimedia Commons',
+  fa:{name:'ورشو و ایران',era:'۱۹۴۲ میلادی',text:'در ۱۹۴۲ بیش از صد هزار لهستانی، از جمله هزاران کودک، از اتحاد شوروی از راه دریای خزر به بندر انزلی رسیدند. ایرانیان آن‌ها را پذیرفتند و اصفهان چنان میزبان کودکان لهستانی شد که آن را «شهر کودکان لهستانی» نامیدند.',facts:['بندر انزلی','کودکان لهستانی در اصفهان','پیوند ایران و لهستان']},
+  sv:{name:'Warszawa och Iran',era:'1942',text:'År 1942 kom över hundratusen polacker, bland dem tusentals barn, från Sovjetunionen över Kaspiska havet till Bandar Anzali. Iranierna tog emot dem, och Isfahan blev så känt för sina polska barn att staden kallades ”de polska barnens stad”.',facts:['Bandar Anzali','Polska barn i Isfahan','Band mellan Iran och Polen']}}
+ ]},
+{id:'gdansk',r:'eu',lon:18.65,lat:54.35,fa:'گدانسک',sv:'Gdańsk',
+ q:{fa:'کدام جنبش در ۱۹۸۰ در کشتی‌سازی گدانسک پدید آمد؟',sv:'Vilken rörelse föddes på Gdańsk-varvet 1980?',o:{fa:['همبستگی (سولیدارنوشچ)','جنبش سبز','بهار پراگ'],sv:['Solidaritet (Solidarność)','Gröna rörelsen','Pragvåren']},a:0},
+ stops:[
+ {...F('Długie Pobrzeże in Gdańsk (Motława).jpg'),by:'Nikater, Wikimedia Commons',
+  fa:{name:'کرانهٔ رود موتواوا',era:'شهر کهن بندری',text:'گدانسک قرن‌ها یکی از ثروتمندترین بندرهای اتحادیهٔ هانزا در دریای بالتیک بود. خانه‌های باریک و بلند بازرگانان در کنار رود موتواوا صف کشیده‌اند و دروازهٔ آبی «ژوراو» در انتهای اسکله دیده می‌شود.',facts:['بندر هانزایی','رود موتواوا','دریای بالتیک']},
+  sv:{name:'Kajen vid Motława',era:'Gammal hamnstad',text:'Gdańsk var i århundraden en av de rikaste hansestäderna vid Östersjön. Köpmännens smala, höga hus står på rad längs floden Motława, och vattenporten Żuraw syns vid kajens slut.',facts:['Hansestad','Floden Motława','Östersjön']}},
+ {...F('Danzig Krantor Gdansk Żuraw.jpg'),by:'Christian Thiele (APPER), Wikimedia Commons',
+  fa:{name:'جرثقیل ژوراو',era:'سدهٔ پانزدهم میلادی',text:'ژوراو یک جرثقیل بندری چوبی و آجری از سدهٔ پانزدهم است که هم دروازهٔ شهر بود و هم بار کشتی‌ها را بالا می‌کشید. کارگرانی که درون چرخ‌های بزرگ چوبی راه می‌رفتند، نیروی آن را فراهم می‌کردند.',facts:['جرثقیل قرون وسطایی','دروازهٔ شهر','چرخ‌های چوبی']},
+  sv:{name:'Kranen Żuraw',era:'1400-talet',text:'Żuraw är en hamnkran av trä och tegel från 1400-talet som var både stadsport och lyftkran för fartygens last. Den drevs av arbetare som gick inuti stora trähjul.',facts:['Medeltida kran','Stadsport','Trampkvarnshjul']}}
+ ]},
+{id:'lisbon',r:'eu',lon:-9.14,lat:38.72,fa:'لیسبون',sv:'Lissabon',
+ q:{fa:'شاه عباس یکم در چه سالی پرتغالی‌ها را از جزیرهٔ هرمز بیرون راند؟',sv:'Vilket år drev Shah Abbas I ut portugiserna från Hormuz?',o:{fa:['۱۶۲۲','۱۵۰۱','۱۷۳۶'],sv:['1622','1501','1736']},a:0},
+ stops:[
+ {...F('Torre de Belém - Lisboa Portugal.jpg'),by:'César Torres, Wikimedia Commons',
+  fa:{name:'برج بلم',era:'ساخت ۱۵۱۴ تا ۱۵۱۹ میلادی',text:'برج بلم در کنار رود تاگوس، در روزگار دریانوردی‌های بزرگ پرتغال ساخته شد تا از ورودی بندر لیسبون نگهبانی کند. معمار آن فرانسیسکو د آرودا بود و آرایه‌های سنگی‌اش نمونهٔ سبک «مانوئلی» است.',facts:['یونسکو ۱۹۸۳','سبک مانوئلی','رود تاگوس']},
+  sv:{name:'Belémtornet',era:'Byggt 1514–1519',text:'Belémtornet vid floden Tejo byggdes under de portugisiska upptäcktsresornas tid för att vakta inloppet till Lissabons hamn. Arkitekt var Francisco de Arruda och stenornamentiken är typisk för den manuelinska stilen.',facts:['UNESCO 1983','Manuelinsk stil','Floden Tejo']}},
+ {...F('Torre de Belém - Belém Tower, Lisbon (23332962505).jpg'),by:'Matt Kieffer, Wikimedia Commons',
+  fa:{name:'لیسبون و هرمز',era:'سده‌های شانزدهم و هفدهم',text:'کشتی‌هایی که از کنار این برج به اقیانوس می‌رفتند، به خلیج فارس هم رسیدند. پرتغالی‌ها در ۱۵۰۷ به هرمز آمدند و بیش از یک سده بر این جزیره و راه بازرگانی آن چیره بودند، تا اینکه شاه عباس یکم در ۱۶۲۲ آنان را بیرون راند. دژ پرتغالی‌ها هنوز در هرمز برجاست.',facts:['جزیرهٔ هرمز','شاه عباس یکم، ۱۶۲۲','دژ پرتغالی‌ها']},
+  sv:{name:'Lissabon och Hormuz',era:'1500- och 1600-talen',text:'Fartygen som seglade ut förbi tornet nådde även Persiska viken. Portugiserna kom till Hormuz 1507 och behärskade ön och dess handelsväg i över ett sekel, tills Shah Abbas I drev ut dem 1622. Portugisernas fästning står kvar på Hormuz.',facts:['Ön Hormuz','Shah Abbas I, 1622','Portugisisk fästning']}}
+ ]},
+{id:'bucharest',r:'eu',lon:26.1,lat:44.43,fa:'بخارست',sv:'Bukarest',
+ q:{fa:'کاخ پارلمان بخارست به فرمان چه کسی ساخته شد؟',sv:'Vem lät bygga Parlamentspalatset i Bukarest?',o:{fa:['نیکلای چائوشسکو','شاه کارول یکم','ولاد سوم'],sv:['Nicolae Ceaușescu','Kung Carol I','Vlad III']},a:0},
+ stops:[
+ {...F('Bucarest, Palazzo del Parlamento di notte 01.JPG'),by:'Sailko, CC BY-SA 3.0',
+  fa:{name:'کاخ پارلمان',era:'ساخت از ۱۹۸۴ میلادی',text:'این کاخ غول‌پیکر به فرمان نیکلای چائوشسکو، فرمانروای کمونیست رومانی، ساخته شد و از بزرگ‌ترین و سنگین‌ترین ساختمان‌های اداری جهان است. برای ساختن آن بخش بزرگی از محله‌های تاریخی بخارست ویران شد. امروز پارلمان رومانی در آن است.',facts:['از بزرگ‌ترین ساختمان‌های اداری جهان','بیش از هزار اتاق','پارلمان رومانی']},
+  sv:{name:'Parlamentspalatset',era:'Påbörjat 1984',text:'Det gigantiska palatset byggdes på order av Rumäniens kommunistiske ledare Nicolae Ceaușescu och är en av världens största och tyngsta förvaltningsbyggnader. En stor del av Bukarests historiska kvarter revs för bygget. I dag huserar Rumäniens parlament här.',facts:['En av världens största förvaltningsbyggnader','Över tusen rum','Rumäniens parlament']}},
+ {...F('View from the Palace of Parliament in Bucharest.jpg'),by:'Contessa Binter, Wikimedia Commons',
+  fa:{name:'بخارست از فراز کاخ',era:'بلوار یگانگی',text:'از بالکن کاخ، بلوار پهن «یگانگی» تا دوردست کشیده شده است؛ بلواری که آن را به نمونهٔ شانزه‌لیزهٔ پاریس ساختند. بخارست روزگاری «پاریس کوچک» خوانده می‌شد.',facts:['بلوار یگانگی','«پاریس کوچک»','پایتخت رومانی']},
+  sv:{name:'Bukarest från palatset',era:'Enhetsboulevarden',text:'Från palatsets balkong sträcker sig den breda Enhetsboulevarden mot horisonten – den anlades efter förebild av Champs-Élysées i Paris. Bukarest kallades en gång ”lilla Paris”.',facts:['Enhetsboulevarden','”Lilla Paris”','Rumäniens huvudstad']}}
+ ]},
 /* ================= آسیا ================= */
 {id:'tokyo',r:'asia',lon:139.69,lat:35.69,fa:'توکیو',sv:'Tokyo',
  q:{fa:'کوه فوجی چند متر بلندی دارد؟',sv:'Hur högt är berget Fuji?',o:{fa:['۳۷۷۶ متر','۵۶۷۱ متر','۲۴۰۰ متر'],sv:['3776 m','5671 m','2400 m']},a:0},
@@ -377,6 +449,66 @@ const CITIES=[
   fa:{name:'رود چائوپرایا',era:'شاهرگ شهر',text:'رود چائوپرایا قرن‌ها راه اصلی رفت‌وآمد و بازرگانی بانکوک بوده است. هنوز هم قایق‌ها و کشتی‌های مسافربری بر آن در رفت‌وآمدند و معبدها و کاخ‌ها در دو سوی آن صف کشیده‌اند.',facts:['قایق‌های مسافربری','کاخ و معبد','بازار کنار آب']},
   sv:{name:'Chao Phraya-floden',era:'Stadens livsnerv',text:'Chao Phraya har i århundraden varit Bangkoks viktigaste väg för resor och handel. Båtar och färjor trafikerar den fortfarande och tempel och palats kantar dess stränder.',facts:['Färjor','Palats och tempel','Marknader vid vattnet']}}
  ]},
+{id:'islamabad',r:'asia',lon:73.05,lat:33.68,fa:'اسلام‌آباد',sv:'Islamabad',
+ q:{fa:'معمار مسجد فیصل اهل کدام کشور بود؟',sv:'Från vilket land kom Faisalmoskéns arkitekt?',o:{fa:['ترکیه','ایران','مصر'],sv:['Turkiet','Iran','Egypten']},a:0},
+ stops:[
+ {...F('Faisal Mosque, Islamabad III.jpg'),by:'Fassifarooq, Wikimedia Commons',
+  fa:{name:'مسجد فیصل',era:'پایان ساخت ۱۹۸۶ میلادی',text:'مسجد فیصل در دامنهٔ تپه‌های مارگلا، نماد اسلام‌آباد است. معمار ترک آن، ودات دالوکای، گنبد را کنار گذاشت و بنا را به شکل چادر صحرانشینان با چهار منارهٔ باریک ساخت؛ طرحی که در زمان خود بسیار نو بود.',facts:['معمار: ودات دالوکای','شکل چادر','تپه‌های مارگلا']},
+  sv:{name:'Faisalmoskén',era:'Färdig 1986',text:'Faisalmoskén vid foten av Margallabergen är Islamabads symbol. Den turkiske arkitekten Vedat Dalokay avstod från kupol och formade byggnaden som ett beduintält med fyra smala minareter – en mycket nyskapande design för sin tid.',facts:['Arkitekt: Vedat Dalokay','Tältform','Margallabergen']}},
+ {...F('Faisal Masjid From Damn e koh.jpg'),by:'Abdul Baqi, Wikimedia Commons',
+  fa:{name:'اسلام‌آباد از دامن کوه',era:'پایتختی برنامه‌ریزی‌شده',text:'اسلام‌آباد در دههٔ ۱۹۶۰ بر پایهٔ نقشه‌ای از پیش طراحی‌شده به‌عنوان پایتخت تازهٔ پاکستان ساخته شد. زبان فارسی در این سرزمین ریشه‌ای کهن دارد؛ علامه اقبال لاهوری، شاعر ملی پاکستان، بخش بزرگی از شعرهایش را به فارسی سروده است.',facts:['پایتخت از دههٔ ۱۹۶۰','شهر سبز و برنامه‌ریزی‌شده','اقبال لاهوری و شعر فارسی']},
+  sv:{name:'Islamabad från Daman-e-Koh',era:'En planerad huvudstad',text:'Islamabad byggdes på 1960-talet efter en färdig stadsplan som Pakistans nya huvudstad. Persiskan har djupa rötter i regionen – Muhammad Iqbal, Pakistans nationalpoet, skrev en stor del av sina dikter på persiska.',facts:['Huvudstad sedan 1960-talet','Grön planerad stad','Iqbal och persisk poesi']}}
+ ]},
+{id:'dhaka',r:'asia',lon:90.41,lat:23.81,fa:'داکا',sv:'Dhaka',
+ q:{fa:'ساخت دژ لال‌باغ را چه کسی آغاز کرد؟',sv:'Vem började bygga Lalbaghfortet?',o:{fa:['شاهزاده محمد اعظم، پسر اورنگ‌زیب','بابر','شاه عباس'],sv:['Prins Muhammad Azam, Aurangzebs son','Babur','Shah Abbas']},a:0},
+ stops:[
+ {...F('Lalbagh Fort, Dhaka, Bangladesh.jpg'),by:'Wikimedia Commons',
+  fa:{name:'دژ لال‌باغ',era:'آغاز ساخت ۱۶۷۸ میلادی',text:'ساخت این دژ گورکانی را شاهزاده محمد اعظم، پسر اورنگ‌زیب، آغاز کرد، اما هرگز به پایان نرسید. در آن روزگار زبان فارسی زبان دیوانی بنگال بود و نام بسیاری از جاهای داکا هنوز ریشهٔ فارسی دارد.',facts:['دژ گورکانی','ناتمام مانده','فارسی، زبان دیوانی بنگال']},
+  sv:{name:'Lalbaghfortet',era:'Påbörjat 1678',text:'Bygget av detta mogulfort påbörjades av prins Muhammad Azam, Aurangzebs son, men blev aldrig färdigt. På den tiden var persiska förvaltningsspråk i Bengalen, och många ortnamn i Dhaka har fortfarande persiska rötter.',facts:['Mogulfort','Aldrig färdigt','Persiska som förvaltningsspråk']}},
+ {...F('Darbar Hall Lalbagh Fort.jpg'),by:'Farhan alvee, Wikimedia Commons',
+  fa:{name:'تالار بار و گرمابه',era:'دورهٔ گورکانی',text:'در دژ لال‌باغ، تالار بار (دربار) و یک گرمابه به شیوهٔ حمام‌های ایرانی ساخته شده است. امروز این ساختمان موزه‌ای کوچک از اشیای دوران گورکانی است.',facts:['تالار بار','گرمابهٔ ایرانی','موزه']},
+  sv:{name:'Audienssalen och badhuset',era:'Mogultiden',text:'I Lalbaghfortet finns en audienssal (darbar) och ett badhus i persisk stil. I dag rymmer byggnaden ett litet museum med föremål från mogultiden.',facts:['Audienssal','Persiskt badhus','Museum']}}
+ ]},
+{id:'siemreap',r:'asia',lon:103.87,lat:13.41,fa:'سیم‌ریپ و آنگکور وات',sv:'Siem Reap och Angkor Wat',
+ q:{fa:'نقش کدام بنا بر پرچم کامبوج آمده است؟',sv:'Vilken byggnad finns på Kambodjas flagga?',o:{fa:['آنگکور وات','کاخ سلطنتی پنوم‌پن','معبد بایون'],sv:['Angkor Wat','Kungliga palatset i Phnom Penh','Bayontemplet']},a:0},
+ stops:[
+ {...F('Angkor Wat, Camboya, 2013-08-16, DD 079.JPG'),by:'Diego Delso, Wikimedia Commons',
+  fa:{name:'آنگکور وات در سپیده‌دم',era:'آغاز سدهٔ دوازدهم میلادی',text:'آنگکور وات را پادشاه سوریاورمن دوم از امپراتوری خمر نزدیک شهر کنونی سیم‌ریپ ساخت. این معبد نخست برای ایزد هندو ویشنو بود و بعدها معبدی بودایی شد. بزرگ‌ترین بنای مذهبی جهان است و نقش آن بر پرچم کامبوج آمده است.',facts:['یونسکو ۱۹۹۲','امپراتوری خمر','نقش پرچم کامبوج']},
+  sv:{name:'Angkor Wat i gryningen',era:'Tidigt 1100-tal',text:'Angkor Wat byggdes av kung Suryavarman II i Khmerriket nära dagens Siem Reap. Templet var först tillägnat hinduguden Vishnu och blev senare buddhistiskt. Det är världens största religiösa byggnad och finns på Kambodjas flagga.',facts:['UNESCO 1992','Khmerriket','På Kambodjas flagga']}},
+ {...F('Angkor Wat (12224474193).jpg'),by:'Clay Gilliland, Wikimedia Commons',
+  fa:{name:'برج‌های آنگکور',era:'معماری خمر',text:'پنج برج نیلوفری آنگکور وات نماد کوه مِرو، خانهٔ ایزدان در باورهای هندو، هستند. دیوارهای راهروها با کیلومترها نقش برجستهٔ سنگی از داستان‌های حماسی پوشیده شده‌اند.',facts:['پنج برج نیلوفری','کوه مرو','نقش برجستهٔ سنگی']},
+  sv:{name:'Angkors torn',era:'Khmerarkitektur',text:'Angkor Wats fem lotusformade torn symboliserar berget Meru, gudarnas hem i hinduisk tro. Gångarnas väggar är täckta av kilometervis med stenreliefer ur hjältedikter.',facts:['Fem lotustorn','Berget Meru','Stenreliefer']}}
+ ]},
+{id:'seoul',r:'asia',lon:126.98,lat:37.57,fa:'سئول',sv:'Seoul',
+ q:{fa:'کاخ گیونگ‌بوک‌گونگ نخستین بار در چه سالی ساخته شد؟',sv:'Vilket år byggdes Gyeongbokgung första gången?',o:{fa:['۱۳۹۵','۱۸۶۸','۱۹۵۰'],sv:['1395','1868','1950']},a:0},
+ stops:[
+ {...F('Gyeongbokgung Palace, Seoul, 1395 (28) (40235004155).jpg'),by:'Richard Mortel, CC BY 2.0',
+  fa:{name:'کاخ گیونگ‌بوک‌گونگ',era:'ساخت ۱۳۹۵ میلادی',text:'گیونگ‌بوک‌گونگ کاخ اصلی دودمان چوسون بود که بیش از پانصد سال بر کره فرمان راند. کاخ چند بار ویران و بازسازی شد و امروز با بام‌های کاشی‌پوش و رنگ‌آمیزی‌های شاد، پربازدیدترین کاخ سئول است.',facts:['دودمان چوسون','ساخت ۱۳۹۵','بازسازی‌شده']},
+  sv:{name:'Gyeongbokgung-palatset',era:'Byggt 1395',text:'Gyeongbokgung var huvudpalats för Joseondynastin, som styrde Korea i över femhundra år. Palatset har förstörts och byggts upp flera gånger och är i dag, med sina kakeltak och glada färger, Seouls mest besökta palats.',facts:['Joseondynastin','Byggt 1395','Återuppbyggt']}},
+ {...F('Gyeongbokgung 20141015 03 (15524420176).jpg'),by:'Republic of Korea (Jeon Han), Wikimedia Commons',
+  fa:{name:'کوشک هیانگ‌وون‌جونگ',era:'پاییز در کاخ',text:'این کوشک کوچک دوطبقه در میان آبگیری در باغ کاخ ساخته شده است. پیوندی دوستانه هم سئول را به ایران می‌پیوندد: در ۱۹۷۷ خیابانی در سئول «تهران‌رو» (خیابان تهران) و خیابانی در تهران «سئول» نام گرفت.',facts:['کوشک میان آبگیر','خیابان تهران در سئول','خیابان سئول در تهران']},
+  sv:{name:'Hyangwonjeong-paviljongen',era:'Höst i palatset',text:'Den lilla tvåvåningspaviljongen står på en ö i en damm i palatsträdgården. Seoul har också ett vänskapsband till Iran: 1977 fick en gata i Seoul namnet Teheran-ro (Teherangatan) och en gata i Teheran namnet Seoul.',facts:['Paviljong i dammen','Teheran-ro i Seoul','Seoulgatan i Teheran']}}
+ ]},
+{id:'kualalumpur',r:'asia',lon:101.69,lat:3.14,fa:'کوالالامپور',sv:'Kuala Lumpur',
+ q:{fa:'برج‌های دوقلوی پتروناس چند متر بلندی دارند؟',sv:'Hur höga är Petronastornen?',o:{fa:['۴۵۲ متر','۸۲۸ متر','۳۲۴ متر'],sv:['452 m','828 m','324 m']},a:0},
+ stops:[
+ {...F('Petronas Panorama II.jpg'),by:'Someformofhuman, Wikimedia Commons',
+  fa:{name:'برج‌های دوقلوی پتروناس',era:'گشایش ۱۹۹۸ میلادی',text:'این دو برج ۴۵۲ متری از ۱۹۹۸ تا ۲۰۰۴ بلندترین ساختمان‌های جهان بودند. معمار آن‌ها سزار پلی بود و نقشهٔ هر طبقه از ستارهٔ هشت‌پر، یکی از نقش‌های کهن هنر اسلامی، الهام گرفته است. پلی هوایی دو برج را در طبقه‌های ۴۱ و ۴۲ به هم می‌پیوندد.',facts:['۴۵۲ متر','ستارهٔ هشت‌پر','پل هوایی']},
+  sv:{name:'Petronastornen',era:'Invigda 1998',text:'De två 452 meter höga tornen var världens högsta byggnader 1998–2004. Arkitekt var César Pelli och varje våningsplan bygger på en åttauddig stjärna, ett gammalt mönster i islamisk konst. En luftbro förbinder tornen på våning 41 och 42.',facts:['452 m','Åttauddig stjärna','Luftbro']}},
+ {...F('Kuala Lumpur skyline at night (2019).jpg'),by:'Lee Wei, Wikimedia Commons',
+  fa:{name:'کوالالامپور در شب',era:'پایتخت مالزی',text:'نام کوالالامپور در زبان مالایی یعنی «دهانهٔ گل‌آلود»، چون شهر در جایی پدید آمد که دو رود به هم می‌پیوندند. امروز آسمان‌خراش‌های بلند و برج تلویزیونی کی‌اِل افق شهر را می‌سازند.',facts:['«دهانهٔ گل‌آلود»','برج کی‌اِل','آسمان‌خراش‌ها']},
+  sv:{name:'Kuala Lumpur om natten',era:'Malaysias huvudstad',text:'Kuala Lumpur betyder ”lerig flodmynning” på malajiska, eftersom staden växte fram där två floder möts. I dag formar höga skyskrapor och tv-tornet KL Tower stadens silhuett.',facts:['”Lerig flodmynning”','KL Tower','Skyskrapor']}}
+ ]},
+{id:'mecca',r:'asia',lon:39.83,lat:21.42,fa:'مکه',sv:'Mecka',
+ q:{fa:'زائران در طواف چند بار گرد کعبه می‌گردند؟',sv:'Hur många varv går pilgrimerna runt Kaba under tawaf?',o:{fa:['هفت','سه','دوازده'],sv:['Sju','Tre','Tolv']},a:0},
+ stops:[
+ {...F('Kaaba Masjid Haraam Makkah.jpg'),by:'Muhammad Mahdi Karim, Wikimedia Commons',
+  fa:{name:'کعبه و مسجدالحرام',era:'مقدس‌ترین جای جهان اسلام',text:'کعبه در میان مسجدالحرام، قبلهٔ مسلمانان جهان است و نمازگزاران از هر جای زمین رو به سوی آن می‌ایستند. مکه زادگاه پیامبر اسلام است و ورود به شهر تنها برای مسلمانان آزاد است.',facts:['قبلهٔ مسلمانان','مسجدالحرام','زادگاه پیامبر اسلام']},
+  sv:{name:'Kaba och al-Masjid al-Haram',era:'Islams heligaste plats',text:'Kaba i mitten av al-Masjid al-Haram är qibla, bönens riktning, för muslimer i hela världen. Mecka är profeten Muhammeds födelsestad, och endast muslimer får resa in i staden.',facts:['Bönens riktning','al-Masjid al-Haram','Profetens födelsestad']}},
+ {...F('The Kaaba during Hajj.jpg'),by:'Adli Wahid, Wikimedia Commons',
+  fa:{name:'طواف در روزهای حج',era:'حج، هر سال',text:'هر سال میلیون‌ها زائر برای حج به مکه می‌آیند. در آیین طواف، زائران هفت بار گرد کعبه می‌گردند. این عکس در حج سال ۲۰۱۸ گرفته شده است.',facts:['میلیون‌ها زائر','هفت دور طواف','حج سالانه']},
+  sv:{name:'Tawaf under hajj',era:'Hajj, varje år',text:'Varje år kommer miljontals pilgrimer till Mecka för hajj. Under ritualen tawaf går pilgrimerna sju varv runt Kaba. Bilden togs under hajj 2018.',facts:['Miljontals pilgrimer','Sju varv','Årlig vallfärd']}}
+ ]},
 /* ================= آفریقا ================= */
 {id:'johannesburg',r:'af',lon:28.05,lat:-26.2,fa:'ژوهانسبورگ',sv:'Johannesburg',
  q:{fa:'ژوهانسبورگ پس از کشف چه چیزی بنیاد نهاده شد؟',sv:'Vad upptäcktes som ledde till att Johannesburg grundades?',o:{fa:['طلا','نفت','الماس'],sv:['Guld','Olja','Diamanter']},a:0},
@@ -387,18 +519,29 @@ const CITIES=[
  {...F('Downtown Johannesburg (5610609927).jpg'),by:'Wikimedia Commons',
   fa:{name:'آسمان‌خراش‌های ژوهانسبورگ',era:'شهر امروز',text:'آسمان‌خراش‌های مرکز شهر نشان‌دهندهٔ رشد سریع ژوهانسبورگ در سدهٔ بیستم‌اند؛ شهری که از اردوگاه جویندگان طلا به یکی از بزرگ‌ترین مراکز اقتصادی آفریقا بدل شد.',facts:['مرکز اقتصادی','رشد سریع','سدهٔ بیستم']},
   sv:{name:'Johannesburgs skyskrapor',era:'Dagens stad',text:'Skyskraporna i centrum visar Johannesburgs snabba tillväxt under 1900-talet – från guldgrävarläger till ett av Afrikas största ekonomiska centrum.',facts:['Ekonomiskt centrum','Snabb tillväxt','1900-talet']}}
+ ]},
+/* ================= اقیانوسیه ================= */
+{id:'sydney',r:'oc',lon:151.21,lat:-33.87,fa:'سیدنی',sv:'Sydney',
+ q:{fa:'معمار خانهٔ اپرای سیدنی اهل کدام کشور بود؟',sv:'Från vilket land kom Sydneyoperans arkitekt?',o:{fa:['دانمارک','استرالیا','ایتالیا'],sv:['Danmark','Australien','Italien']},a:0},
+ stops:[
+ {...F('Sydney Opera House and Harbour Bridge, southeast view 20230224 1.jpg'),by:'DXR, Wikimedia Commons',
+  fa:{name:'خانهٔ اپرا و پل بندر',era:'اپرا: گشایش ۱۹۷۳ میلادی',text:'خانهٔ اپرای سیدنی را یورن اوتسون، معمار دانمارکی، طراحی کرد و بام‌هایش به بادبان‌های برافراشته می‌مانند. پشت آن پل فولادی بندر سیدنی دیده می‌شود که در ۱۹۳۲ گشایش یافت و مردم آن را «جالباسی» می‌نامند.',facts:['یونسکو ۲۰۰۷','معمار: یورن اوتسون','پل بندر، ۱۹۳۲']},
+  sv:{name:'Operahuset och hamnbron',era:'Operan invigd 1973',text:'Sydneyoperan ritades av den danske arkitekten Jørn Utzon och taken liknar uppspända segel. Bakom den syns Sydney Harbour Bridge av stål, invigd 1932 och kallad ”klädhängaren” av invånarna.',facts:['UNESCO 2007','Arkitekt: Jørn Utzon','Hamnbron, 1932']}},
+ {...F('Sydney Opera House - Dec 2008.jpg'),by:'Diliff, Wikimedia Commons',
+  fa:{name:'اپرا در شامگاه',era:'نما از روی پل',text:'بام‌های اپرا با بیش از یک میلیون کاشی سپید و کرم پوشیده شده‌اند که در شامگاه نور آسمان را بازمی‌تابانند. این عکس از روی پل بندر گرفته شده است.',facts:['بیش از یک میلیون کاشی','نمای شامگاهی','بندر سیدنی']},
+  sv:{name:'Operan i skymningen',era:'Utsikt från bron',text:'Operans tak är täckta av över en miljon vita och gräddfärgade kakelplattor som speglar himlens ljus i skymningen. Bilden är tagen från hamnbron.',facts:['Över en miljon plattor','Skymningsvy','Sydneys hamn']}}
  ]}
 ];
 
 const UI={
  fa:{title:'جهان‌گردی مجازی',sub:'از اصفهان تا توکیو و ژوهانسبورگ، بی‌سفر و بی‌بلیت',region:'سرزمین را برگزینید',city:'شهر',
-  rg:['اروپا','آسیای میانه','ایران','آسیا','آفریقا'],load:'در حال بارگذاری تصویر…',fail:'تصویر بارگذاری نشد. اتصال اینترنت را بررسی کنید.',
+  rg:['اروپا','آسیای میانه','ایران','آسیا','آفریقا','اقیانوسیه'],load:'در حال بارگذاری تصویر…',fail:'تصویر بارگذاری نشد. اتصال اینترنت را بررسی کنید.',
   hintP:'برای نگاه کردن به اطراف، تصویر را بکشید',hintF:'عکس ثابت؛ نمای پانوراما بعداً افزوده می‌شود',
   badgeP:'نمای پانوراما',badgeF:'عکس',audio:'روایت صوتی این ایستگاه (در نسخهٔ نهایی)',credit:'عکس: ',stop:'ایستگاه',of:'از',stops:'ایستگاه',
   quizT:'پرسش این شهر',right:'درست است!',wrong:'نادرست. پاسخ درست: ',again:'دوباره',
   note:'این صفحه پیش‌نمایش است. عکس‌ها از ویکی‌مدیا کامنز با مجوز آزاد هستند و فعلاً از همان‌جا بارگذاری می‌شوند. در نسخهٔ نهایی همهٔ عکس‌ها و گفتارها روی سایت انجمن نگه داشته می‌شوند.',foot:'انجمن ایرانیان سوندبی‌بری، ۲۰۲۶'},
  sv:{title:'Virtuell resa',sub:'Från Isfahan till Tokyo och Johannesburg – utan biljett',region:'Välj region',city:'Stad',
-  rg:['Europa','Centralasien','Iran','Asien','Afrika'],load:'Bilden laddas…',fail:'Bilden kunde inte laddas. Kontrollera internetanslutningen.',
+  rg:['Europa','Centralasien','Iran','Asien','Afrika','Oceanien'],load:'Bilden laddas…',fail:'Bilden kunde inte laddas. Kontrollera internetanslutningen.',
   hintP:'Dra för att se dig omkring',hintF:'Stillbild – panoramavy läggs till senare',
   badgeP:'Panoramavy',badgeF:'Foto',audio:'Ljudberättelse för stoppet (i slutversionen)',credit:'Foto: ',stop:'Stopp',of:'av',stops:'stopp',
   quizT:'Fråga om staden',right:'Rätt!',wrong:'Fel. Rätt svar: ',again:'Igen',
@@ -463,7 +606,7 @@ function setLang(l){
   lang=l;const u=UI[l];const h=document.documentElement;h.lang=l;h.dir=l==='fa'?'rtl':'ltr';
   $('bFa').setAttribute('aria-pressed',l==='fa');$('bSv').setAttribute('aria-pressed',l==='sv');
   $('title').firstChild.textContent=u.title;$('subtitle').textContent=u.sub;$('lblRegion').textContent=u.region;$('lblCity').textContent=u.city;
-  $('rgEu').textContent=u.rg[0];$('rgCa').textContent=u.rg[1];$('rgIr').textContent=u.rg[2];$('rgAs').textContent=u.rg[3];$('rgAf').textContent=u.rg[4];
+  $('rgEu').textContent=u.rg[0];$('rgCa').textContent=u.rg[1];$('rgIr').textContent=u.rg[2];$('rgAs').textContent=u.rg[3];$('rgAf').textContent=u.rg[4];$('rgOc').textContent=u.rg[5];
   $('note').textContent=u.note;$('back').textContent=l==='fa'?'بازگشت به سایت':'Tillbaka till webbplatsen';$('foot').textContent=u.foot;
   $('prev').textContent=l==='fa'?'›':'‹';$('next').textContent=l==='fa'?'‹':'›';
   renderAtlas();renderQuiz();show(cur);
