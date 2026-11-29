@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تنگرام · انجمن ایرانیان سوندبی‌بری</title>
+<meta name="theme-color" content="#0f2a4a">
+<style>
+@font-face{font-family:"Vazirmatn";src:url("../takhte-shatranj/fonts/Vazirmatn-wght.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Lalezar";src:url("../takhte-shatranj/fonts/Lalezar-arabic.woff2") format("woff2");font-display:swap}
+:root{--gold:#e2b04a;--gold2:#ffd98a;--ink:#f4ecd8;--glass:rgba(255,255,255,.10);--line:rgba(255,255,255,.22)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{min-height:100vh;font-family:"Vazirmatn",Tahoma,sans-serif;color:var(--ink);background:#0b1f38 radial-gradient(ellipse at 50% 0,#1d4676 0,#0f2a4a 50%,#081829 100%) fixed;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit}
+button:focus-visible,.pc:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.top{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:2px solid var(--gold);background:#081829cc;position:sticky;top:0;z-index:5}
+.top a{color:var(--ink);text-decoration:none;font-size:13.5px;opacity:.9;white-space:nowrap}
+.top h1{flex:1;margin:0;text-align:center;font-family:"Lalezar","Vazirmatn",sans-serif;font-weight:400;font-size:clamp(24px,6vw,34px);color:var(--gold2)}
+.lang{display:flex;gap:2px;background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;border-radius:999px;padding:4px 10px;font-size:12.5px;cursor:pointer;min-height:32px}
+.lang button[aria-pressed=true]{background:var(--gold);color:#1b2147;font-weight:700}
+.wrap{max-width:760px;margin:0 auto;padding:12px 12px 40px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0 12px}
+.chip{border:1px solid var(--line);background:var(--glass);border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer;font-size:14px}
+.chip[aria-pressed=true]{background:var(--gold);color:#1b2147;border-color:var(--gold);font-weight:700}
+.lbl{text-align:center;font-size:12.5px;opacity:.75;margin:2px 0}
+.prog{text-align:center;font-size:13px;opacity:.85;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (min-width:560px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.card{position:relative;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border-radius:16px;padding:8px 6px 6px;cursor:pointer;text-align:center;backdrop-filter:blur(8px)}
+.card svg{display:block;width:100%;aspect-ratio:1}
+.card b{display:block;font-size:13px;font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .st{position:absolute;top:6px;inset-inline-start:8px;font-size:12px;color:var(--gold2);letter-spacing:1px}
+.card.done{border-color:#e2b04a99}
+/* play */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.bar h2{margin:0;font-family:"Lalezar","Vazirmatn",sans-serif;font-weight:400;font-size:24px;color:var(--gold2)}
+.bar .tm{font-variant-numeric:tabular-nums;font-size:14px;opacity:.9;direction:ltr}
+.ghost{border:1px solid var(--line);background:var(--glass);border-radius:12px;padding:6px 12px;min-height:40px;cursor:pointer;font-size:14px}
+.stage{position:relative;max-width:520px;margin:0 auto}
+#sv{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.pc{cursor:grab}
+.pc.drag{cursor:grabbing}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 4px}
+.ctrl button{border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.06));border-radius:14px;padding:8px 14px;min-height:44px;cursor:pointer;font-size:14.5px}
+.ctrl button:disabled{opacity:.4;cursor:default}
+.help{text-align:center;font-size:12.5px;opacity:.7;margin:6px 0 0}
+.win{position:absolute;inset:0;display:grid;place-items:center;background:rgba(8,24,41,.55);border-radius:20px;backdrop-filter:blur(3px)}
+.win .box{background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.08));border:1px solid #ffffff55;border-radius:20px;padding:18px 22px;text-align:center;max-width:86%}
+.win h3{margin:0 0 4px;font-family:"Lalezar","Vazirmatn",sans-serif;font-weight:400;font-size:28px;color:var(--gold2)}
+.win .stars{font-size:30px;color:var(--gold2);letter-spacing:4px}
+.win p{margin:4px 0 12px;font-size:14px}
+.win .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.win .row button{border:0;border-radius:12px;padding:8px 16px;min-height:42px;cursor:pointer;font-weight:700}
+.win .row .go{background:var(--gold);color:#1b2147}
+.win .row .back{background:rgba(255,255,255,.18)}
+.foot{text-align:center;padding:0 16px 30px;font-size:12px;opacity:.6}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="../index.html" id="back">→ بازگشت</a>
+  <h1 id="ttl">تنگرام</h1>
+  <div class="lang"><button type="button" id="bFa" aria-pressed="true">فا</button><button type="button" id="bSv" aria-pressed="false">SV</button></div>
+</header>
+
+<div class="wrap">
+  <!-- list -->
+  <section id="list">
+    <p class="lbl" id="lblLevel">سطح بازی</p>
+    <div class="chips" id="levels"></div>
+    <div class="chips" id="cats"></div>
+    <p class="prog" id="prog"></p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- play -->
+  <section id="play" hidden>
+    <div class="bar">
+      <button type="button" class="ghost" id="toList">‹ نقش‌ها</button>
+      <h2 id="pname"></h2>
+      <span class="tm" id="timer">0:00</span>
+    </div>
+    <div class="stage">
+      <svg id="sv" viewBox="-0.25 -0.25 8.5 11.5" aria-label="صفحهٔ بازی">
+        <defs id="defs"></defs>
+        <rect x="0" y="0" width="8" height="8" rx=".35" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.14)" stroke-width=".03"/>
+        <g id="gridl" stroke="rgba(255,255,255,.05)" stroke-width=".02"></g>
+        <g id="target"></g>
+        <g id="outline"></g>
+        <rect x="0" y="8.6" width="8" height="2.65" rx=".35" fill="rgba(0,0,0,.18)"/>
+        <g id="pieces"></g>
+      </svg>
+      <div class="win" id="win" hidden><div class="box"><h3 id="winT">آفرین!</h3><div class="stars" id="winS"></div><p id="winP"></p><div class="row"><button type="button" class="go" id="next">نقش بعدی</button><button type="button" class="back" id="winList">نقش‌ها</button></div></div></div>
+    </div>
+    <div class="ctrl">
+      <button type="button" id="bRot">⟳ چرخش</button>
+      <button type="button" id="bFlip">⇋ وارونه</button>
+      <button type="button" id="bHint">راهنما</button>
+      <button type="button" id="bReset">از نو</button>
+    </div>
+    <p class="help" id="help">قطعه‌ها را بکشید و روی سایه بچینید. با یک ضربه قطعه می‌چرخد.</p>
+  </section>
+</div>
+<p class="foot" id="foot">انجمن ایرانیان سوندبی‌بری · ۲۰۲۶</p>
+
+<script src="puzzles.js"></script>
+<script>
+(function(){
+"use strict";
+var PUZ=window.TANGRAM_PUZZLES||[];
+var NS="http://www.w3.org/2000/svg";
+var $=function(id){return document.getElementById(id)};
+/* ---------- geometry (same lattice as the generator) ---------- */
+var BASE={L:[[0,0],[2,0],[0,2]],M:[[0,0],[2,0],[1,1]],S:[[0,0],[1,0],[0,1]],Q:[[0,0],[1,0],[1,1],[0,1]],P:[[0,0],[1,0],[2,1],[1,1]]};
+var QC={N:[.5,1/6],S:[.5,5/6],W:[1/6,.5],E:[5/6,.5]};
+var HALF={a:"WS",b:"ES",c:"NE",d:"NW","#":"NESW"};
+var HP={"#":[[0,0],[1,0],[1,1],[0,1]],a:[[0,0],[0,1],[1,1]],b:[[1,0],[1,1],[0,1]],c:[[0,0],[1,0],[1,1]],d:[[0,0],[1,0],[0,1]]};
+function orient(t,k,f){
+  var o=BASE[t].map(function(p){var x=p[0],y=p[1];if(f)x=-x;for(var i=0;i<k;i++){var nx=-y;y=x;x=nx}return [x,y]});
+  var mx=Math.min.apply(null,o.map(function(p){return p[0]})),my=Math.min.apply(null,o.map(function(p){return p[1]}));
+  return o.map(function(p){return [p[0]-mx,p[1]-my]});
+}
+function inside(poly,px,py){var c=false;for(var i=0,n=poly.length;i<n;i++){var a=poly[i],b=poly[(i+1)%n];if((a[1]>py)!==(b[1]>py)){var xi=a[0]+(py-a[1])*(b[0]-a[0])/(b[1]-a[1]);if(px<xi)c=!c}}return c}
+var QCACHE={};
+function quarters(t,k,f){
+  var key=t+k+f;if(QCACHE[key])return QCACHE[key];
+  var o=orient(t,k,f),W=Math.max.apply(null,o.map(function(p){return p[0]})),H=Math.max.apply(null,o.map(function(p){return p[1]})),s=[];
+  for(var y=0;y<H;y++)for(var x=0;x<W;x++)for(var q in QC)if(inside(o,x+QC[q][0],y+QC[q][1]))s.push([x,y,q]);
+  return QCACHE[key]=s;
+}
+function pq(p){return quarters(p.t,p.k,p.f).map(function(a){return (a[0]+p.x)+","+(a[1]+p.y)+a[2]})}
+function size(t,k,f){var o=orient(t,k,f);return [Math.max.apply(null,o.map(function(p){return p[0]})),Math.max.apply(null,o.map(function(p){return p[1]}))]}
+
+/* ---------- colours: glass, matching the site ---------- */
+var COLS=["#1fa3a8","#2f6fd6","#e2b04a","#c8324b","#1f9d6b","#7b4fc4","#f27a10"];
+(function(){
+  var d=$("defs"),h="";
+  COLS.forEach(function(c,i){
+    h+='<linearGradient id="g'+i+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".22" stop-color="'+c+'" stop-opacity=".78"/><stop offset="1" stop-color="'+c+'" stop-opacity=".95"/></linearGradient>';
+  });
+  h+='<filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy=".06" stdDeviation=".06" flood-color="#000" flood-opacity=".45"/></filter>';
+  d.innerHTML=h;
+  var g="";for(var i=1;i<8;i++)g+='<line x1="'+i+'" y1="0" x2="'+i+'" y2="8"/><line x1="0" y1="'+i+'" x2="8" y2="'+i+'"/>';
+  $("gridl").innerHTML=g;
+})();
+
+/* ---------- text ---------- */
+var T={
+ fa:{title:"تنگرام",back:"→ بازگشت",level:"سطح بازی",lv:["آسان","متوسط","سخت"],cats:["همه","ایرانی","کلاسیک"],prog:function(a,b){return fa(a)+" از "+fa(b)+" نقش حل شده"},
+  list:"‹ نقش‌ها",rot:"⟳ چرخش",flip:"⇋ وارونه",hint:"راهنما",reset:"از نو",
+  help:"قطعه‌ها را بکشید و روی سایه بچینید. با یک ضربه، قطعه می‌چرخد؛ «وارونه» قطعهٔ انتخاب‌شده را برمی‌گرداند.",
+  win:"آفرین!",next:"نقش بعدی",wtxt:function(t,h){return "زمان: "+fa(t)+(h?" · راهنما: "+fa(h):"")},foot:"انجمن ایرانیان سوندبی‌بری · ۲۰۲۶",board:"صفحهٔ بازی"},
+ sv:{title:"Tangram",back:"← Tillbaka",level:"Nivå",lv:["Lätt","Medel","Svår"],cats:["Alla","Iranska","Klassiska"],prog:function(a,b){return a+" av "+b+" figurer lösta"},
+  list:"‹ Figurer",rot:"⟳ Vrid",flip:"⇋ Spegla",hint:"Ledtråd",reset:"Börja om",
+  help:"Dra bitarna och lägg dem på skuggan. Tryck en gång för att vrida en bit; ”Spegla” vänder den valda biten.",
+  win:"Bravo!",next:"Nästa figur",wtxt:function(t,h){return "Tid: "+t+(h?" · Ledtrådar: "+h:"")},foot:"Iranska föreningen i Sundbyberg · 2026",board:"Spelplan"}
+};
+var D="۰۱۲۳۴۵۶۷۸۹";function fa(s){return String(s).replace(/\d/g,function(d){return D[d]})}
+var lang="fa",level=1,cat=0;
+var store={};try{store=JSON.parse(localStorage.getItem("tangram-v1")||"{}")||{}}catch(e){store={}}
+function save(){try{localStorage.setItem("tangram-v1",JSON.stringify(store))}catch(e){}}
+if(store.lang)lang=store.lang;if(store.level!=null)level=store.level;
+function num(s){return lang==="fa"?fa(s):String(s)}
+
+/* ---------- silhouette svg ---------- */
+function silhouette(rows,ox,oy,fill){
+  var h="";
+  rows.forEach(function(r,y){for(var x=0;x<r.length;x++){var c=r[x];if(HP[c]){h+='<polygon points="'+HP[c].map(function(p){return (p[0]+x+ox)+","+(p[1]+y+oy)}).join(" ")+'" fill="'+fill+'" stroke="'+fill+'" stroke-width=".03" stroke-linejoin="round"/>'}}});
+  return h;
+}
+function dims(rows){return [Math.max.apply(null,rows.map(function(r){return r.length})),rows.length]}
+
+/* ---------- list ---------- */
+function renderList(){
+  var u=T[lang];
+  $("levels").innerHTML=u.lv.map(function(l,i){return '<button type="button" class="chip" data-lv="'+i+'" aria-pressed="'+(i===level)+'">'+l+'</button>'}).join("");
+  $("cats").innerHTML=u.cats.map(function(l,i){return '<button type="button" class="chip" data-cat="'+i+'" aria-pressed="'+(i===cat)+'">'+l+'</button>'}).join("");
+  var list=PUZ.filter(function(p){return cat===0||(cat===1&&p.cat==="ir")||(cat===2&&p.cat==="cl")});
+  var solved=PUZ.filter(function(p){return store[p.id]}).length;
+  $("prog").textContent=u.prog(solved,PUZ.length);
+  $("grid").innerHTML=list.map(function(p){
+    var dm=dims(p.rows),s=Math.max(dm[0],dm[1])+1,ox=(s-dm[0])/2,oy=(s-dm[1])/2,r=store[p.id];
+    return '<button type="button" class="card'+(r?" done":"")+'" data-id="'+p.id+'" aria-label="'+p[lang]+'"><svg viewBox="0 0 '+s+' '+s+'" aria-hidden="true">'+silhouette(p.rows,ox,oy,r?"#e2b04a":"#ffffffcc")+'</svg><b>'+p[lang]+'</b>'+(r?'<span class="st">'+"★★★".slice(0,r.s)+'</span>':'')+'</button>';
+  }).join("");
+}
+$("levels").onclick=function(e){var b=e.target.closest("[data-lv]");if(!b)return;level=+b.dataset.lv;store.level=level;save();renderList()};
+$("cats").onclick=function(e){var b=e.target.closest("[data-cat]");if(!b)return;cat=+b.dataset.cat;renderList()};
+$("grid").onclick=function(e){var b=e.target.closest("[data-id]");if(b)start(b.dataset.id)};
+
+/* ---------- play ---------- */
+var P=null,pieces=[],target=null,ox=0,oy=0,sel=null,t0=0,tick=0,hints=0,moves=0,done=false;
+var TRAY=[["L",0,0,0,9],["L",2,0,2,9],["M",0,0,4,9],["P",0,0,6,9],["S",0,0,4,10],["S",2,0,5,10],["Q",0,0,6,10]];
+function start(id){
+  P=PUZ.filter(function(p){return p.id===id})[0];if(!P)return;
+  var dm=dims(P.rows);ox=Math.floor((8-dm[0])/2);oy=Math.floor((8-dm[1])/2);
+  target={};P.rows.forEach(function(r,y){for(var x=0;x<r.length;x++){var c=r[x];if(HALF[c])HALF[c].split("").forEach(function(q){target[(x+ox)+","+(y+oy)+q]=1})}});
+  $("target").innerHTML=silhouette(P.rows,ox,oy,level===0?"rgba(226,176,74,.30)":"rgba(255,255,255,.22)");
+  $("outline").innerHTML=level===0?P.sol.map(function(s){var o=orient(s[0],s[1],s[2]);return '<polygon points="'+o.map(function(p){return (p[0]+s[3]+ox)+","+(p[1]+s[4]+oy)}).join(" ")+'" fill="none" stroke="rgba(255,255,255,.55)" stroke-width=".035" stroke-dasharray=".12 .08"/>'}).join(""):"";
+  pieces=TRAY.map(function(a,i){return {t:a[0],k:a[1],f:a[2],x:a[3],y:a[4],c:i}});
+  sel=null;hints=0;moves=0;done=false;t0=0;clearInterval(tick);$("timer").textContent=num("0:00");
+  $("win").hidden=true;$("list").hidden=true;$("play").hidden=false;
+  $("bHint").disabled=level===2;
+  $("pname").textContent=P[lang];
+  drawPieces();window.scrollTo(0,0);
+}
+function drawPieces(){
+  var g=$("pieces");g.innerHTML="";
+  pieces.forEach(function(p,i){
+    var o=orient(p.t,p.k,p.f),el=document.createElementNS(NS,"polygon");
+    el.setAttribute("points",o.map(function(q){return q[0]+","+q[1]}).join(" "));
+    el.setAttribute("transform","translate("+p.x+" "+p.y+")");
+    el.setAttribute("fill","url(#g"+p.c+")");el.setAttribute("stroke",p===sel?"#fff":"rgba(255,255,255,.75)");el.setAttribute("stroke-width",p===sel?".07":".035");
+    el.setAttribute("stroke-linejoin","round");el.setAttribute("filter","url(#sh)");
+    el.setAttribute("class","pc");el.setAttribute("tabindex","0");el.setAttribute("role","button");el.dataset.i=i;
+    p.el=el;g.appendChild(el);
+  });
+}
+function bringFront(p){$("pieces").appendChild(p.el)}
+function select(p){sel=p;pieces.forEach(function(q){q.el.setAttribute("stroke",q===sel?"#fff":"rgba(255,255,255,.75)");q.el.setAttribute("stroke-width",q===sel?".07":".035")})}
+function startTimer(){if(t0)return;t0=Date.now();tick=setInterval(function(){$("timer").textContent=num(fmt((Date.now()-t0)/1000))},1000)}
+function fmt(s){s=Math.floor(s);return Math.floor(s/60)+":"+(s%60<10?"0":"")+s%60}
+function clamp(p){var sz=size(p.t,p.k,p.f);p.x=Math.max(0,Math.min(8-sz[0],p.x));p.y=Math.max(0,Math.min(11-sz[1],p.y))}
+function place(p){p.el.setAttribute("transform","translate("+p.x+" "+p.y+")")}
+function rotate(p){
+  var a=size(p.t,p.k,p.f),cx=p.x+a[0]/2,cy=p.y+a[1]/2;
+  p.k=(p.k+1)%4;var b=size(p.t,p.k,p.f);p.x=Math.round(cx-b[0]/2);p.y=Math.round(cy-b[1]/2);clamp(p);
+  p.el.setAttribute("points",orient(p.t,p.k,p.f).map(function(q){return q[0]+","+q[1]}).join(" "));place(p);moves++;startTimer();check();
+}
+function flip(p){p.f^=1;p.el.setAttribute("points",orient(p.t,p.k,p.f).map(function(q){return q[0]+","+q[1]}).join(" "));clamp(p);place(p);moves++;startTimer();check()}
+
+/* pointer dragging */
+var svg=$("sv"),drag=null;
+function pt(e){var m=svg.getScreenCTM().inverse(),q=svg.createSVGPoint();q.x=e.clientX;q.y=e.clientY;q=q.matrixTransform(m);return q}
+svg.addEventListener("pointerdown",function(e){
+  if(done)return;var el=e.target.closest(".pc");if(!el)return;
+  var p=pieces[+el.dataset.i],q=pt(e);select(p);bringFront(p);
+  drag={p:p,dx:q.x-p.x,dy:q.y-p.y,sx:q.x,sy:q.y,t:Date.now(),moved:false,id:e.pointerId};
+  el.setPointerCapture(e.pointerId);el.classList.add("drag");e.preventDefault();
+});
+svg.addEventListener("pointermove",function(e){
+  if(!drag||e.pointerId!==drag.id)return;var q=pt(e),p=drag.p;
+  if(Math.abs(q.x-drag.sx)+Math.abs(q.y-drag.sy)>.18)drag.moved=true;
+  if(!drag.moved)return;
+  var sz=size(p.t,p.k,p.f),x=Math.max(-.2,Math.min(8.2-sz[0],q.x-drag.dx)),y=Math.max(-.2,Math.min(11.2-sz[1],q.y-drag.dy));
+  p.el.setAttribute("transform","translate("+x+" "+y+")");drag.fx=x;drag.fy=y;
+});
+function endDrag(e){
+  if(!drag||e.pointerId!==drag.id)return;var p=drag.p;p.el.classList.remove("drag");
+  if(drag.moved){p.x=Math.round(drag.fx);p.y=Math.round(drag.fy);clamp(p);place(p);moves++;startTimer();check()}
+  else if(Date.now()-drag.t<450)rotate(p);
+  drag=null;
+}
+svg.addEventListener("pointerup",endDrag);svg.addEventListener("pointercancel",endDrag);
+/* keyboard */
+svg.addEventListener("keydown",function(e){
+  var el=e.target.closest&&e.target.closest(".pc");if(!el||done)return;var p=pieces[+el.dataset.i];select(p);
+  var k=e.key,mv={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[k];
+  if(mv){p.x+=mv[0];p.y+=mv[1];clamp(p);place(p);moves++;startTimer();check();e.preventDefault()}
+  else if(k==="r"||k==="R"||k===" "||k==="Enter"){rotate(p);e.preventDefault()}
+  else if(k==="f"||k==="F"){flip(p);e.preventDefault()}
+});
+$("bRot").onclick=function(){if(!done&&sel)rotate(sel)};
+$("bFlip").onclick=function(){if(!done&&sel)flip(sel)};
+$("bReset").onclick=function(){if(P)start(P.id)};
+$("bHint").onclick=function(){
+  if(!P||done||level===2)return;
+  var used={};pieces.forEach(function(p){used[pq(p).sort().join("|")]=p});
+  for(var i=0;i<P.sol.length;i++){
+    var s=P.sol[i],key=quarters(s[0],s[1],s[2]).map(function(a){return (a[0]+s[3]+ox)+","+(a[1]+s[4]+oy)+a[2]}).sort().join("|");
+    if(used[key])continue;
+    var cand=pieces.filter(function(p){return p.t===s[0]&&!P.sol.some(function(z){return z[0]===p.t&&quarters(z[0],z[1],z[2]).map(function(a){return (a[0]+z[3]+ox)+","+(a[1]+z[4]+oy)+a[2]}).sort().join("|")===pq(p).sort().join("|")})})[0];
+    if(!cand)continue;
+    cand.k=s[1];cand.f=s[2];cand.x=s[3]+ox;cand.y=s[4]+oy;
+    cand.el.setAttribute("points",orient(cand.t,cand.k,cand.f).map(function(q){return q[0]+","+q[1]}).join(" "));
+    place(cand);bringFront(cand);select(cand);hints++;startTimer();check();return;
+  }
+};
+function check(){
+  var seen={},n=0,ok=true;
+  pieces.forEach(function(p){pq(p).forEach(function(k){if(seen[k])ok=false;seen[k]=1;n++;if(!target[k])ok=false})});
+  if(!ok||n!==32)return;
+  done=true;clearInterval(tick);
+  var sec=t0?Math.round((Date.now()-t0)/1000):0,stars=hints===0?3:hints===1?2:1;
+  var prev=store[P.id];if(!prev||stars>prev.s||(stars===prev.s&&sec<prev.t))store[P.id]={s:stars,t:sec};save();
+  var u=T[lang];$("winT").textContent=u.win;$("winS").textContent="★★★".slice(0,stars)+"☆☆☆".slice(0,3-stars);
+  $("winP").textContent=u.wtxt(num(fmt(sec)),hints);$("win").hidden=false;$("next").focus();
+}
+function nextId(){var i=PUZ.indexOf(P);return PUZ[(i+1)%PUZ.length].id}
+$("next").onclick=function(){start(nextId())};
+$("winList").onclick=$("toList").onclick=function(){clearInterval(tick);$("play").hidden=true;$("list").hidden=false;renderList()};
+
+/* ---------- language ---------- */
+function setLang(l){
+  lang=l;store.lang=l;save();var u=T[l],h=document.documentElement;h.lang=l;h.dir=l==="fa"?"rtl":"ltr";
+  $("bFa").setAttribute("aria-pressed",l==="fa");$("bSv").setAttribute("aria-pressed",l==="sv");
+  $("ttl").textContent=u.title;document.title=u.title+(l==="fa"?" · انجمن ایرانیان سوندبی‌بری":" · Iranska föreningen i Sundbyberg");
+  $("back").textContent=u.back;$("lblLevel").textContent=u.level;$("toList").textContent=u.list;
+  $("bRot").textContent=u.rot;$("bFlip").textContent=u.flip;$("bHint").textContent=u.hint;$("bReset").textContent=u.reset;
+  $("help").textContent=u.help;$("next").textContent=u.next;$("winList").textContent=u.list.replace("‹ ","");$("foot").textContent=u.foot;
+  $("sv").setAttribute("aria-label",u.board);
+  if(P)$("pname").textContent=P[l];
+  renderList();
+}
+$("bFa").onclick=function(){setLang("fa")};$("bSv").onclick=function(){setLang("sv")};
+setLang(lang);
+})();
+</script>
+</body>
+</html>
