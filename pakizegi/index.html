@@ -49,6 +49,10 @@ h2{font-size:clamp(24px,3vw,34px);font-weight:800}
 .hero .ban{width:100%;height:auto;display:block;border-radius:24px;box-shadow:0 12px 32px rgba(0,0,0,.28)}
 .back{display:inline-block;margin-bottom:16px;color:#fff;opacity:.85;text-decoration:none;font-size:14px}
 .back:hover{opacity:1;text-decoration:underline}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.topline .back{margin:0}
+.lang{font:inherit;font-size:15px;font-weight:700;min-height:40px;padding:4px 18px;border-radius:999px;border:2px solid var(--lemon);background:transparent;color:#fff;cursor:pointer}
+.lang:hover{background:rgba(255,255,255,.12)}.lang:focus-visible{outline:3px solid var(--lemon);outline-offset:2px}
+[lang=sv] .hero .sv{direction:rtl;text-align:left}[lang=sv] .sw{direction:rtl;text-align:left}[lang=sv] .uses li{grid-template-columns:6.5em minmax(0,1fr)}
 /* filter */
 .bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
 .chips{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -109,13 +113,13 @@ footer a{color:#fff}
 <header class="hero band">
   <div class="wrap">
     <div>
-      <a class="back" href="../index.html">بازگشت به برگ‌های انجمن</a>
-      <h1>پاکیزگی سبز</h1>
-      <div class="sv">Grön städning</div>
-      <p>خانه‌ای پاکیزه با چند مادهٔ ساده، ارزان و کم‌خطر که در هر فروشگاه سوئد پیدا می‌شوند. برای هر ماده، همهٔ کاربردهایش یک‌جا آمده است: کجا به کار می‌آید، با چه نسبتی، و هشدارهای آن.</p>
-      <p>اگر شویندهٔ آماده می‌خرید، در بخش پایانی ببینید چرا نشان Svanen اهمیت دارد.</p>
+      <div class="topline"><a class="back" href="../index.html" data-sv="Tillbaka till föreningens sida">بازگشت به برگ‌های انجمن</a><button type="button" class="lang" id="lang" lang="sv">Svenska</button></div>
+      <h1 data-sv="Grön städning">پاکیزگی سبز</h1>
+      <div class="sv" data-sv="پاکیزگی سبز">Grön städning</div>
+      <p data-sv="Ett rent hem med några enkla, billiga och skonsamma medel som finns i alla svenska butiker. För varje medel har vi samlat alla användningsområden på ett ställe: var det passar, i vilken blandning och vad du ska se upp med.">خانه‌ای پاکیزه با چند مادهٔ ساده، ارزان و کم‌خطر که در هر فروشگاه سوئد پیدا می‌شوند. برای هر ماده، همهٔ کاربردهایش یک‌جا آمده است: کجا به کار می‌آید، با چه نسبتی، و هشدارهای آن.</p>
+      <p data-sv="Köper du färdiga rengöringsmedel kan du läsa i sista delen varför Svanenmärket är viktigt.">اگر شویندهٔ آماده می‌خرید، در بخش پایانی ببینید چرا نشان Svanen اهمیت دارد.</p>
     </div>
-    <img class="ban" src="tasvir/pakizegi/banner.jpg" width="1400" height="788" alt="پاک‌کننده‌های دوستدار محیط زیست: صابون سبز، دستمال میکروفایبر، لیمو و نمک، سرکه، جوش‌شیرین و جوهر لیمو">
+    <img class="ban" src="tasvir/pakizegi/banner.jpg" width="1400" height="788" data-sv-alt="Miljövänliga rengöringsmedel: grönsåpa, mikrofiberduk, citron och salt, ättika, bikarbonat och citronsyra" alt="پاک‌کننده‌های دوستدار محیط زیست: صابون سبز، دستمال میکروفایبر، لیمو و نمک، سرکه، جوش‌شیرین و جوهر لیمو">
     <svg hidden viewBox="0 0 520 320" aria-hidden="true">
       <defs>
         <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#e8f6ff" stop-opacity=".9"/><stop offset="1" stop-color="#bfe3f5" stop-opacity=".7"/></linearGradient>
@@ -162,26 +166,26 @@ footer a{color:#fff}
   </div>
 </header>
 
-<nav class="bar" aria-label="پالایش بر پایهٔ جای کاربرد">
-  <div class="chips" id="chips"><span>کجای خانه؟</span></div>
+<nav class="bar" aria-label="پالایش بر پایهٔ جای کاربرد" data-sv-aria="Filtrera efter användningsområde">
+  <div class="chips" id="chips"><span data-sv="Var i hemmet?">کجای خانه؟</span></div>
 </nav>
 
 <main>
   <section class="band">
     <div class="wrap">
-      <h2>جعبه‌ابزار پایه و کاربردهای آن</h2>
-      <p class="note">اندازه‌ها پیشنهادی‌اند. پیش از به کار بردن روی سطحی تازه، اول یک گوشهٔ کوچک و نادیدنی را آزمایش کنید. هر لیوان در این صفحه حدود ۲ دسی‌لیتر است.</p>
+      <h2 data-sv="Grundutrustningen och dess användning">جعبه‌ابزار پایه و کاربردهای آن</h2>
+      <p class="note" data-sv="Mängderna är förslag. Innan du använder ett medel på ett nytt material, testa först på en liten, dold yta. Ett glas på den här sidan motsvarar ungefär 2 dl.">اندازه‌ها پیشنهادی‌اند. پیش از به کار بردن روی سطحی تازه، اول یک گوشهٔ کوچک و نادیدنی را آزمایش کنید. هر لیوان در این صفحه حدود ۲ دسی‌لیتر است.</p>
       <div class="grid" id="grid"></div>
 
       <div class="warn" role="note">
-        <h3>هشدارهای همگانی</h3>
+        <h3 data-sv="Allmänna varningar">هشدارهای همگانی</h3>
         <ul>
-          <li><b>سرکه یا جوهر لیمو را هرگز همراه وایتکس (klorin) به کار نبرید</b>، چون گاز سمی کلر آزاد می‌شود.</li>
-          <li>سرکه و آب اکسیژنه را در یک ظرف با هم مخلوط نکنید.</li>
-          <li>سرکه و جوش‌شیرین با هم کف می‌کنند، اما اثر یکدیگر را از بین می‌برند. هر کدام را جداگانه به کار ببرید.</li>
-          <li>روی سنگ طبیعی مانند مرمر، تراورتن و سنگ آهکی، هیچ مادهٔ اسیدی مثل سرکه یا لیمو به کار نبرید.</li>
-          <li>روی هر بطری که خودتان پر می‌کنید، نام محتوای آن را بنویسید و آن را دور از دسترس بچه‌ها و حیوانات خانگی نگه دارید.</li>
-          <li>هنگام کار با کریستال‌سودا و محلول‌های غلیظ، دستکش بپوشید و پنجره را باز کنید.</li>
+          <li data-sv="&lt;b&gt;Använd aldrig ättika eller citronsyra tillsammans med klorin&lt;/b&gt;, eftersom giftig klorgas bildas."><b>سرکه یا جوهر لیمو را هرگز همراه وایتکس (klorin) به کار نبرید</b>، چون گاز سمی کلر آزاد می‌شود.</li>
+          <li data-sv="Blanda inte ättika och väteperoxid i samma behållare.">سرکه و آب اکسیژنه را در یک ظرف با هم مخلوط نکنید.</li>
+          <li data-sv="Ättika och bikarbonat skummar tillsammans men tar ut varandras verkan. Använd dem var för sig.">سرکه و جوش‌شیرین با هم کف می‌کنند، اما اثر یکدیگر را از بین می‌برند. هر کدام را جداگانه به کار ببرید.</li>
+          <li data-sv="Använd aldrig sura medel som ättika eller citron på natursten som marmor, travertin och kalksten.">روی سنگ طبیعی مانند مرمر، تراورتن و سنگ آهکی، هیچ مادهٔ اسیدی مثل سرکه یا لیمو به کار نبرید.</li>
+          <li data-sv="Märk varje flaska du fyller själv med vad den innehåller och förvara den utom räckhåll för barn och husdjur.">روی هر بطری که خودتان پر می‌کنید، نام محتوای آن را بنویسید و آن را دور از دسترس بچه‌ها و حیوانات خانگی نگه دارید.</li>
+          <li data-sv="Använd handskar och vädra när du arbetar med kristallsoda och starka lösningar.">هنگام کار با کریستال‌سودا و محلول‌های غلیظ، دستکش بپوشید و پنجره را باز کنید.</li>
         </ul>
       </div>
     </div>
@@ -189,30 +193,29 @@ footer a{color:#fff}
 
   <section class="band svan" id="svanen">
     <div class="wrap">
-      <h2>اگر آماده می‌خرید، Svanen بخرید</h2>
+      <h2 data-sv="Köper du färdigt – välj Svanenmärkt">اگر آماده می‌خرید، Svanen بخرید</h2>
       <div class="intro">
         <div>
-          <p>نشان قوی سفید روی زمینهٔ سبز (Svanen، نشان زیست‌محیطی کشورهای شمال اروپا) یعنی شوینده در همهٔ چرخهٔ عمرش، از مواد اولیه تا بسته‌بندی، بررسی شده و جزو بهترین‌ها از نظر محیط زیست و سلامت است.</p>
-          <p>این نشان فقط دربارهٔ «سبز بودن» نیست: کارایی شوینده هم آزموده می‌شود، یعنی باید واقعاً تمیز کند.</p>
+          <p data-sv="Den vita svanen på grön botten (Svanen, den officiella nordiska miljömärkningen) betyder att produkten har granskats under hela sin livscykel, från råvara till förpackning, och hör till de bästa ur miljö- och hälsosynpunkt.">نشان قوی سفید روی زمینهٔ سبز (Svanen، نشان زیست‌محیطی کشورهای شمال اروپا) یعنی شوینده در همهٔ چرخهٔ عمرش، از مواد اولیه تا بسته‌بندی، بررسی شده و جزو بهترین‌ها از نظر محیط زیست و سلامت است.</p>
+          <p data-sv="Märkningen handlar inte bara om att vara ”grön”: även produktens funktion testas, alltså att den verkligen gör rent.">این نشان فقط دربارهٔ «سبز بودن» نیست: کارایی شوینده هم آزموده می‌شود، یعنی باید واقعاً تمیز کند.</p>
         </div>
         <div class="badge">
-          <h3>Grumme، یک نام آشنای سوئدی</h3>
-          <p style="margin:0">کارگاه صابون‌پزی Grumme در سال ۱۸۸۲ در سودرمالم استکهلم آغاز به کار کرد. امروز همهٔ محصولاتش نشان Svanen یا Bra Miljöval دارند.</p>
+          <h3 data-sv="Grumme – ett välkänt svenskt namn">Grumme، یک نام آشنای سوئدی</h3>
+          <p style="margin:0" data-sv="Grumme startade som tvålsjuderi på Södermalm i Stockholm 1882. I dag är alla deras produkter märkta med Svanen eller Bra Miljöval.">کارگاه صابون‌پزی Grumme در سال ۱۸۸۲ در سودرمالم استکهلم آغاز به کار کرد. امروز همهٔ محصولاتش نشان Svanen یا Bra Miljöval دارند.</p>
         </div>
       </div>
 
       <table class="stack">
-        <thead><tr><th>کاربرد</th><th>نمونه‌هایی با نشان Svanen</th></tr></thead>
+        <thead><tr><th data-sv="Användning">کاربرد</th><th data-sv="Exempel med Svanenmärkning">نمونه‌هایی با نشان Svanen</th></tr></thead>
         <tbody id="prod"></tbody>
       </table>
-      <p class="note">فهرست نمونه است و محصولات بازار تغییر می‌کنند؛ هنگام خرید، نشان روی بسته را ببینید. (این جدول بعداً از Google Sheet خوانده می‌شود تا مدیر بخش به‌روزش کند.)</p>
-      <a class="link" href="https://www.svanen.se/" target="_blank" rel="noopener">جستجوی محصولات در svanen.se</a>
+      <p class="note" data-sv="Listan är exempel och sortimentet ändras, så titta efter märket på förpackningen när du handlar. (Tabellen kommer senare att hämtas från ett Google Sheet så att sektionens administratör kan uppdatera den.)">فهرست نمونه است و محصولات بازار تغییر می‌کنند؛ هنگام خرید، نشان روی بسته را ببینید. (این جدول بعداً از Google Sheet خوانده می‌شود تا مدیر بخش به‌روزش کند.)</p>
+      <a class="link" href="https://www.svanen.se/" target="_blank" rel="noopener" data-sv="Sök produkter på svanen.se">جستجوی محصولات در svanen.se</a>
     </div>
   </section>
 </main>
 
-<footer class="band">
-  انجمن ایرانیان سوندبی‌بری · ۲۰۲۶ · <a href="../index.html">صفحهٔ نخست</a>
+<footer class="band"><span data-sv="Iranska Föreningen i Sundbyberg · 2026 ·">انجمن ایرانیان سوندبی‌بری · ۲۰۲۶ ·</span> <a href="../index.html" data-sv="Startsida">صفحهٔ نخست</a>
 </footer>
 
 <script>
@@ -285,28 +288,99 @@ const prods=[
 ['توالت',['Duck Aktiv-Gel Fresh']]
 ];
 
-let on=null;
+const SV={
+vinegar:{buy:'I matbutiker som ICA, Coop och Lidl, bland vinäger och kryddor.',
+ mix:'Ättika 12 % är för stark för städning. <b>Blanda ett glas ättika med tre glas vatten</b> och häll i en sprayflaska. Den lösningen räcker till det mesta.',
+ uses:['Mot vit kalk på kranar och kakel: spraya på lösningen och vänta 10 minuter. Torka sedan av och skölj med vatten. Är duschmunstycket förkalkat, lägg det en timme i en plastpåse med samma lösning.',
+  'För fönster och speglar: häll 1 dl ättika i en liter vatten. Tvätta glaset med blandningen och torka genast med en mikrofiberduk så att det inte blir ränder.',
+  'I stället för sköljmedel: häll en halv deciliter ättika i maskinens sköljmedelsfack. Lukten försvinner när tvätten har torkat.',
+  'Kylskåpets utsida, skåpluckor och köksfläkten kan du rengöra med samma spray. Använd den bara inte på stenytor.'],
+ no:'Använd inte på marmor och kalksten, bänkskivor av granit eller oljat och vaxat trä. Använd den aldrig tillsammans med klorin.'},
+soda:{buy:'På ICA och Coop, bland bakingredienserna. Större förpackningar finns också hos nätbutiken Apotea.',
+ mix:'Gör en rengöringspasta: <b>blanda tre skedar bikarbonat med en sked vatten</b> till en tjock pasta.',
+ uses:['Ugnsrengöring: stryk pastan på ugnens smutsiga väggar och låt den verka över natten. Torka bort den på morgonen med en fuktig svamp. Har något bränt fast i en kastrull, täck botten med bikarbonat, häll i lite vatten och låt det koka upp.',
+  'För badkar och handfat: strö lite bikarbonat på en fuktig svamp och skrubba varsamt.',
+  'Mot lukt i kylskåpet: ställ in en liten skål med bikarbonat. För mattor och skor: strö pulvret över och dammsug upp det efter 15 minuter.',
+  'Silverputs: klä botten på en form med aluminiumfolie, häll i två skedar bikarbonat och hett vatten och lägg ner silvret i några minuter.'],
+ no:'Kan repa känsliga blanka eller lackade ytor. Testa på en liten yta först.'},
+citric:{buy:'På ICA och Coop, bland syltsocker och konserveringsmedel.',
+ mix:'För avkalkning: <b>lös två matskedar citronsyra i en halv liter hett vatten.</b>',
+ uses:['Avkalka vattenkokaren: koka upp lösningen i den och låt stå en halvtimme. Töm sedan och koka upp rent vatten två gånger. Kaffebryggaren: kör lösningen genom maskinen en gång och sedan två gånger med bara vatten.',
+  'Mot kalk i toalettstolen: strö tre skedar citronsyra i skålen på kvällen och borsta rent på morgonen.',
+  'Avkalka tvättmaskinen: häll 1 dl citronsyra i tvättmedelsfacket och kör maskinen tom på ett varmt program.'],
+ no:'Använd inte på natursten och låt den inte ligga länge på gjutjärn eller aluminium. Använd den aldrig tillsammans med klorin.'},
+soap:{buy:'På ICA, Coop och Lidl, bland rengöringsmedlen.',
+ mix:'För golvtvätt: <b>häll en halv till en deciliter grönsåpa i en hink med 5 liter ljummet vatten.</b>',
+ uses:['Tvätta trägolv (parkett), linoleum, klinker och sten med en lätt fuktad mopp. Du behöver inte skölja med rent vatten efteråt.',
+  'Torka målade skåpluckor och dörrar med en trasa fuktad i samma vatten.',
+  'Mot fläckar på kragar och muddar: gnid in lite grönsåpa direkt på fläcken och tvätta sedan plagget som vanligt.'],
+ no:'Använd inte på fönster och speglar, eftersom det blir ränder. Gör lösningen svagare för lackade golv.'},
+gall:{buy:'På ICA och Coop, bland fläckmedlen.',
+ mix:'Så gör du: <b>fukta fläcken, gnid in såpan, vänta 15 minuter och tvätta sedan.</b>',
+ uses:['Bra mot fläckar av fett, blod, gräs, choklad och smink. Tvätta alltid blodfläckar i kallt vatten, eftersom varmt vatten fäster dem i tyget.',
+  'Fläckar på mattor och heltäckningsmattor: ta lite såpa på en fuktig trasa och badda försiktigt på fläcken. Gnid inte, då sprids den.'],
+ no:'Testa på en liten yta först på ull och siden. Använd inte på plagg som bara får kemtvättas.'},
+crystal:{buy:'Hos Clas Ohlson, i järnhandlar och i vissa ICA-butiker.',
+ mix:'Mot kraftigt fett: <b>lös 1 dl kristallsoda i tre liter hett vatten.</b> Använd alltid handskar.',
+ uses:['Lägg köksfläktens metallfilter och ugnsplåtar i det heta vattnet en halvtimme. Skölj sedan med rent vatten.',
+  'Passar också för golv med mycket fett i förråd, på balkong och i garage.'],
+ no:'Använd inte på aluminium, trä, lackade ytor, ull eller läder. Använd alltid handskar och skydda ögonen.'},
+peroxide:{buy:'På apoteket.',
+ mix:'Använd väteperoxiden <b>outspädd</b> och förvara den i en mörk flaska så att den inte förlorar sin verkan.',
+ uses:['Mot svart mögel i kakelfogar: spraya på och vänta 10 minuter. Skrubba sedan med en gammal tandborste och skölj.',
+  'Desinficera skärbrädan för kött: spraya på, vänta några minuter och skölj sedan.',
+  'Blodfläckar på vitt tyg: droppa lite på fläcken. När det skummar, skölj med kallt vatten.'],
+ no:'Använd inte på färgade textilier, eftersom den bleker. Häll den aldrig i samma behållare som ättika.'},
+lemon:{buy:'I alla matbutiker.',
+ mix:'Så gör du: <b>dela en citron på mitten, doppa snittytan i salt och gnid på ytan.</b>',
+ uses:['Blanka upp koppar och mässing: gnid med den saltade citronen, vänta några minuter, skölj och torka. Gjutjärnspannor gnider du bara med torrt grovsalt, utan diskmedel.',
+  'Rengör träskärbrädan och ta bort lukten av vitlök och lök: gnid in citron och salt och skölj sedan.',
+  'Citron tar också bort lukten av fisk och lök från händerna.'],
+ no:'Använd inte på natursten. Låt inte saltet ligga kvar länge på metall.'},
+cloth:{buy:'På ICA, Coop och Clas Ohlson.',
+ mix:'Så gör du: <b>bara vatten.</b> Duken tar bort det mesta av damm och lätt fett utan något rengöringsmedel.',
+ uses:['Fönster och speglar: torka först med en fuktig duk och eftertorka med en torr.',
+  'Till dammtorkning, rostfria ytor och spishällen.',
+  'Ger blankt rostfritt och krom utan ränder.'],
+ no:'Tvätta inte duken med sköljmedel, eftersom fibrerna täpps igen och den då inte gör rent ordentligt.'}
+};
+const ASV={kit:'Kök',bath:'Badrum och toalett',glass:'Fönster och speglar',floor:'Golv',laundry:'Tvätt',metal:'Metaller',odor:'Dålig lukt'};
+const PSV=['Allrengöring','Grönsåpa','Handdisk','Tvättmedel','Fläckborttagning','Toalett'];
+
+let on=null,L='fa';
+try{if(localStorage.getItem('lang')==='sv')L='sv'}catch(e){}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const chips=document.getElementById('chips'),grid=document.getElementById('grid');
+const chips=document.getElementById('chips'),grid=document.getElementById('grid'),langBtn=document.getElementById('lang');
 
-chips.insertAdjacentHTML('beforeend',['all',...Object.keys(A)].map(k=>
- `<button class="chip" data-k="${k}" aria-pressed="${k==='all'}">${k==='all'?'همه':A[k]}</button>`).join(''));
-
-grid.innerHTML=kit.map(c=>`
-<article class="card" data-a="${c.uses.map(u=>u[0]).join(' ')}">
-  <div class="pic"><img src="tasvir/pakizegi/${c.id}.jpg" alt="${c.fa} (${c.sv})" loading="lazy" width="900" height="507"></div>
+function render(){
+ const sv=L==='sv',AR=sv?ASV:A;
+ document.documentElement.lang=sv?'sv':'fa';document.documentElement.dir=sv?'ltr':'rtl';
+ document.title=sv?'Grön städning · Iranska Föreningen i Sundbyberg':'پاکیزگی سبز · انجمن ایرانیان سوندبی‌بری';
+ langBtn.textContent=sv?'فارسی':'Svenska';langBtn.lang=sv?'fa':'sv';
+ langBtn.setAttribute('aria-label',sv?'نمایش به فارسی':'Visa på svenska');
+ document.querySelectorAll('[data-sv]').forEach(el=>{if(el.dataset.fa===undefined)el.dataset.fa=el.innerHTML;el.innerHTML=sv?el.dataset.sv:el.dataset.fa});
+ document.querySelectorAll('[data-sv-alt]').forEach(el=>{if(el.dataset.faAlt===undefined)el.dataset.faAlt=el.alt;el.alt=sv?el.dataset.svAlt:el.dataset.faAlt});
+ document.querySelectorAll('[data-sv-aria]').forEach(el=>{if(el.dataset.faAria===undefined)el.dataset.faAria=el.getAttribute('aria-label');el.setAttribute('aria-label',sv?el.dataset.svAria:el.dataset.faAria)});
+ chips.querySelectorAll('.chip').forEach(x=>x.remove());
+ chips.insertAdjacentHTML('beforeend',['all',...Object.keys(A)].map(k=>
+  `<button class="chip" data-k="${k}" aria-pressed="${k===(on||'all')}">${k==='all'?(sv?'Alla':'همه'):AR[k]}</button>`).join(''));
+ grid.innerHTML=kit.map(c=>{const t=SV[c.id];return `
+<article class="card${on&&!c.uses.some(u=>u[0]===on)?' dim':''}" data-a="${c.uses.map(u=>u[0]).join(' ')}">
+  <div class="pic"><img src="tasvir/pakizegi/${c.id}.jpg" alt="${sv?c.sv:c.fa} (${sv?c.fa:c.sv})" loading="lazy" width="900" height="507"></div>
   <div class="body">
-    <h3>${c.fa}</h3><div class="sw">${c.sv}</div>
-    <div class="buy">کجا بخریم: ${c.buy}</div>
-    <div class="mix">${c.mix}</div>
-    <ul class="uses">${c.uses.map(u=>`<li data-a="${u[0]}"><span class="tag">${A[u[0]]}</span><span>${u[1]}</span></li>`).join('')}</ul>
-    <div class="no"><b>هشدار:</b> ${c.no}</div>
+    <h3>${sv?c.sv:c.fa}</h3><div class="sw">${sv?c.fa:c.sv}</div>
+    <div class="buy">${sv?'Var kan jag köpa:':'کجا بخریم:'} ${sv?t.buy:c.buy}</div>
+    <div class="mix">${sv?t.mix:c.mix}</div>
+    <ul class="uses">${c.uses.map((u,i)=>`<li data-a="${u[0]}"${on===u[0]?' class="on"':''}><span class="tag">${AR[u[0]]}</span><span>${sv?t.uses[i]:u[1]}</span></li>`).join('')}</ul>
+    <div class="no"><b>${sv?'Varning:':'هشدار:'}</b> ${sv?t.no:c.no}</div>
   </div>
-</article>`).join('');
-
-let ci=0;
-document.getElementById('prod').innerHTML=prods.map(r=>
- `<tr><td>${esc(r[0])}</td><td>${r[1].map(x=>`<span class="p c${(ci++)%6}">${esc(x)}</span>`).join(' ')}</td></tr>`).join('');
+</article>`}).join('');
+ let ci=0;
+ document.getElementById('prod').innerHTML=prods.map((r,i)=>
+  `<tr><td>${esc(sv?PSV[i]:r[0])}</td><td>${r[1].map(x=>`<span class="p c${(ci++)%6}">${esc(x)}</span>`).join(' ')}</td></tr>`).join('');
+}
+render();
+langBtn.addEventListener('click',()=>{L=L==='sv'?'fa':'sv';try{localStorage.setItem('lang',L)}catch(e){}render()});
 
 chips.addEventListener('click',e=>{
  const b=e.target.closest('.chip');if(!b)return;
