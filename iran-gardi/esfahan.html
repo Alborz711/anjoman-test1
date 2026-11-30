@@ -289,5 +289,12 @@ $('pins').addEventListener('keydown',e=>{const g=e.target.closest('.pin');if(g&&
 go(0);renderQuiz();
 }
 </script>
+<script>/* lang-sync: follow and update the site-wide language choice */
+(function(){var SV='#bSv',FA='#bFa';
+ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest(SV+","+FA);if(!t)return;try{localStorage.setItem("lang",t.matches(SV)?"sv":"fa")}catch(x){}},true);
+ var want=null;try{want=localStorage.getItem("lang")}catch(x){}
+ function go(){if(!want)return;var b=document.querySelector(want==="sv"?SV:FA),cur=document.documentElement.lang;if(b&&!(want==="sv"?/^sv/.test(cur):/^fa/.test(cur)))b.click()}
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(go,0)});else setTimeout(go,0);
+})();</script>
 </body>
 </html>

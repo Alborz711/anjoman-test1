@@ -4,15 +4,17 @@
 (function () {
 "use strict";
 var $app = document.getElementById("app"), $toast = document.getElementById("toast");
+var SV = false; try { SV = localStorage.getItem("lang") === "sv"; } catch (e) {}
+function T(a, b) { return SV ? b : a; }
 var FA = "۰۱۲۳۴۵۶۷۸۹";
-function fa(n) { return String(n).replace(/\d/g, function (d) { return FA[d]; }); }
+function fa(n) { return SV ? String(n) : String(n).replace(/\d/g, function (d) { return FA[d]; }); }
 function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
 function toast(t, ms) { $toast.textContent = t; $toast.classList.add("on"); clearTimeout(toast._t); toast._t = setTimeout(function () { $toast.classList.remove("on"); }, ms || 2600); }
 function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
 
 /* ---------------- cards ---------------- */
 var SUITS = ["h", "d", "c", "s"];
-var SUIT_FA = { h: "دل", d: "خشت", c: "گشنیز", s: "پیک" };
+var SUIT_FA = SV ? { h: "hjärter", d: "ruter", c: "klöver", s: "spader" } : { h: "دل", d: "خشت", c: "گشنیز", s: "پیک" };
 var RANK_TXT = { 11: "J", 12: "Q", 13: "K", 14: "A" };
 var SVG = {
   h: '<path d="M50 90C20 66 4 49 4 30 4 15 16 5 30 5c10 0 17 6 20 13C53 11 60 5 70 5c14 0 26 10 26 25 0 19-16 36-46 60z"/>',
@@ -24,7 +26,7 @@ function suitSvg(s) { return '<svg viewBox="0 0 100 100" aria-hidden="true">' + 
 function rk(c) { return +c.slice(0, -1); }
 function st(c) { return c.slice(-1); }
 function rankTxt(r) { return RANK_TXT[r] || String(r); }
-function cardName(c) { var r = rk(c), n = { 11: "سرباز", 12: "بی‌بی", 13: "شاه", 14: "آس" }[r] || fa(r); return n + " " + SUIT_FA[st(c)]; }
+function cardName(c) { var r = rk(c), n = (SV ? { 11: "knekt", 12: "dam", 13: "kung", 14: "ess" } : { 11: "سرباز", 12: "بی‌بی", 13: "شاه", 14: "آس" })[r] || fa(r); return SV ? SUIT_FA[st(c)] + " " + n : n + " " + SUIT_FA[st(c)]; }
 var PIPS = {
   2: [[50, 26], [50, 74, 1]],
   3: [[50, 26], [50, 50], [50, 74, 1]],
@@ -55,7 +57,7 @@ function sortHand(h, trump) {
 var G = null;              // game state (host only)
 var MODE = null;           // "solo" | "host" | "guest"
 var MYSEAT = 0;
-var AI_NAMES = ["کوروش", "شیرین", "آرش"];
+var AI_NAMES = SV ? ["Kourosh", "Shirin", "Arash"] : ["کوروش", "شیرین", "آرش"];
 function team(p) { return p % 2; }
 function legal(hand, trick) {
   if (!trick.length) return hand.slice();
@@ -78,7 +80,7 @@ function newGame(names, types) {
   var d = newDeck(), p = Math.floor(Math.random() * 4);
   for (var i = 0; i < 52; i++) { if (rk(d[i]) === 14) break; p = (p + 1) % 4; }
   G.hakem = p;
-  G.msg = "آس به " + G.names[p] + " رسید؛ حاکم است.";
+  G.msg = T("آس به " + G.names[p] + " رسید؛ حاکم است.", G.names[p] + " fick ett ess och blir hakem.");
   startHand();
 }
 function startHand() {
@@ -91,7 +93,7 @@ function chooseTrump(p, s) {
   if (!G || G.phase !== "choose" || p !== G.hakem || SUITS.indexOf(s) < 0) return;
   G.trump = s;
   for (var round = 0; round < 2; round++) for (var k = 0; k < 4; k++) { var q = (G.hakem + k) % 4; G.hands[q] = G.hands[q].concat(G.deck.splice(0, 4)); }
-  G.phase = "play"; G.turn = G.hakem; G.msg = G.names[p] + " حکم را «" + SUIT_FA[s] + "» کرد.";
+  G.phase = "play"; G.turn = G.hakem; G.msg = T(G.names[p] + " حکم را «" + SUIT_FA[s] + "» کرد.", G.names[p] + " valde " + SUIT_FA[s] + " som trumf.");
   push(); schedule();
 }
 function playCard(p, c) {
@@ -112,10 +114,10 @@ function playCard(p, c) {
 }
 function endHand(win) {
   var lose = 1 - win, hk = team(G.hakem), pts = 1, kot = "";
-  if (G.tricks[lose] === 0) { pts = lose === hk ? 3 : 2; kot = lose === hk ? "کُتِ حاکم!" : "کُت!"; }
+  if (G.tricks[lose] === 0) { pts = lose === hk ? 3 : 2; kot = lose === hk ? T("کُتِ حاکم!", "Kot mot hakem!") : T("کُت!", "Kot!"); }
   G.score[win] += pts;
-  var names = win === 0 ? G.names[0] + " و " + G.names[2] : G.names[1] + " و " + G.names[3];
-  G.msg = (kot ? kot + " " : "") + names + " این دست را بردند (" + fa(pts) + " امتیاز).";
+  var names = win === 0 ? G.names[0] + T(" و ", " och ") + G.names[2] : G.names[1] + T(" و ", " och ") + G.names[3];
+  G.msg = (kot ? kot + " " : "") + names + T(" این دست را بردند (" + fa(pts) + " امتیاز).", " vann given (" + pts + (pts === 1 ? " poäng)." : " poäng)."));
   if (win !== hk) G.hakem = (G.hakem + 1) % 4;
   G.phase = G.score[win] >= 7 ? "over" : "hand";
   if (G.phase === "over") G.gameWin = win;
@@ -205,15 +207,15 @@ var POS = ["s-bottom", "s-right", "s-top", "s-left"];
 function render(v) {
   V = v; var me = v.me;
   var myTeam = team(me), us = v.tricks[myTeam], them = v.tricks[1 - myTeam];
-  var h = '<div class="hud"><span class="pill">امتیاز: <b>ما ' + fa(v.score[myTeam]) + "</b> · آن‌ها " + fa(v.score[1 - myTeam]) + " <small>(تا ۷)</small></span>";
-  h += '<span class="pill trumpb">حکم: ' + (v.trump ? '<span class="' + (v.trump === "h" || v.trump === "d" ? "r" : "k") + '" style="color:' + (v.trump === "h" || v.trump === "d" ? "#ff6b6b" : "#fff") + '">' + suitSvg(v.trump) + "</span> <b>" + SUIT_FA[v.trump] + "</b>" : "<b>—</b>") + "</span>";
-  h += '<span class="pill">دست: <b>ما ' + fa(us) + "</b> · آن‌ها " + fa(them) + "</span></div>";
+  var h = '<div class="hud"><span class="pill">' + T("امتیاز: <b>ما ", "Poäng: <b>Vi ") + fa(v.score[myTeam]) + "</b> · " + T("آن‌ها ", "De ") + fa(v.score[1 - myTeam]) + " <small>" + T("(تا ۷)", "(till 7)") + "</small></span>";
+  h += '<span class="pill trumpb">' + T("حکم: ", "Trumf: ") + (v.trump ? '<span class="' + (v.trump === "h" || v.trump === "d" ? "r" : "k") + '" style="color:' + (v.trump === "h" || v.trump === "d" ? "#ff6b6b" : "#fff") + '">' + suitSvg(v.trump) + "</span> <b>" + SUIT_FA[v.trump] + "</b>" : "<b>—</b>") + "</span>";
+  h += '<span class="pill">' + T("دست: <b>ما ", "Stick: <b>Vi ") + fa(us) + "</b> · " + T("آن‌ها ", "De ") + fa(them) + "</span></div>";
   h += '<div class="table">';
   for (var p = 0; p < 4; p++) {
     var r = rel(p, me), cls = "seat " + POS[r] + (v.turn === p ? " turn" : "");
-    var who = p === me ? "شما" : esc(v.names[p]) + (team(p) === myTeam ? " (یار)" : "");
-    h += '<div class="' + cls + '">' + (v.hakem === p ? '<span class="crown" title="حاکم">👑</span>' : "") + '<span class="nm">' + who + "</span>";
-    if (p !== me) { h += '<div class="mini">'; for (var k = 0; k < Math.min(v.counts[p], 7); k++) h += cardHTML(null); h += '</div><span class="cnt">' + fa(v.counts[p]) + " ورق</span>"; }
+    var who = p === me ? T("شما", "Du") : esc(v.names[p]) + (team(p) === myTeam ? T(" (یار)", " (partner)") : "");
+    h += '<div class="' + cls + '">' + (v.hakem === p ? '<span class="crown" title="' + T("حاکم", "Hakem") + '">👑</span>' : "") + '<span class="nm">' + who + "</span>";
+    if (p !== me) { h += '<div class="mini">'; for (var k = 0; k < Math.min(v.counts[p], 7); k++) h += cardHTML(null); h += '</div><span class="cnt">' + fa(v.counts[p]) + T(" ورق", " kort") + "</span>"; }
     h += "</div>";
   }
   var key = v.trick.map(function (t) { return t.c; }).join(",");
@@ -227,17 +229,17 @@ function render(v) {
   lastTrickKey = key;
   // center messages
   if (v.phase === "choose" && v.hakem === me) {
-    h += '<div class="center-msg"><h3>شما حاکمید</h3><p>با نگاه به پنج ورق‌تان، حکم را برگزینید:</p><div class="suits">' +
+    h += '<div class="center-msg"><h3>' + T("شما حاکمید", "Du är hakem") + '</h3><p>' + T("با نگاه به پنج ورق‌تان، حکم را برگزینید:", "Titta på dina fem kort och välj trumf:") + '</p><div class="suits">' +
       SUITS.map(function (s) { return '<button type="button" data-suit="' + s + '" style="color:' + (s === "h" || s === "d" ? "#b3121b" : "#1d1d1d") + '">' + suitSvg(s) + "<span>" + SUIT_FA[s] + "</span></button>"; }).join("") + "</div></div>";
   } else if (v.phase === "choose") {
-    h += '<div class="center-msg"><p>' + esc(v.names[v.hakem]) + " دارد حکم را برمی‌گزیند…</p>" + (v.msg ? "<p>" + esc(v.msg) + "</p>" : "") + "</div>";
+    h += '<div class="center-msg"><p>' + esc(v.names[v.hakem]) + T(" دارد حکم را برمی‌گزیند…", " väljer trumf …") + "</p>" + (v.msg ? "<p>" + esc(v.msg) + "</p>" : "") + "</div>";
   } else if (v.phase === "hand") {
-    h += '<div class="center-msg"><h3>پایان دست</h3><p>' + esc(v.msg) + "</p><p>امتیاز: ما " + fa(v.score[myTeam]) + " · آن‌ها " + fa(v.score[1 - myTeam]) + "</p></div>";
+    h += '<div class="center-msg"><h3>' + T("پایان دست", "Given är slut") + '</h3><p>' + esc(v.msg) + "</p><p>" + T("امتیاز: ما ", "Poäng: Vi ") + fa(v.score[myTeam]) + " · " + T("آن‌ها ", "De ") + fa(v.score[1 - myTeam]) + "</p></div>";
   } else if (v.phase === "over") {
     var won = v.gameWin === myTeam;
-    h += '<div class="center-msg"><h3>' + (won ? "🎉 بردید!" : "این بار باختید") + "</h3><p>" + esc(v.msg) + "</p><p>امتیاز پایانی: ما " + fa(v.score[myTeam]) + " · آن‌ها " + fa(v.score[1 - myTeam]) + "</p>" +
-      (MODE !== "guest" ? '<button class="btn" id="again">بازی دوباره</button>' : "<p>منتظر میزبان برای بازی دوباره…</p>") +
-      '<button class="btn ghost" id="quit">بازگشت به آغاز</button></div>';
+    h += '<div class="center-msg"><h3>' + (won ? T("🎉 بردید!", "🎉 Ni vann!") : T("این بار باختید", "Ni förlorade den här gången")) + "</h3><p>" + esc(v.msg) + "</p><p>" + T("امتیاز پایانی: ما ", "Slutpoäng: Vi ") + fa(v.score[myTeam]) + " · " + T("آن‌ها ", "De ") + fa(v.score[1 - myTeam]) + "</p>" +
+      (MODE !== "guest" ? '<button class="btn" id="again">' + T("بازی دوباره", "Spela igen") + '</button>' : "<p>" + T("منتظر میزبان برای بازی دوباره…", "Väntar på att värden startar ett nytt spel …") + "</p>") +
+      '<button class="btn ghost" id="quit">' + T("بازگشت به آغاز", "Tillbaka till start") + '</button></div>';
   }
   h += "</div>";
   // hand
@@ -249,11 +251,11 @@ function render(v) {
   });
   h += "</div>";
   var hint = "";
-  if (myTurn) hint = v.trick.length ? "نوبت شماست — اگر خالِ زمین را دارید باید همان را بازی کنید." : "نوبت شماست — ورقی را برای شروع این دست بازی کنید.";
-  else if (v.phase === "play" && v.turn >= 0) hint = "نوبت " + esc(v.names[v.turn]) + " است…";
+  if (myTurn) hint = v.trick.length ? T("نوبت شماست — اگر خالِ زمین را دارید باید همان را بازی کنید.", "Din tur – har du den utspelade färgen måste du bekänna.") : T("نوبت شماست — ورقی را برای شروع این دست بازی کنید.", "Din tur – spela ut ett kort för att starta sticket.");
+  else if (v.phase === "play" && v.turn >= 0) hint = T("نوبت " + esc(v.names[v.turn]) + " است…", esc(v.names[v.turn]) + "s tur …");
   else if (v.msg && v.phase !== "hand" && v.phase !== "over") hint = esc(v.msg);
   h += '<p class="hint">' + hint + "</p>";
-  if (MODE !== "solo") h += '<p class="hint" style="opacity:.6">' + (MODE === "host" ? "شما میزبان این میز هستید." : "بازی آنلاین") + "</p>";
+  if (MODE !== "solo") h += '<p class="hint" style="opacity:.6">' + (MODE === "host" ? T("شما میزبان این میز هستید.", "Du är värd för det här bordet.") : T("بازی آنلاین", "Onlinespel")) + "</p>";
   $app.innerHTML = h;
   // events
   $app.querySelectorAll(".suits button").forEach(function (b) { b.onclick = function () { act({ a: "trump", s: b.getAttribute("data-suit") }); }; });
@@ -274,79 +276,79 @@ function act(a) {
 var peer = null, hostConn = null, lobbySeats = null;
 var PFX = "anjoman-hokm-";
 var JOIN_ORDER = [2, 1, 3];   // نفر اول یار میزبان می‌شود
-function myName() { var n = (document.getElementById("nm") || {}).value; n = (n || store("hokm-name") || "").trim().slice(0, 20); if (n) store("hokm-name", n); return n || "هموند"; }
+function myName() { var n = (document.getElementById("nm") || {}).value; n = (n || store("hokm-name") || "").trim().slice(0, 20); if (n) store("hokm-name", n); return n || T("هموند", "Medlem"); }
 function leave() {
   clearTimeout(aiTimer); G = null; MODE = null;
   try { if (peer) peer.destroy(); } catch (e) {}
   peer = null; hostConn = null; conns = {}; lobbySeats = null; menu();
 }
 function host() {
-  if (!window.Peer) return toast("بخش آنلاین بار نشد؛ اتصال اینترنت را بررسی کنید.");
+  if (!window.Peer) return toast(T("بخش آنلاین بار نشد؛ اتصال اینترنت را بررسی کنید.", "Onlinedelen kunde inte laddas – kontrollera internetanslutningen."));
   var code = String(Math.floor(1000 + Math.random() * 9000)), name = myName();
   MODE = "host"; MYSEAT = 0; lobbySeats = [{ name: name, type: "me" }, null, null, null];
-  $app.innerHTML = '<div class="panel"><h2>در حال ساختن میز…</h2></div>';
+  $app.innerHTML = '<div class="panel"><h2>' + T("در حال ساختن میز…", "Skapar bord …") + '</h2></div>';
   peer = new Peer(PFX + code);
   peer.on("open", function () { lobby(code); });
   peer.on("error", function (e) {
     if (e && e.type === "unavailable-id") { try { peer.destroy(); } catch (x) {} return host(); }
-    toast("اتصال برقرار نشد (" + (e && e.type || "?") + ").");
+    toast(T("اتصال برقرار نشد (", "Anslutningen misslyckades (") + (e && e.type || "?") + ").");
   });
   peer.on("connection", function (c) {
     c.on("open", function () {
-      if (G) { c.send({ t: "full", why: "بازی شروع شده است." }); setTimeout(function () { c.close(); }, 300); return; }
+      if (G) { c.send({ t: "full", why: T("بازی شروع شده است.", "Spelet har redan börjat.") }); setTimeout(function () { c.close(); }, 300); return; }
       var seat = JOIN_ORDER.filter(function (s) { return !lobbySeats[s]; })[0];
-      if (seat === undefined) { c.send({ t: "full", why: "میز پر است." }); setTimeout(function () { c.close(); }, 300); return; }
+      if (seat === undefined) { c.send({ t: "full", why: T("میز پر است.", "Bordet är fullt.") }); setTimeout(function () { c.close(); }, 300); return; }
       lobbySeats[seat] = { name: "…", type: "remote", conn: c }; conns[seat] = c; c._seat = seat;
       c.send({ t: "seat", seat: seat });
       lobby(code);
     });
     c.on("data", function (d) {
       var s = c._seat; if (s === undefined) return;
-      if (d && d.t === "hi") { lobbySeats[s] && (lobbySeats[s].name = String(d.name || "هموند").slice(0, 20)); if (G) G.names[s] = lobbySeats[s].name; lobby(code); }
+      if (d && d.t === "hi") { lobbySeats[s] && (lobbySeats[s].name = String(d.name || T("هموند", "Medlem")).slice(0, 20)); if (G) G.names[s] = lobbySeats[s].name; lobby(code); }
       if (d && d.t === "act" && G) { if (d.a.a === "trump") chooseTrump(s, d.a.s); else if (d.a.a === "play") playCard(s, d.a.c); }
     });
     c.on("close", function () {
       var s = c._seat; if (s === undefined) return;
       delete conns[s];
-      if (G) { G.types[s] = "ai"; toast(G.names[s] + " از بازی بیرون رفت؛ رایانه جایش بازی می‌کند."); G.names[s] += " (رایانه)"; push(); schedule(); }
+      if (G) { G.types[s] = "ai"; toast(G.names[s] + T(" از بازی بیرون رفت؛ رایانه جایش بازی می‌کند.", " lämnade spelet – datorn spelar i hens ställe.")); G.names[s] += T(" (رایانه)", " (dator)"); push(); schedule(); }
       else { lobbySeats[s] = null; lobby(code); }
     });
   });
 }
 function lobby(code) {
   if (G) return;
-  var lab = ["شما (میزبان)", "حریف — راست", "یار شما — روبه‌رو", "حریف — چپ"], h = '<div class="panel"><h2>میز آنلاین</h2><p>این کد را به هموندان بدهید تا با «پیوستن به میز» وارد شوند:</p><div class="code">' + fa(code) + '</div><ul class="seats">';
-  for (var s = 0; s < 4; s++) h += "<li><span>" + lab[s] + "</span><b>" + (lobbySeats[s] ? esc(lobbySeats[s].name) : "خالی — رایانه") + "</b></li>";
-  h += '</ul><p>جای خالی را رایانه بازی می‌کند. هر وقت آماده بودید، بازی را شروع کنید.</p><button class="btn" id="go">شروع بازی</button><button class="btn ghost" id="back">لغو</button></div>';
+  var lab = SV ? ["Du (värd)", "Motståndare – höger", "Din partner – mittemot", "Motståndare – vänster"] : ["شما (میزبان)", "حریف — راست", "یار شما — روبه‌رو", "حریف — چپ"], h = '<div class="panel"><h2>' + T("میز آنلاین", "Onlinebord") + '</h2><p>' + T("این کد را به هموندان بدهید تا با «پیوستن به میز» وارد شوند:", "Ge den här koden till medlemmarna så att de kan ansluta med ”Gå med vid bord”:") + '</p><div class="code">' + fa(code) + '</div><ul class="seats">';
+  for (var s = 0; s < 4; s++) h += "<li><span>" + lab[s] + "</span><b>" + (lobbySeats[s] ? esc(lobbySeats[s].name) : T("خالی — رایانه", "Ledig – datorn")) + "</b></li>";
+  h += '</ul><p>' + T("جای خالی را رایانه بازی می‌کند. هر وقت آماده بودید، بازی را شروع کنید.", "Datorn spelar på lediga platser. Starta spelet när ni är redo.") + '</p><button class="btn" id="go">' + T("شروع بازی", "Starta spelet") + '</button><button class="btn ghost" id="back">' + T("لغو", "Avbryt") + '</button></div>';
   $app.innerHTML = h;
   document.getElementById("go").onclick = function () {
     var names = [], types = [], ai = 0;
-    for (var s = 0; s < 4; s++) { var x = lobbySeats[s]; if (x) { names.push(x.name); types.push(x.type === "me" ? "me" : "remote"); } else { names.push(AI_NAMES[ai++] + " (رایانه)"); types.push("ai"); } }
+    for (var s = 0; s < 4; s++) { var x = lobbySeats[s]; if (x) { names.push(x.name); types.push(x.type === "me" ? "me" : "remote"); } else { names.push(AI_NAMES[ai++] + T(" (رایانه)", " (dator)")); types.push("ai"); } }
     newGame(names, types);
   };
   document.getElementById("back").onclick = leave;
 }
 function join(code) {
-  if (!window.Peer) return toast("بخش آنلاین بار نشد؛ اتصال اینترنت را بررسی کنید.");
+  if (!window.Peer) return toast(T("بخش آنلاین بار نشد؛ اتصال اینترنت را بررسی کنید.", "Onlinedelen kunde inte laddas – kontrollera internetanslutningen."));
   code = String(code || "").replace(/[۰-۹]/g, function (d) { return FA.indexOf(d); }).replace(/\D/g, "");
-  if (code.length !== 4) return toast("کد چهار رقمی میز را بنویسید.");
+  if (code.length !== 4) return toast(T("کد چهار رقمی میز را بنویسید.", "Skriv bordets fyrsiffriga kod."));
   var name = myName(); MODE = "guest";
-  $app.innerHTML = '<div class="panel"><h2>در حال پیوستن…</h2><p>کد میز: <b>' + fa(code) + "</b></p></div>";
+  $app.innerHTML = '<div class="panel"><h2>' + T("در حال پیوستن…", "Ansluter …") + '</h2><p>' + T("کد میز: ", "Bordskod: ") + '<b>' + fa(code) + "</b></p></div>";
   peer = new Peer();
   peer.on("open", function () {
     hostConn = peer.connect(PFX + code, { reliable: true });
     var opened = false;
-    var to = setTimeout(function () { if (!opened) { toast("میزی با این کد پیدا نشد."); leave(); } }, 12000);
-    hostConn.on("open", function () { opened = true; clearTimeout(to); hostConn.send({ t: "hi", name: name }); $app.innerHTML = '<div class="panel"><h2>به میز پیوستید</h2><p>منتظر بمانید تا میزبان بازی را شروع کند…</p><button class="btn ghost" id="back">بیرون رفتن</button></div>'; document.getElementById("back").onclick = leave; });
+    var to = setTimeout(function () { if (!opened) { toast(T("میزی با این کد پیدا نشد.", "Inget bord med den koden hittades.")); leave(); } }, 12000);
+    hostConn.on("open", function () { opened = true; clearTimeout(to); hostConn.send({ t: "hi", name: name }); $app.innerHTML = '<div class="panel"><h2>' + T("به میز پیوستید", "Du har anslutit till bordet") + '</h2><p>' + T("منتظر بمانید تا میزبان بازی را شروع کند…", "Vänta tills värden startar spelet …") + '</p><button class="btn ghost" id="back">' + T("بیرون رفتن", "Lämna") + '</button></div>'; document.getElementById("back").onclick = leave; });
     hostConn.on("data", function (d) {
       if (!d) return;
       if (d.t === "seat") MYSEAT = d.seat;
       if (d.t === "full") { toast(d.why); leave(); }
       if (d.t === "v") render(d.v);
     });
-    hostConn.on("close", function () { if (MODE === "guest") { toast("ارتباط با میزبان قطع شد."); leave(); } });
+    hostConn.on("close", function () { if (MODE === "guest") { toast(T("ارتباط با میزبان قطع شد.", "Anslutningen till värden bröts.")); leave(); } });
   });
-  peer.on("error", function (e) { if (MODE === "guest") { toast(e && e.type === "peer-unavailable" ? "میزی با این کد پیدا نشد." : "اتصال برقرار نشد."); leave(); } });
+  peer.on("error", function (e) { if (MODE === "guest") { toast(e && e.type === "peer-unavailable" ? T("میزی با این کد پیدا نشد.", "Inget bord med den koden hittades.") : T("اتصال برقرار نشد.", "Anslutningen misslyckades.")); leave(); } });
 }
 
 /* ---------------- menu ---------------- */
@@ -354,7 +356,19 @@ function menu() {
   var n = store("hokm-name") || "";
   $app.innerHTML = '<div class="panel">' +
     '<div class="fan">' + ["14h", "13s", "12d", "11c", "14s"].map(function (c, i) { return cardHTML(c, "", 'style="transform:rotate(' + ((i - 2) * 10) + "deg) translateY(" + Math.abs(i - 2) * 6 + 'px)"'); }).join("") + "</div>" +
-    "<h2>حکم</h2><p>بازی ورق چهارنفره و دو تیمی ایرانی. شما و یارِ روبه‌رو در برابر دو حریف؛ هر تیمی که زودتر هفت دست ببرد، آن دست را برده است و اولین تیمی که به هفت امتیاز برسد، برندهٔ بازی است.</p>" +
+    (SV ? 
+"<h2>Hokm</h2><p>Ett iranskt kortspel för fyra spelare i två lag. Du och din partner mittemot spelar mot två motståndare. Laget som först tar sju stick vinner given, och det första laget som når sju poäng vinner spelet.</p>" +
+    '<label class="field"><span>Ditt namn</span><input id="nm" maxlength="20" value="' + esc(n) + '" placeholder="t.ex. Alborz" autocomplete="nickname"></label>' +
+    '<button class="btn" id="solo">Spela mot datorn</button>' +
+    '<div class="row"><button class="btn alt" id="mk">Skapa onlinebord</button><button class="btn alt" id="jn">Gå med vid bord</button></div>' +
+    '<div id="jbox" hidden><label class="field"><span>Bordets fyrsiffriga kod</span><input id="code" inputmode="numeric" maxlength="4" dir="ltr"></label><button class="btn" id="jgo">Gå med</button></div>' +
+    '<details class="rules"><summary>Spelregler</summary><ul>' +
+    "<li>I början delas korten ut ett i taget, och den som får det första esset blir hakem (den som väljer trumf).</li>" +
+    "<li>Varje spelare får först fem kort. Hakem tittar på dem och väljer ”hokm”, alltså trumffärg. Sedan delas resten ut tills alla har tretton kort.</li>" +
+    "<li>Hakem spelar ut till första sticket och turen går åt höger. Har du den utspelade färgen måste du bekänna; annars får du spela vilket kort som helst, även trumf.</li>" +
+    "<li>Högsta trumf tar sticket, eller om ingen trumf spelats, det högsta kortet i den utspelade färgen.</li>" +
+    "<li>Laget som tar sju stick får en poäng. Har motståndarlaget inte tagit något stick alls blir det ”kot”: två poäng, och tre poäng om det förlorande laget är hakems lag.</li>" +
+    "<li>Förlorar hakems lag går rollen som hakem till spelaren till höger. Det första laget som når sju poäng vinner.</li></ul></details></div>" : "<h2>حکم</h2><p>بازی ورق چهارنفره و دو تیمی ایرانی. شما و یارِ روبه‌رو در برابر دو حریف؛ هر تیمی که زودتر هفت دست ببرد، آن دست را برده است و اولین تیمی که به هفت امتیاز برسد، برندهٔ بازی است.</p>" +
     '<label class="field"><span>نام شما</span><input id="nm" maxlength="20" value="' + esc(n) + '" placeholder="مثلاً: البرز" autocomplete="nickname"></label>' +
     '<button class="btn" id="solo">بازی با رایانه</button>' +
     '<div class="row"><button class="btn alt" id="mk">ساختن میز آنلاین</button><button class="btn alt" id="jn">پیوستن به میز</button></div>' +
@@ -365,7 +379,7 @@ function menu() {
     "<li>حاکم دست اول را شروع می‌کند و نوبت به سوی راست می‌چرخد. اگر خالِ زمین را دارید، باید همان را بازی کنید؛ وگرنه هر ورقی، حتی حکم، آزاد است.</li>" +
     "<li>بزرگ‌ترین حکم، یا اگر حکمی نیامده باشد بزرگ‌ترین ورقِ خالِ زمین، دست را می‌برد.</li>" +
     "<li>تیمی که هفت دست ببرد یک امتیاز می‌گیرد. اگر تیم دیگر هیچ دستی نبرده باشد «کُت» است: دو امتیاز، و اگر بازنده تیم حاکم باشد سه امتیاز.</li>" +
-    "<li>اگر تیم حاکم ببازد، حاکمی به نفر سمت راست می‌رسد. نخستین تیم با هفت امتیاز برنده است.</li></ul></details></div>";
+    "<li>اگر تیم حاکم ببازد، حاکمی به نفر سمت راست می‌رسد. نخستین تیم با هفت امتیاز برنده است.</li></ul></details></div>");
   document.getElementById("solo").onclick = function () { var nm = myName(); MODE = "solo"; MYSEAT = 0; newGame([nm, AI_NAMES[0], AI_NAMES[1], AI_NAMES[2]], ["me", "ai", "ai", "ai"]); };
   document.getElementById("mk").onclick = host;
   document.getElementById("jn").onclick = function () { var b = document.getElementById("jbox"); b.hidden = !b.hidden; if (!b.hidden) document.getElementById("code").focus(); };

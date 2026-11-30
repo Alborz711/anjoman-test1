@@ -268,5 +268,12 @@ applyLang();
 fetch("questions.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){DATA=d;route()}).catch(function(){APP.innerHTML='<div class="err">questions.json</div>'});
 })();
 </script>
+<script>/* lang-sync: follow and update the site-wide language choice */
+(function(){var SV='#langs [data-lang="sv"]',FA='#langs [data-lang="fa"]';
+ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest(SV+","+FA);if(!t)return;try{localStorage.setItem("lang",t.matches(SV)?"sv":"fa")}catch(x){}},true);
+ var want=null;try{want=localStorage.getItem("lang")}catch(x){}
+ function go(){if(!want)return;var b=document.querySelector(want==="sv"?SV:FA),cur=document.documentElement.lang;if(b&&!(want==="sv"?/^sv/.test(cur):/^fa/.test(cur)))b.click()}
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(go,0)});else setTimeout(go,0);
+})();</script>
 </body>
 </html>

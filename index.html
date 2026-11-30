@@ -1048,6 +1048,7 @@ document.getElementById("calR").onclick=function(){turn(dirN("R"))};document.get
 document.getElementById("caltoday").onclick=function(){var d=(now.getFullYear()-Y)*12+now.getMonth()-M;if(!d)return;Y=now.getFullYear();M=now.getMonth()-(d>0?1:-1);if(M<0){M+=12;Y--}if(M>11){M-=12;Y++}turn(d>0?1:-1)};
 ["lang","lang2"].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener("click",function(){setTimeout(draw,0)})});
 var rw;addEventListener("resize",function(){clearTimeout(rw);rw=setTimeout(draw,150)});
+new MutationObserver(function(){draw()}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 draw();
 })();
 </script>
@@ -1908,7 +1909,7 @@ var AVA=(function(){
    هر واژه = {w: واژه (بدون «آ»؛ به‌جایش «ا»), clue: شرح, cat: L/C/H/G/S/P, r: سطر, c: ستون از راست, d: "a" افقی یا "d" عمودی}. */
 var JADVAL=(function(){
  var PUZZLES=[[{"w":"تکواندو","clue":"هنر رزمی کره‌ای","cat":"S","r":4,"c":1,"d":"a"},{"w":"سپاهان","clue":"زردِ اصفهان","cat":"S","r":0,"c":4,"d":"d"},{"w":"کانادا","clue":"دومین کشور پهناور جهان","cat":"G","r":0,"c":6,"d":"d"},{"w":"پنالتی","clue":"ضربهٔ یازده‌قدم","cat":"S","r":1,"c":4,"d":"a"},{"w":"زرتشت","clue":"پیامبر ایران باستان","cat":"H","r":2,"c":1,"d":"d"},{"w":"تیمور","clue":"امیرِ لنگ","cat":"H","r":0,"c":9,"d":"d"},{"w":"پاریس","clue":"شهر نور","cat":"G","r":0,"c":0,"d":"a"},{"w":"خزر","clue":"بزرگ‌ترین دریاچهٔ جهان","cat":"G","r":2,"c":0,"d":"a"},{"w":"وتو","clue":"«نه»ی پرزورِ شورای امنیت","cat":"P","r":6,"c":0,"d":"a"},{"w":"وزیر","clue":"هم در کابینه، هم در شطرنج","cat":"P","r":6,"c":0,"d":"d"},{"w":"یزد","clue":"شهر بادگیرها","cat":"G","r":8,"c":0,"d":"a"},{"w":"وعده","clue":"سرمایهٔ اصلیِ نامزد انتخابات","cat":"P","r":6,"c":2,"d":"d"},{"w":"هند","clue":"سرزمین هفتاد و دو ملت","cat":"G","r":9,"c":2,"d":"a"},{"w":"زند","clue":"سلسلهٔ کریم‌خان","cat":"H","r":7,"c":4,"d":"d"},{"w":"نظامی","clue":"خمسه‌سرای گنجه","cat":"L","r":8,"c":4,"d":"a"},{"w":"لیلی","clue":"دلدارِ مجنون","cat":"L","r":5,"c":8,"d":"d"},{"w":"رای","clue":"برگه‌ای که به صندوق می‌افتد","cat":"P","r":7,"c":6,"d":"d"},{"w":"چین","clue":"صاحب دیوار بزرگ","cat":"G","r":6,"c":7,"d":"a"}],[{"w":"کیارستمی","clue":"کارگردان «طعم گیلاس»","cat":"C","r":4,"c":1,"d":"a"},{"w":"تراکتور","clue":"هم تیم تبریز، هم یارِ کشاورز","cat":"S","r":0,"c":6,"d":"d"},{"w":"مشروطه","clue":"انقلاب ۱۲۸۵ خورشیدی","cat":"H","r":1,"c":4,"d":"a"},{"w":"دروازه","clue":"چارچوبِ آرزوی مهاجم","cat":"S","r":3,"c":4,"d":"d"},{"w":"جمهوری","clue":"حکومتِ مردم بر مردم، دست‌کم روی کاغذ","cat":"P","r":8,"c":2,"d":"a"},{"w":"اشکانی","clue":"سلسلهٔ پارتی","cat":"H","r":2,"c":1,"d":"d"},{"w":"دایی","clue":"هم برادرِ مادر، هم شهریار فوتبال ایران","cat":"S","r":2,"c":0,"d":"a"},{"w":"رمان","clue":"داستان بلند","cat":"L","r":6,"c":6,"d":"a"},{"w":"دهلی","clue":"پایتخت هند","cat":"G","r":0,"c":9,"d":"d"},{"w":"سنایی","clue":"حکیم غزنه و صاحب «حدیقه»","cat":"L","r":5,"c":9,"d":"d"},{"w":"نیما","clue":"پدر شعر نو","cat":"L","r":6,"c":1,"d":"a"},{"w":"ماد","clue":"نخستین پادشاهی ایرانی","cat":"H","r":0,"c":0,"d":"d"},{"w":"چای","clue":"نوشیدنیِ هر ساعتِ ایرانی","cat":"C","r":0,"c":2,"d":"d"},{"w":"نی","clue":"سازی که در آغاز مثنوی شکایت می‌کند","cat":"C","r":7,"c":0,"d":"a"},{"w":"مسی","clue":"ستارهٔ آرژانتینی؛ انگار از فلز سرخ ساخته شده","cat":"S","r":6,"c":7,"d":"d"},{"w":"چپ","clue":"جناحِ روبه‌روی راست","cat":"P","r":0,"c":2,"d":"a"},{"w":"نثر","clue":"سخنِ بی‌وزن و بی‌قافیه","cat":"L","r":7,"c":0,"d":"d"}],[{"w":"ستارخان","clue":"سردار ملی","cat":"H","r":4,"c":1,"d":"a"},{"w":"پناهنده","clue":"جویندهٔ امان در کشوری دیگر","cat":"P","r":2,"c":3,"d":"d"},{"w":"اسکندر","clue":"مقدونی‌ای که تخت جمشید را سوزاند","cat":"H","r":4,"c":6,"d":"d"},{"w":"المپیک","clue":"بازی‌های پنج حلقه","cat":"S","r":2,"c":0,"d":"a"},{"w":"تهران","clue":"پایتختِ دودآلود","cat":"G","r":0,"c":7,"d":"d"},{"w":"سینما","clue":"هنر هفتم","cat":"C","r":4,"c":1,"d":"d"},{"w":"ماراتن","clue":"دوی چهل‌ودو کیلومتری","cat":"S","r":9,"c":4,"d":"a"},{"w":"کودتا","clue":"براندازی با تانک","cat":"P","r":0,"c":4,"d":"a"},{"w":"دیوان","clue":"هم دفتر شعر، هم دادگاهِ قدیم","cat":"L","r":5,"c":9,"d":"d"},{"w":"سزار","clue":"قیصری که از بروتوس خنجر خورد","cat":"H","r":0,"c":0,"d":"d"},{"w":"ناتو","clue":"پیمان آتلانتیک شمالی","cat":"P","r":7,"c":6,"d":"a"},{"w":"لنین","clue":"رهبر انقلاب اکتبر","cat":"H","r":6,"c":0,"d":"a"},{"w":"تیم","clue":"گروه ورزشی","cat":"S","r":0,"c":2,"d":"d"},{"w":"قاره","clue":"خشکیِ بزرگ","cat":"G","r":8,"c":0,"d":"a"},{"w":"سنت","clue":"آیینِ دیرین","cat":"C","r":0,"c":0,"d":"a"},{"w":"رشت","clue":"شهر باران","cat":"G","r":2,"c":7,"d":"a"}],[{"w":"انتخابات","clue":"فصلِ وعده‌های شیرین","cat":"P","r":4,"c":1,"d":"a"},{"w":"زورخانه","clue":"ورزشگاهِ مرشد و میل و کباده","cat":"C","r":0,"c":7,"d":"d"},{"w":"استالین","clue":"مرد پولادینِ شوروی","cat":"H","r":1,"c":5,"d":"d"},{"w":"هخامنشی","clue":"سلسلهٔ کوروش","cat":"H","r":0,"c":2,"d":"d"},{"w":"مدال","clue":"آویزِ گردنِ قهرمان","cat":"S","r":2,"c":0,"d":"a"},{"w":"قاهره","clue":"شهر هزار مناره","cat":"G","r":0,"c":0,"d":"a"},{"w":"سفیر","clue":"نمایندهٔ کشور در خارج","cat":"P","r":6,"c":0,"d":"a"},{"w":"مزدک","clue":"مصلحِ اشتراکیِ روزگار قباد","cat":"H","r":0,"c":6,"d":"a"},{"w":"کویر","clue":"بیابانِ نمک‌زار","cat":"G","r":0,"c":9,"d":"d"},{"w":"سوت","clue":"سازِ داور!","cat":"S","r":6,"c":0,"d":"d"},{"w":"تور","clue":"هم در دروازه، هم دورِ دنیا","cat":"S","r":8,"c":0,"d":"a"},{"w":"قلم","clue":"سلاح نویسنده","cat":"L","r":0,"c":0,"d":"d"},{"w":"جنگ","clue":"ادامهٔ سیاست با ابزاری دیگر","cat":"P","r":7,"c":4,"d":"a"},{"w":"هجو","clue":"بدگویی به زبان شعر","cat":"L","r":6,"c":7,"d":"a"},{"w":"رودکی","clue":"پدر شعر پارسی","cat":"L","r":5,"c":9,"d":"d"},{"w":"صفوی","clue":"سلسلهٔ شاه عباس","cat":"H","r":9,"c":6,"d":"a"}],[{"w":"استبداد","clue":"خودکامگی","cat":"P","r":4,"c":1,"d":"a"},{"w":"فوتبال","clue":"بیست‌ودو نفر دنبال یک توپ","cat":"S","r":0,"c":1,"d":"d"},{"w":"مالیات","clue":"باجِ قانونیِ دولت","cat":"P","r":0,"c":6,"d":"d"},{"w":"گلستان","clue":"نثر مسجعِ سعدی؛ نام عهدنامه‌ای تلخ هم هست","cat":"L","r":1,"c":3,"d":"d"},{"w":"البرز","clue":"رشته‌کوه شمالی ایران","cat":"G","r":2,"c":5,"d":"a"},{"w":"برزیل","clue":"سرزمین قهوه و سامبا","cat":"G","r":0,"c":9,"d":"d"},{"w":"بورگ","clue":"بیورن؛ مرد یخیِ تنیس سوئد","cat":"S","r":1,"c":0,"d":"a"},{"w":"شنا","clue":"ورزش آبی","cat":"S","r":6,"c":2,"d":"a"},{"w":"ارس","clue":"رود مرزیِ شمال غرب ایران","cat":"G","r":6,"c":4,"d":"d"},{"w":"سنا","clue":"مجلسِ بزرگان","cat":"P","r":8,"c":4,"d":"a"},{"w":"ترمه","clue":"پارچهٔ نفیسِ یزد","cat":"C","r":0,"c":4,"d":"a"},{"w":"تار","clue":"هم ساز است، هم بافتهٔ عنکبوت","cat":"C","r":7,"c":6,"d":"d"},{"w":"شیلی","clue":"کشورِ دراز و باریکِ امریکای جنوبی","cat":"G","r":6,"c":2,"d":"d"},{"w":"تنگه","clue":"آبراه باریک میان دو دریا","cat":"G","r":7,"c":6,"d":"a"},{"w":"رینگ","clue":"چهارگوشِ مشت‌زنان","cat":"S","r":9,"c":6,"d":"a"},{"w":"نیل","clue":"درازترین رود افریقا","cat":"G","r":8,"c":0,"d":"a"},{"w":"وزنه","clue":"بارِ پهلوان","cat":"S","r":6,"c":0,"d":"d"},{"w":"چوگان","clue":"ورزش شاهانهٔ اسب و گوی","cat":"S","r":5,"c":8,"d":"d"}],[{"w":"دیپلمات","clue":"سیاستمدارِ اتوکشیده","cat":"P","r":4,"c":1,"d":"a"},{"w":"نستعلیق","clue":"عروس خطوط اسلامی","cat":"C","r":2,"c":7,"d":"d"},{"w":"امیرکبیر","clue":"صدراعظمِ دارالفنون","cat":"H","r":2,"c":2,"d":"d"},{"w":"تولستوی","clue":"نویسندهٔ «جنگ و صلح»","cat":"L","r":2,"c":4,"d":"d"},{"w":"هدایت","clue":"نویسندهٔ «بوف کور»","cat":"L","r":2,"c":0,"d":"a"},{"w":"کشتی","clue":"هم ورزش اول ایران، هم مرکبِ دریا","cat":"S","r":6,"c":2,"d":"a"},{"w":"تنیس","clue":"ورزش راکت و ویمبلدون","cat":"S","r":2,"c":6,"d":"a"},{"w":"مشهد","clue":"مرکز خراسان رضوی","cat":"G","r":0,"c":0,"d":"d"},{"w":"سنتور","clue":"ساز ذوزنقه‌ایِ مضرابی","cat":"C","r":2,"c":9,"d":"d"},{"w":"مربی","clue":"نخستین قربانیِ هر باخت","cat":"S","r":0,"c":0,"d":"a"},{"w":"بیت","clue":"خانهٔ شعر، با دو مصراع","cat":"L","r":7,"c":6,"d":"a"},{"w":"شورا","clue":"انجمنِ رایزنی","cat":"P","r":9,"c":0,"d":"a"},{"w":"ملت","clue":"مردمِ یک کشور","cat":"P","r":0,"c":6,"d":"d"},{"w":"مسکو","clue":"شهر کرملین","cat":"G","r":0,"c":6,"d":"a"},{"w":"گل","clue":"هم در باغ می‌روید، هم در دروازه می‌نشیند","cat":"S","r":1,"c":5,"d":"a"},{"w":"حزب","clue":"تشکل سیاسی","cat":"P","r":7,"c":0,"d":"a"}]];
- var CAT={L:"ادبیات",C:"فرهنگ",H:"تاریخ",G:"جغرافیا",S:"ورزش",P:"سیاست"};
+ var CAT={L:T("ادبیات","Litteratur"),C:T("فرهنگ","Kultur"),H:T("تاریخ","Historia"),G:T("جغرافیا","Geografi"),S:T("ورزش","Sport"),P:T("سیاست","Politik")};
  var N=10,KEY="jadval-v1",PAGE="p-jadval",root=null;
  function $(s){return root.querySelector(s)}
  function fa(x){return String(x).replace(/\d/g,function(d){return"۰۱۲۳۴۵۶۷۸۹"[d]})}
@@ -1918,14 +1919,14 @@ var JADVAL=(function(){
  var pi=0,P,sol,user,flag,cellWords,words,cur={r:0,c:0},dir="a",secs=0,tick=null,done=false,armed=0;
  function html(){
   return '<div id="jadval" dir="rtl" lang="fa"><p class="jd-lead">'+T("روی یک خانه بزنید و با صفحه‌کلید زیر جدول بنویسید؛ با زدن دوباره روی همان خانه، جهت افقی/عمودی عوض می‌شود.","Korsord på persiska: tryck på en ruta och skriv med tangenterna under rutnätet; tryck igen på samma ruta för att byta mellan vågrätt och lodrätt.")+'</p>'+
-  '<div class="jd-head"><div class="jd-picker" role="group" aria-label="انتخاب جدول"></div><span class="jd-timer" aria-label="زمان">۰۰:۰۰</span></div>'+
-  '<div class="jd-main"><div class="jd-play"><div class="jd-grid" aria-label="جدول"></div>'+
-  '<div class="jd-bar"><button type="button" class="jd-prev" aria-label="شرح قبلی">›</button><div class="t" title="تغییر جهت"></div><button type="button" class="jd-next" aria-label="شرح بعدی">‹</button></div>'+
-  '<div class="jd-kb" aria-label="صفحه‌کلید"></div>'+
-  '<div class="jd-tools"><button type="button" class="pri jd-check">بررسی</button><button type="button" class="jd-hl">نمایش حرف</button><button type="button" class="jd-hw">نمایش واژه</button><button type="button" class="jd-reset">از نو</button></div>'+
+  '<div class="jd-head"><div class="jd-picker" role="group" aria-label="'+T("انتخاب جدول","Välj korsord")+'"></div><span class="jd-timer" aria-label="'+T("زمان","Tid")+'">۰۰:۰۰</span></div>'+
+  '<div class="jd-main"><div class="jd-play"><div class="jd-grid" aria-label="'+T("جدول","Korsord")+'"></div>'+
+  '<div class="jd-bar"><button type="button" class="jd-prev" aria-label="'+T("شرح قبلی","Föregående ledtråd")+'">›</button><div class="t" title="'+T("تغییر جهت","Byt riktning")+'"></div><button type="button" class="jd-next" aria-label="'+T("شرح بعدی","Nästa ledtråd")+'">‹</button></div>'+
+  '<div class="jd-kb" aria-label="'+T("صفحه‌کلید","Tangentbord")+'"></div>'+
+  '<div class="jd-tools"><button type="button" class="pri jd-check">'+T("بررسی","Kontrollera")+'</button><button type="button" class="jd-hl">'+T("نمایش حرف","Visa bokstav")+'</button><button type="button" class="jd-hw">'+T("نمایش واژه","Visa ord")+'</button><button type="button" class="jd-reset">'+T("از نو","Börja om")+'</button></div>'+
   '<div class="jd-msg" role="status"></div></div>'+
-  '<div class="jd-clues"><section><h2>افقی</h2><ol class="jd-ca"></ol></section><section><h2>عمودی</h2><ol class="jd-cd"></ol></section></div></div>'+
-  '<p class="jd-note">«آ» و «ا» یکسان‌اند و هر حرف در یک خانه می‌نشیند. واژه‌های افقی از راست به چپ و عمودی از بالا به پایین خوانده می‌شوند.</p></div>'}
+  '<div class="jd-clues"><section><h2>'+T("افقی","Vågrätt")+'</h2><ol class="jd-ca"></ol></section><section><h2>'+T("عمودی","Lodrätt")+'</h2><ol class="jd-cd"></ol></section></div></div>'+
+  '<p class="jd-note">'+T("«آ» و «ا» یکسان‌اند و هر حرف در یک خانه می‌نشیند. واژه‌های افقی از راست به چپ و عمودی از بالا به پایین خوانده می‌شوند.","«آ» och «ا» räknas som samma bokstav och varje bokstav har en egen ruta. Vågräta ord läses från höger till vänster och lodräta uppifrån och ned.")+'</p></div>'}
  function load(i){
   pi=i;P=PUZZLES[i];done=false;store.last=i;
   sol=[];user=[];flag=[];cellWords=[];
@@ -1951,12 +1952,12 @@ var JADVAL=(function(){
    words.filter(function(w){return w.d===dd}).forEach(function(w){
     var li=document.createElement("li");li.innerHTML='<span class="num"></span><span class="tx"></span>';
     li.firstChild.textContent=fa(w.num);var tx=li.lastChild;tx.textContent=w.clue+" ";
-    var len=document.createElement("span");len.className="len";len.textContent="("+fa(w.w.length)+" حرف)";tx.appendChild(len);
+    var len=document.createElement("span");len.className="len";len.textContent="("+fa(w.w.length)+T(" حرف)"," bokstäver)");tx.appendChild(len);
     var tg=document.createElement("span");tg.className="jd-tag";tg.textContent=CAT[w.cat];tx.appendChild(tg);
     li.onclick=function(){select(w,true)};w.li=li;ol.appendChild(li)})});
   var first=words.filter(function(w){return w.d==="a"})[0]||words[0];
   dir=first.d;cur={r:first.r,c:first.c};
-  msg(done?"این جدول را پیش‌تر حل کرده‌اید.":"",done);
+  msg(done?T("این جدول را پیش‌تر حل کرده‌اید.","Det här korsordet har du redan löst."):"",done);
   picker();paint();showTime();clearInterval(tick);tick=null;save()}
  function msg(t,win){var m=$(".jd-msg");m.textContent=t;m.className="jd-msg"+(win?" win":"")}
  function cellEl(r,c){return $(".jd-grid").children[r*N+c]}
@@ -1970,8 +1971,8 @@ var JADVAL=(function(){
   words.forEach(function(x){x.li.classList.toggle("on",x===w);
    x.li.classList.toggle("solved",x.cells.every(function(p){return user[p[0]][p[1]]===sol[p[0]][p[1]]}))});
   var bar=$(".jd-bar .t");bar.innerHTML="";
-  var b=document.createElement("b");b.textContent=fa(w.num)+" "+(w.d==="a"?"افقی":"عمودی")+": ";
-  bar.appendChild(b);bar.appendChild(document.createTextNode(w.clue+" ("+fa(w.w.length)+" حرف)"))}
+  var b=document.createElement("b");b.textContent=fa(w.num)+" "+(w.d==="a"?T("افقی","vågrätt"):T("عمودی","lodrätt"))+": ";
+  bar.appendChild(b);bar.appendChild(document.createTextNode(w.clue+" ("+fa(w.w.length)+T(" حرف)"," bokstäver)")))}
  function select(w,scroll){
   dir=w.d;var p=w.cells.filter(function(p){return !user[p[0]][p[1]]})[0]||w.cells[0];
   cur={r:p[0],c:p[1]};paint();
@@ -2000,10 +2001,10 @@ var JADVAL=(function(){
  function checkWin(){
   for(var r=0;r<N;r++)for(var c=0;c<N;c++)if(sol[r][c]&&user[r][c]!==sol[r][c])return false;
   done=true;clearInterval(tick);tick=null;persist();picker();
-  msg("آفرین! جدول کامل شد — زمان: "+fa(Math.floor(secs/60))+" دقیقه و "+fa(secs%60)+" ثانیه",true);return true}
+  msg(T("آفرین! جدول کامل شد — زمان: ","Bravo! Korsordet är klart – tid: ")+fa(Math.floor(secs/60))+T(" دقیقه و "," min ")+fa(secs%60)+T(" ثانیه"," s"),true);return true}
  function picker(){var p=$(".jd-picker");p.innerHTML="";
   PUZZLES.forEach(function(_,i){var b=document.createElement("button");b.type="button";b.textContent=fa(i+1);
-   b.setAttribute("aria-pressed",i===pi?"true":"false");b.setAttribute("aria-label","جدول شمارهٔ "+fa(i+1));
+   b.setAttribute("aria-pressed",i===pi?"true":"false");b.setAttribute("aria-label",T("جدول شمارهٔ ","Korsord nr ")+fa(i+1));
    if(store[i]&&store[i].done)b.className="done";
    b.onclick=function(){persist();load(i)};p.appendChild(b)})}
  function reveal(p){user[p[0]][p[1]]=sol[p[0]][p[1]];flag[p[0]][p[1]]="rev"}
@@ -2019,17 +2020,17 @@ var JADVAL=(function(){
   $(".jd-check").onclick=function(){
    if(done)return;var bad=0,empty=0;
    for(var r=0;r<N;r++)for(var c=0;c<N;c++){if(!sol[r][c])continue;if(!user[r][c])empty++;else if(user[r][c]!==sol[r][c]){flag[r][c]="bad";bad++}}
-   paint();msg(bad?fa(bad)+" حرف نادرست است (با رنگ سرخ).":(empty?"تا اینجا همه درست است؛ "+fa(empty)+" خانه مانده.":""));persist()};
+   paint();msg(bad?fa(bad)+T(" حرف نادرست است (با رنگ سرخ)."," bokstäver är fel (markerade i rött)."):(empty?T("تا اینجا همه درست است؛ ","Allt stämmer hittills – ")+fa(empty)+T(" خانه مانده."," rutor kvar."):""));persist()};
   $(".jd-hl").onclick=function(){if(done)return;startTimer();reveal([cur.r,cur.c]);var w=curWord(),i=idx(w);
    if(i<w.cells.length-1)cur={r:w.cells[i+1][0],c:w.cells[i+1][1]};paint();persist();checkWin()};
   $(".jd-hw").onclick=function(){if(done)return;startTimer();curWord().cells.forEach(reveal);paint();persist();checkWin()};
   $(".jd-reset").onclick=function(){
-   if(Date.now()-armed>4000){armed=Date.now();msg("برای پاک کردن کل جدول، دوباره «از نو» را بزنید.");return}
+   if(Date.now()-armed>4000){armed=Date.now();msg(T("برای پاک کردن کل جدول، دوباره «از نو» را بزنید.","Tryck på ”Börja om” en gång till för att tömma hela korsordet."));return}
    armed=0;delete store[pi];save();load(pi)};
   [["ض","ص","ث","ق","ف","غ","ع","ه","خ","ح","ج","چ"],["ش","س","ی","ب","ل","ا","ت","ن","م","ک","گ"],["ظ","ط","ز","ر","ذ","د","پ","و","ژ","⌫"]].forEach(function(row){
    var d=document.createElement("div");d.className="r";
    row.forEach(function(k){var b=document.createElement("button");b.type="button";b.textContent=k;b.tabIndex=-1;
-    if(k==="⌫"){b.className="wide";b.setAttribute("aria-label","پاک کردن")}
+    if(k==="⌫"){b.className="wide";b.setAttribute("aria-label",T("پاک کردن","Radera"))}
     b.addEventListener("pointerdown",function(e){e.preventDefault();if(k==="⌫")back();else type(k)});d.appendChild(b)});
    $(".jd-kb").appendChild(d)});
   var last=+store.last||0;if(!(last>=0&&last<PUZZLES.length))last=0;load(last)}

@@ -78,31 +78,40 @@ h2::after{content:"";flex:1;height:1px;background:linear-gradient(to left,transp
 .bar i{position:absolute;inset:0 auto 0 0;width:0;border-radius:6px;background:linear-gradient(to right,var(--gold),var(--gold2))}
 .tm{margin-top:4px;font-size:11.5px;opacity:.75;direction:ltr;text-align:start;font-variant-numeric:tabular-nums}
 .soon .tm{direction:rtl}
+.top{position:relative}.lng{position:absolute;inset-block-start:10px;inset-inline-end:12px;font:inherit;font-size:13px;font-weight:700;padding:3px 14px;border-radius:999px;border:2px solid var(--gold);background:transparent;color:var(--ink);cursor:pointer}.lng:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .foot{text-align:center;padding:0 16px 30px;font-size:12px;opacity:.6}
 </style>
 </head>
 <body>
-<header class="top"><a href="../index.html">→ بازگشت به تارنمای انجمن</a><h1>دستگاه‌های موسیقی ایرانی (آواز)</h1></header>
+<header class="top"><a href="../index.html" id="bk">→ بازگشت به تارنمای انجمن</a><button type="button" class="lng" id="lng" lang="sv">Svenska</button><h1 id="h">دستگاه‌های موسیقی ایرانی (آواز)</h1></header>
 <div class="wrap">
-<h2>دستگاه‌ها</h2><div class="g" id="g1"></div>
-<h2>آوازها</h2><div class="g" id="g2"></div>
+<h2 id="h2a">دستگاه‌ها</h2><div class="g" id="g1"></div>
+<h2 id="h2b">آوازها</h2><div class="g" id="g2"></div>
 </div>
-<p class="foot">انجمن ایرانیان سوندبی‌بری · ۲۰۲۶</p>
+<p class="foot" id="ft">انجمن ایرانیان سوندبی‌بری · ۲۰۲۶</p>
 <audio id="au" preload="none"></audio>
 <script>
 (function(){
+var SV=false;try{SV=localStorage.getItem("lang")==="sv"}catch(e){}function T(a,b){return SV?b:a}
+if(SV){var R=document.documentElement;R.lang="sv";R.dir="ltr";document.title="Iranska musikens dastgah (sång) · Iranska Föreningen i Sundbyberg";
+ document.getElementById("bk").textContent="← Tillbaka till föreningens webbplats";document.getElementById("h").textContent="Iranska musikens dastgah (sång)";
+ document.getElementById("h2a").textContent="Dastgah";document.getElementById("h2b").textContent="Avaz";document.getElementById("ft").textContent="Iranska Föreningen i Sundbyberg · 2026";
+ var lb=document.getElementById("lng");lb.textContent="فارسی";lb.lang="fa"}
+document.getElementById("lng").onclick=function(){try{localStorage.setItem("lang",SV?"fa":"sv")}catch(e){}location.reload()};
 /* [file, name, colour A, colour B, ready]  - to add a recording: put <file>.mp3 in this folder and set ready to 1 */
 var G1=[["shur","شور","#7a1f3d","#c2416b",1,"shur.webp"],["mahur","ماهور","#8a5a00","#e2a516",1,"mahur.webp"],["homayun","همایون","#3a1f6b","#7b4fc4",1,"homayun.webp"],["segah","سه‌گاه","#0d5c63","#1fa3a8",1,"segah.webp"],["chahargah","چهارگاه","#7a2e0e","#d0662b",1,"chahargah.webp"],["nava","نوا","#1f4f2a","#4c9a55",1,"nava.webp"],["rastpanjgah","راست‌پنجگاه","#123a6b","#3a7bd5",1,"rastpanjgah.webp"]];
 var G2=[["abuata","ابوعطا","#5c1a5c","#b04fb0",0],["bayattork","بیات ترک","#2b4a12","#7aa83a",0],["afshari","افشاری","#6b1a1a","#c24a3a",0],["dashti","دشتی","#0f4f4a","#2f9e8a",0],["esfahan","بیات اصفهان","#1a2f6b","#4f6fc4",0]];
-var D="۰۱۲۳۴۵۶۷۸۹";function fa(n){return String(n).replace(/\d/g,function(d){return D[d]})}
+var NSV={shur:"Shur",mahur:"Mahur",homayun:"Homayun",segah:"Segah",chahargah:"Chahargah",nava:"Nava",rastpanjgah:"Rast-panjgah",abuata:"Abu-ata",bayattork:"Bayat-e tork",afshari:"Afshari",dashti:"Dashti",esfahan:"Bayat-e Esfahan"};
+if(SV){G1.concat(G2).forEach(function(it){it[1]=NSV[it[0]]||it[1]})}
+var D="۰۱۲۳۴۵۶۷۸۹";function fa(n){return SV?String(n):String(n).replace(/\d/g,function(d){return D[d]})}
 function fmt(t){if(!isFinite(t))return fa("0:00");var m=Math.floor(t/60),s=Math.floor(t%60);return fa(m+":"+(s<10?"0":"")+s)}
 var P='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',Z='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>';
 var au=document.getElementById("au"),cur=null;
 function build(list,host,kind){list.forEach(function(it){
  var ok=!!it[4],c=document.createElement("div");c.className="c"+(ok?"":" soon");
  var ph=ok;if(ph)c.className+=" wide";
- var art=ph?'<div class="art ph" style="'+(it[5]?'--img:url(\''+it[5]+'?v=3\')':'background:radial-gradient(circle at 50% 45%,transparent 0 18%,#ffffff14 18.5% 19.5%,transparent 20% 30%,#ffffff14 30.5% 31.5%,transparent 32%),repeating-conic-gradient(from 0deg at 50% 45%,#ffffff0d 0 12deg,transparent 12deg 24deg),linear-gradient(145deg,'+it[2]+','+it[3]+')')+'"><canvas></canvas><em>'+kind+'</em><b>'+it[1]+'</b><button type="button" class="bigp" aria-label="پخش '+it[1]+'">'+P+'</button><div class="ov"><div class="tm">'+fa("0:00")+'</div><div class="bar" tabindex="0" role="slider" aria-label="پیشرفت '+it[1]+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div></div></div>':'<div class="art" style="--a:'+it[2]+';--b:'+it[3]+'"><em>'+kind+'</em><b>'+it[1]+'</b></div>';
- c.innerHTML=art+'<div class="b"><h3>'+kind+' '+it[1]+'</h3><div class="pl"><button type="button" class="btn" aria-label="پخش '+it[1]+'"'+(ok?'':' disabled')+'>'+P+'</button><div class="pr"><div class="bar" tabindex="'+(ok?0:-1)+'" role="slider" aria-label="پیشرفت '+it[1]+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><div class="tm">'+(ok?fa("0:00"):"به‌زودی")+'</div></div></div></div>';
+ var art=ph?'<div class="art ph" style="'+(it[5]?'--img:url(\''+it[5]+'?v=3\')':'background:radial-gradient(circle at 50% 45%,transparent 0 18%,#ffffff14 18.5% 19.5%,transparent 20% 30%,#ffffff14 30.5% 31.5%,transparent 32%),repeating-conic-gradient(from 0deg at 50% 45%,#ffffff0d 0 12deg,transparent 12deg 24deg),linear-gradient(145deg,'+it[2]+','+it[3]+')')+'"><canvas></canvas><em>'+kind+'</em><b>'+it[1]+'</b><button type="button" class="bigp" aria-label="'+T('پخش ','Spela ')+it[1]+'">'+P+'</button><div class="ov"><div class="tm">'+fa("0:00")+'</div><div class="bar" tabindex="0" role="slider" aria-label="'+T('پیشرفت ','Förlopp ')+it[1]+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div></div></div>':'<div class="art" style="--a:'+it[2]+';--b:'+it[3]+'"><em>'+kind+'</em><b>'+it[1]+'</b></div>';
+ c.innerHTML=art+'<div class="b"><h3>'+kind+' '+it[1]+'</h3><div class="pl"><button type="button" class="btn" aria-label="'+T('پخش ','Spela ')+it[1]+'"'+(ok?'':' disabled')+'>'+P+'</button><div class="pr"><div class="bar" tabindex="'+(ok?0:-1)+'" role="slider" aria-label="'+T('پیشرفت ','Förlopp ')+it[1]+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><div class="tm">'+(ok?fa("0:00"):T("به‌زودی","Kommer snart"))+'</div></div></div></div>';
  if(!ok)return;host.appendChild(c);
  var o={c:c,btn:c.querySelector(".btn"),fill:c.querySelector(".bar i"),bar:c.querySelector(".bar"),tm:c.querySelector(".tm"),f:it[0]};
  o.btn.onclick=function(){toggle(o)};
@@ -111,8 +120,8 @@ function build(list,host,kind){list.forEach(function(it){
  o.bar.onclick=function(e){e.stopPropagation();if(cur!==o||!au.duration)return;var r=o.bar.getBoundingClientRect();au.currentTime=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width))*au.duration};
  o.bar.onkeydown=function(e){if(cur!==o||!au.duration)return;if(e.key==="ArrowRight"){au.currentTime=Math.min(au.duration,au.currentTime+10);e.preventDefault()}else if(e.key==="ArrowLeft"){au.currentTime=Math.max(0,au.currentTime-10);e.preventDefault()}};
 })}
-build(G1,document.getElementById("g1"),"دستگاه");
-build(G2,document.getElementById("g2"),"آواز");
+build(G1,document.getElementById("g1"),T("دستگاه","Dastgah"));
+build(G2,document.getElementById("g2"),T("آواز","Avaz"));
 ["g1","g2"].forEach(function(id){var g=document.getElementById(id);if(!g.children.length){g.previousElementSibling.hidden=true;g.hidden=true}});
 function ui(o,play){o.c.classList.toggle("on",play||cur===o);o.c.classList.toggle("playing",!!play);o.btn.innerHTML=play?Z:P;if(o.big)o.big.innerHTML=play?Z:P;if(play)viz()}
 function reset(o){o.fill.style.width="0";o.tm.textContent=fa("0:00");o.c.classList.remove("on","playing");o.btn.innerHTML=P;if(o.big)o.big.innerHTML=P;clearCv(o)}
