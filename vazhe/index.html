@@ -93,7 +93,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold2);outline-
 .qfb.ok{color:var(--ok)}.qfb.bad{color:var(--bad)}
 .score{text-align:center;opacity:.9;margin-bottom:8px}
 .big{font-size:40px;font-weight:800;color:#fff;margin:6px 0}
-.toast{position:fixed;inset-inline:12px;top:70px;margin:0 auto;max-width:460px;background:#13235af2;border:1px solid var(--gold);border-radius:14px;padding:10px 14px;text-align:center;z-index:20;font-size:14px}
+.toast{position:fixed;inset-inline:12px;top:70px;line-height:1.8;margin:0 auto;max-width:460px;background:#13235af2;border:1px solid var(--gold);border-radius:14px;padding:10px 14px;text-align:center;z-index:20;font-size:14px}
 .foot{margin-top:28px;background:#13235a;border-top:3px solid var(--gold);text-align:center;padding:14px;font-size:14px}
 .foot a{color:var(--gold2)}
 </style>
@@ -162,21 +162,33 @@ var NOTES={
  sk:["«sk» پیش از i، e، y، ä و ö مانند «ش» خوانده می‌شود.","sk före i, e, y, ä och ö uttalas som ett sje-ljud (som persiskans ”ش”)."]
 };
 
-/* ---------- speech ---------- */
-var voice=null,synth=window.speechSynthesis;
-function pickVoice(){if(!synth)return;var v=synth.getVoices().filter(function(x){return /^sv(-|_|$)/i.test(x.lang)});
- voice=v.filter(function(x){return /sv-SE/i.test(x.lang)&&/natural|enhanced|premium|neural|google/i.test(x.name)})[0]||v.filter(function(x){return /sv-SE/i.test(x.lang)})[0]||v[0]||null}
+/* ---------- speech ----------
+   1) recorded file sedā/<id>.mp3 (word) and sedā/<id>-j.mp3 (sentence) if present
+   2) otherwise a real Swedish voice on the device
+   3) never an English or other fallback voice */
+var voice=null,synth=window.speechSynthesis,AUD=new Audio(),HAS={};
+function pickVoice(){if(!synth)return;voice=null;var v=synth.getVoices().filter(function(x){return /^sv([-_]|$)/i.test(x.lang)});
+ voice=v.filter(function(x){return /natural|enhanced|premium|neural|google|alva|klara/i.test(x.name)})[0]||v[0]||null}
 if(synth){pickVoice();synth.onvoiceschanged=pickVoice}
-var warned=false;
-function speak(text,slow,onend){
- if(!synth){toast(T("این مرورگر خواندن با صدا را پشتیبانی نمی‌کند.","Webbläsaren stöder inte uppläsning."));onend&&onend();return}
+function srcFor(text){for(var i=0;i<WORDS.length;i++){var w=WORDS[i];if(text===w.sv||text===w.a+" "+w.sv)return "seda/"+w.id+".mp3";if(text===w.ex)return "seda/"+w.id+"-j.mp3"}return null}
+function noVoice(){toast(T("روی این دستگاه صدای سوئدی نصب نیست، برای همین تلفظ پخش نمی‌شود. آیفون: Settings ← Accessibility ← Spoken Content ← Voices ← Svenska. اندروید: تنظیمات ← زبان ← متن به گفتار ← Google ← نصب سوئدی.",
+ "Ingen svensk röst finns på enheten. iPhone: Inställningar → Hjälpmedel → Uppläst innehåll → Röster → Svenska. Android: Inställningar → Språk → Text till tal → Google → installera svenska."))}
+function tts(text,slow,onend){
+ if(!synth){noVoice();onend&&onend();return}
  if(!voice)pickVoice();
- if(!voice&&!warned){warned=true;toast(T("صدای سوئدی روی این دستگاه پیدا نشد؛ ممکن است تلفظ درست نباشد. در تنظیمات گوشی، زبان سوئدی را به «متن به گفتار» بیفزایید.","Ingen svensk röst hittades på enheten. Lägg till svenska under Text till tal i inställningarna."))}
- synth.cancel();
- var u=new SpeechSynthesisUtterance(text);u.lang="sv-SE";if(voice)u.voice=voice;u.rate=slow?.55:.9;
- u.onend=function(){onend&&onend()};u.onerror=function(){onend&&onend()};
- synth.speak(u)}
-function toast(m){var t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){t.hidden=true},4200)}
+ if(!voice){noVoice();onend&&onend();return}
+ synth.cancel();var u=new SpeechSynthesisUtterance(text);u.lang=voice.lang;u.voice=voice;u.rate=slow?.55:.9;
+ u.onend=function(){onend&&onend()};u.onerror=function(){onend&&onend()};synth.speak(u)}
+function speak(text,slow,onend){
+ var src=srcFor(text);if(synth)synth.cancel();AUD.pause();
+ if(src&&HAS[src]!==false){
+  AUD.onended=function(){onend&&onend()};
+  AUD.onerror=function(){HAS[src]=false;tts(text,slow,onend)};
+  AUD.src=src;AUD.playbackRate=slow?.7:1;AUD.preservesPitch=true;
+  var pr=AUD.play();if(pr&&pr.catch)pr.catch(function(){if(HAS[src]!==false){HAS[src]=false;tts(text,slow,onend)}});
+  return}
+ tts(text,slow,onend)}
+function toast(m){var t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){t.hidden=true},9000)}
 
 /* ---------- static texts ---------- */
 function texts(){
@@ -228,7 +240,7 @@ $("grid").addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" 
 $("q").addEventListener("input",renderList);
 $("onlyFav").onclick=function(){var on=this.getAttribute("aria-pressed")!=="true";this.setAttribute("aria-pressed",on);renderList()};
 var playing=false;
-function stopAll(){playing=false;if(synth)synth.cancel();document.querySelectorAll(".card.speaking").forEach(function(c){c.classList.remove("speaking")});$("playAll").textContent=T("▶ پخش همه","▶ Spela alla")}
+function stopAll(){playing=false;if(synth)synth.cancel();AUD.pause();document.querySelectorAll(".card.speaking").forEach(function(c){c.classList.remove("speaking")});$("playAll").textContent=T("▶ پخش همه","▶ Spela alla")}
 $("playAll").onclick=function(){if(playing){stopAll();return}var list=visible();if(!list.length)return;playing=true;this.textContent=T("■ ایست","■ Stoppa");var i=0;
  (function next(){document.querySelectorAll(".card.speaking").forEach(function(c){c.classList.remove("speaking")});if(!playing||i>=list.length){stopAll();return}
   var w=list[i++],c=$("c-"+w.id);if(c){c.classList.add("speaking");c.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
