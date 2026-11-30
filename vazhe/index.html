@@ -140,7 +140,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold2);outline-
     <div class="qbox" id="qbox"></div>
   </section>
 
-  <footer class="foot"><span id="ft"></span> · <a href="../index.html" id="ftHome"></a></footer>
+  <footer class="foot"><span id="ft"></span> · <a href="../index.html" id="ftHome"></a><div style="font-size:12px;opacity:.75;margin-top:4px"><span id="ftVoice"></span> <span class="sv">elevenlabs.io</span></div></footer>
 </main>
 <div class="toast" id="toast" role="status" hidden></div>
 
@@ -209,7 +209,7 @@ function texts(){
   '<ul><li><span class="tag en">en</span> och <span class="tag ett">ett</span> är substantivens genus. Lär dig alltid ordet tillsammans med en/ett – det avgör den bestämda formen (en spik → spiken, ett måttband → måttbandet).</li><li>Det persiska uttalet är bara en hjälp; lyssna alltid på ljudet.</li><li>”سْ” betyder en konsonant utan vokal: svenska ord börjar inte med ett e-ljud före s (spik = سْپیک, inte اسپیک).</li></ul>':
   '<ul><li><span class="tag en">en</span> و <span class="tag ett">ett</span> جنس دستوری اسم‌اند. هر واژه را همراه en یا ett یاد بگیرید، چون شکل معرفه از روی آن ساخته می‌شود (en spik ← spiken، ett måttband ← måttbandet).</li><li>تلفظ به خط فارسی فقط راهنماست؛ همیشه صدا را هم بشنوید.</li><li>«سْ» یعنی بی‌واکه: در سوئدی پیش از s صدای «اِ» نمی‌آید (spik را «سْپیک» بخوانید، نه «اِسپیک»).</li><li><b>u</b> و <b>y</b> و <b>å</b> و <b>ö</b> در فارسی برابر دقیق ندارند؛ زیر هر واژه‌ای که یکی از این صداها را دارد، یادداشت کوتاهی آمده است.</li></ul>';
  $("fcPrev").textContent=T("→ قبلی","← Föregående");$("fcAgain").textContent=T("↺ دوباره","↺ Igen");$("fcKnow").textContent=T("✓ بلد بودم","✓ Kunde");$("fcShuf").textContent=T("⤮ درهم","⤮ Blanda");
- $("ft").textContent=T("انجمن ایرانیان سوندبی‌بری · ۲۰۲۶","Iranska Föreningen i Sundbyberg · 2026");$("ftHome").textContent=T("صفحهٔ نخست","Startsida");
+ $("ft").textContent=T("انجمن ایرانیان سوندبی‌بری · ۲۰۲۶","Iranska Föreningen i Sundbyberg · 2026");$("ftHome").textContent=T("صفحهٔ نخست","Startsida");$("ftVoice").textContent=T("صدای سوئدی:","Svensk röst:");
 }
 $("lng").onclick=function(){SV=!SV;try{localStorage.setItem("lang",SV?"sv":"fa")}catch(e){}texts();renderList();renderCard();renderQuiz()};
 
