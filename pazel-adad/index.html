@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- seo:start -->
+<meta name="description" content="پازل اعداد (۱۵-پازل): قطعه‌های شماره‌دار را جابه‌جا کنید تا ترتیب درست به دست آید. در سه اندازهٔ ۳×۳، ۴×۴ و ۵×۵.">
+<link rel="canonical" href="https://alborz711.github.io/anjoman-test1/pazel-adad/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="انجمن ایرانیان سوندبی‌بری">
+<meta property="og:locale" content="fa_IR"><meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:title" content="پازل اعداد · انجمن ایرانیان سوندبی‌بری">
+<meta property="og:description" content="قطعه‌های شماره‌دار را جابه‌جا کنید تا ترتیب درست به دست آید.">
+<meta property="og:url" content="https://alborz711.github.io/anjoman-test1/pazel-adad/">
+<meta property="og:image" content="https://alborz711.github.io/anjoman-test1/tasvir/og-image.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://alborz711.github.io/anjoman-test1/tasvir/banner-logo.png">
+<!-- seo:end -->
+<title>پازل اعداد · انجمن ایرانیان سوندبی‌بری</title>
+<meta name="theme-color" content="#0f2a4a">
+<style>
+@font-face{font-family:"Vazirmatn";src:url("../takhte-shatranj/fonts/Vazirmatn-wght.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Lalezar";src:url("../takhte-shatranj/fonts/Lalezar-arabic.woff2") format("woff2");font-display:swap}
+:root{--gold:#e2b04a;--gold2:#ffd98a;--ink:#f4ecd8;--mute:#bccbe0;--glass:rgba(255,255,255,.10);--line:rgba(255,255,255,.22);
+--tray:#0a0a0c;--tray2:#2a2a2e;--ply:#3d8bf2;--ply2:#1650b8;--num:#fff;--ok:#bfe0ff}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{min-height:100vh;font-family:"Vazirmatn",Tahoma,sans-serif;color:var(--ink);background:#0b1f38 radial-gradient(ellipse at 50% 0,#1d4676 0,#0f2a4a 50%,#081829 100%) fixed;-webkit-tap-highlight-color:transparent;overflow-x:clip}
+button{font:inherit;color:inherit}
+button:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.top{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:2px solid var(--gold);background:#081829cc;position:sticky;top:0;z-index:5}
+.top a{color:var(--ink);text-decoration:none;font-size:13.5px;opacity:.9;white-space:nowrap}
+.top h1{flex:1;margin:0;text-align:center;font-family:"Lalezar","Vazirmatn",sans-serif;font-weight:400;font-size:clamp(24px,6vw,34px);color:var(--gold2)}
+.lang{display:flex;gap:2px;background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;border-radius:999px;padding:4px 10px;font-size:12.5px;cursor:pointer;min-height:32px}
+.lang button[aria-pressed=true]{background:var(--gold);color:#1b2147;font-weight:700}
+main{max-width:560px;margin:0 auto;padding:16px 14px 40px}
+.sub{margin:0 0 14px;color:var(--mute);font-size:15.5px;text-align:center}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.st{border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border-radius:14px;padding:8px 12px;backdrop-filter:blur(8px)}
+.st b{display:block;font-size:22px;font-weight:800;line-height:1.25;font-variant-numeric:tabular-nums;direction:ltr;text-align:start;white-space:nowrap}
+.st span{font-size:13px;color:var(--mute)}
+.tray{position:relative;padding:clamp(10px,2.6vw,16px);border-radius:22px;background:linear-gradient(145deg,var(--tray2),var(--tray));
+box-shadow:0 24px 40px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.14),inset 0 -3px 0 rgba(0,0,0,.4)}
+.board{position:relative;aspect-ratio:1;border-radius:12px;background:rgba(255,255,255,.05);box-shadow:inset 0 4px 10px rgba(0,0,0,.7);touch-action:none;direction:ltr;user-select:none;-webkit-user-select:none}
+.t{position:absolute;left:0;top:0;width:var(--s);height:var(--s);padding:3px;cursor:pointer;border:0;background:none;
+transform:translate(var(--x),var(--y));transition:transform .13s ease-out}
+.t i{display:grid;place-items:center;width:100%;height:100%;border-radius:10px;font-style:normal;
+background:linear-gradient(150deg,var(--ply),var(--ply2));
+box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -4px 0 rgba(5,20,60,.45),0 3px 5px rgba(0,0,0,.5);
+color:var(--num);font-weight:800;font-size:calc(var(--s) * .42);line-height:1;text-shadow:0 2px 2px rgba(0,20,70,.45)}
+.t.ok i{color:var(--ok)}
+.t:focus-visible{outline:none}.t:focus-visible i{outline:3px solid var(--gold2);outline-offset:-3px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.btn{min-height:44px;padding:0 18px;border-radius:14px;border:0;font-weight:700;font-size:15.5px;cursor:pointer;color:#1b2147;background:var(--gold)}
+.btn.g{border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.06));color:var(--ink);font-weight:600}
+.btn:disabled{opacity:.45;cursor:default}
+.sz{display:flex;gap:4px;border:1px solid var(--line);background:var(--glass);border-radius:999px;padding:3px;margin-inline-start:auto}
+.sz button{min-height:38px;min-width:52px;border:0;border-radius:999px;background:none;font-weight:600;font-size:14.5px;cursor:pointer}
+.sz button[aria-pressed=true]{background:var(--gold);color:#1b2147;font-weight:700}
+.win{position:absolute;inset:0;display:none;place-items:center;border-radius:22px;background:rgba(8,24,41,.6);backdrop-filter:blur(3px);text-align:center;padding:20px;z-index:5}
+.win.on{display:grid;animation:fade .3s ease}
+.win .box{background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.08));border:1px solid #ffffff55;border-radius:20px;padding:18px 22px;max-width:86%}
+.win h2{font-family:"Lalezar","Vazirmatn",sans-serif;font-weight:400;font-size:34px;margin:0 0 6px;line-height:1.1;color:var(--gold2)}
+.win p{margin:0 0 14px;font-size:16.5px}
+.help{margin-top:20px;color:var(--mute);font-size:14px}
+.help p{margin:4px 0}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.t{transition:none}.win.on{animation:none}}
+@media(max-width:600px){.sz{margin-inline-start:0}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="../index.html" id="back">→ بازگشت</a>
+  <h1 id="ttl">پازل اعداد</h1>
+  <div class="lang"><button type="button" id="bFa" aria-pressed="true">فا</button><button type="button" id="bSv" aria-pressed="false">SV</button></div>
+</header>
+
+<main>
+<p class="sub" id="sub">قطعه‌ها را جابه‌جا کنید تا اعداد به ترتیب کنار هم قرار بگیرند.</p>
+<div class="stats">
+  <div class="st"><b id="mv">0</b><span id="lMv">حرکت</span></div>
+  <div class="st"><b id="tm">00:00</b><span id="lTm">زمان</span></div>
+  <div class="st"><b id="bs">—</b><span id="lBs">بهترین رکورد</span></div>
+</div>
+<div class="tray">
+  <div class="board" id="bd"></div>
+  <div class="win" id="win" role="dialog" aria-live="polite"><div class="box"><h2 id="wh">آفرین!</h2><p id="wt"></p><button type="button" class="btn" id="again">بازی دوباره</button></div></div>
+</div>
+<div class="ctl">
+  <button type="button" class="btn" id="new">بُر زدن و شروع</button>
+  <button type="button" class="btn g" id="undo" disabled>برگرداندن</button>
+  <div class="sz" role="group" id="szg"><button type="button" data-n="3">3×3</button><button type="button" data-n="4">4×4</button><button type="button" data-n="5">5×5</button></div>
+</div>
+<div class="help"><p id="h1"></p><p id="h2"></p></div>
+</main>
+
+<script>
+{
+const T={
+ fa:{back:"→ بازگشت",ttl:"پازل اعداد",sub:"قطعه‌ها را جابه‌جا کنید تا اعداد به ترتیب کنار هم قرار بگیرند.",mv:"حرکت",tm:"زمان",bs:"بهترین رکورد",
+  wh:"آفرین!",again:"بازی دوباره",nw:"بُر زدن و شروع",undo:"برگرداندن",size:"اندازهٔ صفحه",board:"صفحهٔ پازل",tile:"قطعهٔ ",
+  h1:"روی هر قطعه‌ای که در همان ردیف یا ستونِ خانهٔ خالی است بزنید تا به سمت خانهٔ خالی برود.",
+  h2:"روی گوشی می‌توانید انگشت را بکشید؛ روی کامپیوتر از کلیدهای جهت‌نما استفاده کنید.",
+  res:(m,t)=>m+" حرکت در "+t,rec:" — رکورد تازه!"},
+ sv:{back:"← Tillbaka",ttl:"Sifferpussel",sub:"Flytta brickorna tills siffrorna ligger i rätt ordning.",mv:"Drag",tm:"Tid",bs:"Bästa resultat",
+  wh:"Bra gjort!",again:"Spela igen",nw:"Blanda och börja",undo:"Ångra",size:"Brädets storlek",board:"Pusselbräde",tile:"Bricka ",
+  h1:"Tryck på en bricka i samma rad eller kolumn som den tomma rutan, så glider den dit.",
+  h2:"På mobilen kan du svepa; på datorn fungerar piltangenterna.",
+  res:(m,t)=>m+" drag på "+t,rec:" — nytt rekord!"}
+};
+const $=id=>document.getElementById(id);
+const bd=$('bd'),mvEl=$('mv'),tmEl=$('tm'),bsEl=$('bs'),win=$('win'),undoB=$('undo');
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let lang='fa',N=4,cells=[],tiles=[],moves=0,hist=[],t0=0,tick=null,secs=0,done=false,lastRes='';
+
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+
+function setLang(l){
+  lang=l;const u=T[l],h=document.documentElement;h.lang=l;h.dir=l==='fa'?'rtl':'ltr';
+  try{localStorage.setItem('lang',l)}catch(e){}
+  $('bFa').setAttribute('aria-pressed',l==='fa');$('bSv').setAttribute('aria-pressed',l==='sv');
+  $('back').textContent=u.back;$('ttl').textContent=u.ttl;$('sub').textContent=u.sub;
+  $('lMv').textContent=u.mv;$('lTm').textContent=u.tm;$('lBs').textContent=u.bs;
+  $('wh').textContent=u.wh;$('again').textContent=u.again;$('new').textContent=u.nw;$('undo').textContent=u.undo;
+  $('h1').textContent=u.h1;$('h2').textContent=u.h2;
+  $('szg').setAttribute('aria-label',u.size);bd.setAttribute('aria-label',u.board);
+  document.title=u.ttl+(l==='fa'?' · انجمن ایرانیان سوندبی‌بری':' · Iranska föreningen i Sundbyberg');
+  if(lastRes)$('wt').textContent=lastRes();
+  layout();
+}
+
+function solvable(a){
+  let inv=0;const f=a.filter(v=>v);
+  for(let i=0;i<f.length;i++)for(let j=i+1;j<f.length;j++)if(f[i]>f[j])inv++;
+  if(N%2)return inv%2===0;
+  return (inv+N-Math.floor(a.indexOf(0)/N))%2===1;
+}
+const solved=()=>cells.every((v,i)=>i===N*N-1?v===0:v===i+1);
+function shuffle(){
+  do{
+    cells=[...Array(N*N).keys()].map(i=>(i+1)%(N*N));
+    for(let i=cells.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[cells[i],cells[j]]=[cells[j],cells[i]]}
+  }while(!solvable(cells)||solved());
+}
+function build(){
+  bd.innerHTML='';tiles=[];
+  for(let v=1;v<N*N;v++){
+    const b=document.createElement('button');b.type='button';b.className='t';
+    const i=document.createElement('i');i.textContent=v;b.appendChild(i);
+    b.addEventListener('click',()=>tap(v));bd.appendChild(b);tiles[v]=b;
+  }
+  layout();
+}
+function layout(){
+  if(!tiles.length)return;
+  const s=bd.clientWidth/N;bd.style.setProperty('--s',s+'px');
+  cells.forEach((v,i)=>{
+    if(!v)return;const t=tiles[v];
+    t.style.setProperty('--x',(i%N)*s+'px');t.style.setProperty('--y',Math.floor(i/N)*s+'px');
+    t.classList.toggle('ok',v===i+1);t.setAttribute('aria-label',T[lang].tile+v);
+  });
+}
+function startTimer(){if(tick)return;t0=Date.now()-secs*1000;tick=setInterval(()=>{secs=Math.floor((Date.now()-t0)/1000);tmEl.textContent=fmt(secs)},250)}
+function stopTimer(){clearInterval(tick);tick=null}
+
+function slideFrom(idx,record){
+  const e=cells.indexOf(0),er=Math.floor(e/N),ec=e%N,r=Math.floor(idx/N),c=idx%N;
+  if(idx===e||(r!==er&&c!==ec))return;
+  const step=r===er?(c<ec?-1:1):(r<er?-N:N);
+  let cur=e;while(cur!==idx){const nx=cur+step;cells[cur]=cells[nx];cells[nx]=0;cur=nx}
+  if(record){hist.push(e);moves++;startTimer()}else moves--;
+  mvEl.textContent=moves;undoB.disabled=!hist.length||done;layout();
+  if(record&&solved())finish();
+}
+function tap(v){if(!done)slideFrom(cells.indexOf(v),true)}
+
+function finish(){
+  done=true;stopTimer();undoB.disabled=true;
+  const k='p15-best-'+N,b=store.get(k);let rec=false;
+  if(!b||moves<b.m||(moves===b.m&&secs<b.s)){store.set(k,{m:moves,s:secs});rec=true}
+  showBest();
+  const m=moves,s=secs;lastRes=()=>T[lang].res(m,fmt(s))+(rec?T[lang].rec:'');
+  $('wt').textContent=lastRes();
+  setTimeout(()=>{win.classList.add('on');$('again').focus()},250);
+}
+function showBest(){const b=store.get('p15-best-'+N);bsEl.textContent=b?b.m+' / '+fmt(b.s):'—'}
+
+function newGame(){
+  stopTimer();secs=0;moves=0;hist=[];done=false;lastRes='';
+  mvEl.textContent='0';tmEl.textContent=fmt(0);undoB.disabled=true;win.classList.remove('on');
+  shuffle();build();showBest();
+  document.querySelectorAll('.sz button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===N));
+  store.set('p15-size',N);
+}
+
+undoB.addEventListener('click',()=>{if(hist.length&&!done)slideFrom(hist.pop(),false)});
+$('new').addEventListener('click',newGame);$('again').addEventListener('click',newGame);
+document.querySelectorAll('.sz button').forEach(b=>b.addEventListener('click',()=>{N=+b.dataset.n;newGame()}));
+$('bFa').addEventListener('click',()=>setLang('fa'));$('bSv').addEventListener('click',()=>setLang('sv'));
+
+function dirMove(dx,dy){
+  if(done)return;const e=cells.indexOf(0),r=Math.floor(e/N)-dy,c=e%N-dx;
+  if(r<0||r>=N||c<0||c>=N)return;slideFrom(r*N+c,true);
+}
+document.addEventListener('keydown',ev=>{
+  const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[ev.key];
+  if(!m)return;ev.preventDefault();dirMove(m[0],m[1]);
+});
+let sx=0,sy=0,sw=false,swiped=false;
+bd.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;sw=true;swiped=false});
+bd.addEventListener('pointerup',e=>{
+  if(!sw)return;sw=false;const dx=e.clientX-sx,dy=e.clientY-sy;
+  if(Math.max(Math.abs(dx),Math.abs(dy))<30)return;
+  swiped=true;if(Math.abs(dx)>Math.abs(dy))dirMove(dx>0?1:-1,0);else dirMove(0,dy>0?1:-1);
+  setTimeout(()=>{swiped=false},0);
+});
+bd.addEventListener('click',e=>{if(swiped)e.stopPropagation()},true);
+
+const ro=new ResizeObserver(layout);ro.observe(bd);
+const saved=store.get('p15-size');if([3,4,5].includes(saved))N=saved;
+newGame();
+let want='fa';try{want=localStorage.getItem('lang')==='sv'?'sv':'fa'}catch(e){}
+setLang(want);
+}
+</script>
+</body>
+</html>
