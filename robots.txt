@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /anjoman-dastgah-update/
+
+Sitemap: https://alborz711.github.io/anjoman-test1/sitemap.xml
