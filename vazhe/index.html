@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>واژه‌نامهٔ تصویری سوئدی–فارسی · انجمن ایرانیان سوندبی‌بری</title>
+<meta name="theme-color" content="#0f2a4a">
+<link rel="icon" href="../tasvir/banner-logo.png">
+<style>
+@font-face{font-family:"Vazirmatn";src:url("../takhte-shatranj/fonts/Vazirmatn-wght.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Lalezar";src:url("../takhte-shatranj/fonts/Lalezar-arabic.woff2") format("woff2");font-display:swap}
+:root{--gold:#e2b04a;--gold2:#ffd98a;--ink:#f4ecd8;--glass:rgba(255,255,255,.10);--line:rgba(255,255,255,.22);--ok:#3ccf8e;--bad:#ff6b6b;--en:#7cc4ff;--ett:#ff9fd1}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0}
+body{min-height:100vh;font-family:"Vazirmatn",Tahoma,sans-serif;color:var(--ink);background:#0b1f38 radial-gradient(ellipse at 50% 0,#1d4676 0,#0f2a4a 50%,#081829 100%) fixed;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.sv{direction:ltr;unicode-bidi:isolate;font-family:"Vazirmatn",system-ui,sans-serif}
+.top{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:2px solid var(--gold);background:#081829cc;position:sticky;top:0;z-index:5;backdrop-filter:blur(8px)}
+.top a{color:var(--ink);text-decoration:none;font-size:13.5px;opacity:.9;white-space:nowrap}
+@media (max-width:420px){.top a{font-size:12px;white-space:normal;max-width:34%}.top{gap:6px;padding:8px 10px}}
+.top h1{flex:1;margin:0;text-align:center;font-family:"Lalezar","Vazirmatn",sans-serif;font-weight:400;font-size:clamp(20px,5.4vw,30px);color:var(--gold2);line-height:1.3}
+.lng{border:2px solid var(--gold);background:transparent;border-radius:999px;padding:3px 12px;min-height:36px;cursor:pointer;font-size:13px;font-weight:700}
+.wrap{max-width:900px;margin:0 auto;padding:12px 12px 30px}
+.cat{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap;margin:6px 0 4px}
+.cat h2{margin:0;font-family:"Lalezar","Vazirmatn",sans-serif;font-weight:400;font-size:26px;color:var(--gold2)}
+.cat small{opacity:.8}
+.lead{text-align:center;font-size:14px;opacity:.85;margin:2px auto 10px;max-width:640px;line-height:1.8}
+.tabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px 0 12px}
+.tab{border:1px solid var(--line);background:var(--glass);border-radius:999px;padding:6px 16px;min-height:42px;cursor:pointer;font-size:14.5px}
+.tab[aria-selected=true]{background:var(--gold);color:#1b2147;border-color:var(--gold);font-weight:700}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.search{flex:1 1 220px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.08);padding:8px 14px;font-size:15px}
+.search::placeholder{color:#f4ecd8aa}
+.btn{border:1px solid var(--line);background:var(--glass);border-radius:12px;padding:8px 14px;min-height:44px;cursor:pointer;font-size:14px}
+.btn.pri{background:var(--gold);color:#1b2147;border-color:var(--gold);font-weight:700}
+.btn[aria-pressed=true]{background:#ffffff26;border-color:var(--gold2)}
+.guide{border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.03));border-radius:16px;padding:4px 14px;margin-bottom:12px;font-size:14px;line-height:1.9}
+.guide summary{cursor:pointer;font-weight:700;color:var(--gold2);padding:8px 0;min-height:40px}
+.guide ul{margin:0 0 8px;padding-inline-start:20px}
+.tag{display:inline-block;border-radius:6px;padding:0 6px;font-weight:700;font-size:.9em}
+.tag.en{background:#7cc4ff33;color:var(--en)}.tag.ett{background:#ff9fd133;color:var(--ett)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{position:relative;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.15),rgba(255,255,255,.04));border-radius:20px;padding:12px;box-shadow:0 8px 24px rgba(0,0,0,.25);backdrop-filter:blur(6px);transition:border-color .2s,box-shadow .2s}
+.card.speaking{border-color:var(--gold2);box-shadow:0 0 0 2px var(--gold2),0 8px 24px rgba(0,0,0,.3)}
+.card .pic{width:62%;margin:0 auto 6px;cursor:pointer}
+.card .pic svg{display:block;width:100%;height:auto}
+.fav{position:absolute;top:8px;inset-inline-end:8px;border:0;background:none;font-size:24px;cursor:pointer;color:#ffffff66;min-width:44px;min-height:44px;line-height:1}
+.fav[aria-pressed=true]{color:var(--gold2)}
+.wrow{display:flex;align-items:center;justify-content:center;gap:8px}
+.word{font-size:24px;font-weight:800;color:#fff}
+.say{border:1px solid var(--gold);background:#e2b04a22;border-radius:50%;width:44px;height:44px;cursor:pointer;display:grid;place-items:center;flex:none}
+.say svg{width:20px;height:20px;fill:var(--gold2)}
+.say.slow{width:auto;border-radius:999px;padding:0 10px;font-size:12px;font-weight:700;color:var(--gold2)}
+.forms{text-align:center;font-size:13px;opacity:.9;margin:2px 0}
+.forms span{white-space:nowrap}
+.mean{text-align:center;font-size:19px;font-weight:700;color:var(--gold2);margin:6px 0 2px}
+.pron{text-align:center;font-size:14px;opacity:.9}
+.pron b{font-size:16px;color:#fff}
+.note{font-size:12.5px;opacity:.8;text-align:center;margin-top:2px}
+.ex{margin-top:8px;border-top:1px dashed var(--line);padding-top:8px;font-size:14px;line-height:1.7}
+.ex .exsv{display:flex;gap:6px;align-items:center;justify-content:space-between}
+.ex .exsv .say{width:36px;height:36px}
+.ex .exsv .say svg{width:16px;height:16px}
+.ex .exfa{opacity:.85}
+.empty{text-align:center;opacity:.8;padding:30px 0}
+/* flashcards */
+.fc{max-width:420px;margin:0 auto;perspective:1200px}
+.fcard{position:relative;height:430px;transform-style:preserve-3d;transition:transform .5s;cursor:pointer}
+.fcard.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line);border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05));display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;gap:10px;text-align:center}
+.face.back{transform:rotateY(180deg)}
+.face .pic{width:60%}
+.face .hint{font-size:12.5px;opacity:.7}
+.fcnav{display:flex;justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.count{text-align:center;opacity:.85;margin:8px 0}
+.reduce .fcard{transition:none}
+@media (prefers-reduced-motion:reduce){.fcard{transition:none}}
+/* quiz */
+.qmodes{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+.qbox{max-width:520px;margin:0 auto;border:1px solid var(--line);border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04));padding:16px}
+.qq{text-align:center;font-size:16px;margin-bottom:10px}
+.qpic{width:46%;margin:0 auto 10px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{border:1px solid var(--line);background:rgba(255,255,255,.08);border-radius:14px;padding:10px;min-height:52px;cursor:pointer;font-size:17px;font-weight:700}
+.opt.pic{padding:6px}
+.opt.pic svg{width:100%;height:auto;display:block}
+.opt.ok{background:#3ccf8e33;border-color:var(--ok)}
+.opt.bad{background:#ff6b6b33;border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.qfb{min-height:28px;text-align:center;margin-top:10px;font-weight:700}
+.qfb.ok{color:var(--ok)}.qfb.bad{color:var(--bad)}
+.score{text-align:center;opacity:.9;margin-bottom:8px}
+.big{font-size:40px;font-weight:800;color:#fff;margin:6px 0}
+.toast{position:fixed;inset-inline:12px;top:70px;margin:0 auto;max-width:460px;background:#13235af2;border:1px solid var(--gold);border-radius:14px;padding:10px 14px;text-align:center;z-index:20;font-size:14px}
+.foot{margin-top:28px;background:#13235a;border-top:3px solid var(--gold);text-align:center;padding:14px;font-size:14px}
+.foot a{color:var(--gold2)}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="../index.html" id="back">→ بازگشت به تارنمای انجمن</a>
+  <h1 id="ttl">واژه‌نامهٔ تصویری</h1>
+  <button type="button" class="lng" id="lng" lang="sv">Svenska</button>
+</header>
+<main class="wrap">
+  <div class="cat"><h2 id="catT">نجاری</h2><small class="sv">Snickeri</small></div>
+  <p class="lead" id="lead"></p>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-v="list" aria-selected="true"></button>
+    <button class="tab" role="tab" data-v="cards" aria-selected="false"></button>
+    <button class="tab" role="tab" data-v="quiz" aria-selected="false"></button>
+  </div>
+
+  <section id="vList">
+    <div class="tools">
+      <input class="search" id="q" type="search" autocomplete="off">
+      <button class="btn" id="onlyFav" aria-pressed="false"></button>
+      <button class="btn pri" id="playAll"></button>
+    </div>
+    <details class="guide" id="guide"><summary></summary><div></div></details>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="vCards" hidden>
+    <div class="count" id="fcCount"></div>
+    <div class="fc"><div class="fcard" id="fcard" tabindex="0" role="button"></div></div>
+    <div class="fcnav">
+      <button class="btn" id="fcPrev"></button>
+      <button class="btn" id="fcAgain"></button>
+      <button class="btn pri" id="fcKnow"></button>
+      <button class="btn" id="fcShuf"></button>
+    </div>
+  </section>
+
+  <section id="vQuiz" hidden>
+    <div class="qmodes" id="qmodes"></div>
+    <div class="score" id="qscore"></div>
+    <div class="qbox" id="qbox"></div>
+  </section>
+
+  <footer class="foot"><span id="ft"></span> · <a href="../index.html" id="ftHome"></a></footer>
+</main>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(function(){
+"use strict";
+var WORDS=[{"id": "hammare", "a": "en", "sv": "hammare", "df": "hammaren", "pl": "hammare", "fa": "چکش", "pr": "هامارِه", "ex": "Ge mig hammaren, tack.", "exfa": "لطفاً چکش را بده به من."}, {"id": "spik", "a": "en", "sv": "spik", "df": "spiken", "pl": "spikar", "fa": "میخ", "pr": "سْپیک", "ex": "Jag behöver längre spikar.", "exfa": "میخ‌های بلندتری لازم دارم."}, {"id": "skruv", "a": "en", "sv": "skruv", "df": "skruven", "pl": "skruvar", "fa": "پیچ", "pr": "سْکْرووْ", "ex": "Dra åt skruven ordentligt.", "exfa": "پیچ را خوب سفت کن.", "nt": "u"}, {"id": "skruvmejsel", "a": "en", "sv": "skruvmejsel", "df": "skruvmejseln", "pl": "skruvmejslar", "fa": "پیچ‌گوشتی", "pr": "سْکْرووْمِی‌سِل", "ex": "Får jag låna din skruvmejsel?", "exfa": "می‌توانم پیچ‌گوشتی‌ات را قرض بگیرم؟", "nt": "u"}, {"id": "sag", "a": "en", "sv": "såg", "df": "sågen", "pl": "sågar", "fa": "اره", "pr": "سوگ", "ex": "Sågen är slö, vi behöver en ny.", "exfa": "اره کُند است؛ یک ارهٔ نو لازم داریم.", "nt": "aa"}, {"id": "borrmaskin", "a": "en", "sv": "borrmaskin", "df": "borrmaskinen", "pl": "borrmaskiner", "fa": "دریل", "pr": "بُرماشین", "ex": "Borrmaskinen behöver laddas.", "exfa": "دریل باید شارژ شود.", "nt": "sk"}, {"id": "mattband", "a": "ett", "sv": "måttband", "df": "måttbandet", "pl": "måttband", "fa": "متر (متر نواری)", "pr": "مُتباند", "ex": "Har du ett måttband? Jag måste mäta väggen.", "exfa": "متر داری؟ باید دیوار را اندازه بگیرم.", "nt": "aa"}, {"id": "vattenpass", "a": "ett", "sv": "vattenpass", "df": "vattenpasset", "pl": "vattenpass", "fa": "تراز", "pr": "واتِن‌پاس", "ex": "Kolla med vattenpasset att hyllan är rak.", "exfa": "با تراز نگاه کن که قفسه صاف باشد."}, {"id": "sandpapper", "a": "ett", "sv": "sandpapper", "df": "sandpappret", "pl": "sandpapper", "fa": "سنباده", "pr": "ساند‌پاپِر", "ex": "Slipa kanten med sandpapper.", "exfa": "لبه را با سنباده صاف کن."}, {"id": "tving", "a": "en", "sv": "tving", "df": "tvingen", "pl": "tvingar", "fa": "پیچ‌دستی (گیره)", "pr": "تْوینگ", "ex": "Håll ihop brädorna med en tving medan limmet torkar.", "exfa": "تا چسب خشک شود، تخته‌ها را با پیچ‌دستی کنار هم نگه دار."}];
+var ART={"hammare": "<svg viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"100\" cy=\"100\" r=\"92\" fill=\"#f6efe0\"/><circle cx=\"100\" cy=\"100\" r=\"92\" fill=\"none\" stroke=\"#e2b04a\" stroke-width=\"3\"/><g transform=\"rotate(-35 100 100)\">\n<rect x=\"92\" y=\"62\" width=\"16\" height=\"108\" rx=\"7\" fill=\"#c98a4b\" stroke=\"#a96b33\" stroke-width=\"3\"/>\n<path d=\"M95 80h10\" stroke=\"#a96b33\" stroke-width=\"2\"/><path d=\"M95 150h10M95 158h10\" stroke=\"#a96b33\" stroke-width=\"2\" opacity=\".6\"/>\n<path d=\"M50 40h70v30H50z\" fill=\"#b9c4cf\" stroke=\"#7f8c99\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n<path d=\"M120 40c22 0 34 6 44 22c-14-4-28-6-44 8z\" fill=\"#b9c4cf\" stroke=\"#7f8c99\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n<path d=\"M46 36h10v38H46z\" fill=\"#7f8c99\"/><path d=\"M58 46h58\" stroke=\"#fff\" stroke-width=\"3\" opacity=\".6\"/></g></svg>", "spik": "<svg viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"100\" cy=\"100\" r=\"92\" fill=\"#f6efe0\"/><circle cx=\"100\" cy=\"100\" r=\"92\" fill=\"none\" stroke=\"#e2b04a\" stroke-width=\"3\"/><g transform=\"rotate(30 100 100)\">\n<rect x=\"70\" y=\"34\" width=\"60\" height=\"12\" rx=\"4\" fill=\"#b9c4cf\" stroke=\"#7f8c99\" stroke-width=\"3\"/>\n<path d=\"M93 46h14v104l-7 22-7-22z\" fill=\"#b9c4cf\" stroke=\"#7f8c99\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n<path d=\"M97 52v92\" stroke=\"#fff\" stroke-width=\"2.5\" opacity=\".7\"/></g>\n</svg>", "skruv": "<svg viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"100\" cy=\"100\" r=\"92\" fill=\"#f6efe0\"/><circle cx=\"100\" cy=\"100\" r=\"92\" fill=\"none\" stroke=\"#e2b04a\" stroke-width=\"3\"/><g transform=\"rotate(-30 100 100)\">\n<path d=\"M68 52c0-14 64-14 64 0v8H68z\" fill=\"#b9c4cf\" stroke=\"#7f8c99\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n<path d=\"M90 41h20M100 34v14\" stroke=\"#7f8c99\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n<path d=\"M88 60h24v84l-12 28-12-28z\" fill=\"#b9c4cf\" stroke=\"#7f8c99\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n<path d=\"M86 72l28-8M86 86l28-8M86 100l28-8M86 114l28-8M86 128l28-8M88 142l22-7\" stroke=\"#7f8c99\" stroke-width=\"3\" stroke-linecap=\"round\"/></g></svg>", "skruvmejsel": "<svg viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"100\" cy=\"100\" r=\"92\" fill=\"#f6efe0\"/><circle cx=\"100\" cy=\"100\" r=\"92\" fill=\"none\" stroke=\"#e2b04a\" stroke-width=\"3\"/><g transform=\"rotate(40 100 100)\">\n<rect x=\"84\" y=\"26\" width=\"32\" height=\"66\" rx=\"14\" fill=\"#e0533d\" stroke=\"#a8321f\" stroke-width=\"3\"/>\n<path d=\"M92 36v46M100 34v50M108 36v46\" stroke=\"#a8321f\" stroke-width=\"2.5\" opacity=\".7\"/>\n<rect x=\"88\" y=\"90\" width=\"24\" height=\"10\" rx=\"3\" fill=\"#ffcf5a\" stroke=\"#c99a1e\" stroke-width=\"2.5\"/>\n<path d=\"M95 100h10v62l-2 12h-6l-2-12z\" fill=\"#b9c4cf\" stroke=\"#7f8c99\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n<path d=\"M98 104v56\" stroke=\"#fff\" stroke-width=\"2\" opacity=\".7\"/></g></svg>", "sag": "<svg viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"100\" cy=\"100\" r=\"92\" fill=\"#f6efe0\"/><circle cx=\"100\" cy=\"100\" r=\"92\" fill=\"none\" stroke=\"#e2b04a\" stroke-width=\"3\"/><g transform=\"rotate(-18 100 100)\">\n<path d=\"M48 92 L150 104 L156 122 L52 122 L57 130 L62 122 L67 130 L72 122 L77 130 L82 122 L87 130 L92 122 L97 130 L102 122 L107 130 L112 122 L117 130 L122 122 L127 130 L132 122 L137 130 L142 122 L147 130  L48 122 Z\" fill=\"#b9c4cf\" stroke=\"#7f8c99\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n<path d=\"M150 104 L48 110\" stroke=\"#fff\" stroke-width=\"2.5\" opacity=\".6\"/>\n<path d=\"M150 82c18-2 30 8 30 24s-10 30-26 30h-10l-4-14c10 0 18-6 18-16s-6-12-12-12z\" fill=\"#c98a4b\" stroke=\"#a96b33\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n<path d=\"M142 82l8 0 6 40-10 0z\" fill=\"#c98a4b\" stroke=\"#a96b33\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n<circle cx=\"150\" cy=\"96\" r=\"2.5\" fill=\"#7f8c99\"/><circle cx=\"150\" cy=\"112\" r=\"2.5\" fill=\"#7f8c99\"/></g></svg>", "borrmaskin": "<svg viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"100\" cy=\"100\" r=\"92\" fill=\"#f6efe0\"/><circle cx=\"100\" cy=\"100\" r=\"92\" fill=\"none\" stroke=\"#e2b04a\" stroke-width=\"3\"/><g transform=\"translate(18 0)\"><path d=\"M40 70c0-12 8-20 20-20h70c10 0 16 6 16 14v22c0 8-6 14-16 14H70z\" fill=\"#2c8f6b\" stroke=\"#1c5c45\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n<path d=\"M86 100h34l-6 56H92z\" fill=\"#2f3a4a\" stroke=\"#141a22\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n<rect x=\"82\" y=\"152\" width=\"44\" height=\"22\" rx=\"5\" fill=\"#2c8f6b\" stroke=\"#1c5c45\" stroke-width=\"3\"/>\n<rect x=\"96\" y=\"104\" width=\"8\" height=\"18\" rx=\"3\" fill=\"#e0533d\"/>\n<path d=\"M40 62h-10v26h10z\" fill=\"#2f3a4a\" stroke=\"#141a22\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n<path d=\"M30 70h-14l-2 5 2 5h14z\" fill=\"#b9c4cf\" stroke=\"#7f8c99\" stroke-width=\"2.5\"/>\n<path d=\"M14 75h-6\" stroke=\"#7f8c99\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n<path d=\"M118 60v28M126 60v28M134 60v28\" stroke=\"#1c5c45\" stroke-width=\"3\" stroke-linecap=\"round\"/></g></svg>", "mattband": "<svg viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"100\" cy=\"100\" r=\"92\" fill=\"#f6efe0\"/><circle cx=\"100\" cy=\"100\" r=\"92\" fill=\"none\" stroke=\"#e2b04a\" stroke-width=\"3\"/><circle cx=\"92\" cy=\"104\" r=\"52\" fill=\"#ffcf2e\" stroke=\"#c99a1e\" stroke-width=\"3\"/>\n<circle cx=\"92\" cy=\"104\" r=\"34\" fill=\"#ffe17a\" stroke=\"#c99a1e\" stroke-width=\"2.5\"/>\n<circle cx=\"92\" cy=\"104\" r=\"8\" fill=\"#2f3a4a\"/>\n<path d=\"M118 138h38l4 8H118z\" fill=\"#ffe680\" stroke=\"#c99a1e\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n<path d=\"M124 138v5M130 138v3M136 138v5M142 138v3M148 138v5\" stroke=\"#2f3a4a\" stroke-width=\"1.6\"/>\n<rect x=\"156\" y=\"134\" width=\"6\" height=\"16\" rx=\"1.5\" fill=\"#7f8c99\"/>\n<rect x=\"58\" y=\"146\" width=\"40\" height=\"12\" rx=\"4\" fill=\"#2f3a4a\"/></svg>", "vattenpass": "<svg viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"100\" cy=\"100\" r=\"92\" fill=\"#f6efe0\"/><circle cx=\"100\" cy=\"100\" r=\"92\" fill=\"none\" stroke=\"#e2b04a\" stroke-width=\"3\"/><rect x=\"22\" y=\"84\" width=\"156\" height=\"34\" rx=\"6\" fill=\"#ffcf2e\" stroke=\"#c99a1e\" stroke-width=\"3\"/>\n<rect x=\"22\" y=\"84\" width=\"156\" height=\"8\" rx=\"4\" fill=\"#ffe17a\"/>\n<rect x=\"80\" y=\"91\" width=\"40\" height=\"20\" rx=\"10\" fill=\"#bff0c9\" stroke=\"#2c8f6b\" stroke-width=\"2.5\"/>\n<ellipse cx=\"100\" cy=\"101\" rx=\"7\" ry=\"5\" fill=\"#fff\"/>\n<path d=\"M90 91v20M110 91v20\" stroke=\"#2c8f6b\" stroke-width=\"2\"/>\n<circle cx=\"44\" cy=\"101\" r=\"8\" fill=\"#bff0c9\" stroke=\"#2c8f6b\" stroke-width=\"2\"/><circle cx=\"156\" cy=\"101\" r=\"8\" fill=\"#bff0c9\" stroke=\"#2c8f6b\" stroke-width=\"2\"/></svg>", "sandpapper": "<svg viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"100\" cy=\"100\" r=\"92\" fill=\"#f6efe0\"/><circle cx=\"100\" cy=\"100\" r=\"92\" fill=\"none\" stroke=\"#e2b04a\" stroke-width=\"3\"/><g transform=\"rotate(-12 100 100)\">\n<rect x=\"46\" y=\"52\" width=\"108\" height=\"96\" rx=\"6\" fill=\"#d9a35b\" stroke=\"#a9772f\" stroke-width=\"3\"/>\n<circle cx=\"56\" cy=\"62\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"56\" cy=\"80\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"56\" cy=\"89\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"56\" cy=\"98\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"56\" cy=\"107\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"56\" cy=\"125\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"56\" cy=\"134\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"65\" cy=\"62\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"65\" cy=\"71\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"65\" cy=\"89\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"65\" cy=\"98\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"65\" cy=\"107\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"65\" cy=\"116\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"65\" cy=\"134\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"74\" cy=\"62\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"74\" cy=\"71\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"74\" cy=\"80\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"74\" cy=\"98\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"74\" cy=\"107\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"74\" cy=\"116\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"74\" cy=\"125\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"83\" cy=\"62\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"83\" cy=\"71\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"83\" cy=\"80\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"83\" cy=\"89\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"83\" cy=\"107\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"83\" cy=\"116\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"83\" cy=\"125\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"83\" cy=\"134\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"92\" cy=\"71\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"92\" cy=\"80\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"92\" cy=\"89\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"92\" cy=\"98\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"92\" cy=\"116\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"92\" cy=\"125\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"92\" cy=\"134\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"101\" cy=\"62\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"101\" cy=\"80\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"101\" cy=\"89\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"101\" cy=\"98\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"101\" cy=\"107\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"101\" cy=\"125\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"101\" cy=\"134\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"110\" cy=\"62\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"110\" cy=\"71\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"110\" cy=\"89\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"110\" cy=\"98\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"110\" cy=\"107\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"110\" cy=\"116\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"110\" cy=\"134\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"119\" cy=\"62\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"119\" cy=\"71\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"119\" cy=\"80\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"119\" cy=\"98\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"119\" cy=\"107\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"119\" cy=\"116\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"119\" cy=\"125\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"128\" cy=\"62\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"128\" cy=\"71\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"128\" cy=\"80\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"128\" cy=\"89\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"128\" cy=\"107\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"128\" cy=\"116\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"128\" cy=\"125\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"128\" cy=\"134\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"137\" cy=\"71\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"137\" cy=\"80\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"137\" cy=\"89\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"137\" cy=\"98\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"137\" cy=\"116\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"137\" cy=\"125\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"137\" cy=\"134\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"146\" cy=\"62\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"146\" cy=\"80\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"146\" cy=\"89\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"146\" cy=\"98\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"146\" cy=\"107\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"146\" cy=\"125\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/><circle cx=\"146\" cy=\"134\" r=\"1.8\" fill=\"#8a5a1f\" opacity=\".7\"/>\n<path d=\"M154 52v96l-14-8V60z\" fill=\"#f2e3c8\" stroke=\"#a9772f\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/></g></svg>", "tving": "<svg viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"100\" cy=\"100\" r=\"92\" fill=\"#f6efe0\"/><circle cx=\"100\" cy=\"100\" r=\"92\" fill=\"none\" stroke=\"#e2b04a\" stroke-width=\"3\"/><rect x=\"104\" y=\"62\" width=\"70\" height=\"26\" rx=\"3\" fill=\"#c98a4b\" stroke=\"#a96b33\" stroke-width=\"2.5\"/>\n<path d=\"M108 75h62\" stroke=\"#a96b33\" stroke-width=\"1.5\" opacity=\".6\"/>\n<path d=\"M56 30h20v150H56z\" fill=\"#b9c4cf\" stroke=\"#7f8c99\" stroke-width=\"3\"/>\n<path d=\"M56 40h96v22H56z\" fill=\"#e0533d\" stroke=\"#a8321f\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n<path d=\"M56 124h92v22H56z\" fill=\"#e0533d\" stroke=\"#a8321f\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n<rect x=\"108\" y=\"88\" width=\"36\" height=\"8\" rx=\"2\" fill=\"#7f8c99\"/>\n<path d=\"M122 96h8v28h-8z\" fill=\"#b9c4cf\" stroke=\"#7f8c99\" stroke-width=\"2\"/>\n<path d=\"M122 102l8-3M122 110l8-3M122 118l8-3\" stroke=\"#7f8c99\" stroke-width=\"2\"/>\n<rect x=\"114\" y=\"146\" width=\"24\" height=\"8\" rx=\"3\" fill=\"#7f8c99\"/>\n<rect x=\"119\" y=\"154\" width=\"14\" height=\"28\" rx=\"6\" fill=\"#c98a4b\" stroke=\"#a96b33\" stroke-width=\"2.5\"/></svg>"};
+var SV=false;try{SV=localStorage.getItem("lang")==="sv"}catch(e){}
+function T(a,b){return SV?b:a}
+var FAV={};try{FAV=JSON.parse(localStorage.getItem("vazhe-fav")||"{}")||{}}catch(e){}
+function saveFav(){try{localStorage.setItem("vazhe-fav",JSON.stringify(FAV))}catch(e){}}
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+var SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+var NOTES={
+ u:["«u» سوئدی: لب‌ها گرد و زبان جلوی دهان؛ صدایی میان «او» و «ایو». فارسی برابر دقیق ندارد.","Svenskt u: rundade läppar och tungan långt fram – finns inte på persiska."],
+ aa:["«å» کشیده مانند «او» در «دو»، و «å» کوتاه مانند «اُ».","Långt å som o i persiskans ”do”, kort å som ett kort o."],
+ sk:["«sk» پیش از i، e، y، ä و ö مانند «ش» خوانده می‌شود.","sk före i, e, y, ä och ö uttalas som ett sje-ljud (som persiskans ”ش”)."]
+};
+
+/* ---------- speech ---------- */
+var voice=null,synth=window.speechSynthesis;
+function pickVoice(){if(!synth)return;var v=synth.getVoices().filter(function(x){return /^sv(-|_|$)/i.test(x.lang)});
+ voice=v.filter(function(x){return /sv-SE/i.test(x.lang)&&/natural|enhanced|premium|neural|google/i.test(x.name)})[0]||v.filter(function(x){return /sv-SE/i.test(x.lang)})[0]||v[0]||null}
+if(synth){pickVoice();synth.onvoiceschanged=pickVoice}
+var warned=false;
+function speak(text,slow,onend){
+ if(!synth){toast(T("این مرورگر خواندن با صدا را پشتیبانی نمی‌کند.","Webbläsaren stöder inte uppläsning."));onend&&onend();return}
+ if(!voice)pickVoice();
+ if(!voice&&!warned){warned=true;toast(T("صدای سوئدی روی این دستگاه پیدا نشد؛ ممکن است تلفظ درست نباشد. در تنظیمات گوشی، زبان سوئدی را به «متن به گفتار» بیفزایید.","Ingen svensk röst hittades på enheten. Lägg till svenska under Text till tal i inställningarna."))}
+ synth.cancel();
+ var u=new SpeechSynthesisUtterance(text);u.lang="sv-SE";if(voice)u.voice=voice;u.rate=slow?.55:.9;
+ u.onend=function(){onend&&onend()};u.onerror=function(){onend&&onend()};
+ synth.speak(u)}
+function toast(m){var t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){t.hidden=true},4200)}
+
+/* ---------- static texts ---------- */
+function texts(){
+ var r=document.documentElement;r.lang=SV?"sv":"fa";r.dir=SV?"ltr":"rtl";
+ document.title=T("واژه‌نامهٔ تصویری سوئدی–فارسی · انجمن ایرانیان سوندبی‌بری","Bildordbok svenska–persiska · Iranska Föreningen i Sundbyberg");
+ $("back").textContent=T("→ بازگشت به تارنمای انجمن","← Tillbaka till föreningens webbplats");
+ $("ttl").textContent=T("واژه‌نامهٔ تصویری","Bildordbok");
+ $("lng").textContent=T("Svenska","فارسی");$("lng").lang=SV?"fa":"sv";
+ $("catT").textContent=T("نجاری","Snickeri");$("catT").nextElementSibling.textContent=T("Snickeri","نجاری");
+ $("catT").nextElementSibling.className=SV?"":"sv";
+ $("lead").textContent=T("سوئدی–فارسی: واژه‌های روزمره با تصویر، تلفظ و جملهٔ نمونه. روی تصویر یا دکمهٔ بلندگو بزنید تا واژه را بشنوید.","Svenska–persiska: vardagsord med bild, uttal och exempelmening. Tryck på bilden eller högtalaren för att höra ordet.");
+ var tabs=document.querySelectorAll(".tab");tabs[0].textContent=T("واژه‌ها","Ord");tabs[1].textContent=T("فلش‌کارت","Kort");tabs[2].textContent=T("آزمونک","Quiz");
+ $("q").placeholder=T("جستجو به سوئدی یا فارسی…","Sök på svenska eller persiska …");
+ $("onlyFav").textContent=T("★ واژه‌های من","★ Mina ord");
+ $("playAll").textContent=T("▶ پخش همه","▶ Spela alla");
+ $("guide").querySelector("summary").textContent=T("راهنمای خواندن و en / ett","Guide: uttal och en / ett");
+ $("guide").querySelector("div").innerHTML=SV?
+  '<ul><li><span class="tag en">en</span> och <span class="tag ett">ett</span> är substantivens genus. Lär dig alltid ordet tillsammans med en/ett – det avgör den bestämda formen (en spik → spiken, ett måttband → måttbandet).</li><li>Det persiska uttalet är bara en hjälp; lyssna alltid på ljudet.</li><li>”سْ” betyder en konsonant utan vokal: svenska ord börjar inte med ett e-ljud före s (spik = سْپیک, inte اسپیک).</li></ul>':
+  '<ul><li><span class="tag en">en</span> و <span class="tag ett">ett</span> جنس دستوری اسم‌اند. هر واژه را همراه en یا ett یاد بگیرید، چون شکل معرفه از روی آن ساخته می‌شود (en spik ← spiken، ett måttband ← måttbandet).</li><li>تلفظ به خط فارسی فقط راهنماست؛ همیشه صدا را هم بشنوید.</li><li>«سْ» یعنی بی‌واکه: در سوئدی پیش از s صدای «اِ» نمی‌آید (spik را «سْپیک» بخوانید، نه «اِسپیک»).</li><li><b>u</b> و <b>y</b> و <b>å</b> و <b>ö</b> در فارسی برابر دقیق ندارند؛ زیر هر واژه‌ای که یکی از این صداها را دارد، یادداشت کوتاهی آمده است.</li></ul>';
+ $("fcPrev").textContent=T("→ قبلی","← Föregående");$("fcAgain").textContent=T("↺ دوباره","↺ Igen");$("fcKnow").textContent=T("✓ بلد بودم","✓ Kunde");$("fcShuf").textContent=T("⤮ درهم","⤮ Blanda");
+ $("ft").textContent=T("انجمن ایرانیان سوندبی‌بری · ۲۰۲۶","Iranska Föreningen i Sundbyberg · 2026");$("ftHome").textContent=T("صفحهٔ نخست","Startsida");
+}
+$("lng").onclick=function(){SV=!SV;try{localStorage.setItem("lang",SV?"sv":"fa")}catch(e){}texts();renderList();renderCard();renderQuiz()};
+
+/* ---------- list ---------- */
+function forms(w){return '<span class="tag '+w.a+'">'+w.a+'</span> <span class="sv">'+esc(w.sv)+'</span> · '+T("معرفه","best.")+': <span class="sv">'+esc(w.df)+'</span> · '+T("جمع","plural")+': <span class="sv">'+esc(w.pl)+'</span>'}
+function cardHTML(w){
+ return '<article class="card" id="c-'+w.id+'" data-id="'+w.id+'">'+
+ '<button type="button" class="fav" data-fav="'+w.id+'" aria-pressed="'+(!!FAV[w.id])+'" aria-label="'+T("افزودن به واژه‌های من","Lägg till i Mina ord")+'">'+(FAV[w.id]?"★":"☆")+'</button>'+
+ '<div class="pic" data-say="'+w.id+'" role="button" tabindex="0" aria-label="'+T("شنیدن ","Lyssna: ")+esc(w.sv)+'">'+ART[w.id]+'</div>'+
+ '<div class="wrow"><span class="word sv" lang="sv">'+esc(w.sv)+'</span><button type="button" class="say" data-say="'+w.id+'" aria-label="'+T("شنیدن ","Lyssna: ")+esc(w.sv)+'">'+SPK+'</button><button type="button" class="say slow" data-slow="'+w.id+'" aria-label="'+T("شنیدن آهسته","Lyssna långsamt")+'">'+T("آهسته","Långsamt")+'</button></div>'+
+ '<div class="forms">'+forms(w)+'</div>'+
+ '<div class="mean" lang="fa" dir="rtl">'+esc(w.fa)+'</div>'+
+ '<div class="pron" lang="fa" dir="rtl">'+T("تلفظ: ","Uttal på persiska: ")+'<b>'+esc(w.pr)+'</b></div>'+
+ (w.nt?'<div class="note">'+esc(T(NOTES[w.nt][0],NOTES[w.nt][1]))+'</div>':'')+
+ '<div class="ex"><div class="exsv"><span class="sv" lang="sv">'+esc(w.ex)+'</span><button type="button" class="say" data-ex="'+w.id+'" aria-label="'+T("شنیدن جمله","Lyssna på meningen")+'">'+SPK+'</button></div><div class="exfa" lang="fa" dir="rtl">'+esc(w.exfa)+'</div></div>'+
+ '</article>'}
+function norm(s){return String(s).toLowerCase().replace(/[‌\s]+/g," ").trim()}
+function visible(){var q=norm($("q").value),f=$("onlyFav").getAttribute("aria-pressed")==="true";
+ return WORDS.filter(function(w){if(f&&!FAV[w.id])return false;if(!q)return true;return norm(w.sv+" "+w.df+" "+w.pl+" "+w.fa).indexOf(q)>=0})}
+function renderList(){var v=visible();$("grid").innerHTML=v.length?v.map(cardHTML).join(""):'<p class="empty">'+T("واژه‌ای پیدا نشد.","Inga ord hittades.")+'</p>'}
+var byId={};WORDS.forEach(function(w){byId[w.id]=w});
+$("grid").addEventListener("click",function(e){var t=e.target.closest("[data-say],[data-slow],[data-ex],[data-fav]");if(!t)return;
+ if(t.dataset.fav){var id=t.dataset.fav;if(FAV[id])delete FAV[id];else FAV[id]=1;saveFav();
+  if($("onlyFav").getAttribute("aria-pressed")==="true")renderList();else{t.setAttribute("aria-pressed",!!FAV[id]);t.textContent=FAV[id]?"★":"☆"}return}
+ stopAll();
+ if(t.dataset.say)speak(byId[t.dataset.say].sv);else if(t.dataset.slow)speak(byId[t.dataset.slow].sv,true);else speak(byId[t.dataset.ex].ex)});
+$("grid").addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.matches(".pic[data-say]")){e.preventDefault();e.target.click()}});
+$("q").addEventListener("input",renderList);
+$("onlyFav").onclick=function(){var on=this.getAttribute("aria-pressed")!=="true";this.setAttribute("aria-pressed",on);renderList()};
+var playing=false;
+function stopAll(){playing=false;if(synth)synth.cancel();document.querySelectorAll(".card.speaking").forEach(function(c){c.classList.remove("speaking")});$("playAll").textContent=T("▶ پخش همه","▶ Spela alla")}
+$("playAll").onclick=function(){if(playing){stopAll();return}var list=visible();if(!list.length)return;playing=true;this.textContent=T("■ ایست","■ Stoppa");var i=0;
+ (function next(){document.querySelectorAll(".card.speaking").forEach(function(c){c.classList.remove("speaking")});if(!playing||i>=list.length){stopAll();return}
+  var w=list[i++],c=$("c-"+w.id);if(c){c.classList.add("speaking");c.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
+  speak(w.a+" "+w.sv,false,function(){if(!playing)return;setTimeout(function(){speak(w.ex,false,function(){setTimeout(next,700)})},500)})})()};
+
+/* ---------- flashcards ---------- */
+var deck=WORDS.slice(),fi=0,known={};
+function renderCard(){var w=deck[fi];if(!w)return;var c=$("fcard");c.classList.remove("flip");
+ c.innerHTML='<div class="face front"><div class="pic">'+ART[w.id]+'</div><div class="wrow"><span class="word sv">'+esc(w.sv)+'</span><button type="button" class="say" data-fsay="1" aria-label="'+T("شنیدن","Lyssna")+'">'+SPK+'</button></div><div class="forms"><span class="tag '+w.a+'">'+w.a+'</span> <span class="sv">'+esc(w.sv)+'</span></div><div class="hint">'+T("برای دیدن معنی بزنید","Tryck för att se betydelsen")+'</div></div>'+
+ '<div class="face back"><div class="mean" style="font-size:28px" lang="fa" dir="rtl">'+esc(w.fa)+'</div><div class="pron" lang="fa" dir="rtl">'+T("تلفظ: ","Uttal: ")+'<b>'+esc(w.pr)+'</b></div><div class="forms">'+forms(w)+'</div><div class="ex" style="width:100%"><div class="sv">'+esc(w.ex)+'</div><div class="exfa" lang="fa" dir="rtl">'+esc(w.exfa)+'</div></div></div>';
+ c.setAttribute("aria-label",T("کارت ","Kort ")+(fi+1));
+ var k=Object.keys(known).length;$("fcCount").textContent=T("کارت "+(fi+1)+" از "+deck.length+" · بلد بودم: "+k,"Kort "+(fi+1)+" av "+deck.length+" · kunde: "+k);
+ if(!SV)$("fcCount").textContent=$("fcCount").textContent.replace(/\d/g,function(d){return"۰۱۲۳۴۵۶۷۸۹"[d]})}
+$("fcard").addEventListener("click",function(e){if(e.target.closest("[data-fsay]")){e.stopPropagation();speak(deck[fi].sv);return}this.classList.toggle("flip")});
+$("fcard").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();this.classList.toggle("flip")}});
+function nextCard(d){fi=(fi+d+deck.length)%deck.length;renderCard();if(d>0)speak(deck[fi].sv)}
+$("fcPrev").onclick=function(){nextCard(-1)};
+$("fcAgain").onclick=function(){var w=deck.splice(fi,1)[0];deck.push(w);if(fi>=deck.length)fi=0;renderCard();speak(deck[fi].sv)};
+$("fcKnow").onclick=function(){known[deck[fi].id]=1;nextCard(1)};
+$("fcShuf").onclick=function(){deck=shuffle(WORDS.slice());fi=0;known={};renderCard()};
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+
+/* ---------- quiz ---------- */
+var QM="pic",Q=null;
+var MODES=[["pic","تصویر ← واژه","Bild → ord"],["ear","شنیدن ← تصویر","Lyssna → bild"],["fa","فارسی ← سوئدی","Persiska → svenska"],["gen","en یا ett؟","en eller ett?"]];
+function newQuiz(){Q={list:shuffle(WORDS.slice()),i:0,ok:0,done:false};ask()}
+function ask(){var w=Q.list[Q.i],others=shuffle(WORDS.filter(function(x){return x!==w})).slice(0,3);Q.cur=w;Q.opts=shuffle(others.concat([w]));Q.answered=false;renderQuiz();if(QM==="ear")setTimeout(function(){speak(w.sv)},300)}
+function renderQuiz(){
+ $("qmodes").innerHTML=MODES.map(function(m){return '<button type="button" class="tab" data-qm="'+m[0]+'" aria-selected="'+(QM===m[0])+'">'+T(m[1],m[2])+'</button>'}).join("");
+ if(!Q)return;var b=$("qbox"),n=Q.list.length;
+ $("qscore").textContent=SV?("Fråga "+Math.min(Q.i+1,n)+" av "+n+" · rätt: "+Q.ok):("پرسش "+fa(Math.min(Q.i+1,n))+" از "+fa(n)+" · درست: "+fa(Q.ok));
+ if(Q.done){b.innerHTML='<div class="qq">'+T("پایان آزمونک!","Quizen är klar!")+'</div><div class="big" style="text-align:center">'+(SV?Q.ok+" / "+n:fa(Q.ok)+" از "+fa(n))+'</div><div class="fcnav"><button type="button" class="btn pri" id="qAgain">'+T("دوباره","Igen")+'</button></div>';$("qscore").textContent="";return}
+ var w=Q.cur,h="";
+ if(QM==="pic"){h='<div class="qq">'+T("این چیست؟","Vad heter det här?")+'</div><div class="qpic">'+ART[w.id]+'</div><div class="opts">'+Q.opts.map(function(o){return '<button type="button" class="opt sv" data-o="'+o.id+'">'+esc(o.sv)+'</button>'}).join("")+'</div>'}
+ else if(QM==="ear"){h='<div class="qq">'+T("گوش کنید و تصویر درست را برگزینید","Lyssna och välj rätt bild")+'</div><div class="fcnav" style="margin:0 0 10px"><button type="button" class="btn pri" id="qPlay">'+SPK.replace('<svg','<svg style="width:18px;height:18px;fill:#1b2147;vertical-align:middle"')+' '+T("دوباره بشنوید","Lyssna igen")+'</button></div><div class="opts">'+Q.opts.map(function(o){return '<button type="button" class="opt pic" data-o="'+o.id+'" aria-label="'+T("گزینه","Alternativ")+'">'+ART[o.id]+'</button>'}).join("")+'</div>'}
+ else if(QM==="fa"){h='<div class="qq">'+T("برابر سوئدیِ این واژه کدام است؟","Vilket svenskt ord betyder:")+'</div><div class="big" style="text-align:center;font-size:30px" lang="fa" dir="rtl">'+esc(w.fa)+'</div><div class="opts">'+Q.opts.map(function(o){return '<button type="button" class="opt sv" data-o="'+o.id+'">'+esc(o.sv)+'</button>'}).join("")+'</div>'}
+ else{h='<div class="qq">'+T("en یا ett؟","en eller ett?")+'</div><div class="qpic">'+ART[w.id]+'</div><div class="big sv" style="text-align:center;font-size:30px">… '+esc(w.sv)+'</div><div class="opts"><button type="button" class="opt sv" data-g="en">en</button><button type="button" class="opt sv" data-g="ett">ett</button></div>'}
+ b.innerHTML=h+'<div class="qfb" id="qfb" role="status"></div><div class="fcnav" id="qNextBox" hidden><button type="button" class="btn pri" id="qNext">'+T("پرسش بعدی","Nästa fråga")+'</button></div>'}
+function fa(n){return String(n).replace(/\d/g,function(d){return"۰۱۲۳۴۵۶۷۸۹"[d]})}
+$("qmodes").addEventListener("click",function(e){var t=e.target.closest("[data-qm]");if(!t)return;QM=t.dataset.qm;newQuiz()});
+$("qbox").addEventListener("click",function(e){var t=e.target.closest("[data-o],[data-g],#qPlay,#qNext,#qAgain");if(!t)return;
+ if(t.id==="qPlay"){speak(Q.cur.sv);return}
+ if(t.id==="qAgain"){newQuiz();return}
+ if(t.id==="qNext"){Q.i++;if(Q.i>=Q.list.length){Q.done=true;renderQuiz()}else ask();return}
+ if(Q.answered)return;Q.answered=true;var w=Q.cur,right=t.dataset.g?t.dataset.g===w.a:t.dataset.o===w.id;
+ if(right)Q.ok++;t.classList.add(right?"ok":"bad");
+ document.querySelectorAll("#qbox .opt").forEach(function(o){o.disabled=true;if((o.dataset.o&&o.dataset.o===w.id)||(o.dataset.g&&o.dataset.g===w.a))o.classList.add("ok")});
+ var fb=$("qfb");fb.className="qfb "+(right?"ok":"bad");
+ fb.innerHTML=(right?T("آفرین، درست است!","Rätt!"):T("نادرست. پاسخ درست: ","Fel. Rätt svar: "))+' <span class="sv">'+w.a+" "+esc(w.sv)+'</span> — <span lang="fa" dir="rtl">'+esc(w.fa)+'</span>';
+ speak(w.a+" "+w.sv);$("qNextBox").hidden=false;$("qNext").focus();
+ $("qscore").textContent=SV?("Fråga "+(Q.i+1)+" av "+Q.list.length+" · rätt: "+Q.ok):("پرسش "+fa(Q.i+1)+" از "+fa(Q.list.length)+" · درست: "+fa(Q.ok))});
+
+/* ---------- tabs ---------- */
+document.querySelector(".tabs").addEventListener("click",function(e){var t=e.target.closest(".tab");if(!t)return;stopAll();
+ document.querySelectorAll(".tabs .tab").forEach(function(x){x.setAttribute("aria-selected",x===t)});
+ $("vList").hidden=t.dataset.v!=="list";$("vCards").hidden=t.dataset.v!=="cards";$("vQuiz").hidden=t.dataset.v!=="quiz";
+ if(t.dataset.v==="quiz"&&!Q)newQuiz()});
+
+texts();renderList();renderCard();renderQuiz();
+})();
+</script>
+</body>
+</html>
