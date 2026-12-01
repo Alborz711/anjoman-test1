@@ -137,6 +137,15 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
 .toast{position:fixed;inset-inline:12px;top:70px;line-height:1.8;margin:0 auto;max-width:460px;background:color-mix(in srgb,var(--surface) 88%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--wb);border-bottom:4px solid var(--c);border-radius:16px;padding:10px 14px;text-align:center;z-index:20;font-size:14px;box-shadow:0 12px 30px #0003}
 .foot{margin-top:30px;background:color-mix(in srgb,var(--surface) 65%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-radius:18px;border-top:5px solid;border-image:linear-gradient(90deg,#ff3d6e,#ffb400,#2ebd59,#00b3a4,#2a6df4,#8e3ccb) 1;text-align:center;padding:14px;font-size:14px;color:var(--muted)}
 .foot a{color:var(--lapis);font-weight:700}
+.catsel{position:relative;display:flex;align-items:center;max-width:460px;margin:4px auto 10px;border-radius:999px;border:2px solid var(--c);
+ background:linear-gradient(180deg,color-mix(in srgb,var(--surface) 92%,transparent),color-mix(in srgb,var(--surface) 70%,transparent));box-shadow:0 4px 14px color-mix(in srgb,var(--c) 25%,transparent)}
+.catsel select{appearance:none;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;-webkit-appearance:none;flex:1;min-height:48px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;font-weight:700;
+ padding:6px 16px;padding-inline-start:48px;padding-inline-end:40px;border-radius:999px;cursor:pointer;width:100%}
+.catsel select:focus-visible{outline:3px solid color-mix(in srgb,var(--c) 60%,#fff);outline-offset:2px}
+.catsel select option,.catsel select optgroup{color:#14202b;background:#fff}
+.catdot{position:absolute;inset-inline-start:12px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;pointer-events:none;
+ background:radial-gradient(circle at 35% 30%,#fff9,transparent 45%),var(--c);box-shadow:0 1px 4px #0004}
+.catarr{position:absolute;inset-inline-end:16px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--c);font-size:18px}
 </style>
 </head>
 <body>
@@ -146,7 +155,7 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
   <button type="button" class="lng" id="lng" lang="sv">Svenska</button>
 </header>
 <main class="wrap">
-  <div class="tabs" id="cats" role="group"></div>
+  <label class="catsel" id="catwrap"><span class="catdot" aria-hidden="true"></span><select id="cats" aria-label="بخش"></select><span class="catarr" aria-hidden="true">▾</span></label>
   <div class="cat"><h2 id="catT"></h2><small id="catS"></small></div>
   <p class="lead" id="lead"></p>
   <div class="tabs" id="views" role="tablist">
@@ -210,7 +219,12 @@ var CATS=[{id:"snickeri",k:"#f27a10",fa:"نجاری",sv:"Snickeri"},{id:"kok",k:
 var CUR="snickeri";try{var cs=localStorage.getItem("vazhe-cat");if(cs&&CATS.some(function(c){return c.id===cs}))CUR=cs}catch(e){}
 function inCat(){return WORDS.filter(function(w){return w.c===CUR})}
 function curCat(){return CATS.filter(function(c){return c.id===CUR})[0]}
-function renderCats(){$("cats").innerHTML=CATS.map(function(c){return '<button type="button" class="tab" style="--k:'+c.k+'" data-cat="'+c.id+'" aria-pressed="'+(c.id===CUR)+'" aria-selected="'+(c.id===CUR)+'">'+esc(T(c.fa,c.sv))+' <small class="sv">'+esc(T(c.sv,c.fa))+'</small></button>'}).join("");
+var GRP=[{fa:"خانه",sv:"Hemmet",ids:["kok","badrum","vardagsrum","sovrum","huset"]},{fa:"کار و فن",sv:"Hantverk och teknik",ids:["snickeri","el","bygg","bil"]},{fa:"زندگی روزمره",sv:"Vardagsliv",ids:["kropp","mat","resa","kontor"]}];
+function renderCats(){var byId={};CATS.forEach(function(c){byId[c.id]=c});var used={};
+ var h=GRP.map(function(g){return '<optgroup label="'+esc(T(g.fa,g.sv))+'">'+g.ids.filter(function(id){return byId[id]}).map(function(id){used[id]=1;var c=byId[id],n=WORDS.filter(function(w){return w.c===id}).length;
+  return '<option value="'+id+'"'+(id===CUR?' selected':'')+'>'+esc(T(c.fa,c.sv))+' ('+(SV?n:String(n).replace(/[0-9]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹"[d]}))+')</option>'}).join("")+'</optgroup>'}).join("");
+ var extra=CATS.filter(function(c){return !used[c.id]});if(extra.length)h+='<optgroup label="'+esc(T("دیگر","Övrigt"))+'">'+extra.map(function(c){return '<option value="'+c.id+'"'+(c.id===CUR?' selected':'')+'>'+esc(T(c.fa,c.sv))+'</option>'}).join("")+'</optgroup>';
+ $("cats").innerHTML=h;$("cats").value=CUR;$("cats").setAttribute("aria-label",T("بخش","Avsnitt"));
  var c=curCat();document.documentElement.style.setProperty("--c",c.k);$("catT").textContent=T(c.fa,c.sv);$("catS").textContent=T(c.sv,c.fa)}
 function art(w){return w.a==="pl"?"":w.a+" "}
 function artTag(w){return w.a==="pl"?'<span class="tag pl">'+T("فقط جمع","bara plural")+'</span>':'<span class="tag '+w.a+'">'+w.a+'</span>'}
@@ -351,7 +365,7 @@ $("views").addEventListener("click",function(e){var t=e.target.closest(".tab");i
  $("vList").hidden=t.dataset.v!=="list";$("vCards").hidden=t.dataset.v!=="cards";$("vQuiz").hidden=t.dataset.v!=="quiz";
  if(t.dataset.v==="quiz"&&!Q)newQuiz()});
 
-$("cats").addEventListener("click",function(e){var t=e.target.closest("[data-cat]");if(!t||t.dataset.cat===CUR)return;stopAll();CUR=t.dataset.cat;try{localStorage.setItem("vazhe-cat",CUR)}catch(x){}
+$("cats").addEventListener("change",function(e){var v=$("cats").value;if(!v||v===CUR)return;stopAll();CUR=v;try{localStorage.setItem("vazhe-cat",CUR)}catch(x){}
  renderCats();$("q").value="";renderList();deck=inCat();fi=0;known={};renderCard();Q=null;$("qbox").innerHTML="";$("qscore").textContent="";if(!$("vQuiz").hidden)newQuiz();else renderQuiz()});
 texts();renderList();renderCard();renderQuiz();
 })();
