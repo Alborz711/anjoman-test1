@@ -146,7 +146,7 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
  border:1.5px solid color-mix(in srgb,var(--k) 45%,var(--line));background:var(--surface);color:var(--ink);font:inherit;font-size:13.5px;font-weight:700;line-height:1.25}
 .cbtn i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--k);box-shadow:0 0 0 2px color-mix(in srgb,var(--k) 25%,transparent)}
 .cbtn span{flex:1}
-.cbtn b{flex:none;font-size:11px;font-weight:700;color:var(--muted)}
+.cbtn b{flex:none;font-size:10.5px;font-weight:600;color:var(--muted);opacity:.8}
 .cbtn[aria-pressed=true]{background:var(--k);border-color:var(--k);color:#fff;box-shadow:0 3px 10px color-mix(in srgb,var(--k) 40%,transparent)}
 .cbtn[aria-pressed=true] i{background:#fff;box-shadow:none}
 .cbtn[aria-pressed=true] b{color:#fffc}
@@ -227,7 +227,7 @@ function curCat(){return CATS.filter(function(c){return c.id===CUR})[0]}
 var GRP=[{fa:"خانه",sv:"Hemmet",ids:["kok","badrum","vardagsrum","sovrum","huset"]},{fa:"کار و فن",sv:"Hantverk och teknik",ids:["snickeri","el","bygg","bil"]},{fa:"زندگی روزمره",sv:"Vardagsliv",ids:["kropp","mat","resa","kontor"]}];
 function renderCats(){var byId={};CATS.forEach(function(c){byId[c.id]=c});var used={};
  var num=function(n){return SV?n:String(n).replace(/[0-9]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹"[d]})};
- var btn=function(c){used[c.id]=1;var n=WORDS.filter(function(w){return w.c===c.id}).length;return '<button type="button" class="cbtn" style="--k:'+c.k+'" data-cat="'+c.id+'" aria-pressed="'+(c.id===CUR)+'"><i></i><span>'+esc(T(c.fa,c.sv))+'</span></button>'};
+ var btn=function(c){used[c.id]=1;var n=WORDS.filter(function(w){return w.c===c.id}).length;return '<button type="button" class="cbtn" style="--k:'+c.k+'" data-cat="'+c.id+'" aria-pressed="'+(c.id===CUR)+'"><i></i><span>'+esc(T(c.fa,c.sv))+'</span><b>'+num(n)+'</b></button>'};
  var h=GRP.map(function(g){var items=g.ids.filter(function(id){return byId[id]}).map(function(id){return btn(byId[id])}).join("");return items?'<div class="cg"><h3>'+esc(T(g.fa,g.sv))+'</h3><div class="cgrid">'+items+'</div></div>':""}).join("");
  var extra=CATS.filter(function(c){return !used[c.id]});if(extra.length)h+='<div class="cg"><h3>'+esc(T("دیگر","Övrigt"))+'</h3><div class="cgrid">'+extra.map(btn).join("")+'</div></div>';
  $("cats").innerHTML=h;$("cats").setAttribute("aria-label",T("بخش‌ها","Avsnitt"));
