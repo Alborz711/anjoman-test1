@@ -1492,7 +1492,7 @@ function fmtD(v){var d=new Date(v);return isNaN(d)?"":new Intl.DateTimeFormat(lo
 function editing(){return !pform.hidden}
 function pageText(){if(!curId)return;var p=PAGES[curId];ptitle.setAttribute("data-fa",p[0]);ptitle.setAttribute("data-sv",p[1]);ptitle.textContent=lang==="fa"?p[0]:p[1];
  ed.setAttribute("data-ph",lang==="fa"?"متن نوشتار را اینجا بنویسید. عکس و فایل هم می‌توانید بگذارید.":"Skriv inläggets text här. Du kan också lägga till bilder och filer.");
- ptit.placeholder=lang==="fa"?"مثلاً: برنامهٔ تمرین‌های آذر":"T.ex.: Träningsschema för december";
+ ptit.placeholder=lang==="fa"?"اینجا تایپ کنید":"Skriv här";
  pedit.hidden=!canEdit(curId)||editing();pedit.textContent=lang==="fa"?"➕ نوشتار تازه":"➕ Nytt inlägg";
  if(editing())editNote()}
 function editNote(){var fa,sv,v=EDP&&EDP.pid;
