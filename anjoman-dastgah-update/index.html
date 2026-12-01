@@ -1497,9 +1497,9 @@ function pageText(){if(!curId)return;var p=PAGES[curId];ptitle.setAttribute("dat
  if(editing())editNote()}
 function editNote(){var fa,sv,v=EDP&&EDP.pid;
  if(!DATA_URL){fa="حالت آزمایشی: نوشتار‌ها فقط در همین مرورگر ذخیره می‌شوند.";sv="Testläge: inläggen sparas bara i den här webbläsaren."}
- else if(editLang==="fa"){fa=v?"در حال ویرایش این نوشتار (نسخهٔ فارسی).":"در حال نوشتن نوشتار تازه به فارسی.";sv=v?"Du redigerar inlägget (persisk version).":"Du skriver ett nytt inlägg på persiska."}
- else{fa=v?"در حال ویرایش این نوشتار (نسخهٔ سوئدی).":"در حال نوشتن نوشتار تازه به سوئدی.";sv=v?"Du redigerar inlägget (svensk version).":"Du skriver ett nytt inlägg på svenska."}
- pnote.setAttribute("data-fa",fa);pnote.setAttribute("data-sv",sv);pnote.textContent=lang==="fa"?fa:sv}
+ else if(editLang==="fa"){fa=v?"در حال ویرایش این نوشتار (نسخهٔ فارسی).":"";sv=v?"Du redigerar inlägget (persisk version).":""}
+ else{fa=v?"در حال ویرایش این نوشتار (نسخهٔ سوئدی).":"";sv=v?"Du redigerar inlägget (svensk version).":""}
+ pnote.setAttribute("data-fa",fa);pnote.setAttribute("data-sv",sv);pnote.textContent=lang==="fa"?fa:sv;pnote.hidden=!fa}
 function setEdit(on){unsel();ed.contentEditable=on?"true":"false";pform.hidden=!on;plist.hidden=on;ptit.classList.remove("bad");
  if(on){editNote();(ptit.value?ed:ptit).focus()}else EDP=null;pageText()}
 function loadContent(){if(!curId||editing())return;
