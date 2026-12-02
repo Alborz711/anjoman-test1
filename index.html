@@ -803,6 +803,45 @@ html[dir="ltr"] .ft-news input{border-radius:12px 0 0 12px}html[dir="ltr"] .ft-n
 @media (prefers-reduced-motion:reduce){.ft .ft-dg>ul a{transition:none}}
 .ft .ft-dg>ul li{padding:0}
 .ft .ft-dg>ul.ftp{width:max-content;max-width:100%}.ft .ft-dg>ul a{text-align:center}
+/* ===== این روز در تاریخ: start ===== */
+#otdbox{max-width:720px;margin:14px auto 4px;padding:0 4px;--gold:#e2b04a;--gold2:#ffd98a;--mute:#bccbe0;--line:rgba(255,255,255,.22);color:#f4ecd8;font-family:inherit}
+#otdbox button{font:inherit;color:inherit}
+/* ===== کارت «این روز در تاریخ» ===== */
+.otd{position:relative;border-radius:20px;padding:2px;background:linear-gradient(120deg,#3ccf8e,#5aa8ff,#c77dff,#ff8a5c,#ffd98a,#3ccf8e);background-size:300% 100%;animation:otdRim 12s linear infinite;box-shadow:0 12px 28px rgba(0,0,0,.35)}
+@keyframes otdRim{to{background-position:300% 0}}
+.otd-in{border-radius:18px;background:linear-gradient(160deg,rgba(20,45,80,.96),rgba(10,25,46,.96));overflow:hidden}
+.otd-hd{display:flex;align-items:center;gap:10px;padding:10px 12px 6px}
+.otd-cal{flex:none;width:48px;height:52px;border-radius:10px;background:#fff;color:#1b2147;display:flex;flex-direction:column;overflow:hidden;text-align:center;box-shadow:0 3px 8px rgba(0,0,0,.35)}
+.otd-cal i{font-style:normal;background:#c8202b;color:#fff;font-size:10.5px;font-weight:700;padding:2px 0}
+.otd-cal b{flex:1;display:grid;place-items:center;font-size:21px;font-weight:900;line-height:1}
+.otd-tt{flex:1;font-size:16px;font-weight:900;color:var(--gold2)}
+.otd-tt small{display:block;font-size:11.5px;font-weight:600;color:var(--mute)}
+.otd-btn{color:#ffd98a;flex:none;border:1px solid var(--gold);background:none;border-radius:999px;padding:5px 12px;font-size:12.5px;color:var(--gold2);cursor:pointer;min-height:36px}
+/* نوار روان */
+.otd-run{position:relative;overflow:hidden;direction:ltr;padding:8px 0 12px;cursor:pointer;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.otd-track{display:flex;width:max-content;will-change:transform;animation:var(--anim) var(--dur,40s) linear infinite}
+.otd-run:hover .otd-track,.otd-run.paused .otd-track{animation-play-state:paused}
+@keyframes otdL{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes otdR{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.otd-it{display:flex;align-items:center;gap:8px;white-space:nowrap;padding:0 18px;font-size:16px;font-weight:700}
+.otd-it .chip{font-size:11.5px;font-weight:800;padding:2px 9px;border-radius:999px;color:#0b1f38}
+.chip.ir{background:#3ccf8e}.chip.se{background:#5aa8ff}.chip.wd{background:#ff8a5c}
+.otd-it .yr{color:var(--gold2);font-weight:900}
+.otd-it .tx{background:linear-gradient(90deg,#ffd98a,#ff9ec7,#9fd4ff,#a6f5cf,#ffd98a);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:otdShine 6s linear infinite}
+@keyframes otdShine{to{background-position:200% 0}}
+.otd-sep{color:var(--gold);opacity:.7;padding:0 2px;display:flex;align-items:center}
+/* جزئیات */
+.otd-more{padding:4px 14px 14px;border-top:1px solid var(--line)}
+.otd-ev{padding:12px 0;border-bottom:1px dashed var(--line)}
+.otd-ev:last-child{border-bottom:0}
+.otd-ev h3{margin:0 0 6px;font-size:16px;color:var(--gold2);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.otd-ev .chip{font-size:11.5px;font-weight:800;padding:2px 9px;border-radius:999px;color:#0b1f38}
+.otd-ev p{margin:0 0 6px;font-size:15px;line-height:1.85}
+.otd-ev .sv{direction:ltr;text-align:left;font-style:italic;color:var(--mute);font-size:14px}
+.otd-src{font-size:12px;color:var(--mute)}.otd-src a{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){.otd,.otd-it .tx{animation:none}.otd-track{animation:none;flex-wrap:wrap;width:auto}.otd-run{-webkit-mask-image:none;mask-image:none}.otd-track>.dup{display:none}}
+/* ===== این روز در تاریخ: end ===== */
 </style>
 </head>
 <body>
@@ -852,6 +891,19 @@ html[dir="ltr"] .ft-news input{border-radius:12px 0 0 12px}html[dir="ltr"] .ft-n
  <button class="lang" id="lang" aria-label="Språk / زبان">Svenska</button>
 </header>
 
+<!-- ===== این روز در تاریخ: start ===== -->
+<section id="otdbox" hidden aria-label="این روز در تاریخ / Dagens historia">
+ <div class="otd" aria-live="polite"><div class="otd-in">
+  <div class="otd-hd">
+   <div class="otd-cal" aria-hidden="true"><i id="otdM"></i><b id="otdD"></b></div>
+   <div class="otd-tt"><span id="otdT"></span><small id="otdS"></small></div>
+   <button type="button" class="otd-btn" id="otdMore" aria-expanded="false"></button>
+  </div>
+  <div class="otd-run" id="otdRun"><div class="otd-track" id="otdTrack"></div></div>
+  <div class="otd-more" id="otdList" hidden></div>
+ </div></div>
+</section>
+<!-- ===== این روز در تاریخ: end ===== -->
 <div id="home1" class="hero">
  <div id="htitle"><img class="fr-top" src="tasvir/frame-top.webp?v=2" alt="" aria-hidden="true" width="640" height="180" loading="lazy" decoding="async">
   <p data-fa="انجمن پلی است برای پیوند، بزرگداشت و نگهداشت آیین و رسومی که پاسخگوی نیازهای امروز جامعه در تبعید ما باشد. هر آنچه ما را خوشحال می‌کند و به آرزوی دیرین که همانا ورود به دالان باریک آزادی است، پاس می‌داریم." data-sv="Föreningen är en bro för gemenskap, för att hedra och bevara de seder och bruk som svarar mot dagens behov i vår exilgemenskap. Allt som gör oss glada, och den gamla längtan som är själva inträdet i frihetens smala korridor, värnar vi om.">انجمن پلی است برای پیوند، بزرگداشت و نگهداشت آیین و رسومی که پاسخگوی نیازهای امروز جامعه در تبعید ما باشد. هر آنچه ما را خوشحال می‌کند و به آرزوی دیرین که همانا ورود به دالان باریک آزادی است، پاس می‌داریم.</p>
@@ -1609,7 +1661,7 @@ function delPost(pid){var id=curId,p=pagePosts(id).filter(function(x){return x.i
   else apiErr(r,"پاک کردن نشد","Kunde inte ta bort")},function(){stat("اتصال برقرار نشد؛ دوباره امتحان کنید.","Ingen anslutning; försök igen.","#c62828")})}
 function route(){var h=location.hash.slice(1),on=!!PAGES[h];
  if(ed.isContentEditable&&curId&&curId!==h){saveDraft();setEdit(false)}
- ["home0","home1","homecards","home2"].forEach(function(i){document.getElementById(i).hidden=on});document.querySelector("header.top").style.display=on?"":"none";document.getElementById("blank").hidden=!on;
+ ["home0","home1","homecards","home2"].forEach(function(i){document.getElementById(i).hidden=on});(function(b){if(b&&window.OTD)b.style.display=on?"none":""})(document.getElementById("otdbox"));document.querySelector("header.top").style.display=on?"":"none";document.getElementById("blank").hidden=!on;
  if(on){if(curId!==h)stat();curId=h;setEdit(false);loadContent()}else curId=null;if(on||!h)jumpTo(0);if(!h){requestAnimationFrame(function(){jumpTo(0)});setTimeout(function(){if(!location.hash.slice(1))jumpTo(0)},300)}}
 window.addEventListener("hashchange",route);
 btn.addEventListener("click",function(){pageText();loadContent()});btn2.addEventListener("click",function(){pageText();loadContent()});
@@ -2919,6 +2971,42 @@ t.querySelector("button").onclick=function(e){e.stopPropagation();var o=t.classL
 function pos(){var h=F.offsetHeight,w=F.offsetWidth;t.style.setProperty("--below",(h-y/100*h)+"px");t.style.setProperty("--sl",(w/2-x/100*w)+"px")}
 pos();window.addEventListener("resize",pos);
 /* لینک فوتر به‌صورت ثابت در خود فوتر است */
+})();
+</script>
+<!-- ===== این روز در تاریخ: script ===== -->
+<script src="ruz/data.js?v=1"></script>
+<script>
+(function(){
+ var E=window.OTD||{},box=document.getElementById("otdbox");if(!box)return;
+ var now=new Date(),M=now.getMonth(),D=now.getDate(),K=(M<9?"0":"")+(M+1)+"-"+(D<10?"0":"")+D,L=E[K];
+ if(!L||!L.length)return;
+ var MFA=["ژانویه","فوریه","مارس","آوریل","مه","ژوئن","ژوئیه","اوت","سپتامبر","اکتبر","نوامبر","دسامبر"],
+     MSV=["jan","feb","mar","apr","maj","jun","jul","aug","sep","okt","nov","dec"],
+     CAT={ir:["ایران","Iran"],se:["سوئد","Sverige"],wd:["جهان","Världen"]};
+ function g(id){return document.getElementById(id)}
+ function sv(){return typeof lang!=="undefined"&&lang==="sv"}
+ function T(a,b){return sv()?b:a}
+ function fd(n){return sv()?String(n):String(n).replace(/\d/g,function(d){return "۰۱۲۳۴۵۶۷۸۹"[d]})}
+ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+ function chip(t){return '<span class="chip '+t+'">'+T(CAT[t][0],CAT[t][1])+'</span>'}
+ function item(e){return '<span class="otd-it" dir="'+(sv()?"ltr":"rtl")+'">'+chip(e.t)+'<span class="yr">'+fd(e.y)+'</span><span class="tx">'+esc(T(e.fa,e.sv))+'</span></span><span class="otd-sep" aria-hidden="true">◆</span>'}
+ function render(){
+  g("otdM").textContent=sv()?MSV[M]:MFA[M];g("otdD").textContent=fd(D);
+  g("otdT").textContent=T("این روز در تاریخ","Dagens historia");
+  g("otdS").textContent=T("ایران · سوئد · جهان","Iran · Sverige · Världen");
+  g("otdMore").textContent=T("بیشتر","Läs mer");
+  var seq=(sv()?L:L.slice().reverse()).map(item).join(""),tr=g("otdTrack");
+  tr.innerHTML='<div style="display:flex">'+seq+'</div><div class="dup" style="display:flex" aria-hidden="true">'+seq+'</div>';
+  tr.style.setProperty("--anim",sv()?"otdL":"otdR");
+  requestAnimationFrame(function(){tr.style.setProperty("--dur",Math.max(14,tr.scrollWidth/2/55)+"s")});
+  g("otdList").innerHTML=L.map(function(e){return '<div class="otd-ev"><h3>'+chip(e.t)+fd(e.y)+' · '+esc(T(e.fa,e.sv))+'</h3>'+
+   (sv()?'<p>'+esc(e.psv)+'</p>':'<p>'+esc(e.pfa)+'</p><p class="sv">'+esc(e.psv)+'</p>')+
+   '<div class="otd-src">'+T("منبع: ","Källa: ")+e.src.map(function(s){return '<a href="'+s[1]+'" target="_blank" rel="noopener">'+esc(s[0])+'</a>'}).join("، ")+'</div></div>'}).join("");
+ }
+ function toggle(){var o=g("otdList").hidden;g("otdList").hidden=!o;g("otdMore").setAttribute("aria-expanded",o);g("otdRun").classList.toggle("paused",o)}
+ g("otdMore").onclick=toggle;g("otdRun").onclick=toggle;
+ if(typeof apply==="function"){var ap=apply;apply=function(l){ap(l);render()}}
+ render();box.hidden=false;
 })();
 </script>
 </body>
