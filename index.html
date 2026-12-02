@@ -840,14 +840,15 @@ html[dir="ltr"] .ft-news input{border-radius:12px 0 0 12px}html[dir="ltr"] .ft-n
 .otd-ev p{margin:0 0 6px;font-size:15px;line-height:1.85}
 .otd-ev .sv{direction:ltr;text-align:left;font-style:italic;color:var(--mute);font-size:14px}
 .otd-src{font-size:12px;color:var(--mute)}.otd-src a{color:var(--mute)}
-@media (prefers-reduced-motion:reduce){.otd,.otd-it .tx,#otdbox .otd-in::after{animation:none}.otd-track{animation:none;flex-wrap:wrap;width:auto}.otd-run{-webkit-mask-image:none;mask-image:none}.otd-track>.dup{display:none}}
+@media (prefers-reduced-motion:reduce){.otd,.otd-it .tx,#otdbox .otd::before{animation:none}.otd-track{animation:none;flex-wrap:wrap;width:auto}.otd-run{-webkit-mask-image:none;mask-image:none}.otd-track>.dup{display:none}}
 /* glass harmony */
 #otdbox{color:var(--ink)}
-#otdbox .otd{padding:0;background:none;animation:none;border-radius:18px;box-shadow:0 8px 22px color-mix(in srgb,#7b5cd6 22%,transparent)}
-#otdbox .otd-in{position:relative}
-#otdbox .otd-in::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,#2b8a3e,#1c6fd1,#7b5cd6,#d9480f,#c99a1e,#2b8a3e);background-size:300% 100%;animation:otdRim 12s linear infinite;pointer-events:none}
-#otdbox .otd-in{border-radius:18px;padding-bottom:4px;background:linear-gradient(160deg,color-mix(in srgb,var(--surface) 55%,transparent),color-mix(in srgb,#7b5cd6 14%,transparent));
- -webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);border:1px solid color-mix(in srgb,#fff 65%,transparent);
+#otdbox .otd{position:relative;padding:2px;background:none;animation:none;border-radius:20px;box-shadow:0 8px 22px color-mix(in srgb,#7b5cd6 22%,transparent)}
+#otdbox .otd::before{content:"";position:absolute;inset:0;border-radius:20px;padding:2px;pointer-events:none;
+ background:linear-gradient(120deg,#3ccf8e,#5aa8ff,#c77dff,#ff8a5c,#ffd98a,#3ccf8e);background-size:300% 100%;animation:otdRim 12s linear infinite;
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+#otdbox .otd-in{border-radius:18px;background:linear-gradient(160deg,color-mix(in srgb,var(--surface) 55%,transparent),color-mix(in srgb,#7b5cd6 14%,transparent));
+ -webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);border:0;
  box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 80%,transparent)}
 #otdbox .otd-tt{color:var(--lapis)}
 #otdbox .otd-tt small,#otdbox .otd-src,#otdbox .otd-src a,#otdbox .otd-ev .sv{color:var(--muted)}
