@@ -765,6 +765,10 @@ html[dir="ltr"] .ft-news input{border-radius:12px 0 0 12px}html[dir="ltr"] .ft-n
 
 .bs-banner2{border-radius:24px;overflow:hidden;box-shadow:0 10px 30px rgba(30,60,120,.18);line-height:0}
 .bs-banner2 img{display:block;width:100%;height:auto}
+.aboutbox{margin:6px 0 26px;padding:26px 24px;border-radius:22px;color:#fff;background:linear-gradient(135deg,#8e3ccb,#5b1f8f);box-shadow:0 10px 30px #5b1f8f40}
+.aboutbox h2{color:#fff;margin:0 0 14px}
+.aboutbox p{color:#fff;line-height:1.95;margin:0 0 12px}
+.aboutbox .aboutcta{font-weight:700;margin-top:18px}
 .jbox{margin:6px 0 26px}.jbox .jlist{margin:0 0 18px;padding-inline-start:20px}.jbox .jlist li{margin:4px 0}
 .jbox a{color:#fff;text-decoration:underline}
 .jbox h2,.jbox p,.jbox li{color:#fff}
@@ -2446,6 +2450,18 @@ function joinBox(){return '<div class="join jbox">'+tx("هموندی در انج
  '<li>'+tx("پیش از نام‌نویسی، بنیادنامهٔ انجمن را بخوانید:","Läs föreningens stadgar innan du ansöker:")+' <a href="#p-stadgar-fa">'+tx("ترجمهٔ فارسی","Persisk översättning")+'</a> · <a href="#p-stadgar-sv">'+tx("متن سوئدی","Svensk text")+'</a></li>'+
  '<li>'+tx("داده‌های شما فقط برای کارهای انجمن نگهداری می‌شود.","Dina uppgifter används endast för föreningens verksamhet.")+'</li></ul>'+
  '<button type="button" class="btn mem" style="background:var(--saffron);color:#1b1b1b">'+tx("می‌خواهم هموند شوم","Jag vill bli medlem")+'</button></div>'}
+function aboutBox(){var P=[
+ ["انجمن ایرانیان سوندبی‌بری جایی است برای ایرانیان این شهر و پیرامون آن تا در کنار هم بمانند، فرهنگ و زبان خود را زنده نگه دارند و پلی میان فرهنگ ایران و سوئد بسازند. انجمن به هیچ گرایش سیاسی یا دینی وابسته نیست و درِ آن به روی همهٔ کسانی باز است که به فرهنگ ایرانی دل‌بسته‌اند.",
+  "Iranska föreningen i Sundbyberg är en mötesplats för iranier i Sundbyberg med omnejd, där vi kan hålla ihop, hålla vår kultur och vårt språk levande och bygga en bro mellan iransk och svensk kultur. Föreningen är politiskt och religiöst obunden och öppen för alla som har ett hjärta för den iranska kulturen."],
+ ["جشن‌های کهن ایرانی بخشی جدانشدنی از زندگی انجمن‌اند. هموندان هر سال چهارشنبه‌سوری، نوروز، مهرگان و یلدا را با هم برگزار می‌کنند. در شب‌های ادبی شعر خوانده می‌شود، کتاب‌ها معرفی می‌شوند و خاطره‌ها جان می‌گیرند. سخنرانی‌ها، نمایش فیلم و برنامه‌های موسیقی، از هم‌آوازی تا اجرای زنده، فرصتی برای آموختن و گفت‌وگو فراهم می‌کنند.",
+  "De gamla iranska högtiderna är en självklar del av föreningens liv. Varje år firar medlemmarna tillsammans chaharshanbe-suri, nowruz, mehregan och yalda. På de litterära kvällarna läses poesi, böcker presenteras och minnen väcks till liv. Föreläsningar, filmvisningar och musikprogram, från körsång till levande musik, ger tillfälle att lära och samtala."],
+ ["ورزش و سرگرمی هم جای خود را دارند: پینگ‌پنگ، والیبال و بدمینتون، و بازی‌های رومیزی مانند تخته‌نرد، شطرنج و ورق، هموندان را از هر سنی گرد هم می‌آورند.",
+  "Även idrott och nöje har sin plats: bordtennis, volleyboll och badminton, och sällskapsspel som backgammon, schack och kort samlar medlemmar i alla åldrar."],
+ ["تارنمای انجمن به دو زبان فارسی و سوئدی است و افزون بر خبرها و برنامه‌ها، گنجینه‌ای از کتاب‌های صوتی، صدای شاعران، شناخت سازها و دستگاه‌های موسیقی ایرانی، بازی‌ها و آزمون‌های دانش، و واژه‌نامه‌ای تصویری برای یادگیری سوئدی دارد.",
+  "Föreningens webbplats finns på både persiska och svenska. Förutom nyheter och program erbjuder den ljudböcker, poeternas egna röster, iranska instrument och musikaliska dastgah, spel och kunskapstester samt en bildordbok för den som vill lära sig svenska."]];
+ return '<article class="aboutbox">'+tx("انجمن ایرانیان سوندبی‌بری","Iranska föreningen i Sundbyberg","h2")+P.map(function(x){return tx(x[0],x[1],"p")}).join("")+
+ '<p class="aboutcta">'+tx("اگر می‌خواهید در این همراهی سهمی داشته باشید، با پر کردن برگهٔ هموندی به ما بپیوندید.","Vill du vara med? Fyll i medlemsansökan och bli medlem.")+'</p>'+
+ '<button type="button" class="btn mem" style="background:var(--saffron);color:#1b1b1b">'+tx("می‌خواهم هموند شوم","Jag vill bli medlem")+'</button></article>'}
 function newsBox(){return '<div class="join jbox nbox">'+tx("خبرنامهٔ انجمن","Föreningens nyhetsbrev","h2")+
  '<p>'+tx("ایمیل‌تان را بگذارید تا برنامه‌ها و اطلاعیه‌های انجمن را برایتان بفرستیم.","Lämna din e-post så skickar vi föreningens program och meddelanden till dig.")+'</p>'+
  '<button type="button" class="btn nlink" style="background:var(--saffron);color:#1b1b1b">'+tx("ایمیل‌تان را بگذارید","Lämna din e-post")+'</button></div>'}
@@ -2463,6 +2479,7 @@ function renderPage(){var h=location.hash.slice(1),html="";
  else if(h==="p-iran")html='<div id="iran"></div>';
  else if(h==="p-sher")html=SHER.html();
  else if(h==="p-join")html=joinBox();
+ else if(h==="p-about-us")html=aboutBox();
  else if(h==="p-news")html=newsBox()+'<div class="grid" style="margin-bottom:22px">'+nwHTML(newsList())+'</div>';
  pdyn.innerHTML=html;blank.classList.toggle("hasdyn",!!html);if(h==="p-ava")AVA.mount(pdyn);if(h==="p-jadval")JADVAL.mount(pdyn);if(h==="p-iran")IRAN.mount(pdyn,{lang:lang,noLang:true});if(h==="p-sher")SHER.mount(pdyn,{lang:lang});
  pdyn.querySelectorAll(".reg").forEach(function(b){b.onclick=function(){openReg(upcoming()[+b.getAttribute("data-k")])}});reveal(pdyn);if(h===PP_PAGE)ppShow();if(h==="p-stadgar-sv")showPdf();if(curId===h)loadContent()}
