@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>این روز در تاریخ · پیش‌نمایش</title>
+<meta name="theme-color" content="#0f2a4a">
+<style>
+@font-face{font-family:"Vazirmatn";src:url("../takhte-shatranj/fonts/Vazirmatn-wght.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Lalezar";src:url("../takhte-shatranj/fonts/Lalezar-arabic.woff2") format("woff2");font-display:swap}
+:root{--gold:#e2b04a;--gold2:#ffd98a;--ink:#f4ecd8;--mute:#bccbe0;--glass:rgba(255,255,255,.10);--line:rgba(255,255,255,.22);--ir:#3ccf8e;--se:#5aa8ff}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{min-height:100vh;font-family:"Vazirmatn",Tahoma,sans-serif;color:var(--ink);background:#0b1f38 radial-gradient(ellipse at 50% 0,#1d4676 0,#0f2a4a 50%,#081829 100%) fixed;-webkit-tap-highlight-color:transparent;overflow-x:clip}
+button{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.top{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:2px solid var(--gold);background:#081829cc;position:sticky;top:0;z-index:5}
+.top a{color:var(--ink);text-decoration:none;font-size:13.5px;opacity:.9;white-space:nowrap}
+.top h1{flex:1;margin:0;text-align:center;font-family:"Lalezar","Vazirmatn",sans-serif;font-weight:400;font-size:clamp(22px,6vw,32px);color:var(--gold2)}
+.lang{display:flex;gap:2px;background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;border-radius:999px;padding:4px 10px;font-size:12.5px;cursor:pointer;min-height:32px}
+.lang button[aria-pressed=true]{background:var(--gold);color:#1b2147;font-weight:700}
+main{max-width:720px;margin:0 auto;padding:16px 14px 50px}
+.sec{margin:6px 0 10px;font-size:14px;color:var(--mute);display:flex;align-items:center;gap:8px}
+.sec::after{content:"";flex:1;height:1px;background:var(--line)}
+.glass{border:1px solid var(--line);border-radius:18px;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 10px 24px rgba(0,0,0,.3)}
+/* home strip */
+.strip{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-bottom:26px}
+.badge{flex:none;width:58px;height:62px;border-radius:12px;background:#fff;color:#1b2147;display:flex;flex-direction:column;overflow:hidden;text-align:center;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.badge i{font-style:normal;background:#c0392b;color:#fff;font-size:11.5px;font-weight:700;padding:2px 0}
+.badge b{flex:1;display:grid;place-items:center;font-size:24px;font-weight:900;line-height:1}
+.strip .tx{flex:1}
+.strip small{display:block;color:var(--gold2);font-size:12.5px;font-weight:700}
+.strip strong{display:block;font-size:15.5px;line-height:1.5}
+.more{flex:none;border:1px solid var(--gold);background:none;border-radius:999px;padding:6px 12px;font-size:13px;color:var(--gold2);cursor:pointer;min-height:36px}
+/* archive */
+.month{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.month h2{margin:0;font-size:18px;color:var(--gold2)}
+.nb{min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--glass);cursor:pointer;font-size:18px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;padding:10px;margin-bottom:16px}
+.days button{aspect-ratio:1;border:1px solid transparent;border-radius:10px;background:rgba(255,255,255,.05);cursor:pointer;font-size:14px;position:relative;min-height:36px}
+.days button.has{background:rgba(226,176,74,.22);border-color:#e2b04a88;font-weight:800}
+.days button.has::after{content:"";position:absolute;bottom:4px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--gold2)}
+.days button[aria-pressed=true]{background:var(--gold);color:#1b2147}
+.days button.today{outline:2px solid var(--se);outline-offset:-2px}
+.ev{padding:16px 16px 14px;margin-bottom:14px}
+.evh{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.evh .tx small{display:block;color:var(--mute);font-size:13px}
+.evh h3{margin:2px 0 0;font-size:18px;color:var(--gold2);line-height:1.5}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;margin-inline-end:4px}
+.tag.ir{background:#3ccf8e33;color:#8ff0c2;border:1px solid #3ccf8e88}
+.tag.se{background:#5aa8ff33;color:#a9d3ff;border:1px solid #5aa8ff88}
+.ev p{margin:0 0 8px;font-size:15.5px;line-height:1.85}
+.ev .sv{direction:ltr;text-align:left;font-style:italic;color:var(--mute);font-size:14.5px;border-top:1px dashed var(--line);padding-top:8px}
+.src{font-size:12.5px;color:var(--mute)}
+.src a{color:var(--mute)}
+.empty{text-align:center;color:var(--mute);padding:22px}
+.pv{margin:0 0 18px;padding:10px 14px;border-radius:12px;background:#e2b04a22;border:1px dashed var(--gold);font-size:13.5px;line-height:1.7}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="../index.html" id="back">→ بازگشت</a>
+  <h1 id="ttl">این روز در تاریخ</h1>
+  <div class="lang"><button type="button" id="bFa" aria-pressed="true">فا</button><button type="button" id="bSv" aria-pressed="false">SV</button></div>
+</header>
+<main>
+  <p class="pv" id="pv"></p>
+
+  <div class="sec" id="s1"></div>
+  <div class="strip glass" id="strip"></div>
+
+  <div class="sec" id="s2"></div>
+  <div class="month"><button type="button" class="nb" id="mp" aria-label="ماه پیش">‹</button><h2 id="mt"></h2><button type="button" class="nb" id="mn" aria-label="ماه بعد">›</button></div>
+  <div class="days glass" id="days"></div>
+  <div id="list"></div>
+</main>
+<script>
+{
+const E={
+ "12-02":[{t:"se",y:1766,
+  fa:"نخستین قانون آزادی مطبوعات در سوئد",sv:"Sveriges första tryckfrihetsförordning",
+  pfa:"در ۲ دسامبر ۱۷۶۶ سوئد نخستین قانون آزادی مطبوعات خود را پذیرفت. این قانون سانسور را برداشت و دسترسی همگان به نوشته‌های دولتی را پذیرفت. بسیاری آن را نخستین قانون آزادی مطبوعات جهان می‌دانند و اصل «دسترسی به اسناد دولتی» (offentlighetsprincipen) امروز سوئد از همین‌جا ریشه می‌گیرد.",
+  psv:"Den 2 december 1766 antogs Sveriges första tryckfrihetsförordning. Den avskaffade censuren och slog fast allmänhetens rätt att ta del av offentliga handlingar – grunden för dagens offentlighetsprincip.",
+  src:[["Nordstjernan","https://www.nordstjernan.com/news/sweden/5070/"]]}],
+ "12-10":[{t:"ir",y:1886,
+  fa:"زادروز ملک‌الشعرای بهار",sv:"Poeten Mohammad-Taqi Bahar föds",
+  pfa:"محمدتقی بهار، شاعر، پژوهشگر، روزنامه‌نگار، تاریخ‌نگار و استاد ادبیات، در ۱۰ دسامبر ۱۸۸۶ در مشهد زاده شد و به «ملک‌الشعرا» نامور است. شعرش با آنکه در سدهٔ بیستم سروده شده، شیوه‌ای کهن و رنگی میهنی دارد.",
+  psv:"Den 10 december 1886 föddes Mohammad-Taqi Bahar i Mashhad – poet, forskare, journalist och historiker, känd som ”Malek osh-Sho’ara”, skaldernas konung.",
+  src:[["Wikipedia","https://en.wikipedia.org/wiki/Mohammad-Taqi_Bahar"]]},
+ {t:"se",y:1896,
+  fa:"روز نوبل",sv:"Nobeldagen",
+  pfa:"آلفرد نوبل در ۱۰ دسامبر ۱۸۹۶ درگذشت. از آن پس جایزه‌های نوبل هر سال در سالروز درگذشت او در استکهلم داده می‌شوند (جایزهٔ صلح در اسلو).",
+  psv:"Alfred Nobel dog den 10 december 1896. Nobelprisen delas ut på hans dödsdag varje år i Stockholm (fredspriset i Oslo).",
+  src:[["Nobelprize.org","https://www.nobelprize.org/alfred-nobel/"]]}],
+ "12-12":[{t:"ir",y:1925,
+  fa:"زادروز احمد شاملو",sv:"Ahmad Shamlou föds",
+  pfa:"احمد شاملو با نام شاعری «الف. بامداد» در ۱۲ دسامبر ۱۹۲۵ در تهران زاده شد. او از پیشگامان شعر نو فارسی است و پس از نیما بیشترین اثر را بر شاعران هم‌روزگارش گذاشت. «کتاب کوچه»، پژوهش بزرگ او دربارهٔ فرهنگ عامهٔ ایران، از کارهای ماندگار اوست.",
+  psv:"Den 12 december 1925 föddes Ahmad Shamlou (A. Bamdad) i Teheran, en av den moderna persiska poesins största röster och skaparen av folklorverket ”Ketab-e Kucheh”.",
+  src:[["Poets.org","https://poets.org/poet/ahmad-shamlou"]]}]
+};
+const MFA=["ژانویه","فوریه","مارس","آوریل","مه","ژوئن","ژوئیه","اوت","سپتامبر","اکتبر","نوامبر","دسامبر"];
+const MSV=["januari","februari","mars","april","maj","juni","juli","augusti","september","oktober","november","december"];
+const WFA=["د","س","چ","پ","ج","ش","ی"],WSV=["Må","Ti","On","To","Fr","Lö","Sö"];
+let SV=false;try{SV=localStorage.getItem("lang")==="sv"}catch(e){}
+const now=new Date(),Y=now.getFullYear();
+let M=now.getMonth(),D=now.getDate();
+if(!Object.keys(E).some(k=>+k.slice(0,2)===M+1)){M=11;D=2}
+const $=id=>document.getElementById(id);
+const fd=n=>SV?String(n):String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+const key=(m,d)=>String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0");
+const T=(a,b)=>SV?b:a;
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function badge(m,d){return '<div class="badge" aria-hidden="true"><i>'+(SV?MSV[m].slice(0,3):MFA[m])+'</i><b>'+fd(d)+'</b></div>'}
+function tag(t){return '<span class="tag '+t+'">'+(t==="ir"?T("ایران","Iran"):T("سوئد","Sverige"))+'</span>'}
+function strip(){
+  const k=key(now.getMonth(),now.getDate());let m=now.getMonth(),d=now.getDate(),L=E[k];
+  if(!L){m=11;d=2;L=E["12-02"]}
+  const e=L[0];
+  $("strip").innerHTML=badge(m,d)+'<div class="tx"><small>'+T("این روز در تاریخ","Dagens historia")+' · '+fd(e.y)+'</small><strong>'+esc(T(e.fa,e.sv))+'</strong></div><button type="button" class="more" id="more">'+T("بیشتر","Läs mer")+'</button>';
+  $("more").onclick=()=>{M=m;D=d;render();$("list").scrollIntoView({behavior:"smooth",block:"start"})};
+}
+function cal(){
+  $("mt").textContent=(SV?MSV[M]:MFA[M])+" "+fd(Y);
+  const first=(new Date(Y,M,1).getDay()+6)%7,n=new Date(Y,M+1,0).getDate();
+  let h=(SV?WSV:WFA).map(w=>'<span style="text-align:center;font-size:12px;color:var(--mute)">'+w+'</span>').join("");
+  for(let i=0;i<first;i++)h+="<span></span>";
+  for(let d=1;d<=n;d++){const has=!!E[key(M,d)],td=(M===now.getMonth()&&d===now.getDate());
+    h+='<button type="button" class="'+(has?"has ":"")+(td?"today":"")+'" data-d="'+d+'" aria-pressed="'+(d===D)+'">'+fd(d)+'</button>'}
+  $("days").innerHTML=h;
+}
+function list(){
+  const L=E[key(M,D)];
+  if(!L){$("list").innerHTML='<div class="empty glass">'+T("برای این روز هنوز رویدادی نوشته نشده است.","Inget inlägg för den här dagen ännu.")+'</div>';return}
+  $("list").innerHTML=L.map(e=>'<article class="ev glass"><div class="evh">'+badge(M,D)+'<div class="tx"><small>'+tag(e.t)+fd(e.y)+'</small><h3>'+esc(T(e.fa,e.sv))+'</h3></div></div>'+
+   (SV?'<p class="sv" style="border:0;padding:0;font-style:normal;color:var(--ink)">'+esc(e.psv)+'</p>':'<p>'+esc(e.pfa)+'</p><p class="sv">'+esc(e.psv)+'</p>')+
+   '<div class="src">'+T("منبع: ","Källa: ")+e.src.map(s=>'<a href="'+s[1]+'" target="_blank" rel="noopener">'+esc(s[0])+'</a>').join("، ")+'</div></article>').join("");
+}
+function render(){
+  document.documentElement.lang=SV?"sv":"fa";document.documentElement.dir=SV?"ltr":"rtl";
+  $("bFa").setAttribute("aria-pressed",!SV);$("bSv").setAttribute("aria-pressed",SV);
+  $("ttl").textContent=T("این روز در تاریخ","Dagens historia");$("back").textContent=T("→ بازگشت","← Tillbaka");
+  $("pv").textContent=T("پیش‌نمایش با سه نمونه (۲، ۱۰ و ۱۲ دسامبر). بخش بالا همان کارتی است که روی صفحهٔ نخست می‌نشیند؛ بخش پایین برگ بایگانی در گل «فکر و تلاش» است.","Förhandsvisning med tre exempel (2, 10 och 12 december). Överst: kortet på startsidan. Nedan: arkivet.");
+  $("s1").textContent=T("روی صفحهٔ نخست","På startsidan");$("s2").textContent=T("بایگانی (برگ گل)","Arkiv");
+  $("mp").textContent=SV?"‹":"›";$("mn").textContent=SV?"›":"‹";
+  strip();cal();list();
+}
+$("days").addEventListener("click",ev=>{const b=ev.target.closest("[data-d]");if(!b)return;D=+b.dataset.d;cal();list()});
+$("mp").onclick=()=>{M=(M+11)%12;D=1;cal();list()};
+$("mn").onclick=()=>{M=(M+1)%12;D=1;cal();list()};
+$("bFa").onclick=()=>{SV=false;try{localStorage.setItem("lang","fa")}catch(e){};render()};
+$("bSv").onclick=()=>{SV=true;try{localStorage.setItem("lang","sv")}catch(e){};render()};
+render();
+}
+</script>
+</body>
+</html>
