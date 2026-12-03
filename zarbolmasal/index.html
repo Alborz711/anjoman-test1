@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="ضرب‌المثل‌های سوئدی با معادل فارسی، معنی واژه‌به‌واژه و تلفظ سوئدی؛ با بازی جورکردن. Svenska ordspråk med persiska motsvarigheter.">
+<meta name="description" content="پند گفتار (ضرب‌المثل) فارسی–سوئدی: ضرب‌المثل‌های سوئدی با معادل فارسی، معنی واژه‌به‌واژه و تلفظ سوئدی؛ با بازی جورکردن. Svenska ordspråk med persiska motsvarigheter.">
 <link rel="canonical" href="https://alborz711.github.io/anjoman-test1/zarbolmasal/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="انجمن ایرانیان سوندبی‌بری">
-<meta property="og:title" content="ضرب‌المثل‌های سوئدی–فارسی · Ordspråk svenska–persiska">
-<meta property="og:description" content="ضرب‌المثل سوئدی کنار هم‌معنای فارسی‌اش، با صدا و بازی.">
+<meta property="og:title" content="پند گفتار فارسی–سوئدی · Visdomsord persiska–svenska">
+<meta property="og:description" content="پند گفتار سوئدی کنار هم‌معنای فارسی‌اش، با صدا و بازی.">
 <meta property="og:url" content="https://alborz711.github.io/anjoman-test1/zarbolmasal/"><meta property="og:image" content="https://alborz711.github.io/anjoman-test1/tasvir/og-image.jpg">
-<title>ضرب‌المثل‌های سوئدی–فارسی · انجمن ایرانیان سوندبی‌بری</title>
+<title>پند گفتار فارسی–سوئدی · انجمن ایرانیان سوندبی‌بری</title>
 <meta name="theme-color" content="#f1f8ff">
 <link rel="icon" href="../tasvir/banner-logo.png">
 <style>
@@ -38,7 +38,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--c);outline-offs
  border-bottom:5px solid;border-image:linear-gradient(90deg,#ff3d6e,#ffb400,#2ebd59,#00b3a4,#2a6df4,#8e3ccb) 1}
 .top a{color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:600;white-space:nowrap}
 @media (max-width:420px){.top a{font-size:12px;white-space:normal;max-width:34%}.top{gap:6px;padding:8px 10px}}
-.top h1{flex:1;margin:0;text-align:center;font-family:"Lalezar","Vazirmatn",sans-serif;font-weight:400;font-size:clamp(20px,5.4vw,30px);color:var(--lapis);line-height:1.3}
+.top h1 small,.day .lab small,.tab small{display:block;font-family:"Vazirmatn",sans-serif;font-size:11px;font-weight:600;color:var(--muted);line-height:1.2;margin-top:1px}
+.tab[aria-selected=true] small{color:#fffd}
+.top h1{flex:1;margin:0;text-align:center;font-family:"Lalezar","Vazirmatn",sans-serif;font-weight:400;font-size:clamp(17px,4.6vw,30px);color:var(--lapis);line-height:1.3}
 .lng{border:0;background:linear-gradient(180deg,#ffd25c,#ffb400);color:#2a1d00;border-radius:999px;padding:3px 14px;min-height:36px;cursor:pointer;font-size:13px;font-weight:800;box-shadow:inset 0 1px 0 #fff9,0 3px 8px #ffb40055}
 .wrap{max-width:900px;margin:0 auto;padding:14px 12px 30px}
 .lead{text-align:center;font-size:14px;color:var(--muted);margin:4px auto 12px;max-width:640px;line-height:1.8}
@@ -50,7 +52,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--c);outline-offs
 .btn{border-radius:14px;padding:8px 16px;min-height:44px;font-size:14px;font-weight:600}
 /* proverb of the day */
 .day{--c:#ffb400;border-radius:26px;padding:16px 16px 14px;margin:0 auto 16px;max-width:620px;text-align:center}
-.day .lab{font-family:"Lalezar","Vazirmatn",sans-serif;font-size:22px;color:var(--ca)}
+.day .lab{line-height:1.3;font-family:"Lalezar","Vazirmatn",sans-serif;font-size:22px;color:var(--ca)}
 .day .psv{font-size:21px;font-weight:800;margin:6px 0 2px;line-height:1.5}
 .day .pfa{font-family:"Lalezar","Vazirmatn",sans-serif;font-size:24px;line-height:1.6;color:var(--lapis)}
 .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
@@ -91,7 +93,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--c);outline-offs
 <body>
 <header class="top">
  <a href="../index.html" id="back">→ بازگشت به تارنمای انجمن</a>
- <h1 id="h1">ضرب‌المثل‌های سوئدی–فارسی</h1>
+ <h1 id="h1"></h1>
  <button class="lng" id="lng" type="button">Svenska</button>
 </header>
 <main class="wrap">
@@ -134,14 +136,14 @@ function play(n,done,quiet){
  var card=document.querySelector('.card[data-n="'+n+'"]');if(card)card.classList.add("speaking");
  var a=new Audio("seda/"+String(n).padStart(2,"0")+".mp3");cur=a;
  a.onended=function(){if(card)card.classList.remove("speaking");if(done)done()};
- a.onerror=function(){if(card)card.classList.remove("speaking");playAll=false;setAllBtn();if(!quiet)toast(T("صدای این ضرب‌المثل هنوز آماده نیست.","Ljudet är inte klart än."))};
+ a.onerror=function(){if(card)card.classList.remove("speaking");playAll=false;setAllBtn();if(!quiet)toast(T("صدای این پند گفتار هنوز آماده نیست.","Ljudet är inte klart än."))};
  a.play().catch(function(){});
 }
 document.addEventListener("click",function(e){var b=e.target.closest("[data-say]");if(b){playAll=false;setAllBtn();play(+b.dataset.say)}});
 /* proverb of the day */
 function dayIdx(){var d=new Date();var k=d.getFullYear()*372+d.getMonth()*31+d.getDate();return ((k*7919)%P.length+P.length)%P.length}
 function renderDay(){var p=P[dayIdx()];
- $("day").innerHTML='<div class="lab">'+T("ضرب‌المثل امروز","Dagens ordspråk")+'</div><div class="psv sv" style="display:flex;gap:8px;justify-content:center;align-items:center">'+sayBtn(p.n)+'<span>'+esc(p.sv)+'</span></div><div class="pfa" dir="rtl">'+esc(p.fa)+'</div>'}
+ $("day").innerHTML='<div class="lab">'+T("پند گفتار امروز","Dagens visdomsord")+'<small>'+T("ضرب‌المثل","Ordspråk")+'</small></div><div class="psv sv" style="display:flex;gap:8px;justify-content:center;align-items:center">'+sayBtn(p.n)+'<span>'+esc(p.sv)+'</span></div><div class="pfa" dir="rtl">'+esc(p.fa)+'</div>'}
 /* list */
 function norm(s){return s.toLowerCase().replace(/[ً-ْ‌]/g,"").replace(/ي/g,"ی").replace(/ك/g,"ک")}
 function renderList(){var q=norm($("q").value.trim());var h="";
@@ -164,11 +166,11 @@ function newGame(){G.q=shuf(P).slice(0,10);G.i=0;G.ok=0;G.done=false;renderGame(
 function renderModes(){$("qmodes").innerHTML=MODES.map(function(m){return '<button class="tab" type="button" data-qm="'+m[0]+'" aria-selected="'+(m[0]===G.mode)+'">'+T(m[1],m[2])+'</button>'}).join("")}
 $("qmodes").onclick=function(e){var b=e.target.closest("[data-qm]");if(!b)return;G.mode=b.dataset.qm;LS.set("zarb-mode",G.mode);renderModes();newGame()};
 function renderGame(){var b=$("qbox");
- if(G.i>=G.q.length){b.innerHTML='<div class="center">'+T("امتیاز شما","Ditt resultat")+'</div><div class="big">'+faNum(G.ok)+' / '+faNum(G.q.length)+'</div><p class="center">'+(G.ok>=8?T("آفرین! ضرب‌المثل‌ها را خوب می‌شناسید.","Bravo! Du kan dina ordspråk."):T("دوباره امتحان کنید؛ با هر دور بهتر می‌شود.","Försök igen – det blir bättre för varje gång."))+'</p><div class="center"><button class="btn pri" type="button" id="again">'+T("دور تازه","Ny omgång")+'</button></div>';$("again").onclick=newGame;return}
+ if(G.i>=G.q.length){b.innerHTML='<div class="center">'+T("امتیاز شما","Ditt resultat")+'</div><div class="big">'+faNum(G.ok)+' / '+faNum(G.q.length)+'</div><p class="center">'+(G.ok>=8?T("آفرین! پند گفتارها را خوب می‌شناسید.","Bravo! Du kan dina ordspråk."):T("دوباره امتحان کنید؛ با هر دور بهتر می‌شود.","Försök igen – det blir bättre för varje gång."))+'</p><div class="center"><button class="btn pri" type="button" id="again">'+T("دور تازه","Ny omgång")+'</button></div>';$("again").onclick=newGame;return}
  var p=G.q[G.i];var others=shuf(P.filter(function(x){return x.n!==p.n})).slice(0,3);var opts=shuf([p].concat(others));
  var toSv=G.mode==="fa2sv";
  var ask=G.mode==="sv2fa"?'<span class="sv">'+esc(p.sv)+'</span>'+sayBtn(p.n):G.mode==="fa2sv"?'<span dir="rtl">'+esc(p.fa)+'</span>':sayBtn(p.n)+'<span style="font-size:15px;color:var(--muted)">'+T("بشنوید","Lyssna")+'</span>';
- var qq=toSv?T("معادل سوئدی این ضرب‌المثل کدام است؟","Vilket svenskt ordspråk motsvarar detta?"):T("معادل فارسی این ضرب‌المثل کدام است؟","Vilket persiskt ordspråk motsvarar detta?");
+ var qq=toSv?T("معادل سوئدی این پند گفتار کدام است؟","Vilket svenskt ordspråk motsvarar detta?"):T("معادل فارسی این پند گفتار کدام است؟","Vilket persiskt ordspråk motsvarar detta?");
  b.innerHTML='<div class="score">'+T("پرسش","Fråga")+' '+faNum(G.i+1)+' '+T("از","av")+' '+faNum(G.q.length)+' · '+T("درست","Rätt")+': '+faNum(G.ok)+'</div><div class="qq">'+qq+'</div><div class="qp">'+ask+'</div><div class="opts">'+
   opts.map(function(o){return '<button class="opt'+(toSv?' sv':'')+'" type="button" data-o="'+o.n+'"'+(toSv?' style="text-align:left"':' dir="rtl"')+'>'+esc(toSv?o.sv:o.fa)+'</button>'}).join("")+'</div><div class="qfb" id="qfb" aria-live="polite"></div>';
  if(G.mode==="ear")setTimeout(function(){play(p.n,null,true)},250);
@@ -184,11 +186,11 @@ var VIEW=LS.get("zarb-view")||"list";
 function setView(v){VIEW=v;LS.set("zarb-view",v);document.querySelectorAll("#views .tab").forEach(function(t){t.setAttribute("aria-selected",t.dataset.v===v)});$("vList").hidden=v!=="list";$("vGame").hidden=v!=="game";if(v==="game"&&!G.q.length)newGame()}
 $("views").onclick=function(e){var t=e.target.closest("[data-v]");if(t)setView(t.dataset.v)};
 function texts(){document.documentElement.lang=LANG==="sv"?"sv":"fa";document.documentElement.dir=LANG==="sv"?"ltr":"rtl";
- document.title=T("ضرب‌المثل‌های سوئدی–فارسی · انجمن ایرانیان سوندبی‌بری","Ordspråk svenska–persiska · Iranska föreningen i Sundbyberg");
- $("back").textContent=T("→ بازگشت به تارنمای انجمن","← Till föreningens webbplats");$("h1").textContent=T("ضرب‌المثل‌های سوئدی–فارسی","Ordspråk svenska–persiska");
+ document.title=T("پند گفتار فارسی–سوئدی · انجمن ایرانیان سوندبی‌بری","Visdomsord persiska–svenska · Iranska föreningen i Sundbyberg");
+ $("back").textContent=T("→ بازگشت به تارنمای انجمن","← Till föreningens webbplats");$("h1").innerHTML=T("پند گفتار فارسی–سوئدی","Visdomsord persiska–svenska")+"<small>"+T("ضرب‌المثل","Ordspråk")+"</small>";
  $("lng").textContent=LANG==="sv"?"فارسی":"Svenska";
- $("lead").textContent=T("پنجاه ضرب‌المثل سوئدی، هر کدام با معنی واژه‌به‌واژه و ضرب‌المثل هم‌معنای فارسی. دکمهٔ بلندگو را بزنید تا ضرب‌المثل را به سوئدی بشنوید.","Femtio svenska ordspråk, vart och ett med ordagrann översättning och ett persiskt ordspråk med samma mening. Tryck på högtalaren för att höra ordspråket.");
- var tb=document.querySelectorAll("#views .tab");tb[0].textContent=T("همهٔ ضرب‌المثل‌ها","Alla ordspråk");tb[1].textContent=T("بازی جورکردن","Matchningsspel");
+ $("lead").textContent=T("پنجاه پند گفتار سوئدی، هر کدام با معنی واژه‌به‌واژه و پند گفتار هم‌معنای فارسی. دکمهٔ بلندگو را بزنید تا آن را به سوئدی بشنوید.","Femtio svenska ordspråk, vart och ett med ordagrann översättning och ett persiskt ordspråk med samma mening. Tryck på högtalaren för att höra ordspråket.");
+ var tb=document.querySelectorAll("#views .tab");tb[0].innerHTML=T("همهٔ پند گفتارها","Alla visdomsord")+"<small>"+T("ضرب‌المثل‌ها","Ordspråk")+"</small>";tb[1].textContent=T("بازی جورکردن","Matchningsspel");
  $("q").placeholder=T("جستجو به سوئدی یا فارسی…","Sök på svenska eller persiska…");setAllBtn();
  $("foot").innerHTML=T("انجمن ایرانیان سوندبی‌بری","Iranska föreningen i Sundbyberg")+' · <a href="../index.html">'+T("صفحهٔ نخست","Startsidan")+'</a> · <a href="../vazhe/index.html">'+T("واژه‌نامهٔ تصویری","Bildordbok")+'</a>';
  renderDay();renderList();renderModes();if(G.q.length&&G.i<G.q.length&&!document.querySelector("#qbox .opt:disabled"))renderGame();else if(G.q.length)renderGame()}
