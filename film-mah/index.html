@@ -3,9 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="فیلم ماه انجمن ایرانیان سوندبی‌بری: معرفی فیلم‌های ایرانی و سوئدی با داستان کوتاه، دانستنی‌ها و امتیاز هم‌وندان. Månadens film.">
-<meta name="robots" content="noindex">
-<title>فیلم ماه · انجمن ایرانیان سوندبی‌بری</title>
+<meta name="description" content="فیلم‌های ماندگار، انجمن ایرانیان سوندبی‌بری: معرفی فیلم‌های ماندگار ایرانی و سوئدی با پوستر، داستان کوتاه و دانستنی‌ها. Minnesvärda filmer.">
+<title>فیلم‌های ماندگار · انجمن ایرانیان سوندبی‌بری</title>
 <meta name="theme-color" content="#f1f8ff">
 <link rel="icon" href="../tasvir/banner-logo.png">
 <style>
@@ -38,6 +37,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .top h1 small{display:block;font-family:"Vazirmatn",sans-serif;font-size:11px;font-weight:600;color:var(--muted);line-height:1.2}
 .lng{border:0;background:linear-gradient(180deg,#ffd25c,#ffb400);color:#2a1d00;border-radius:999px;padding:3px 14px;min-height:36px;cursor:pointer;font-size:13px;font-weight:800;box-shadow:inset 0 1px 0 #fff9,0 3px 8px #ffb40055}
 .wrap{max-width:900px;margin:0 auto;padding:14px 12px 30px}
+.lead{text-align:center;font-size:14.5px;color:var(--muted);margin:2px auto 14px;max-width:640px;line-height:1.9}
+.note{text-align:center;font-size:12.5px;color:var(--muted);margin:6px 0 0}
+#gal{margin-top:0}
+#detail{scroll-margin-top:80px;margin-top:16px}
 .pv{max-width:640px;margin:0 auto 12px;text-align:center;font-size:12.5px;color:var(--muted);border:1px dashed color-mix(in srgb,var(--c) 50%,transparent);border-radius:12px;padding:6px 10px}
 .month{text-align:center;margin:2px 0 12px}
 .month .m{display:inline-block;--c:#ffb400;border-radius:999px;padding:4px 18px;font-weight:800;font-size:14px;color:var(--ca)}
@@ -135,9 +138,11 @@ details.brief li{line-height:1.9}
  <button class="lng" id="lng" type="button">Svenska</button>
 </header>
 <main class="wrap">
- <p class="pv" id="pv"></p>
+ <p class="pv" id="pv" hidden></p>
+ <p class="lead" id="lead"></p>
+ <section class="sec glass" id="gal" style="--c:#8e3ccb"><h2 id="hArch"></h2><div class="arch" id="arch"></div></section>
 
- <section class="hero glass">
+ <section class="hero glass" id="detail">
   <div class="strip"><div class="art" id="art"></div></div>
   <div>
    <h2 class="ttl" id="ttl"></h2>
@@ -164,10 +169,9 @@ details.brief li{line-height:1.9}
   <div style="text-align:center"><button class="btn" id="send" type="button"></button></div>
   <div class="msg" id="msg" aria-live="polite"></div>
   </div>
+  <p class="note" id="rnote"></p>
   <div class="cmts" id="cmts"></div>
  </section>
-
- <section class="sec glass" style="--c:#8e3ccb"><h2 id="hArch"></h2><div class="arch" id="arch"></div></section>
 
  <details class="brief glass" id="brief" hidden><summary id="bSum"></summary><div id="bBody"></div></details>
 
@@ -216,11 +220,13 @@ function poster(f){
 /* ---------- page ---------- */
 function li(x){return "<li>"+esc(L(x))+"</li>"}
 function render(){var r=document.documentElement;r.lang=LANG==="sv"?"sv":"fa";r.dir=LANG==="sv"?"ltr":"rtl";
- document.title=L(F.title)+" · "+T("فیلم ماه · انجمن ایرانیان سوندبی‌بری","Månadens film · Iranska föreningen i Sundbyberg");
+ document.title=L(F.title)+" · "+T("فیلم‌های ماندگار · انجمن ایرانیان سوندبی‌بری","Minnesvärda filmer · Iranska föreningen i Sundbyberg");
  $("back").textContent=T("→ بازگشت به تارنمای انجمن","← Till föreningens webbplats");
- $("h1").innerHTML=T("فیلم ماه","Månadens film")+"<small>"+T("Månadens film","فیلم ماه")+"</small>";
+ $("h1").innerHTML=T("فیلم‌های ماندگار","Minnesvärda filmer")+"<small>"+T("Minnesvärda filmer","فیلم‌های ماندگار")+"</small>";
  $("lng").textContent=LANG==="sv"?"فارسی":"Svenska";
- $("pv").textContent=ADMIN?T("نمای مدیر: پرامپت نگاره‌ها دیده می‌شوند.","Adminvy: bildprompter visas."):T("پیش‌نمایش: امتیاز شما فعلاً فقط روی همین دستگاه می‌ماند.","Förhandsvisning: ditt betyg sparas än så länge bara på denna enhet.");
+ $("pv").hidden=!ADMIN;$("pv").textContent=T("نمای مدیر: پرامپت نگاره‌ها پایین صفحه دیده می‌شوند.","Adminvy: bildprompter visas längst ned.");
+ $("lead").textContent=T("معرفی فیلم‌های ماندگار سینمای ایران و سوئد. روی هر پوستر بزنید تا داستان و دانستنی‌های آن فیلم را ببینید.","Minnesvärda filmer från Iran och Sverige. Tryck på en affisch för att läsa om filmen.");
+ $("rnote").textContent=T("فعلاً امتیاز شما فقط روی همین دستگاه نگه داشته می‌شود.","Ditt betyg sparas än så länge bara på denna enhet.");
  $("art").innerHTML=poster(F);
  $("ttl").innerHTML=esc(L(F.title))+'<small class="sv">'+esc(F.orig)+'</small>';
  $("chips").innerHTML=F.chips.map(function(c){return '<span class="chip"><i>'+T(c[0],c[1])+':</i> '+esc(T(c[2],c[3]))+'</span>'}).join("");
@@ -241,7 +247,7 @@ function render(){var r=document.documentElement;r.lang=LANG==="sv"?"sv":"fa";r.
  renderRate()}
 $("arch").onclick=function(e){var b=e.target.closest("[data-m]");if(!b)return;F=FILMS.filter(function(f){return f.m===b.dataset.m})[0];pickN=0;
  var u=new URL(location.href);u.searchParams.delete("m");if(F===FILMS[0])u.searchParams.delete("f");else u.searchParams.set("f",F.m);history.replaceState(null,"",u);
- render();scrollTo({top:0,behavior:"smooth"})};
+ render();$("detail").scrollIntoView({behavior:"smooth",block:"start"})};
 $("lng").onclick=function(){LANG=LANG==="sv"?"fa":"sv";LS.set("lang",LANG);render()};
 render();
 </script>
