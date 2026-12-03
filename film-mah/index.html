@@ -47,10 +47,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .strip{position:relative;border-radius:16px;background:#141414;padding:18px 12px;box-shadow:0 10px 26px #0005}
 .strip::before,.strip::after{content:"";position:absolute;inset-inline:10px;height:8px;background:repeating-linear-gradient(90deg,#f4f4f4 0 9px,transparent 9px 20px);border-radius:2px;opacity:.85}
 .strip::before{top:5px}.strip::after{bottom:5px}
-.art{aspect-ratio:3/4;border-radius:8px;border:2px dashed #ffffff66;display:grid;place-items:center;text-align:center;padding:16px;color:#f1f1f1;
+.art{aspect-ratio:2/3;border-radius:8px;border:2px dashed #ffffff66;display:grid;place-items:center;text-align:center;padding:16px;color:#f1f1f1;
  background:radial-gradient(70% 55% at 50% 40%,#5a5a5a,#1d1d1d);font-size:14px;line-height:1.8}
 .art b{display:block;font-family:"Lalezar","Vazirmatn",sans-serif;font-weight:400;font-size:22px;color:#fff;margin-bottom:6px}
-.art img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+.art img{width:100%;height:100%;object-fit:cover;border-radius:6px;display:block}
+.art:has(img){padding:0;border:0;background:#000}
 .ttl{font-family:"Lalezar","Vazirmatn",sans-serif;font-weight:400;font-size:clamp(34px,8vw,52px);line-height:1.15;margin:0;color:var(--ca)}
 .ttl small{font-family:"Vazirmatn",sans-serif;font-size:15px;font-weight:700;color:var(--muted);margin-inline-start:8px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
@@ -91,7 +92,7 @@ textarea.fld{min-height:70px;resize:vertical}
 /* archive */
 .arch{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
 .ac{border-radius:18px;padding:10px;text-align:center}
-.ac .mini{aspect-ratio:3/4;border-radius:10px;background:radial-gradient(70% 55% at 50% 40%,#5a5a5a,#1d1d1d);display:grid;place-items:center;color:#ddd;font-size:12px;margin-bottom:8px;border:2px solid #111}
+.ac .mini{aspect-ratio:2/3;border-radius:10px;background:radial-gradient(70% 55% at 50% 40%,#5a5a5a,#1d1d1d);display:grid;place-items:center;color:#ddd;font-size:12px;margin-bottom:8px;border:2px solid #111}
 .ac .mini.soon{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 18%,var(--surface)) 0 10px,color-mix(in srgb,var(--surface) 80%,transparent) 10px 20px);color:var(--muted);border:2px dashed color-mix(in srgb,var(--c) 40%,transparent)}
 .ac b{display:block;font-size:15px;line-height:1.5}
 .ac small{color:var(--muted);font-size:12.5px;display:block}
@@ -153,7 +154,7 @@ details.brief li{line-height:1.9}
 var FILM={
  month:["دسامبر ۲۰۲۶","December 2026"],
  title:["گاو","Kon (Gāv)"],
- img:"", /* e.g. "negare/gav.webp" when the illustration is ready */
+ img:"negare/gav.webp",
  chips:[["کارگردان","Regi","داریوش مهرجویی","Dariush Mehrjui"],["سال","År","۱۳۴۸ (۱۹۶۹)","1969"],["مدت","Längd","حدود ۱۰۰ دقیقه","ca 100 min"],["تصویر","Bild","سیاه‌وسفید","Svartvit"],["زبان","Språk","فارسی","Persiska"],["فیلم‌نامه","Manus","مهرجویی و غلامحسین ساعدی","Mehrjui & Gholam-Hossein Saedi"]],
  story:["در روستایی کوچک و خشک، مش‌حسن تنها یک دارایی دارد: گاوش، که تنها گاو روستا هم هست. او گاو را بیش از هر چیز دوست دارد، می‌شوید، تیمار می‌کند و شب‌ها کنارش است. روزی که مش‌حسن برای کاری از روستا بیرون رفته، گاو ناگهان می‌میرد. اهالی که از واکنش او می‌ترسند، گاو را پنهانی به خاک می‌سپارند و به او می‌گویند گاوش گریخته است. اما مش‌حسن این را باور نمی‌کند…",
   "I en liten, torr by äger Mashdi Hassan bara en sak: sin ko, den enda i hela byn. Han älskar den över allt annat, tvättar och sköter den och tillbringar nätterna hos den. En dag när han är borta dör kon plötsligt. Byborna, rädda för hans reaktion, begraver den i hemlighet och säger att den har sprungit bort. Men Mashdi Hassan tror inte på dem …"],
@@ -165,7 +166,7 @@ var FILM={
   ["در ونیز ۱۹۷۱ جایزهٔ منتقدان بین‌المللی (فیپرشی) را برد و انتظامی همان سال در جشنوارهٔ شیکاگو جایزهٔ بهترین بازیگر مرد را گرفت.","Vann kritikerpriset (FIPRESCI) i Venedig 1971, och Entezami fick priset för bästa manliga skådespelare i Chicago samma år."],
   ["موسیقی فیلم را هرمز فرهت ساخت. علی نصیریان و جمشید مشایخی هم در آن بازی می‌کنند.","Musiken är av Hormoz Farhat. I rollerna syns också Ali Nassirian och Jamshid Mashayekhi."]],
  where:["مدیر این بخش هر ماه جایی را که فیلم در سوئد به‌طور قانونی دیده می‌شود این‌جا می‌نویسد (مثلاً SVT Play، Cineasterna با کارت کتابخانه، یا شب فیلم انجمن).","Avsnittets admin skriver här varje månad var filmen lagligt kan ses i Sverige (t.ex. SVT Play, Cineasterna med lånekort eller föreningens filmkväll)."],
- brief:["مش‌حسن، مردی لاغر با کلاه نمدی و چهرهٔ آفتاب‌سوخته، پیشانی‌اش را به پیشانی گاو چسبانده","گاو سیاه‌وسفید، آرام، با چشم‌های درشت","طویلهٔ کاهگلی با یک دریچهٔ کوچک که نور از آن به درون می‌تابد","روستای خشک در پس‌زمینه: دیوارهای گلی، درخت بی‌برگ، آسمان خاکستری","پیشنهاد رنگ: سیاه‌وسفید یا قهوه‌ای کم‌رنگ، هم‌خوان با فیلم سیاه‌وسفید","پیشنهاد اندازه: عمودی ۳ به ۴، دست‌کم ۹۰۰ × ۱۲۰۰ پیکسل؛ نام فیلم روی نگاره لازم نیست، صفحه خودش می‌نویسد"],
+ brief:["مش‌حسن، مردی لاغر با کلاه نمدی و چهرهٔ آفتاب‌سوخته، پیشانی‌اش را به پیشانی گاو چسبانده","گاو سیاه‌وسفید، آرام، با چشم‌های درشت","طویلهٔ کاهگلی با یک دریچهٔ کوچک که نور از آن به درون می‌تابد","روستای خشک در پس‌زمینه: دیوارهای گلی، درخت بی‌برگ، آسمان خاکستری","پیشنهاد رنگ: سیاه‌وسفید یا قهوه‌ای کم‌رنگ، هم‌خوان با فیلم سیاه‌وسفید","پیشنهاد اندازه: عمودی ۲ به ۳، دست‌کم ۱۰۲۴ × ۱۵۳۶ پیکسل؛ نام فیلم روی نگاره لازم نیست، صفحه خودش می‌نویسد"],
  archive:[{tag:["این ماه","Denna månad"],t:["گاو","Kon"],d:["داریوش مهرجویی · ۱۹۶۹","Dariush Mehrjui · 1969"],now:1},
   {tag:["ماه آینده","Nästa månad"],t:["توت‌فرنگی‌های وحشی","Smultronstället"],d:["اینگمار برگمان · ۱۹۵۷","Ingmar Bergman · 1957"],soon:1},
   {tag:["به‌زودی","Snart"],t:["؟","?"],d:["پیشنهاد شما در «فیلم بعدی؟»","Ditt förslag i ”Nästa film?”"],soon:1}],
@@ -202,7 +203,7 @@ function render(){var r=document.documentElement;r.lang=LANG==="sv"?"sv":"fa";r.
  $("back").textContent=T("→ بازگشت به تارنمای انجمن","← Till föreningens webbplats");
  $("h1").innerHTML=T("فیلم ماه","Månadens film")+"<small>"+T("Månadens film","فیلم ماه")+"</small>";
  $("lng").textContent=LANG==="sv"?"فارسی":"Svenska";
- $("pv").textContent=T("پیش‌نمایش: نگاره، جای تماشا و امتیازها هنوز نمونه‌اند؛ امتیاز شما فعلاً فقط روی همین دستگاه می‌ماند.","Förhandsvisning: bild, var filmen kan ses och betygen är exempel; ditt betyg sparas än så länge bara på denna enhet.");
+ $("pv").textContent=T("پیش‌نمایش: جای تماشا و امتیازها هنوز نمونه‌اند؛ امتیاز شما فعلاً فقط روی همین دستگاه می‌ماند.","Förhandsvisning: var filmen kan ses och betygen är exempel; ditt betyg sparas än så länge bara på denna enhet.");
  $("month").textContent=L(FILM.month);
  $("art").innerHTML=FILM.img?'<img src="'+esc(FILM.img)+'" alt="'+esc(L(FILM.title))+'">':'<div><b>'+T("جای نگارهٔ فیلم","Plats för filmbilden")+'</b>'+T("نگارهٔ «گاو» این‌جا می‌آید","Bilden till ”Kon” kommer här")+'</div>';
  $("ttl").innerHTML=esc(L(FILM.title))+'<small>'+esc(LANG==="sv"?"گاو":"Gāv · 1969")+'</small>';
