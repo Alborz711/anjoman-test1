@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="فیلم ماه انجمن ایرانیان سوندبی‌بری: هر ماه یک فیلم ایرانی یا سوئدی با داستان کوتاه، دانستنی‌ها و امتیاز هم‌وندان. Månadens film.">
+<meta name="robots" content="noindex">
+<title>فیلم ماه · انجمن ایرانیان سوندبی‌بری</title>
+<meta name="theme-color" content="#f1f8ff">
+<link rel="icon" href="../tasvir/banner-logo.png">
+<style>
+@font-face{font-family:"Vazirmatn";src:url("../takhte-shatranj/fonts/Vazirmatn-wght.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Lalezar";src:url("../takhte-shatranj/fonts/Lalezar-arabic.woff2") format("woff2");font-display:swap}
+:root{--bg:#f1f8ff;--surface:#fff;--ink:#14202b;--muted:#4d5f6b;--lapis:#1d3fbb;--c:#c8202b;
+ --ca:color-mix(in srgb,var(--c) 62%,#000);--wb:color-mix(in srgb,#fff 70%,transparent);--gold:#ffb400}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1a22;--surface:#162833;--ink:#eaf2f1;--muted:#a3b6bd;--lapis:#8fb4e8;
+ --ca:color-mix(in srgb,var(--c) 55%,#fff);--wb:color-mix(in srgb,#fff 22%,transparent)}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0}
+body{min-height:100vh;font-family:"Vazirmatn",Tahoma,sans-serif;color:var(--ink);-webkit-tap-highlight-color:transparent;
+ background:radial-gradient(38% 26% at 12% 8%,color-mix(in srgb,#c8202b 16%,transparent),transparent),
+  radial-gradient(34% 24% at 92% 38%,color-mix(in srgb,#ffb400 16%,transparent),transparent),
+  radial-gradient(40% 28% at 8% 72%,color-mix(in srgb,#2a6df4 14%,transparent),transparent),
+  radial-gradient(36% 26% at 88% 92%,color-mix(in srgb,#8e3ccb 12%,transparent),transparent),var(--bg);background-attachment:fixed}
+button,input,textarea{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.sv{direction:ltr;unicode-bidi:isolate}
+.glass{background:linear-gradient(160deg,color-mix(in srgb,var(--surface) 58%,transparent),color-mix(in srgb,var(--c) 20%,transparent));
+ -webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);
+ border:1px solid var(--wb);border-bottom:4px solid var(--c);
+ box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 80%,transparent),0 8px 22px color-mix(in srgb,var(--c) 22%,transparent)}
+.top{display:flex;align-items:center;gap:10px;padding:10px 14px;position:sticky;top:0;z-index:5;
+ background:color-mix(in srgb,var(--surface) 72%,transparent);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);
+ border-bottom:5px solid;border-image:linear-gradient(90deg,#ff3d6e,#ffb400,#2ebd59,#00b3a4,#2a6df4,#8e3ccb) 1}
+.top a{color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:600;white-space:nowrap}
+@media (max-width:420px){.top a{font-size:12px;white-space:normal;max-width:34%}.top{gap:6px;padding:8px 10px}}
+.top h1{flex:1;margin:0;text-align:center;font-family:"Lalezar","Vazirmatn",sans-serif;font-weight:400;font-size:clamp(19px,5vw,30px);color:var(--lapis);line-height:1.3}
+.top h1 small{display:block;font-family:"Vazirmatn",sans-serif;font-size:11px;font-weight:600;color:var(--muted);line-height:1.2}
+.lng{border:0;background:linear-gradient(180deg,#ffd25c,#ffb400);color:#2a1d00;border-radius:999px;padding:3px 14px;min-height:36px;cursor:pointer;font-size:13px;font-weight:800;box-shadow:inset 0 1px 0 #fff9,0 3px 8px #ffb40055}
+.wrap{max-width:900px;margin:0 auto;padding:14px 12px 30px}
+.pv{max-width:640px;margin:0 auto 12px;text-align:center;font-size:12.5px;color:var(--muted);border:1px dashed color-mix(in srgb,var(--c) 50%,transparent);border-radius:12px;padding:6px 10px}
+.month{text-align:center;margin:2px 0 12px}
+.month .m{display:inline-block;--c:#ffb400;border-radius:999px;padding:4px 18px;font-weight:800;font-size:14px;color:var(--ca)}
+/* hero */
+.hero{border-radius:28px;padding:14px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:760px){.hero{grid-template-columns:300px minmax(0,1fr);align-items:start}}
+.strip{position:relative;border-radius:16px;background:#141414;padding:18px 12px;box-shadow:0 10px 26px #0005}
+.strip::before,.strip::after{content:"";position:absolute;inset-inline:10px;height:8px;background:repeating-linear-gradient(90deg,#f4f4f4 0 9px,transparent 9px 20px);border-radius:2px;opacity:.85}
+.strip::before{top:5px}.strip::after{bottom:5px}
+.art{aspect-ratio:3/4;border-radius:8px;border:2px dashed #ffffff66;display:grid;place-items:center;text-align:center;padding:16px;color:#f1f1f1;
+ background:radial-gradient(70% 55% at 50% 40%,#5a5a5a,#1d1d1d);font-size:14px;line-height:1.8}
+.art b{display:block;font-family:"Lalezar","Vazirmatn",sans-serif;font-weight:400;font-size:22px;color:#fff;margin-bottom:6px}
+.art img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+.ttl{font-family:"Lalezar","Vazirmatn",sans-serif;font-weight:400;font-size:clamp(34px,8vw,52px);line-height:1.15;margin:0;color:var(--ca)}
+.ttl small{font-family:"Vazirmatn",sans-serif;font-size:15px;font-weight:700;color:var(--muted);margin-inline-start:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.chip{border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;background:color-mix(in srgb,var(--surface) 78%,transparent);border:1px solid var(--wb);box-shadow:inset 0 1px 0 #fff8}
+.chip i{font-style:normal;color:var(--muted);font-weight:600}
+.avg{display:flex;align-items:center;gap:10px;margin:4px 0 12px}
+.avg .n{font-size:30px;font-weight:900;color:var(--ca);line-height:1}
+.avg small{color:var(--muted);font-size:13px}
+.stars{display:inline-flex;gap:2px;direction:ltr}
+.stars svg{width:20px;height:20px}
+h2{font-family:"Lalezar","Vazirmatn",sans-serif;font-weight:400;font-size:24px;color:var(--lapis);margin:0 0 8px;line-height:1.3}
+h2 small{font-family:"Vazirmatn",sans-serif;font-size:12px;font-weight:600;color:var(--muted);margin-inline-start:6px}
+p{line-height:1.95;margin:0 0 8px}
+.sec{border-radius:24px;padding:16px;margin-top:16px}
+.cols{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:760px){.cols{grid-template-columns:1fr 1fr}.cols .sec{margin-top:0}}
+.cols{margin-top:16px}
+ul.why{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+ul.why li{position:relative;padding-inline-start:26px;line-height:1.85}
+ul.why li::before{content:"";position:absolute;inset-inline-start:4px;top:.62em;width:12px;height:12px;border-radius:50%;background:linear-gradient(150deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c));box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 20%,transparent)}
+.where{display:flex;gap:10px;align-items:center;border-radius:16px;padding:10px 12px;background:color-mix(in srgb,var(--surface) 70%,transparent);border:1px dashed color-mix(in srgb,var(--c) 45%,transparent);font-size:14px;color:var(--muted)}
+/* rating */
+.rate{--c:#2a6df4}
+.pick{display:flex;gap:4px;direction:ltr;justify-content:center;margin:6px 0 10px}
+.pick button{border:0;background:none;padding:4px;cursor:pointer;min-width:44px;min-height:44px}
+.pick svg{width:34px;height:34px;transition:transform .15s}
+.pick button:hover svg{transform:scale(1.12)}
+.fld{width:100%;min-height:44px;border-radius:14px;border:1px solid var(--wb);background:color-mix(in srgb,var(--surface) 78%,transparent);padding:8px 14px;font-size:15px;box-shadow:inset 0 1px 3px #0000001a;margin-bottom:8px}
+textarea.fld{min-height:70px;resize:vertical}
+.btn{border-radius:14px;padding:8px 18px;min-height:44px;font-size:15px;font-weight:800;cursor:pointer;border:1px solid color-mix(in srgb,var(--c) 60%,#fff);
+ background:linear-gradient(160deg,color-mix(in srgb,var(--c) 72%,#fff),var(--c) 70%);color:#fff;text-shadow:0 1px 2px #0006;box-shadow:inset 0 1px 0 #fff8,0 4px 12px color-mix(in srgb,var(--c) 40%,transparent)}
+.msg{min-height:24px;text-align:center;font-weight:700;margin-top:6px}
+.cmts{display:grid;gap:10px;margin-top:6px}
+.cmt{border-radius:16px;padding:10px 12px;background:color-mix(in srgb,var(--surface) 72%,transparent);border:1px solid var(--wb)}
+.cmt .h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;font-size:14px;margin-bottom:2px}
+.cmt .stars svg{width:15px;height:15px}
+.cmt p{margin:0;font-size:14.5px;line-height:1.8}
+/* archive */
+.arch{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.ac{border-radius:18px;padding:10px;text-align:center}
+.ac .mini{aspect-ratio:3/4;border-radius:10px;background:radial-gradient(70% 55% at 50% 40%,#5a5a5a,#1d1d1d);display:grid;place-items:center;color:#ddd;font-size:12px;margin-bottom:8px;border:2px solid #111}
+.ac .mini.soon{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 18%,var(--surface)) 0 10px,color-mix(in srgb,var(--surface) 80%,transparent) 10px 20px);color:var(--muted);border:2px dashed color-mix(in srgb,var(--c) 40%,transparent)}
+.ac b{display:block;font-size:15px;line-height:1.5}
+.ac small{color:var(--muted);font-size:12.5px;display:block}
+.ac .tag{display:inline-block;margin-bottom:6px;border-radius:999px;padding:1px 10px;font-size:11.5px;font-weight:800;color:#fff;background:var(--c)}
+/* brief (admin) */
+details.brief{margin-top:16px;border-radius:20px;padding:12px 16px;--c:#8e3ccb}
+details.brief summary{cursor:pointer;font-weight:800;color:var(--ca);min-height:32px}
+details.brief li{line-height:1.9}
+.foot{margin-top:30px;background:color-mix(in srgb,var(--surface) 65%,transparent);border-radius:18px;border-top:5px solid;border-image:linear-gradient(90deg,#ff3d6e,#ffb400,#2ebd59,#00b3a4,#2a6df4,#8e3ccb) 1;text-align:center;padding:14px;font-size:14px;color:var(--muted)}
+.foot a{color:var(--lapis);font-weight:700}
+</style>
+</head>
+<body>
+<header class="top">
+ <a href="../index.html" id="back"></a>
+ <h1 id="h1"></h1>
+ <button class="lng" id="lng" type="button">Svenska</button>
+</header>
+<main class="wrap">
+ <p class="pv" id="pv"></p>
+ <div class="month"><span class="m glass" id="month"></span></div>
+
+ <section class="hero glass">
+  <div class="strip"><div class="art" id="art"></div></div>
+  <div>
+   <h2 class="ttl" id="ttl"></h2>
+   <div class="chips" id="chips"></div>
+   <div class="avg" id="avg"></div>
+   <h2 id="hStory"></h2>
+   <p id="story"></p>
+  </div>
+ </section>
+
+ <div class="cols">
+  <section class="sec glass" style="--c:#ffb400"><h2 id="hWhy"></h2><ul class="why" id="why"></ul></section>
+  <section class="sec glass" style="--c:#2ebd59"><h2 id="hFacts"></h2><ul class="why" id="facts"></ul></section>
+ </div>
+
+ <section class="sec glass" style="--c:#00b3a4"><h2 id="hWhere"></h2><div class="where" id="where"></div></section>
+
+ <section class="sec glass rate">
+  <h2 id="hRate"></h2>
+  <div class="pick" id="pick" role="radiogroup"></div>
+  <input class="fld" id="nm" autocomplete="name">
+  <textarea class="fld" id="cm" maxlength="200"></textarea>
+  <div style="text-align:center"><button class="btn" id="send" type="button"></button></div>
+  <div class="msg" id="msg" aria-live="polite"></div>
+  <div class="cmts" id="cmts"></div>
+ </section>
+
+ <section class="sec glass" style="--c:#8e3ccb"><h2 id="hArch"></h2><div class="arch" id="arch"></div></section>
+
+ <details class="brief glass" id="brief"><summary id="bSum"></summary><ul id="bList"></ul></details>
+
+ <footer class="foot" id="foot"></footer>
+</main>
+<script>
+/* ---------- data: in the final version an admin fills this from Google Sheets ---------- */
+var FILM={
+ month:["دسامبر ۲۰۲۶","December 2026"],
+ title:["گاو","Kon (Gāv)"],
+ img:"", /* e.g. "negare/gav.webp" when the illustration is ready */
+ chips:[["کارگردان","Regi","داریوش مهرجویی","Dariush Mehrjui"],["سال","År","۱۳۴۸ (۱۹۶۹)","1969"],["مدت","Längd","حدود ۱۰۰ دقیقه","ca 100 min"],["تصویر","Bild","سیاه‌وسفید","Svartvit"],["زبان","Språk","فارسی","Persiska"],["فیلم‌نامه","Manus","مهرجویی و غلامحسین ساعدی","Mehrjui & Gholam-Hossein Saedi"]],
+ story:["در روستایی کوچک و خشک، مش‌حسن تنها یک دارایی دارد: گاوش، که تنها گاو روستا هم هست. او گاو را بیش از هر چیز دوست دارد، می‌شوید، تیمار می‌کند و شب‌ها کنارش است. روزی که مش‌حسن برای کاری از روستا بیرون رفته، گاو ناگهان می‌میرد. اهالی که از واکنش او می‌ترسند، گاو را پنهانی به خاک می‌سپارند و به او می‌گویند گاوش گریخته است. اما مش‌حسن این را باور نمی‌کند…",
+  "I en liten, torr by äger Mashdi Hassan bara en sak: sin ko, den enda i hela byn. Han älskar den över allt annat, tvättar och sköter den och tillbringar nätterna hos den. En dag när han är borta dör kon plötsligt. Byborna, rädda för hans reaktion, begraver den i hemlighet och säger att den har sprungit bort. Men Mashdi Hassan tror inte på dem …"],
+ why:[["بازی عزت‌الله انتظامی در نقش مش‌حسن، که از بزرگ‌ترین بازی‌های تاریخ سینمای ایران شمرده می‌شود.","Ezzatollah Entezamis rolltolkning som Mashdi Hassan räknas till de största i iransk filmhistoria."],
+  ["یکی از نخستین فیلم‌های «موج نو»ی سینمای ایران؛ بسیاری آن را نقطهٔ آغاز این موج می‌دانند.","En av de första filmerna i den iranska nya vågen – många ser den som vågens startpunkt."],
+  ["داستانی کوتاه و ساده دربارهٔ دلبستگی، تنهایی و ترس از دست دادن، که امروز هم تازه است.","En enkel berättelse om tillgivenhet, ensamhet och rädslan att förlora – lika aktuell i dag."]],
+ facts:[["برپایهٔ داستانی از مجموعهٔ «عزاداران بیل» نوشتهٔ غلامحسین ساعدی ساخته شد.","Bygger på en berättelse ur Gholam-Hossein Saedis novellsamling ”Azadaran-e Bayal”."],
+  ["پس از ساخت، اجازهٔ نمایش و صدور نگرفت. نسخه‌ای از آن پنهانی به جشنوارهٔ ونیز ۱۹۷۱ رسید و بی‌زیرنویس نمایش داده شد.","Filmen fick inte visas eller exporteras. En kopia smugglades till filmfestivalen i Venedig 1971 och visades utan undertexter."],
+  ["در ونیز ۱۹۷۱ جایزهٔ منتقدان بین‌المللی (فیپرشی) را برد و انتظامی همان سال در جشنوارهٔ شیکاگو جایزهٔ بهترین بازیگر مرد را گرفت.","Vann kritikerpriset (FIPRESCI) i Venedig 1971, och Entezami fick priset för bästa manliga skådespelare i Chicago samma år."],
+  ["موسیقی فیلم را هرمز فرهت ساخت. علی نصیریان و جمشید مشایخی هم در آن بازی می‌کنند.","Musiken är av Hormoz Farhat. I rollerna syns också Ali Nassirian och Jamshid Mashayekhi."]],
+ where:["مدیر این بخش هر ماه جایی را که فیلم در سوئد به‌طور قانونی دیده می‌شود این‌جا می‌نویسد (مثلاً SVT Play، Cineasterna با کارت کتابخانه، یا شب فیلم انجمن).","Avsnittets admin skriver här varje månad var filmen lagligt kan ses i Sverige (t.ex. SVT Play, Cineasterna med lånekort eller föreningens filmkväll)."],
+ brief:["مش‌حسن، مردی لاغر با کلاه نمدی و چهرهٔ آفتاب‌سوخته، پیشانی‌اش را به پیشانی گاو چسبانده","گاو سیاه‌وسفید، آرام، با چشم‌های درشت","طویلهٔ کاهگلی با یک دریچهٔ کوچک که نور از آن به درون می‌تابد","روستای خشک در پس‌زمینه: دیوارهای گلی، درخت بی‌برگ، آسمان خاکستری","پیشنهاد رنگ: سیاه‌وسفید یا قهوه‌ای کم‌رنگ، هم‌خوان با فیلم سیاه‌وسفید","پیشنهاد اندازه: عمودی ۳ به ۴، دست‌کم ۹۰۰ × ۱۲۰۰ پیکسل؛ نام فیلم روی نگاره لازم نیست، صفحه خودش می‌نویسد"],
+ archive:[{tag:["این ماه","Denna månad"],t:["گاو","Kon"],d:["داریوش مهرجویی · ۱۹۶۹","Dariush Mehrjui · 1969"],now:1},
+  {tag:["ماه آینده","Nästa månad"],t:["توت‌فرنگی‌های وحشی","Smultronstället"],d:["اینگمار برگمان · ۱۹۵۷","Ingmar Bergman · 1957"],soon:1},
+  {tag:["به‌زودی","Snart"],t:["؟","?"],d:["پیشنهاد شما در «فیلم بعدی؟»","Ditt förslag i ”Nästa film?”"],soon:1}],
+ sample:[{n:"مریم",s:5,c:["بار دوم بود که دیدم و باز تا آخر نفسم بند آمده بود.","Andra gången jag såg den, och jag höll ändå andan till slutet."]},
+  {n:"Lars",s:4,c:["Svartvitt och långsamt, men Entezamis ansikte glömmer man inte.","سیاه‌وسفید و آرام، ولی چهرهٔ انتظامی را نمی‌شود فراموش کرد."]}]
+};
+/* ---------- helpers ---------- */
+var LS={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+var LANG=LS.get("lang")==="sv"?"sv":"fa";
+function T(fa,sv){return LANG==="sv"?sv:fa}
+function L(a){return LANG==="sv"?a[1]:a[0]}
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function num(n){return LANG==="sv"?String(n):String(n).replace(/\d/g,function(d){return "۰۱۲۳۴۵۶۷۸۹"[d]}).replace(".","٫")}
+function star(fill){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z" fill="'+(fill?"#ffb400":"none")+'" stroke="#d08a00" stroke-width="1.4" stroke-linejoin="round"/></svg>'}
+function stars(n){var h="";for(var i=1;i<=5;i++)h+=star(i<=Math.round(n));return '<span class="stars" aria-label="'+n+' / 5">'+h+'</span>'}
+/* ---------- ratings: preview keeps them on this device; final version sends them to Google Sheets ---------- */
+var KEY="filmmah-"+FILM.title[1];
+function mine(){try{return JSON.parse(LS.get(KEY)||"null")}catch(e){return null}}
+function all(){var a=FILM.sample.slice();var m=mine();if(m)a.unshift(m);return a}
+var pickN=0;
+function renderRate(){var a=all();var avg=a.reduce(function(s,x){return s+x.s},0)/a.length;
+ $("avg").innerHTML='<span class="n">'+num(avg.toFixed(1))+'</span>'+stars(avg)+'<small>'+T("از ","av ")+num(a.length)+T(" امتیاز هم‌وندان"," betyg från medlemmar")+'</small>';
+ var p="";for(var i=1;i<=5;i++)p+='<button type="button" role="radio" aria-checked="'+(i===pickN)+'" data-s="'+i+'" aria-label="'+i+'">'+star(i<=pickN)+'</button>';$("pick").innerHTML=p;
+ $("cmts").innerHTML=a.map(function(x){return '<div class="cmt"><div class="h"><span>'+esc(x.n)+'</span>'+stars(x.s)+'</div><p>'+esc(Array.isArray(x.c)?L(x.c):x.c)+'</p></div>'}).join("")}
+$("pick").onclick=function(e){var b=e.target.closest("[data-s]");if(!b)return;pickN=+b.dataset.s;renderRate()};
+$("send").onclick=function(){var n=$("nm").value.trim(),c=$("cm").value.trim();var m=$("msg");
+ if(!pickN){m.style.color="#d63031";m.textContent=T("لطفاً یک تا پنج ستاره بدهید.","Välj en till fem stjärnor.");return}
+ if(!n){m.style.color="#d63031";m.textContent=T("لطفاً نامتان را بنویسید.","Skriv ditt namn.");$("nm").focus();return}
+ LS.set(KEY,JSON.stringify({n:n,s:pickN,c:c||"—"}));m.style.color="#1f9d55";m.textContent=T("سپاس! امتیاز شما ثبت شد.","Tack! Ditt betyg är sparat.");$("cm").value="";renderRate()};
+/* ---------- page ---------- */
+function render(){var r=document.documentElement;r.lang=LANG==="sv"?"sv":"fa";r.dir=LANG==="sv"?"ltr":"rtl";
+ document.title=T("فیلم ماه · انجمن ایرانیان سوندبی‌بری","Månadens film · Iranska föreningen i Sundbyberg");
+ $("back").textContent=T("→ بازگشت به تارنمای انجمن","← Till föreningens webbplats");
+ $("h1").innerHTML=T("فیلم ماه","Månadens film")+"<small>"+T("Månadens film","فیلم ماه")+"</small>";
+ $("lng").textContent=LANG==="sv"?"فارسی":"Svenska";
+ $("pv").textContent=T("پیش‌نمایش: نگاره، جای تماشا و امتیازها هنوز نمونه‌اند؛ امتیاز شما فعلاً فقط روی همین دستگاه می‌ماند.","Förhandsvisning: bild, var filmen kan ses och betygen är exempel; ditt betyg sparas än så länge bara på denna enhet.");
+ $("month").textContent=L(FILM.month);
+ $("art").innerHTML=FILM.img?'<img src="'+esc(FILM.img)+'" alt="'+esc(L(FILM.title))+'">':'<div><b>'+T("جای نگارهٔ فیلم","Plats för filmbilden")+'</b>'+T("نگارهٔ «گاو» این‌جا می‌آید","Bilden till ”Kon” kommer här")+'</div>';
+ $("ttl").innerHTML=esc(L(FILM.title))+'<small>'+esc(LANG==="sv"?"گاو":"Gāv · 1969")+'</small>';
+ $("chips").innerHTML=FILM.chips.map(function(c){return '<span class="chip"><i>'+T(c[0],c[1])+':</i> '+esc(T(c[2],c[3]))+'</span>'}).join("");
+ $("hStory").innerHTML=T("داستان","Handling")+"<small>"+T("بدون لو دادن پایان","utan att avslöja slutet")+"</small>";$("story").textContent=L(FILM.story);
+ $("hWhy").textContent=T("چرا ببینیم؟","Varför se den?");$("why").innerHTML=FILM.why.map(function(x){return "<li>"+esc(L(x))+"</li>"}).join("");
+ $("hFacts").textContent=T("دانستنی‌ها","Visste du att …");$("facts").innerHTML=FILM.facts.map(function(x){return "<li>"+esc(L(x))+"</li>"}).join("");
+ $("hWhere").textContent=T("کجا ببینیم؟","Var kan man se den?");$("where").textContent=L(FILM.where);
+ $("hRate").innerHTML=T("امتیاز و نظر شما","Ditt betyg och omdöme")+"<small>"+T("یک تا پنج ستاره","en till fem stjärnor")+"</small>";
+ $("nm").placeholder=T("نام شما","Ditt namn");$("cm").placeholder=T("یک جمله دربارهٔ فیلم (دلخواه)","En mening om filmen (valfritt)");$("send").textContent=T("ثبت امتیاز","Skicka betyg");
+ $("hArch").textContent=T("فیلم‌های ماه","Månadens filmer");
+ $("arch").innerHTML=FILM.archive.map(function(a,i){return '<div class="ac glass" style="--c:'+["#c8202b","#2a6df4","#8e3ccb"][i%3]+'"><span class="tag">'+esc(L(a.tag))+'</span><div class="mini'+(a.soon?" soon":"")+'">'+(a.now&&FILM.img?'<img src="'+esc(FILM.img)+'" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:8px">':T("نگاره","Bild"))+'</div><b>'+esc(L(a.t))+'</b><small>'+esc(L(a.d))+'</small></div>'}).join("");
+ $("bSum").textContent=T("برای مدیر و نگارگر: عناصر پیشنهادی نگارهٔ «گاو»","För admin och illustratör: förslag till bilden för ”Kon”");
+ $("bList").innerHTML=FILM.brief.map(function(x){return "<li>"+esc(x)+"</li>"}).join("");
+ $("foot").innerHTML=T("انجمن ایرانیان سوندبی‌بری","Iranska föreningen i Sundbyberg")+' · <a href="../index.html">'+T("صفحهٔ نخست","Startsidan")+'</a>';
+ renderRate()}
+$("lng").onclick=function(){LANG=LANG==="sv"?"fa":"sv";LS.set("lang",LANG);render()};
+render();
+</script>
+</body>
+</html>
