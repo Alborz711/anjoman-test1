@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="پند گفتار (ضرب‌المثل) فارسی–سوئدی: ضرب‌المثل‌های سوئدی با معادل فارسی، معنی واژه‌به‌واژه و تلفظ سوئدی؛ با بازی جورکردن. Svenska ordspråk med persiska motsvarigheter.">
+<meta name="description" content="پند گفتار (ضرب‌المثل) سوئدی–فارسی: ضرب‌المثل‌های سوئدی با معادل فارسی، معنی واژه‌به‌واژه و تلفظ سوئدی؛ با بازی جورکردن. Svenska ordspråk med persiska motsvarigheter.">
 <link rel="canonical" href="https://alborz711.github.io/anjoman-test1/zarbolmasal/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="انجمن ایرانیان سوندبی‌بری">
-<meta property="og:title" content="پند گفتار فارسی–سوئدی · Visdomsord persiska–svenska">
+<meta property="og:title" content="پند گفتار سوئدی–فارسی · Visdomsord svenska–persiska">
 <meta property="og:description" content="پند گفتار سوئدی کنار هم‌معنای فارسی‌اش، با صدا و بازی.">
 <meta property="og:url" content="https://alborz711.github.io/anjoman-test1/zarbolmasal/"><meta property="og:image" content="https://alborz711.github.io/anjoman-test1/tasvir/og-image.jpg">
-<title>پند گفتار فارسی–سوئدی · انجمن ایرانیان سوندبی‌بری</title>
+<title>پند گفتار سوئدی–فارسی · انجمن ایرانیان سوندبی‌بری</title>
 <meta name="theme-color" content="#f1f8ff">
 <link rel="icon" href="../tasvir/banner-logo.png">
 <style>
@@ -186,8 +186,8 @@ var VIEW=LS.get("zarb-view")||"list";
 function setView(v){VIEW=v;LS.set("zarb-view",v);document.querySelectorAll("#views .tab").forEach(function(t){t.setAttribute("aria-selected",t.dataset.v===v)});$("vList").hidden=v!=="list";$("vGame").hidden=v!=="game";if(v==="game"&&!G.q.length)newGame()}
 $("views").onclick=function(e){var t=e.target.closest("[data-v]");if(t)setView(t.dataset.v)};
 function texts(){document.documentElement.lang=LANG==="sv"?"sv":"fa";document.documentElement.dir=LANG==="sv"?"ltr":"rtl";
- document.title=T("پند گفتار فارسی–سوئدی · انجمن ایرانیان سوندبی‌بری","Visdomsord persiska–svenska · Iranska föreningen i Sundbyberg");
- $("back").textContent=T("→ بازگشت به تارنمای انجمن","← Till föreningens webbplats");$("h1").innerHTML=T("پند گفتار فارسی–سوئدی","Visdomsord persiska–svenska")+"<small>"+T("ضرب‌المثل","Ordspråk")+"</small>";
+ document.title=T("پند گفتار سوئدی–فارسی · انجمن ایرانیان سوندبی‌بری","Visdomsord svenska–persiska · Iranska föreningen i Sundbyberg");
+ $("back").textContent=T("→ بازگشت به تارنمای انجمن","← Till föreningens webbplats");$("h1").innerHTML=T("پند گفتار سوئدی–فارسی","Visdomsord svenska–persiska")+"<small>"+T("ضرب‌المثل","Ordspråk")+"</small>";
  $("lng").textContent=LANG==="sv"?"فارسی":"Svenska";
  $("lead").textContent=T("پنجاه پند گفتار سوئدی، هر کدام با معنی واژه‌به‌واژه و پند گفتار هم‌معنای فارسی. دکمهٔ بلندگو را بزنید تا آن را به سوئدی بشنوید.","Femtio svenska ordspråk, vart och ett med ordagrann översättning och ett persiskt ordspråk med samma mening. Tryck på högtalaren för att höra ordspråket.");
  var tb=document.querySelectorAll("#views .tab");tb[0].innerHTML=T("همهٔ پند گفتارها","Alla visdomsord")+"<small>"+T("ضرب‌المثل‌ها","Ordspråk")+"</small>";tb[1].textContent=T("بازی جورکردن","Matchningsspel");
