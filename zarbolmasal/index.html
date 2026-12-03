@@ -128,7 +128,7 @@ function faNum(n){return LANG==="sv"?String(n):String(n).replace(/\d/g,function(
 var SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
 function sayBtn(n){if(typeof AUDN!=="undefined"&&!hasAud(n))return '';return '<button class="say" type="button" data-say="'+n+'" aria-label="'+T("پخش","Spela")+'">'+SPK+'</button>'}
 /* audio: seda/01.mp3 … seda/100.mp3; AUDN = highest number that already has a recording */
-var AUDN=50;function hasAud(n){return n<=AUDN}
+var AUDN=100;function hasAud(n){return n<=AUDN}
 var cur=null,toastT=null,playAll=false;
 function toast(m){var t=$("toast");if(!t){t=document.createElement("div");t.id="toast";t.className="toast";t.setAttribute("role","status");document.body.appendChild(t)}t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){t.hidden=true},2600)}
 function play(n,done,quiet){
@@ -193,7 +193,7 @@ function texts(){document.documentElement.lang=LANG==="sv"?"sv":"fa";document.do
  $("lead").textContent=T("صد پند گفتار سوئدی، هر کدام با معنی واژه‌به‌واژه و پند گفتار هم‌معنای فارسی. دکمهٔ بلندگو را بزنید تا آن را به سوئدی بشنوید.","Hundra svenska ordspråk, vart och ett med ordagrann översättning och ett persiskt ordspråk med samma mening. Tryck på högtalaren för att höra ordspråket.");
  var tb=document.querySelectorAll("#views .tab");tb[0].innerHTML=T("همهٔ پند گفتارها","Alla visdomsord")+"<small>"+T("ضرب‌المثل‌ها","Ordspråk")+"</small>";tb[1].textContent=T("بازی جورکردن","Matchningsspel");
  $("q").placeholder=T("جستجو به سوئدی یا فارسی…","Sök på svenska eller persiska…");setAllBtn();
- $("foot").innerHTML=T("انجمن ایرانیان سوندبی‌بری","Iranska föreningen i Sundbyberg")+' · <a href="../index.html">'+T("صفحهٔ نخست","Startsidan")+'</a> · <a href="../vazhe/index.html">'+T("واژه‌نامهٔ تصویری","Bildordbok")+'</a>';
+ $("foot").innerHTML=T("انجمن ایرانیان سوندبی‌بری","Iranska föreningen i Sundbyberg")+' · <a href="../index.html">'+T("صفحهٔ نخست","Startsidan")+'</a> · <a href="../vazhe/index.html">'+T("واژه‌نامهٔ تصویری","Bildordbok")+'</a>'+'<div style="font-size:12px;opacity:.75;margin-top:4px">'+T("صدای سوئدی:","Svensk röst:")+' <span class="sv">elevenlabs.io</span></div>';
  renderDay();renderList();renderModes();if(G.q.length&&G.i<G.q.length&&!document.querySelector("#qbox .opt:disabled"))renderGame();else if(G.q.length)renderGame()}
 $("lng").onclick=function(){LANG=LANG==="sv"?"fa":"sv";LS.set("lang",LANG);texts()};
 texts();setView(VIEW);
