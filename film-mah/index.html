@@ -50,6 +50,23 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .art{aspect-ratio:2/3;border-radius:8px;border:2px dashed #ffffff66;display:grid;place-items:center;text-align:center;padding:16px;color:#f1f1f1;
  background:radial-gradient(70% 55% at 50% 40%,#5a5a5a,#1d1d1d);font-size:14px;line-height:1.8}
 .art b{display:block;font-family:"Lalezar","Vazirmatn",sans-serif;font-weight:400;font-size:22px;color:#fff;margin-bottom:6px}
+
+/* poster card, same look as the «گاو» poster: sepia paper, title on top, credits at the bottom */
+.poster{position:relative;width:100%;height:100%;overflow:hidden;border-radius:6px;container-type:inline-size;color:#efe3c8;text-align:center;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .2 0 0 0 0 .12 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+  radial-gradient(80% 60% at 50% 38%,#d9c9a6,#b9a47c 60%,#6e5c40);font-family:"Vazirmatn",sans-serif}
+.poster>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:sepia(.25)}
+.poster .p-ph{position:absolute;inset:30% 12% 38%;display:grid;place-items:center;border:1px dashed #3a2e1e66;border-radius:4px;color:#3a2e1e;font-size:4.2cqw;opacity:.8}
+.poster .p-t{position:absolute;inset-inline:5%;top:4%;margin:0;font-family:"Lalezar","Vazirmatn",sans-serif;font-weight:400;color:#17110b;line-height:1.1;
+ font-size:clamp(10px,16cqw,140px);text-shadow:0 0 1px #17110b55}
+.poster .p-t.l2{font-size:clamp(9px,11.5cqw,110px)}
+.poster .p-c{position:absolute;inset-inline:0;bottom:0;padding:22cqw 5cqw 4cqw;font-size:clamp(5px,3.35cqw,22px);line-height:1.75;font-weight:600;
+ background:linear-gradient(to bottom,transparent,#1a120acc 38%,#140d07f2)}
+.poster .p-c b{display:inline;font:inherit;font-weight:800;color:#fff3d8;margin:0}
+.poster .p-t.l3{font-size:clamp(8px,9cqw,90px)}
+.poster .p-c .f{margin-top:1.6cqw;padding-top:1.6cqw;border-top:1px solid #efe3c84d;font-weight:800;letter-spacing:.02em}
+.art:has(.poster){padding:0;border:0;background:#000}
+.ac .mini:has(.poster){background:none;border:2px solid #111;padding:0}
 .art img{width:100%;height:100%;object-fit:cover;border-radius:6px;display:block}
 .art:has(img){padding:0;border:0;background:#000}
 .ttl{font-family:"Lalezar","Vazirmatn",sans-serif;font-weight:400;font-size:clamp(34px,8vw,52px);line-height:1.15;margin:0;color:var(--ca)}
@@ -197,6 +214,14 @@ $("send").onclick=function(){var n=$("nm").value.trim(),c=$("cm").value.trim();v
  if(!n){m.style.color="#d63031";m.textContent=T("لطفاً نامتان را بنویسید.","Skriv ditt namn.");$("nm").focus();return}
  var a=list().filter(function(x){return x.n!==n});a.unshift({n:n,s:pickN,c:c});LS.set(key(),JSON.stringify(a));
  m.style.color="#1f9d55";m.textContent=T("سپاس! امتیاز شما ثبت شد.","Tack! Ditt betyg är sparat.");$("cm").value="";pickN=0;renderRate()};
+
+function poster(f){
+ if(f.img&&f.baked)return '<div class="poster"><img src="'+esc(f.img)+'" alt="'+esc(f.title[0])+'"></div>';
+ var c=f.credits||{},t=f.title[0];
+ var lines=[['کارگردان',c.dir],[null,c.wr],['با بازی',c.cast],['موسیقی',c.mus]].filter(function(x){return x[1]});
+ return '<div class="poster" lang="fa" dir="rtl">'+(f.img?'<img src="'+esc(f.img)+'" alt="'+esc(t)+'">':'<div class="p-ph">نگاره</div>')+
+  '<h3 class="p-t'+(t.length>15?' l3':t.length>9?' l2':'')+'">'+esc(t)+'</h3>'+
+  '<div class="p-c">'+lines.map(function(x){return '<div>'+(x[0]?'<b>'+x[0]+':</b> ':'')+esc(x[1]).replace(/^(نویسندگان?|انتخاب موسیقی):/,'<b>$1:</b>')+'</div>'}).join('')+(c.foot?'<div class="f">'+esc(c.foot)+'</div>':'')+'</div></div>'}
 /* ---------- page ---------- */
 function li(x){return "<li>"+esc(L(x))+"</li>"}
 function render(){var r=document.documentElement;r.lang=LANG==="sv"?"sv":"fa";r.dir=LANG==="sv"?"ltr":"rtl";
@@ -206,7 +231,7 @@ function render(){var r=document.documentElement;r.lang=LANG==="sv"?"sv":"fa";r.
  $("lng").textContent=LANG==="sv"?"فارسی":"Svenska";
  $("pv").textContent=ADMIN?T("نمای مدیر: همهٔ ماه‌ها و پرامپت نگاره‌ها دیده می‌شوند.","Adminvy: alla månader och bildprompter visas."):T("پیش‌نمایش: امتیاز شما فعلاً فقط روی همین دستگاه می‌ماند.","Förhandsvisning: ditt betyg sparas än så länge bara på denna enhet.");
  $("month").textContent=(F===NEXT?T("ماه آینده · ","Nästa månad · "):"")+mLabel(F.m);
- $("art").innerHTML=F.img?'<img src="'+esc(F.img)+'" alt="'+esc(L(F.title))+'">':'<div><b>'+esc(L(F.title))+'</b>'+T("نگاره به‌زودی","Bilden kommer snart")+'</div>';
+ $("art").innerHTML=poster(F);
  $("ttl").innerHTML=esc(L(F.title))+'<small class="sv">'+esc(F.orig)+'</small>';
  $("chips").innerHTML=F.chips.map(function(c){return '<span class="chip"><i>'+T(c[0],c[1])+':</i> '+esc(T(c[2],c[3]))+'</span>'}).join("");
  $("sens").hidden=!F.sensitive;if(F.sensitive)$("sens").textContent=L(F.sensitive);
@@ -221,7 +246,7 @@ function render(){var r=document.documentElement;r.lang=LANG==="sv"?"sv":"fa";r.
  var cols=["#c8202b","#2a6df4","#8e3ccb","#00b3a4","#ff8a1f","#2ebd59"];
  $("arch").innerHTML=FILMS.filter(shown).map(function(a,i){
   var tag=a===LIVE?T("این ماه","Denna månad"):a===NEXT?T("ماه آینده","Nästa månad"):a.m<LIVE.m?mLabel(a.m):T("برنامه‌ریزی‌شده","Planerad")+" · "+mLabel(a.m);
-  return '<button type="button" class="ac glass'+(a===F?' cur':'')+'" data-m="'+a.m+'" style="--c:'+cols[FILMS.indexOf(a)%cols.length]+'"><span class="tag">'+esc(tag)+'</span><div class="mini'+(a.img?'':' soon')+'">'+(a.img?'<img src="'+esc(a.img)+'" alt="" loading="lazy">':T("نگاره","Bild"))+'</div><b>'+esc(L(a.title))+'</b><small>'+esc(T(a.chips[0][2],a.chips[0][3]))+' · '+esc(num(a.orig.split("· ")[1]||""))+'</small></button>'}).join("");
+  return '<button type="button" class="ac glass'+(a===F?' cur':'')+'" data-m="'+a.m+'" style="--c:'+cols[FILMS.indexOf(a)%cols.length]+'"><span class="tag">'+esc(tag)+'</span><div class="mini">'+poster(a)+'</div><b>'+esc(L(a.title))+'</b><small>'+esc(T(a.chips[0][2],a.chips[0][3]))+' · '+esc(num(a.orig.split("· ")[1]||""))+'</small></button>'}).join("");
  $("brief").hidden=!ADMIN;
  if(ADMIN){$("bSum").textContent=T("برای مدیر و نگارگر: پرامپت نگارهٔ «"+L(F.title)+"»","För admin och illustratör: bildprompt för ”"+L(F.title)+"”");
   $("bBody").innerHTML='<p>'+T("این متن را در Gemini یا ChatGPT بچسبانید. اندازه: عمودی ۲ به ۳، دست‌کم ۱۰۲۴ × ۱۵۳۶ پیکسل. اگر نوشتهٔ فارسی عنوان درست درنیامد، بی‌نوشته بسازید.","Klistra in i Gemini eller ChatGPT. Format: stående 2:3, minst 1024 × 1536 px.")+'</p><div class="prompt">'+esc(FILM_STYLE+" "+F.prompt)+'</div>'}
