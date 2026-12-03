@@ -102,6 +102,31 @@ td .p.c5{background:light-dark(#ffe0ec,#3a1a26);border-color:light-dark(#f4b8cf,
 .link{display:inline-block;margin-top:16px;color:var(--leaf2);font-weight:700}
 footer{background:var(--navy);color:#dfe6f7;text-align:center;font-size:14px}
 footer a{color:#fff}
+
+/* colour glass (site signature): area colour on chips and use-tags, material-family colour on cards */
+:root{--surf:light-dark(#fff,#16241d)}
+.chip,.card,.uses li{--ca:light-dark(color-mix(in srgb,var(--c) 58%,#000),color-mix(in srgb,var(--c) 50%,#fff))}
+.chip{--c:var(--leaf2);border:1px solid color-mix(in srgb,#fff 65%,transparent);border-bottom:3px solid var(--c);color:var(--ca);font-weight:700;
+ background:linear-gradient(160deg,color-mix(in srgb,var(--surf) 70%,transparent),color-mix(in srgb,var(--c) 26%,transparent));
+ -webkit-backdrop-filter:blur(12px) saturate(170%);backdrop-filter:blur(12px) saturate(170%);
+ box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 80%,transparent),0 3px 10px color-mix(in srgb,var(--c) 25%,transparent);transition:transform .15s}
+.chip:hover{transform:translateY(-1px)}
+.chip[aria-pressed=true]{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c) 70%);color:#fff;border-color:color-mix(in srgb,var(--c) 60%,#fff);text-shadow:0 1px 2px #0006;
+ box-shadow:inset 0 1px 0 #fff8,0 5px 14px color-mix(in srgb,var(--c) 45%,transparent)}
+.card{background:linear-gradient(160deg,color-mix(in srgb,var(--surf) 62%,transparent),color-mix(in srgb,var(--c) 22%,transparent));
+ -webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);
+ border:1px solid color-mix(in srgb,#fff 65%,transparent);border-bottom:5px solid var(--c);
+ box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 80%,transparent),0 10px 26px color-mix(in srgb,var(--c) 26%,transparent)}
+.card .pic{border-bottom:3px solid color-mix(in srgb,var(--c) 55%,transparent)}
+.card h3{color:var(--ca)}
+.fam{display:inline-block;margin-bottom:6px;border-radius:999px;padding:1px 12px;font-size:12.5px;font-weight:800;color:#fff;text-shadow:0 1px 2px #0005;
+ background:linear-gradient(160deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c) 70%);box-shadow:inset 0 1px 0 #fff8}
+.uses li{background:color-mix(in srgb,var(--c) 11%,transparent);border-inline-start:4px solid color-mix(in srgb,var(--c) 70%,transparent)}
+.uses li .tag{color:var(--ca)}
+.uses li.on{background:color-mix(in srgb,var(--c) 26%,transparent);box-shadow:0 0 0 2px var(--c)}
+.mix{background:color-mix(in srgb,var(--surf) 55%,transparent)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;font-size:13.5px;color:var(--mut);align-items:center}
+.legend .fam{margin:0}
 @media(max-width:860px){.hero .wrap,.svan .intro{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}.uses li{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
@@ -175,6 +200,7 @@ footer a{color:#fff}
     <div class="wrap">
       <h2 data-sv="Grundutrustningen och dess användning">جعبه‌ابزار پایه و کاربردهای آن</h2>
       <p class="note" data-sv="Mängderna är förslag. Innan du använder ett medel på ett nytt material, testa först på en liten, dold yta. Ett glas på den här sidan motsvarar ungefär 2 dl.">اندازه‌ها پیشنهادی‌اند. پیش از به کار بردن روی سطحی تازه، اول یک گوشهٔ کوچک و نادیدنی را آزمایش کنید. هر لیوان در این صفحه حدود ۲ دسی‌لیتر است.</p>
+      <div class="legend" id="legend"></div>
       <div class="grid" id="grid"></div>
 
       <div class="warn" role="note">
@@ -220,6 +246,9 @@ footer a{color:#fff}
 
 <script>
 {
+const AC={kit:'#f07b1a',bath:'#0a9fc4',glass:'#4f6dff',floor:'#a0662a',laundry:'#c2185b',metal:'#5f7d8c',odor:'#5fa31a'};
+const FAM={acid:['#d9a800','اسیدی','Syra'],base:['#2a6df4','قلیایی','Bas'],soap:['#2ebd59','صابون','Såpa'],oxy:['#00a99b','اکسیژن‌دار','Syrebaserad'],tool:['#8e3ccb','ابزار','Verktyg']};
+const FOF={vinegar:'acid',citric:'acid',lemon:'acid',soda:'base',crystal:'base',soap:'soap',gall:'soap',peroxide:'oxy',cloth:'tool'};
 const A={kit:'آشپزخانه',bath:'حمام و توالت',glass:'شیشه و آینه',floor:'کف‌ها',laundry:'لباس',metal:'فلزات',odor:'بوگیری'};
 
 const kit=[
@@ -363,18 +392,20 @@ function render(){
  document.querySelectorAll('[data-sv-aria]').forEach(el=>{if(el.dataset.faAria===undefined)el.dataset.faAria=el.getAttribute('aria-label');el.setAttribute('aria-label',sv?el.dataset.svAria:el.dataset.faAria)});
  chips.querySelectorAll('.chip').forEach(x=>x.remove());
  chips.insertAdjacentHTML('beforeend',['all',...Object.keys(A)].map(k=>
-  `<button class="chip" data-k="${k}" aria-pressed="${k===(on||'all')}">${k==='all'?(sv?'Alla':'همه'):AR[k]}</button>`).join(''));
+  `<button class="chip" data-k="${k}"${AC[k]?` style="--c:${AC[k]}"`:''} aria-pressed="${k===(on||'all')}">${k==='all'?(sv?'Alla':'همه'):AR[k]}</button>`).join(''));
  grid.innerHTML=kit.map(c=>{const t=SV[c.id];return `
-<article class="card${on&&!c.uses.some(u=>u[0]===on)?' dim':''}" data-a="${c.uses.map(u=>u[0]).join(' ')}">
+<article style="--c:${FAM[FOF[c.id]][0]}" class="card${on&&!c.uses.some(u=>u[0]===on)?' dim':''}" data-a="${c.uses.map(u=>u[0]).join(' ')}">
   <div class="pic"><img src="tasvir/pakizegi/${c.id}.jpg" alt="${sv?c.sv:c.fa} (${sv?c.fa:c.sv})" loading="lazy" width="900" height="507"></div>
   <div class="body">
+    <span class="fam">${FAM[FOF[c.id]][sv?2:1]}</span>
     <h3>${sv?c.sv:c.fa}</h3><div class="sw">${sv?c.fa:c.sv}</div>
     <div class="buy">${sv?'Var kan jag köpa:':'کجا بخریم:'} ${sv?t.buy:c.buy}</div>
     <div class="mix">${sv?t.mix:c.mix}</div>
-    <ul class="uses">${c.uses.map((u,i)=>`<li data-a="${u[0]}"${on===u[0]?' class="on"':''}><span class="tag">${AR[u[0]]}</span><span>${sv?t.uses[i]:u[1]}</span></li>`).join('')}</ul>
+    <ul class="uses">${c.uses.map((u,i)=>`<li style="--c:${AC[u[0]]}" data-a="${u[0]}"${on===u[0]?' class="on"':''}><span class="tag">${AR[u[0]]}</span><span>${sv?t.uses[i]:u[1]}</span></li>`).join('')}</ul>
     <div class="no"><b>${sv?'Varning:':'هشدار:'}</b> ${sv?t.no:c.no}</div>
   </div>
 </article>`}).join('');
+ document.getElementById('legend').innerHTML=`<span>${sv?'Kortens färg visar typ av medel:':'رنگ هر کارت، نوع ماده را نشان می‌دهد:'}</span>`+Object.values(FAM).map(f=>`<span class="fam" style="--c:${f[0]}">${sv?f[2]:f[1]}</span>`).join('');
  let ci=0;
  document.getElementById('prod').innerHTML=prods.map((r,i)=>
   `<tr><td>${esc(sv?PSV[i]:r[0])}</td><td>${r[1].map(x=>`<span class="p c${(ci++)%6}">${esc(x)}</span>`).join(' ')}</td></tr>`).join('');
