@@ -60,6 +60,8 @@ background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04));b
 .vimg.z{align-items:flex-start;justify-content:flex-start}
 .vimg.z img{max-width:none;max-height:none;width:240%;cursor:zoom-out}
 .vnav{display:flex;justify-content:center;gap:12px;padding:10px}
+.cal{display:block;margin-top:8px;padding:6px 10px;border-radius:8px;background:#fff4d6;color:#6d4c35;font-size:13px;line-height:1.6}
+.vcal{text-align:center;color:#ffe9b0;font-size:14px;padding:4px 14px 0;line-height:1.6}
 .vhint{text-align:center;color:var(--mute);font-size:13px;padding-bottom:10px}
 </style>
 </head>
@@ -79,6 +81,7 @@ background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04));b
   <div class="vbar"><h2 id="vt"></h2><button type="button" class="vb" id="vx" aria-label="بستن">×</button></div>
   <div class="vimg" id="vbox"><img id="vi" alt=""></div>
   <div class="vnav"><button type="button" class="vb" id="vp">‹</button><button type="button" class="vb" id="vn">›</button></div>
+  <div class="vcal" id="vc" hidden></div>
   <div class="vhint" id="vh"></div>
 </div>
 
@@ -119,6 +122,10 @@ const D=[{"y":[-3200,-539],"fa":"ایلامیان","sv":"Elamiterna","dfa":"تم
  {"f":"33-zandiye","y":[1751,1794],"fa":"زندیه","sv":"Zanddynastin","dfa":"کریم‌خان زند با پایتخت شیراز دوره‌ای از آرامش آورد؛ ارگ کریم‌خان و مسجد وکیل از یادگارهای این دوره‌اند.","dsv":"Karim Khan Zand gav landet en lugn period med Shiraz som huvudstad; Karim Khans citadell och Vakilmoskén är minnen från tiden.","w":1672,"h":941},
  {"f":"34-qajariye","y":[1789,1925],"fa":"قاجاریه","sv":"Qajardynastin","dfa":"تهران پایتخت شد؛ انقلاب مشروطه در این دوره رخ داد و با برآمدن پهلوی، دوران قاجار به پایان رسید.","dsv":"Teheran blev huvudstad; den konstitutionella revolutionen ägde rum under perioden, som slutade när Pahlavidynastin tog över.","w":1672,"h":941},
  {"f":"35-pahlavi","y":[1925,1979],"fa":"پهلوی","sv":"Pahlavidynastin","w":1536,"h":1024,"dfa":"مجلس در آذر ۱۳۰۴ خورشیدی (دسامبر ۱۹۲۵ میلادی) رضاخان را به پادشاهی برگزید؛ محمدرضا شاه در دی ۱۳۵۷ خورشیدی (ژانویهٔ ۱۹۷۹ میلادی) ایران را ترک کرد و پادشاهی در ۲۲ بهمن ۱۳۵۷ خورشیدی (۱۱ فوریهٔ ۱۹۷۹ میلادی) پایان یافت.","dsv":"Parlamentet utsåg Reza Khan till shah i december 1925; Mohammad Reza Shah lämnade Iran i januari 1979 och monarkin upphörde den 11 februari 1979."}];
+const CAL={"01-ilamian": "B", "02-madha": "B", "03-hakhamaneshian": "B", "04-seleucian": "B", "05-ashkanian": "BG", "06-sasanian": "A", "07-rashidin": "G", "08-omavian": "A", "09-abbasian": "A", "10-samanian": "H", "11-taherian": "H", "12-saffarian": "H", "13-alavian": "H", "14-ziarian": "H", "15-aleboye": "H", "16-ghaznavian": "H", "17-saljughian": "H", "18-kharazmshahian": "HG", "19-alamut": "H", "21-ilkhanan": "A", "22-alemozaffar": "H", "23-injuian": "H", "24-chupanian": "H", "25-jalayerian": "H", "26-sarbedaran": "H", "27-teymurian": "H", "28-qaraqoyunlu": "HG", "29-aqqoyunlu": "HG", "30-safavian": "H", "31-hotakian": "G", "32-afshariye": "G", "33-zandiye": "G", "34-qajariye": "G", "35-pahlavi": "P"};
+const CALT={fa:{B:"«پ.م» یعنی پیش از میلاد.",H:"«هجری» یعنی هجری قمری.",G:"سال‌هایی که نشان ندارند میلادی‌اند.",A:"همهٔ سال‌های این برگه میلادی‌اند.",P:"سال‌های بیرون پرانتز خورشیدی‌اند و سال‌های درون پرانتز میلادی."},
+ sv:{B:"«پ.م» betyder f.Kr.",H:"«هجری» avser den islamiska månkalendern (hijri).",G:"År utan beteckning följer vår tideräkning.",A:"Alla årtal på bladet följer vår tideräkning.",P:"Årtal utanför parentes är iranska solår, årtal inom parentes följer vår tideräkning."}};
+function calNote(d){const f=CAL[d.f];if(!f)return"";return (lang==="fa"?"در این برگه: ":"På bladet: ")+f.split("").map(k=>CALT[lang][k]).join(" ")}
 const T={
  fa:{back:"→ بازگشت",ttl:"کمی تاریخ",intro:"سلسله‌ها و حکومت‌هایی که بر ایران فرمان راندند، به ترتیب زمانِ برآمدنشان. روی هر برگه بزنید تا بزرگ و خوانا شود.",
   note:"کنار هر سال نوشته شده که میلادی، خورشیدی یا هجری قمری است. سال‌های دوره‌های کهن تقریبی‌اند؛ برخی سلسله‌ها هم‌زمان در بخش‌های مختلف ایران حکومت می‌کردند.",
@@ -139,7 +146,7 @@ function render(){
     const n=lang==="fa"?faN(i+1):i+1,nm=lang==="fa"?d.fa:d.sv,ds=lang==="fa"?d.dfa:d.dsv;
     return '<li class="it" data-n="'+n+'"><button type="button" class="card" data-i="'+i+'">'+
       '<img src="img/'+d.f+'-s.webp" alt="'+nm+'" width="'+d.w+'" height="'+d.h+'" loading="lazy" decoding="async">'+
-      '<span class="cap"><b>'+nm+'</b><span class="yr">'+years(d)+'</span><p>'+ds+'</p></span></button></li>';
+      '<span class="cap"><b>'+nm+'</b><span class="yr">'+years(d)+'</span><p>'+ds+'</p>'+(calNote(d)?'<small class="cal">'+calNote(d)+'</small>':'')+'</span></button></li>';
   }).join("");
   document.querySelectorAll(".card").forEach(c=>c.addEventListener("click",()=>openV(+c.dataset.i)));
 }
@@ -156,7 +163,7 @@ function show(){
   const d=D[cur];$("vbox").classList.remove("z");
   $("vi").src="img/"+d.f+".webp";$("vi").alt=lang==="fa"?d.fa:d.sv;
   $("vt").textContent=(lang==="fa"?d.fa:d.sv)+" · "+years(d);
-  $("vp").disabled=cur===0;$("vn").disabled=cur===D.length-1;
+  $("vc").textContent=calNote(d);$("vc").hidden=!calNote(d);$("vp").disabled=cur===0;$("vn").disabled=cur===D.length-1;
 }
 function openV(i){cur=i;show();$("vw").hidden=false;document.body.style.overflow="hidden";$("vx").focus()}
 function closeV(){$("vw").hidden=true;document.body.style.overflow="";const c=document.querySelector('.card[data-i="'+cur+'"]');cur=-1;if(c)c.focus()}
