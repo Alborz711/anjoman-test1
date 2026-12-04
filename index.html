@@ -2630,12 +2630,16 @@ function ppLocal(o){var now=new Date(),out=[],d=new Date(now.getFullYear(),now.g
   s.yes=y;s.wait=[];s.maybe=m;s.no=n;s.mine=me;s.counts={yes:y.length,wait:0,maybe:m.length,no:n.length}});
  return Promise.resolve({ok:true,named:true,need_code:false,sessions:out,local:true})}
 
+/* last answer is kept on the phone, so the board shows at once and the fresh data replaces it a moment later */
+function ppGot(r){PP=r;try{localStorage.setItem("pp-cache",JSON.stringify(r))}catch(e){}}
+function ppCached(){var r=null;try{r=JSON.parse(localStorage.getItem("pp-cache")||"null")}catch(e){}if(!r||!r.sessions)return null;
+ var now=Date.now();r.sessions=r.sessions.filter(function(x){return x.start>=now-2*36e5});r.sessions.forEach(function(x){x.open=now<x.closes});r.cached=true;return r}
 function ppApi(o){if(!DATA_URL)return ppLocal(o);return api(o)}
 function ppLoad(){if(ppBusy)return;
  if(!DATA_URL){ppLocal().then(function(r){PP=r;ppRender();ppHome()});return}
  var code=ppGet("pp-code");
  ppBusy=true;api({kind:"pp",code:code,token:ppTok()}).then(function(r){ppBusy=false;
-  if(r&&r.ok){if(code&&r.need_code){ppSet("pp-code","");ppMsg=["کد گروه دیگر درست نیست؛ کد تازه را از مسئول ورزش بگیرید.","Gruppkoden stämmer inte längre; fråga sportansvarig."]}PP=r;ppRender();ppHome()}},
+  if(r&&r.ok){if(code&&r.need_code){ppSet("pp-code","");ppMsg=["کد گروه دیگر درست نیست؛ کد تازه را از مسئول ورزش بگیرید.","Gruppkoden stämmer inte längre; fråga sportansvarig."]}ppGot(r);ppRender();ppHome()}},
  function(){ppBusy=false})}
 
 /* ping-pong dates are always Gregorian (e.g. «دوشنبه ۲۶ اکتبر ۲۰۲۶»), not the Persian calendar */
@@ -2683,7 +2687,7 @@ function ppRender(){var box=document.getElementById("ppbox");if(!box)return;
  var ss=PP.sessions||[];h+=ss.length?'<div class="ppcs">'+ss.map(ppCard).join("")+'</div>':'<p class="empty">'+T("فعلاً جلسه‌ای در برنامه نیست.","Just nu finns inga inplanerade pass.")+'</p>';
  box.innerHTML=h;
  var cf=document.getElementById("ppcodef");if(cf)cf.onsubmit=function(e){e.preventDefault();var v=cf.elements.code.value.trim(),b=cf.querySelector("button");b.disabled=true;
-  api({kind:"pp",code:v,token:ppTok()}).then(function(r){b.disabled=false;if(r&&r.ok&&!r.need_code){ppSet("pp-code",v);ppMsg=null;PP=r;ppRender();ppHome()}else{ppMsg=["کد درست نیست.","Fel kod."];ppRender()}},function(){b.disabled=false;ppMsg=["اتصال برقرار نشد.","Ingen anslutning."];ppRender()})};
+  api({kind:"pp",code:v,token:ppTok()}).then(function(r){b.disabled=false;if(r&&r.ok&&!r.need_code){ppSet("pp-code",v);ppMsg=null;ppGot(r);ppRender();ppHome()}else{ppMsg=["کد درست نیست.","Fel kod."];ppRender()}},function(){b.disabled=false;ppMsg=["اتصال برقرار نشد.","Ingen anslutning."];ppRender()})};
  var nf=document.getElementById("ppnamef");if(nf)nf.onsubmit=function(e){e.preventDefault();var v=nf.elements.name.value.replace(/\s+/g," ").trim();if(!v)return;ppSet("pp-name",v);ppMsg=null;ppRender();if(PP.local)ppLoad()};
  var rn=document.getElementById("ppren");if(rn)rn.onclick=function(){ppSet("pp-name","");ppRender();var i=document.querySelector("#ppnamef input");if(i){i.value=nm;i.focus()}};
  box.querySelectorAll(".ppb").forEach(function(b){b.onclick=function(){ppVote(b.closest(".ppc").getAttribute("data-key"),b.getAttribute("data-st"),b)}})}
@@ -2693,7 +2697,7 @@ function ppVote(key,st,b){var nm=ppGet("pp-name");
  var s=(PP.sessions||[]).filter(function(x){return x.key===key})[0];if(s&&s.mine===st)st="";   /* دوباره زدن = پس گرفتن رأی */
  document.querySelectorAll(".ppb").forEach(function(x){x.disabled=true});
  ppApi({kind:"ppvote",code:ppGet("pp-code"),token:ppTok(),name:nm,session:key,status:st}).then(function(r){
-  if(r&&r.ok){ppMsg=null;PP=r;ppRender();ppHome();
+  if(r&&r.ok){ppMsg=null;ppGot(r);ppRender();ppHome();
    var n=document.querySelector('.ppc[data-key="'+key+'"] .ppst.warn');if(n)n.scrollIntoView({block:"nearest"})}
   else{var E={closed:["اعلام حضور برای این جلسه بسته شده است.","Anmälan är stängd."],code:["کد گروه دیگر درست نیست.","Gruppkoden stämmer inte."],session:["این جلسه دیگر در برنامه نیست.","Passet finns inte längre."]}[r&&r.error]||["ثبت نشد؛ دوباره امتحان کنید.","Det gick inte; försök igen."];
    if(r&&r.error==="code"){ppSet("pp-code","");PP.need_code=true}ppMsg=E;ppRender();ppLoad()}},
@@ -2705,7 +2709,7 @@ function ppHome(){var el=document.getElementById("pphome");if(!el)return;var s=P
  el.innerHTML='<a class="pphome" href="#'+PP_PAGE+'"><span class="ppi" aria-hidden="true"><svg class="pprk" viewBox="0 0 44 52" width="44" height="52"><defs><radialGradient id="ppR1" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#ff5a52"/><stop offset=".5" stop-color="#d9161e"/><stop offset="1" stop-color="#7d0a10"/></radialGradient><pattern id="ppDots" width="1.5" height="1.5" patternUnits="userSpaceOnUse"><circle cx=".75" cy=".75" r=".32" fill="#000" opacity=".2"/></pattern><linearGradient id="ppW" x1="0" x2="1"><stop offset="0" stop-color="#7a4518"/><stop offset=".28" stop-color="#e6b884"/><stop offset=".6" stop-color="#c98b4e"/><stop offset="1" stop-color="#6e3c12"/></linearGradient><radialGradient id="ppSh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs><ellipse cx="24" cy="50" rx="13" ry="2" fill="url(#ppSh)"/><g transform="rotate(-25 22 26)"><path d="M18.4 29h7.2l.9 16.6q.2 3.6-4.5 3.6t-4.5-3.6z" fill="url(#ppW)" stroke="#5a300e" stroke-width=".4"/><path d="M20 32l-.3 15M24 32l.3 15M22 33v15" stroke="#5a300e" stroke-width=".35" opacity=".45"/><rect x="19.7" y="35" width="4.6" height="6.4" rx="1.2" fill="#161616"/><path d="M20.6 38.2h2.8" stroke="#e8c15a" stroke-width=".7" stroke-linecap="round"/><ellipse cx="22" cy="17" rx="14.4" ry="15.2" fill="#d9a46c" stroke="#151515" stroke-width="1.5"/><path d="M17 29q5 4 10 0l-1.4 3h-7.2z" fill="url(#ppW)"/><path id="ppRb" d="M8.4 17A13.6 14.4 0 0 1 35.6 17A13.6 14.4 0 0 1 28.5 29.6Q22 26.4 15.5 29.6A13.6 14.4 0 0 1 8.4 17z" fill="url(#ppR1)"/><path d="M8.4 17A13.6 14.4 0 0 1 35.6 17A13.6 14.4 0 0 1 28.5 29.6Q22 26.4 15.5 29.6A13.6 14.4 0 0 1 8.4 17z" fill="url(#ppDots)"/><ellipse cx="16.5" cy="9.5" rx="6.5" ry="3.2" fill="#fff" opacity=".24" transform="rotate(-24 16.5 9.5)"/><rect x="18.6" y="22.6" width="6.8" height="2.4" rx="1.2" fill="#fff" opacity=".85"/></g></svg><i class="ppball"></i></span><span><b>'+T("پینگ‌پنگ","Bordtennis")+T(" — "," · ")+esc(ppWhen(s,false))+(s.time?T("، "," · ")+T("ساعت ","kl. ")+esc(faNum(s.time)+(s.end?T(" تا ","–")+faNum(s.end):"")):"")+'</b>'+
   '<small>'+faNum(c.yes)+(s.cap?' / '+faNum(s.cap):"")+' '+T("نفر می‌آیند","kommer")+(s.mine?T("، "," · ")+T("شما اعلام کرده‌اید","du har svarat"):"")+'</small></span><span class="ppgo">'+T("اعلام حضور ←","Anmäl dig →")+'</span></a>'}
 
-function ppShow(){ppRender();ppLoad();clearInterval(ppTimer);ppTimer=setInterval(function(){if(location.hash.slice(1)===PP_PAGE&&!document.hidden)ppLoad();else if(location.hash.slice(1)!==PP_PAGE)clearInterval(ppTimer)},60000)}
+function ppShow(){if(!PP&&DATA_URL)PP=ppCached();ppRender();ppLoad();clearInterval(ppTimer);ppTimer=setInterval(function(){if(location.hash.slice(1)===PP_PAGE&&!document.hidden)ppLoad();else if(location.hash.slice(1)!==PP_PAGE)clearInterval(ppTimer)},60000)}
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&location.hash.slice(1)===PP_PAGE)ppLoad()});
 /* jump without smooth animation; works in every browser incl. older iPhone Safari */
 function jumpTo(y){var r=document.documentElement,o=r.style.scrollBehavior;r.style.scrollBehavior="auto";try{window.scrollTo(0,Math.max(0,y))}catch(e){}r.style.scrollBehavior=o}
@@ -2758,7 +2762,7 @@ btn.addEventListener("click",renderAll);btn2.addEventListener("click",renderAll)
 window.addEventListener("hashchange",renderPage);
 function useData(d){if(!d)return;if(Array.isArray(d.events))EVENTS=d.events;if(Array.isArray(d.news))NEWS=d.news;if(Array.isArray(d.posts))POSTS=d.posts;if(d.pages&&typeof d.pages==="object")PD=d.pages;loadContent();if(d.pp&&d.pp.ok&&!PP){PP=d.pp}renderAll()}
 renderAll();
-if(!DATA_URL)ppLoad();
+if(!DATA_URL)ppLoad();else{PP=ppCached();if(PP)ppHome();setTimeout(ppLoad,1500)}
 if(DATA_URL){try{useData(JSON.parse(localStorage.getItem("dyn")||"null"))}catch(e){}
  fetch(DATA_URL).then(function(r){return r.json()}).then(function(d){try{localStorage.setItem("dyn",JSON.stringify(d))}catch(e){}useData(d)}).catch(function(){})}
 
