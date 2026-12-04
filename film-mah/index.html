@@ -60,6 +60,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
   radial-gradient(80% 60% at 50% 38%,#d9c9a6,#b9a47c 60%,#6e5c40);font-family:"Vazirmatn",sans-serif}
 .poster>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:sepia(.25)}
 .poster .p-ph{position:absolute;inset:30% 12% 38%;display:grid;place-items:center;border:1px dashed #3a2e1e66;border-radius:4px;color:#3a2e1e;font-size:4.2cqw;opacity:.8}
+.poster .p-en{display:block;margin-top:1.6cqw;font-family:system-ui,"Segoe UI",sans-serif;font-size:clamp(5px,4.4cqw,30px);font-weight:600;letter-spacing:.03em;line-height:1.25;color:#1d4ed8}
 .poster .p-t{position:absolute;inset-inline:5%;top:4%;margin:0;font-family:"Lalezar","Vazirmatn",sans-serif;font-weight:400;color:#fff;line-height:1.1;
  font-size:clamp(10px,14cqw,130px);text-shadow:0 2px 6px #000a,0 0 18px #0006}
 .poster .p-t.l0{font-size:clamp(12px,24cqw,200px)}
@@ -246,7 +247,7 @@ function poster(f){
  var same=c.wr&&c.dir&&c.wr.replace(/^نویسنده:\s*/,'')===c.dir;
  var lines=[[same?'کارگردان و نویسنده':'کارگردان',c.dir],[null,same?'':c.wr],['با بازی',c.cast],['موسیقی',c.mus]].filter(function(x){return x[1]});
  return '<div class="poster" lang="fa" dir="rtl">'+(f.img?'<img src="'+esc(f.img)+'" alt="'+esc(t)+'">':'<div class="p-ph">نگاره</div>')+
-  '<h3 class="p-t'+(t.length>15?' l3':t.length>9?' l2':t.length<5?' l0':'')+'">'+esc(t)+'</h3>'+
+  '<h3 class="p-t'+(t.length>15?' l3':t.length>9?' l2':t.length<5?' l0':'')+'">'+esc(t)+(f.en?'<span class="p-en" dir="ltr" lang="en">'+esc(f.en)+'</span>':'')+'</h3>'+
   '<div class="p-c">'+lines.map(function(x){return '<div>'+(x[0]?'<b>'+x[0]+':</b> ':'')+esc(x[1]).replace(/^(نویسندگان?|انتخاب موسیقی):/,'<b>$1:</b>')+'</div>'}).join('')+(c.foot?'<div class="f">'+esc(c.foot)+'</div>':'')+'</div></div>'}
 /* ---------- page ---------- */
 function li(x){return "<li>"+esc(L(x))+"</li>"}
