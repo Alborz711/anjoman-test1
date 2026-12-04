@@ -129,6 +129,25 @@ details.brief summary{cursor:pointer;font-weight:800;color:var(--ca);min-height:
 details.brief li{line-height:1.9}
 .foot{margin-top:30px;background:color-mix(in srgb,var(--surface) 65%,transparent);border-radius:18px;border-top:5px solid;border-image:linear-gradient(90deg,#ff3d6e,#ffb400,#2ebd59,#00b3a4,#2a6df4,#8e3ccb) 1;text-align:center;padding:14px;font-size:14px;color:var(--muted)}
 .foot a{color:var(--lapis);font-weight:700}
+/* film card cues and the film dialog */
+.ac{position:relative}
+.ac .mini{position:relative}
+.ac .info{position:absolute;bottom:8px;inset-inline-start:8px;z-index:2;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+ font:800 17px/1 Georgia,serif;font-style:italic;color:#fff;background:color-mix(in srgb,var(--c) 80%,#000);border:2px solid #fff;box-shadow:0 2px 8px #0007}
+.ac .more{display:inline-block;margin-top:8px;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:800;color:#fff;text-shadow:0 1px 2px #0006;
+ background:linear-gradient(160deg,color-mix(in srgb,var(--c) 72%,#fff),var(--c) 70%);border:1px solid color-mix(in srgb,var(--c) 60%,#fff);
+ box-shadow:inset 0 1px 0 #fff8,0 4px 10px color-mix(in srgb,var(--c) 35%,transparent);transition:transform .15s,box-shadow .15s}
+.ac:hover .more,.ac:focus-visible .more{transform:scale(1.06);box-shadow:inset 0 1px 0 #fff8,0 6px 16px color-mix(in srgb,var(--c) 55%,transparent)}
+.ac:hover{transform:translateY(-4px)}
+.modal{position:fixed;inset:0;z-index:50;background:#0a0d14b8;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);overflow-y:auto;padding:14px 10px 40px}
+.m-box{width:100%;max-width:900px;margin:0 auto;outline:none}
+.m-bar{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;gap:8px;margin-bottom:10px}
+.m-btn{border:1px solid #ffffff99;border-radius:999px;min-height:44px;padding:6px 16px;font-size:14px;font-weight:800;cursor:pointer;color:var(--ink);
+ background:linear-gradient(180deg,color-mix(in srgb,var(--surface) 92%,transparent),color-mix(in srgb,var(--surface) 70%,transparent));box-shadow:0 4px 14px #0006}
+.m-close{background:linear-gradient(180deg,#ffd25c,#ffb400);color:#2a1d00;border-color:#ffe39a}
+.m-box #detail{margin-top:0}
+body.locked{overflow:hidden}
+.modal .glass{background:linear-gradient(160deg,color-mix(in srgb,var(--surface) 94%,transparent),color-mix(in srgb,var(--c) 14%,var(--surface)))}
 </style>
 </head>
 <body>
@@ -142,6 +161,14 @@ details.brief li{line-height:1.9}
  <p class="lead" id="lead"></p>
  <section class="sec glass" id="gal" style="--c:#8e3ccb"><h2 id="hArch"></h2><div class="arch" id="arch"></div></section>
 
+ <footer class="foot" id="foot"></footer>
+ <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="ttl">
+  <div class="m-box" id="mbox" tabindex="-1">
+   <div class="m-bar">
+    <button type="button" class="m-btn" id="mPrev"></button>
+    <button type="button" class="m-btn m-close" id="mClose"></button>
+    <button type="button" class="m-btn" id="mNext"></button>
+   </div>
  <section class="hero glass" id="detail">
   <div class="strip"><div class="art" id="art"></div></div>
   <div>
@@ -175,7 +202,8 @@ details.brief li{line-height:1.9}
 
  <details class="brief glass" id="brief" hidden><summary id="bSum"></summary><div id="bBody"></div></details>
 
- <footer class="foot" id="foot"></footer>
+  </div>
+ </div>
 </main>
 <script src="films.js"></script>
 <script>
@@ -193,7 +221,7 @@ var MFA=["ژانویه","فوریه","مارس","آوریل","مه","ژوئن","
     MSV=["januari","februari","mars","april","maj","juni","juli","augusti","september","oktober","november","december"];
 function mLabel(k){var y=+k.slice(0,4),m=+k.slice(5,7)-1;return LANG==="sv"?MSV[m][0].toUpperCase()+MSV[m].slice(1)+" "+y:MFA[m]+" "+num(y)}
 /* ---------- which film ---------- */
-var Q=new URLSearchParams(location.search),ADMIN=Q.has("admin");
+var Q=new URLSearchParams(location.search),ADMIN=Q.has("admin"),OPEN=false;
 var F=FILMS.filter(function(f){return f.m===Q.get("f")})[0]||FILMS[0];
 /* ---------- ratings: preview keeps them on this device; final version sends them to Google Sheets ---------- */
 function key(){return "filmmah-"+F.m}
@@ -225,7 +253,7 @@ function render(){var r=document.documentElement;r.lang=LANG==="sv"?"sv":"fa";r.
  $("h1").innerHTML=T("فیلم‌های ماندگار","Minnesvärda filmer")+"<small>"+T("Minnesvärda filmer","فیلم‌های ماندگار")+"</small>";
  $("lng").textContent=LANG==="sv"?"فارسی":"Svenska";
  $("pv").hidden=!ADMIN;$("pv").textContent=T("نمای مدیر: پرامپت نگاره‌ها پایین صفحه دیده می‌شوند.","Adminvy: bildprompter visas längst ned.");
- $("lead").textContent=T("معرفی فیلم‌های ماندگار سینمای ایران و سوئد. روی هر پوستر بزنید تا داستان و دانستنی‌های آن فیلم را ببینید.","Minnesvärda filmer från Iran och Sverige. Tryck på en affisch för att läsa om filmen.");
+ $("lead").textContent=T("معرفی فیلم‌های ماندگار سینمای ایران و سوئد. روی هر پوستر یا دکمهٔ «داستان و معرفی فیلم» بزنید تا داستان، دانستنی‌ها و شناسنامهٔ آن فیلم باز شود.","Minnesvärda filmer från Iran och Sverige. Tryck på en affisch eller på ”Läs om filmen” för att läsa handling, fakta och medverkande.");
  $("rnote").textContent=T("فعلاً امتیاز شما فقط روی همین دستگاه نگه داشته می‌شود.","Ditt betyg sparas än så länge bara på denna enhet.");
  $("art").innerHTML=poster(F);
  $("ttl").innerHTML=esc(L(F.title))+'<small class="sv">'+esc(F.orig)+'</small>';
@@ -239,17 +267,25 @@ function render(){var r=document.documentElement;r.lang=LANG==="sv"?"sv":"fa";r.
  $("hArch").textContent=T("فیلم‌ها","Filmerna");
  var cols=["#c8202b","#2a6df4","#8e3ccb","#00b3a4","#ff8a1f","#2ebd59"];
  $("arch").innerHTML=FILMS.map(function(a,i){
-  return '<button type="button" class="ac glass'+(a===F?' cur':'')+'" data-m="'+a.m+'" style="--c:'+cols[i%cols.length]+'"><div class="mini">'+poster(a)+'</div><b>'+esc(L(a.title))+'</b><small>'+esc(T(a.chips[0][2],a.chips[0][3]))+' · '+esc(num(a.orig.split("· ")[1]||""))+'</small></button>'}).join("");
+  return '<button type="button" class="ac glass'+(OPEN&&a===F?' cur':'')+'" data-m="'+a.m+'" style="--c:'+cols[i%cols.length]+'"><div class="mini">'+poster(a)+'<span class="info" aria-hidden="true">i</span></div><b>'+esc(L(a.title))+'</b><small>'+esc(T(a.chips[0][2],a.chips[0][3]))+' · '+esc(num(a.orig.split("· ")[1]||""))+'</small><span class="more">'+T("داستان و معرفی فیلم","Läs om filmen")+'</span></button>'}).join("");
  $("brief").hidden=!ADMIN;
  if(ADMIN){$("bSum").textContent=T("برای مدیر و نگارگر: پرامپت نگارهٔ «"+L(F.title)+"»","För admin och illustratör: bildprompt för ”"+L(F.title)+"”");
   $("bBody").innerHTML='<p>'+T("این متن را در Gemini یا ChatGPT بچسبانید. اندازه: عمودی ۲ به ۳، دست‌کم ۱۰۲۴ × ۱۵۳۶ پیکسل. اگر نوشتهٔ فارسی عنوان درست درنیامد، بی‌نوشته بسازید.","Klistra in i Gemini eller ChatGPT. Format: stående 2:3, minst 1024 × 1536 px.")+'</p><div class="prompt">'+esc(FILM_STYLE+" "+F.prompt)+'</div>'}
  $("foot").innerHTML=T("انجمن ایرانیان سوندبی‌بری","Iranska föreningen i Sundbyberg")+' · <a href="../index.html">'+T("صفحهٔ نخست","Startsidan")+'</a>';
+ $("mClose").textContent=T("بستن","Stäng");$("mPrev").textContent=T("→ فیلم قبلی","← Föregående");$("mNext").textContent=T("فیلم بعدی ←","Nästa →");
  renderRate()}
-$("arch").onclick=function(e){var b=e.target.closest("[data-m]");if(!b)return;F=FILMS.filter(function(f){return f.m===b.dataset.m})[0];pickN=0;
- var u=new URL(location.href);u.searchParams.delete("m");if(F===FILMS[0])u.searchParams.delete("f");else u.searchParams.set("f",F.m);history.replaceState(null,"",u);
- render();$("detail").scrollIntoView({behavior:"smooth",block:"start"})};
+function setUrl(){var u=new URL(location.href);u.searchParams.delete("m");if(OPEN)u.searchParams.set("f",F.m);else u.searchParams.delete("f");history.replaceState(null,"",u)}
+function openFilm(f){F=f;pickN=0;OPEN=true;$("msg").textContent="";render();$("modal").hidden=false;document.body.classList.add("locked");$("modal").scrollTop=0;$("mbox").focus();setUrl()}
+function closeFilm(){OPEN=false;$("modal").hidden=true;document.body.classList.remove("locked");setUrl();render();var c=document.querySelector('#arch [data-m="'+F.m+'"]');if(c)c.focus()}
+function step(d){var i=FILMS.indexOf(F);openFilm(FILMS[(i+d+FILMS.length)%FILMS.length])}
+$("arch").onclick=function(e){var b=e.target.closest("[data-m]");if(!b)return;openFilm(FILMS.filter(function(f){return f.m===b.dataset.m})[0])};
+$("mClose").onclick=closeFilm;
+$("mPrev").onclick=function(){step(-1)};$("mNext").onclick=function(){step(1)};
+$("modal").onclick=function(e){if(e.target===this)closeFilm()};
+document.addEventListener("keydown",function(e){if(!OPEN)return;if(e.key==="Escape")closeFilm()});
 $("lng").onclick=function(){LANG=LANG==="sv"?"fa":"sv";LS.set("lang",LANG);render()};
 render();
+if(Q.get("f")&&FILMS.some(function(f){return f.m===Q.get("f")}))openFilm(F);
 </script>
 </body>
 </html>
