@@ -60,14 +60,15 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
   radial-gradient(80% 60% at 50% 38%,#d9c9a6,#b9a47c 60%,#6e5c40);font-family:"Vazirmatn",sans-serif}
 .poster>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:sepia(.25)}
 .poster .p-ph{position:absolute;inset:30% 12% 38%;display:grid;place-items:center;border:1px dashed #3a2e1e66;border-radius:4px;color:#3a2e1e;font-size:4.2cqw;opacity:.8}
-.poster .p-t{position:absolute;inset-inline:5%;top:4%;margin:0;font-family:"Lalezar","Vazirmatn",sans-serif;font-weight:400;color:#17110b;line-height:1.1;
- font-size:clamp(10px,16cqw,140px);text-shadow:0 0 1px #17110b55}
+.poster .p-t{position:absolute;inset-inline:5%;top:4%;margin:0;font-family:"Lalezar","Vazirmatn",sans-serif;font-weight:400;color:#fff;line-height:1.1;
+ font-size:clamp(10px,14cqw,130px);text-shadow:0 2px 6px #000a,0 0 18px #0006}
 .poster .p-t.l2{font-size:clamp(9px,11.5cqw,110px)}
-.poster .p-c{position:absolute;inset-inline:0;bottom:0;padding:22cqw 5cqw 4cqw;font-size:clamp(5px,3.35cqw,22px);line-height:1.75;font-weight:600;
+.poster .p-c{position:absolute;inset-inline:0;bottom:0;padding:22cqw 20cqw 5cqw;font-size:clamp(5px,3.1cqw,22px);line-height:1.8;font-weight:500;
  background:linear-gradient(to bottom,transparent,#1a120acc 38%,#140d07f2)}
-.poster .p-c b{display:inline;font:inherit;font-weight:800;color:#fff3d8;margin:0}
+.poster .p-c b{display:inline;font:inherit;margin:0}
 .poster .p-t.l3{font-size:clamp(8px,9cqw,90px)}
-.poster .p-c .f{margin-top:1.6cqw;padding-top:1.6cqw;border-top:1px solid #efe3c84d;font-weight:800;letter-spacing:.02em}
+.poster .p-c .f{margin-top:1.4cqw;font-size:1.15em;font-weight:700}
+.poster .p-c .f::before{content:"";display:block;width:34%;margin:0 auto 1.8cqw;border-top:1px solid #efe3c8b3}
 .art:has(.poster){padding:0;border:0;background:#000}
 .ac .mini:has(.poster){background:none;border:2px solid #111;padding:0}
 .art img{width:100%;height:100%;object-fit:cover;border-radius:6px;display:block}
@@ -239,7 +240,8 @@ $("send").onclick=function(){var n=$("nm").value.trim(),c=$("cm").value.trim();v
 function poster(f){
  if(f.img&&f.baked)return '<div class="poster"><img src="'+esc(f.img)+'" alt="'+esc(f.title[0])+'"></div>';
  var c=f.credits||{},t=f.title[0];
- var lines=[['کارگردان',c.dir],[null,c.wr],['با بازی',c.cast],['موسیقی',c.mus]].filter(function(x){return x[1]});
+ var same=c.wr&&c.dir&&c.wr.replace(/^نویسنده:\s*/,'')===c.dir;
+ var lines=[[same?'کارگردان و نویسنده':'کارگردان',c.dir],[null,same?'':c.wr],['با بازی',c.cast],['موسیقی',c.mus]].filter(function(x){return x[1]});
  return '<div class="poster" lang="fa" dir="rtl">'+(f.img?'<img src="'+esc(f.img)+'" alt="'+esc(t)+'">':'<div class="p-ph">نگاره</div>')+
   '<h3 class="p-t'+(t.length>15?' l3':t.length>9?' l2':'')+'">'+esc(t)+'</h3>'+
   '<div class="p-c">'+lines.map(function(x){return '<div>'+(x[0]?'<b>'+x[0]+':</b> ':'')+esc(x[1]).replace(/^(نویسندگان?|انتخاب موسیقی):/,'<b>$1:</b>')+'</div>'}).join('')+(c.foot?'<div class="f">'+esc(c.foot)+'</div>':'')+'</div></div>'}
