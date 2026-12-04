@@ -512,6 +512,30 @@ nav.menu{position:relative;isolation:isolate}
 #iran .ir-card ul{margin:2px 0 0;padding-inline-start:18px;color:var(--muted)}
 #iran .ir-note{font-size:12.5px;color:var(--muted);text-align:center;margin:12px 0 0}
 
+
+/* ایران‌شناسی: colour-glass buttons (site signature) */
+#iran .ir-tabs button,#iran .ir-chips button,#iran .ir-btn,#iran .ir-zoom button{--g:#00a99b;
+ --ga:color-mix(in srgb,var(--g) 60%,#000);color:var(--ga);
+ background:linear-gradient(160deg,color-mix(in srgb,var(--surface) 70%,transparent),color-mix(in srgb,var(--g) 26%,transparent));
+ -webkit-backdrop-filter:blur(12px) saturate(170%);backdrop-filter:blur(12px) saturate(170%);
+ border:1px solid color-mix(in srgb,#fff 65%,transparent);border-bottom:3px solid var(--g);
+ box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 80%,transparent),0 3px 10px color-mix(in srgb,var(--g) 25%,transparent);
+ font-weight:700;cursor:pointer;transition:transform .15s,box-shadow .15s}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #iran .ir-tabs button,:root:not([data-theme="light"]) #iran .ir-chips button,:root:not([data-theme="light"]) #iran .ir-btn,:root:not([data-theme="light"]) #iran .ir-zoom button{--ga:color-mix(in srgb,var(--g) 50%,#fff)}}
+:root[data-theme="dark"] #iran .ir-tabs button,:root[data-theme="dark"] #iran .ir-chips button,:root[data-theme="dark"] #iran .ir-btn,:root[data-theme="dark"] #iran .ir-zoom button{--ga:color-mix(in srgb,var(--g) 50%,#fff)}
+#iran .ir-tabs button:hover,#iran .ir-chips button:hover,#iran .ir-btn:hover,#iran .ir-zoom button:hover{transform:translateY(-1px)}
+#iran .ir-tabs button[aria-pressed=true],#iran .ir-chips button[aria-pressed=true],#iran .ir-btn.pri{
+ background:linear-gradient(160deg,color-mix(in srgb,var(--g) 70%,#fff),var(--g) 70%);color:#fff;border-color:color-mix(in srgb,var(--g) 60%,#fff);
+ text-shadow:0 1px 2px #0006;box-shadow:inset 0 1px 0 #fff8,0 5px 14px color-mix(in srgb,var(--g) 45%,transparent)}
+#iran .ir-tabs button:nth-child(4n+1){--g:#e0325f}#iran .ir-tabs button:nth-child(4n+2){--g:#ff8a1f}
+#iran .ir-tabs button:nth-child(4n+3){--g:#2a6df4}#iran .ir-tabs button:nth-child(4n+4){--g:#8e3ccb}
+#iran .ir-chips button:nth-child(6n+1){--g:#00a99b}#iran .ir-chips button:nth-child(6n+2){--g:#2ebd59}#iran .ir-chips button:nth-child(6n+3){--g:#ffb400}
+#iran .ir-chips button:nth-child(6n+4){--g:#e0325f}#iran .ir-chips button:nth-child(6n+5){--g:#2a6df4}#iran .ir-chips button:nth-child(6n+6){--g:#8e3ccb}
+#iran .ir-btn{--g:#2a6df4}#iran .ir-btn.pri{--g:#00a99b}
+#iran .ir-btns .ir-btn:nth-child(3n+2):not(.pri){--g:#ff8a1f}#iran .ir-btns .ir-btn:nth-child(3n+3):not(.pri){--g:#8e3ccb}
+#iran .ir-zoom button{--g:#1d3fbb;opacity:1}
+#iran .ir-btn.ir-quit{--g:#e0325f}#iran .ir-btn.ir-hint{--g:#d9a800}#iran .ir-btn.ir-skip{--g:#ff8a1f}#iran .ir-btn.ir-show{--g:#8e3ccb}#iran .ir-btn.ir-re{--g:#2a6df4}#iran .ir-btn.ir-cat{--g:#2ebd59}
+#iran .ir-zoom button:disabled{opacity:.45;transform:none}
 /* ===== بازی شعر (Diktspelet) ===== */
 #sher{--acc:#d9541a;--acc2:#fde3d3;--ok:#1f9d55;--okbg:#d9f3e2;--bad:#d63031;--badbg:#fbdcdc;
  background:linear-gradient(180deg,var(--surface),var(--bg));border:1px solid var(--line);border-radius:20px;padding:clamp(10px,3vw,24px);margin:0 0 26px;line-height:1.7;font-size:16px}
