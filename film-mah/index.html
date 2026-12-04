@@ -132,8 +132,6 @@ details.brief li{line-height:1.9}
 /* film card cues and the film dialog */
 .ac{position:relative}
 .ac .mini{position:relative}
-.ac .info{position:absolute;bottom:8px;inset-inline-start:8px;z-index:2;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
- font:800 17px/1 Georgia,serif;font-style:italic;color:#fff;background:color-mix(in srgb,var(--c) 80%,#000);border:2px solid #fff;box-shadow:0 2px 8px #0007}
 .ac .more{display:inline-block;margin-top:8px;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:800;color:#fff;text-shadow:0 1px 2px #0006;
  background:linear-gradient(160deg,color-mix(in srgb,var(--c) 72%,#fff),var(--c) 70%);border:1px solid color-mix(in srgb,var(--c) 60%,#fff);
  box-shadow:inset 0 1px 0 #fff8,0 4px 10px color-mix(in srgb,var(--c) 35%,transparent);transition:transform .15s,box-shadow .15s}
@@ -267,7 +265,7 @@ function render(){var r=document.documentElement;r.lang=LANG==="sv"?"sv":"fa";r.
  $("hArch").textContent=T("فیلم‌ها","Filmerna");
  var cols=["#c8202b","#2a6df4","#8e3ccb","#00b3a4","#ff8a1f","#2ebd59"];
  $("arch").innerHTML=FILMS.map(function(a,i){
-  return '<button type="button" class="ac glass'+(OPEN&&a===F?' cur':'')+'" data-m="'+a.m+'" style="--c:'+cols[i%cols.length]+'"><div class="mini">'+poster(a)+'<span class="info" aria-hidden="true">i</span></div><b>'+esc(L(a.title))+'</b><small>'+esc(T(a.chips[0][2],a.chips[0][3]))+' · '+esc(num(a.orig.split("· ")[1]||""))+'</small><span class="more">'+T("داستان و معرفی فیلم","Läs om filmen")+'</span></button>'}).join("");
+  return '<button type="button" class="ac glass'+(OPEN&&a===F?' cur':'')+'" data-m="'+a.m+'" style="--c:'+cols[i%cols.length]+'"><div class="mini">'+poster(a)+'</div><b>'+esc(L(a.title))+'</b><small>'+esc(T(a.chips[0][2],a.chips[0][3]))+' · '+esc(num(a.orig.split("· ")[1]||""))+'</small><span class="more">'+T("داستان و معرفی فیلم","Läs om filmen")+'</span></button>'}).join("");
  $("brief").hidden=!ADMIN;
  if(ADMIN){$("bSum").textContent=T("برای مدیر و نگارگر: پرامپت نگارهٔ «"+L(F.title)+"»","För admin och illustratör: bildprompt för ”"+L(F.title)+"”");
   $("bBody").innerHTML='<p>'+T("این متن را در Gemini یا ChatGPT بچسبانید. اندازه: عمودی ۲ به ۳، دست‌کم ۱۰۲۴ × ۱۵۳۶ پیکسل. اگر نوشتهٔ فارسی عنوان درست درنیامد، بی‌نوشته بسازید.","Klistra in i Gemini eller ChatGPT. Format: stående 2:3, minst 1024 × 1536 px.")+'</p><div class="prompt">'+esc(FILM_STYLE+" "+F.prompt)+'</div>'}
