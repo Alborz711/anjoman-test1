@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="موسیقی کلاسیک جهان، انجمن ایرانیان سوندبی‌بری: شناسنامهٔ آهنگسازان بزرگ با تکه‌ای چهل‌ثانیه‌ای از نامدارترین آثارشان. Klassisk musik från hela världen.">
+<title>موسیقی کلاسیک جهان · انجمن ایرانیان سوندبی‌بری</title>
+<meta name="theme-color" content="#f1f8ff">
+<link rel="icon" href="../tasvir/banner-logo.png">
+<style>
+@font-face{font-family:"Vazirmatn";src:url("../takhte-shatranj/fonts/Vazirmatn-wght.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Lalezar";src:url("../takhte-shatranj/fonts/Lalezar-arabic.woff2") format("woff2");font-display:swap}
+:root{--bg:#f1f8ff;--surface:#fff;--ink:#14202b;--muted:#4d5f6b;--lapis:#1d3fbb;--c:#8e3ccb;
+ --ca:color-mix(in srgb,var(--c) 62%,#000);--wb:color-mix(in srgb,#fff 70%,transparent)}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1a22;--surface:#162833;--ink:#eaf2f1;--muted:#a3b6bd;--lapis:#8fb4e8;
+ --ca:color-mix(in srgb,var(--c) 55%,#fff);--wb:color-mix(in srgb,#fff 22%,transparent)}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0}
+body{min-height:100vh;font-family:"Vazirmatn",Tahoma,sans-serif;color:var(--ink);-webkit-tap-highlight-color:transparent;
+ background:radial-gradient(38% 26% at 12% 8%,color-mix(in srgb,#c8202b 16%,transparent),transparent),
+  radial-gradient(34% 24% at 92% 38%,color-mix(in srgb,#ffb400 16%,transparent),transparent),
+  radial-gradient(40% 28% at 8% 72%,color-mix(in srgb,#2a6df4 14%,transparent),transparent),
+  radial-gradient(36% 26% at 88% 92%,color-mix(in srgb,#8e3ccb 12%,transparent),transparent),var(--bg);background-attachment:fixed}
+button{font:inherit;color:inherit}
+button:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.glass{background:linear-gradient(160deg,color-mix(in srgb,var(--surface) 58%,transparent),color-mix(in srgb,var(--c) 20%,transparent));
+ -webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);
+ border:1px solid var(--wb);border-bottom:4px solid var(--c);
+ box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 80%,transparent),0 8px 22px color-mix(in srgb,var(--c) 22%,transparent)}
+.top{display:flex;align-items:center;gap:10px;padding:10px 14px;position:sticky;top:0;z-index:5;
+ background:color-mix(in srgb,var(--surface) 72%,transparent);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);
+ border-bottom:5px solid;border-image:linear-gradient(90deg,#ff3d6e,#ffb400,#2ebd59,#00b3a4,#2a6df4,#8e3ccb) 1}
+.top a{color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:600;white-space:nowrap}
+@media (max-width:420px){.top a{font-size:12px;white-space:normal;max-width:34%}.top{gap:6px;padding:8px 10px}}
+.top h1{flex:1;margin:0;text-align:center;font-family:"Lalezar","Vazirmatn",sans-serif;font-weight:400;font-size:clamp(19px,5vw,30px);color:var(--lapis);line-height:1.3}
+.top h1 small{display:block;font-family:"Vazirmatn",sans-serif;font-size:11px;font-weight:600;color:var(--muted);line-height:1.2}
+.lng{border:0;background:linear-gradient(180deg,#ffd25c,#ffb400);color:#2a1d00;border-radius:999px;padding:3px 14px;min-height:36px;cursor:pointer;font-size:13px;font-weight:800;box-shadow:inset 0 1px 0 #fff9,0 3px 8px #ffb40055}
+.wrap{max-width:900px;margin:0 auto;padding:14px 12px 30px}
+.lead{text-align:center;font-size:14.5px;color:var(--muted);margin:2px auto 14px;max-width:640px;line-height:1.9}
+h2{font-family:"Lalezar","Vazirmatn",sans-serif;font-weight:400;font-size:24px;color:var(--lapis);margin:0 0 8px;line-height:1.3}
+p{line-height:1.95;margin:0 0 8px}
+.sec{border-radius:24px;padding:16px;margin-top:16px}
+/* composer cards */
+.arch{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.ac{position:relative;border-radius:18px;padding:12px 10px;text-align:center;cursor:pointer;font:inherit;color:inherit;transition:transform .15s}
+.ac:hover{transform:translateY(-4px)}
+.disc{width:78%;aspect-ratio:1;margin:2px auto 10px;border-radius:50%;display:grid;place-items:center;position:relative;
+ background:repeating-radial-gradient(circle at 50% 50%,#1b1b1b 0 2px,#262626 2px 4px);box-shadow:0 8px 18px #0005,inset 0 0 0 2px #000}
+.disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(135deg,#ffffff2e,transparent 45%,#ffffff14 60%,transparent 70%)}
+.disc span{width:46%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-family:"Lalezar","Vazirmatn",sans-serif;font-size:clamp(20px,6vw,28px);color:#fff;
+ background:radial-gradient(circle at 50% 50%,#111 0 7%,transparent 8%),linear-gradient(160deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c));text-shadow:0 1px 3px #0007}
+.ac b{display:block;font-size:15.5px;line-height:1.5}
+.ac i{display:block;font-style:normal;font-size:12.5px;color:var(--muted);direction:ltr}
+.ac small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.ac .more{display:inline-block;margin-top:8px;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:800;color:#fff;text-shadow:0 1px 2px #0006;
+ background:linear-gradient(160deg,color-mix(in srgb,var(--c) 72%,#fff),var(--c) 70%);border:1px solid color-mix(in srgb,var(--c) 60%,#fff);box-shadow:inset 0 1px 0 #fff8,0 4px 10px color-mix(in srgb,var(--c) 35%,transparent)}
+/* dialog */
+.modal{position:fixed;inset:0;z-index:50;background:#0a0d14b8;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);overflow-y:auto;padding:14px 10px 40px}
+.m-box{width:100%;max-width:900px;margin:0 auto;outline:none}
+.m-bar{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;gap:8px;margin-bottom:10px}
+.m-btn{border:1px solid #ffffff99;border-radius:999px;min-height:44px;padding:6px 16px;font-size:14px;font-weight:800;cursor:pointer;color:var(--ink);
+ background:linear-gradient(180deg,color-mix(in srgb,var(--surface) 92%,transparent),color-mix(in srgb,var(--surface) 70%,transparent));box-shadow:0 4px 14px #0006}
+.m-close{background:linear-gradient(180deg,#ffd25c,#ffb400);color:#2a1d00;border-color:#ffe39a}
+.modal .glass{background:linear-gradient(160deg,color-mix(in srgb,var(--surface) 94%,transparent),color-mix(in srgb,var(--c) 14%,var(--surface)))}
+body.locked{overflow:hidden}
+.hero{border-radius:28px;padding:16px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:700px){.hero{grid-template-columns:220px minmax(0,1fr);align-items:start}}
+.hero .disc{width:100%;max-width:220px}
+.ttl{font-family:"Lalezar","Vazirmatn",sans-serif;font-weight:400;font-size:clamp(30px,7vw,46px);line-height:1.15;margin:0;color:var(--ca)}
+.ttl small{display:block;font-family:system-ui,sans-serif;font-size:15px;font-weight:600;color:var(--muted);direction:ltr;text-align:start}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.chip{border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;background:color-mix(in srgb,var(--surface) 78%,transparent);border:1px solid var(--wb);box-shadow:inset 0 1px 0 #fff8}
+.chip i{font-style:normal;color:var(--muted);font-weight:600}
+ul.why{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+ul.why li{position:relative;padding-inline-start:26px;line-height:1.85}
+ul.why li::before{content:"";position:absolute;inset-inline-start:4px;top:.62em;width:12px;height:12px;border-radius:50%;background:linear-gradient(150deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c));box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 20%,transparent)}
+/* clips */
+.clip{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center;border-radius:18px;padding:10px 12px;margin-top:10px;
+ background:color-mix(in srgb,var(--surface) 75%,transparent);border:1px solid var(--wb);box-shadow:inset 0 1px 0 #fff8}
+.play{grid-row:span 2;width:52px;height:52px;border-radius:50%;cursor:pointer;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--c) 60%,#fff);
+ background:linear-gradient(160deg,color-mix(in srgb,var(--c) 72%,#fff),var(--c) 70%);box-shadow:inset 0 1px 0 #fff8,0 4px 12px color-mix(in srgb,var(--c) 40%,transparent)}
+.play svg{width:22px;height:22px;fill:#fff}
+.clip b{font-size:15px;line-height:1.6}
+.clip small{display:block;color:var(--muted);font-size:12.5px;line-height:1.6}
+.bar{grid-column:2;height:6px;border-radius:99px;background:color-mix(in srgb,var(--c) 18%,transparent);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--c);border-radius:99px}
+.note{font-size:12.5px;color:var(--muted);text-align:center;margin-top:12px}
+.foot{margin-top:30px;background:color-mix(in srgb,var(--surface) 65%,transparent);border-radius:18px;border-top:5px solid;border-image:linear-gradient(90deg,#ff3d6e,#ffb400,#2ebd59,#00b3a4,#2a6df4,#8e3ccb) 1;text-align:center;padding:14px;font-size:14px;color:var(--muted)}
+.foot a{color:var(--lapis);font-weight:700}
+</style>
+</head>
+<body>
+<header class="top">
+ <a href="../index.html" id="back"></a>
+ <h1 id="h1"></h1>
+ <button class="lng" id="lng" type="button">Svenska</button>
+</header>
+<main class="wrap">
+ <p class="lead" id="lead"></p>
+ <section class="sec glass" id="gal"><h2 id="hArch"></h2><div class="arch" id="arch"></div></section>
+ <p class="note" id="note"></p>
+ <footer class="foot" id="foot"></footer>
+</main>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="ttl">
+ <div class="m-box" id="mbox" tabindex="-1">
+  <div class="m-bar">
+   <button type="button" class="m-btn" id="mPrev"></button>
+   <button type="button" class="m-btn m-close" id="mClose"></button>
+   <button type="button" class="m-btn" id="mNext"></button>
+  </div>
+  <section class="hero glass" id="detail">
+   <div class="disc" id="dDisc"><span></span></div>
+   <div>
+    <h2 class="ttl" id="ttl"></h2>
+    <div class="chips" id="chips"></div>
+    <p id="intro"></p>
+   </div>
+  </section>
+  <section class="sec glass" id="sClips"><h2 id="hClips"></h2><div id="clips"></div></section>
+  <section class="sec glass" style="--c:#ffb400"><h2 id="hWorks"></h2><ul class="why" id="works"></ul></section>
+ </div>
+</div>
+<script>
+/* هر آهنگساز: نام، سال‌ها، کشور، دوره، معرفی، آثار نامدار و تکه‌های چهل‌ثانیه‌ای */
+var C=[
+{id:"vivaldi",c:"#2ebd59",ini:"V",name:["آنتونیو ویوالدی","Antonio Vivaldi"],y:[1678,1741],place:["ونیز – وین","Venedig – Wien"],land:["ایتالیا","Italien"],era:["باروک","Barock"],
+ intro:["ویولن‌نواز و کشیش بود و به‌خاطر موی سرخش او را «کشیش سرخ» می‌نامیدند. نزدیک به پانصد کنسرتو نوشت و «چهار فصل» او یکی از شنیده‌شده‌ترین آثار موسیقی جهان است.","Violinist och präst, kallad ”den röde prästen” för sitt röda hår. Skrev omkring 500 konserter, och De fyra årstiderna hör till världens mest spelade verk."],
+ works:[["چهار فصل","De fyra årstiderna"],["گلوریا","Gloria"],["مجموعهٔ L'estro armonico","L'estro armonico"]],
+ clips:[{f:"vivaldi-spring",t:["چهار فصل – بهار، موومان ۱","De fyra årstiderna – Våren, sats 1"],by:"John Harrison (violin), Wichita State University Chamber Players · CC BY-SA"},
+        {f:"vivaldi-winter",t:["چهار فصل – زمستان، موومان ۱","De fyra årstiderna – Vintern, sats 1"],by:"John Harrison (violin), Wichita State University Chamber Players · CC BY-SA"}]},
+{id:"bach",c:"#8e3ccb",ini:"B",name:["یوهان سباستیان باخ","Johann Sebastian Bach"],y:[1685,1750],place:["آیزناخ – لایپزیگ","Eisenach – Leipzig"],land:["آلمان","Tyskland"],era:["باروک","Barock"],
+ intro:["ارگ‌نواز و ۲۷ سال رهبر موسیقی کلیسای سنت توماس لایپزیگ بود. او را پدر موسیقی غرب می‌دانند.","Organist och i 27 år kantor vid Thomaskyrkan i Leipzig. Kallas ofta den västerländska musikens fader."],
+ works:[["کنسرتوهای براندنبورگ","Brandenburgkonserterna"],["مصائب متی","Matteuspassionen"],["توکاتا و فوگ در ر مینور","Toccata och fuga i d-moll"],["واریاسیون‌های گلدبرگ","Goldbergvariationerna"]],
+ clips:[{f:"bach-goldberg",t:["واریاسیون‌های گلدبرگ – آریا","Goldbergvariationerna – Aria"],by:"Shelley Katz (piano), Musopen 2012 · Public domain"}]},
+{id:"mozart",c:"#c8202b",ini:"M",name:["ولفگانگ آمادئوس موتسارت","Wolfgang Amadeus Mozart"],y:[1756,1791],place:["سالزبورگ – وین","Salzburg – Wien"],land:["اتریش","Österrike"],era:["کلاسیک","Wienklassicism"],
+ intro:["کودک نابغه‌ای که از پنج‌سالگی آهنگ می‌ساخت. در ۳۵ سال زندگی بیش از ششصد اثر نوشت.","Underbarnet som komponerade från fem års ålder och skrev över 600 verk under sitt 35-åriga liv."],
+ works:[["شب‌نوازی کوچک","Eine kleine Nachtmusik"],["سمفونی ۴۰","Symfoni nr 40"],["مارش ترکی","Turkisk marsch"],["رکوئیم","Requiem"],["فلوت سحرآمیز","Trollflöjten"]],
+ clips:[{f:"mozart-nachtmusik",t:["شب‌نوازی کوچک – موومان ۱","Eine kleine Nachtmusik – sats 1"],by:"Advent Chamber Orchestra, Roxanna Pavel Goldstein"},
+        {f:"mozart-40",t:["سمفونی ۴۰ – موومان ۱","Symfoni nr 40 – sats 1"],by:"Fulda Symphonic Orchestra · EFF Open Audio License"},
+        {f:"mozart-41",t:["سمفونی ۴۱ «ژوپیتر» – موومان ۱","Symfoni nr 41 ”Jupiter” – sats 1"],by:"78-varvsinspelning, Internet Archive · CC BY-SA"},
+        {f:"mozart-turca",t:["مارش ترکی","Turkisk marsch (Rondo alla turca)"],by:"Romuald Greiss (piano) · Public domain"}]},
+{id:"beethoven",c:"#2a6df4",ini:"B",name:["لودویگ فان بتهوون","Ludwig van Beethoven"],y:[1770,1827],place:["بن – وین","Bonn – Wien"],land:["آلمان","Tyskland"],era:["کلاسیک و رمانتیک","Klassicism och romantik"],
+ intro:["پل میان موسیقی کلاسیک و رمانتیک. از حدود سی‌سالگی شنوایی‌اش را از دست داد و شاهکارهای آخرش را در ناشنوایی کامل نوشت.","Bryggan mellan klassicism och romantik. Förlorade hörseln successivt och skrev sina sista mästerverk som helt döv."],
+ works:[["سمفونی ۵ و ۹","Symfoni nr 5 och 9"],["سونات مهتاب","Månskenssonaten"],["برای الیز","Für Elise"],["کنسرتو «امپراتور»","Kejsarkonserten"]],
+ clips:[{f:"beethoven-5",t:["سمفونی ۵ – موومان ۱","Symfoni nr 5 – sats 1"],by:"Fulda Symphonic Orchestra, Simon Schindler · EFF Open Audio License"},
+        {f:"beethoven-pathetique",t:["سونات پاتتیک – موومان ۲","Pathétique-sonaten – sats 2"],by:"Paul Pitman (piano), Musopen · CC0"},
+        {f:"beethoven-6",t:["سمفونی ۶ «پاستورال» – موومان ۳","Pastoralsymfonin (nr 6) – sats 3"],by:"Musopen · Public domain"},
+        {f:"beethoven-9",t:["سمفونی ۹ – موومان ۱","Symfoni nr 9 – sats 1"],by:"Jascha Horenstein"}]},
+{id:"schubert",c:"#00b3a4",ini:"S",name:["فرانتس شوبرت","Franz Schubert"],y:[1797,1828],place:["وین","Wien"],land:["اتریش","Österrike"],era:["رمانتیک آغازین","Tidig romantik"],
+ intro:["تنها ۳۱ سال زیست. استاد آواز هنری (لید) بود و بیش از ششصد آواز نوشت، ولی در زمان زندگی‌اش کمتر شناخته شد. سمفونی «ناتمام» او ۴۳ سال پس از نوشته شدن برای نخستین بار اجرا شد.","Levde bara 31 år. Liedens mästare med över 600 sånger, men föga känd under sin livstid. ”Den ofullbordade” uruppfördes först 43 år efter att den skrevs."],
+ works:[["سمفونی «ناتمام»","”Den ofullbordade” symfonin"],["آوه ماریا","Ave Maria"],["کوینتت «قزل‌آلا»","Forellkvintetten"],["سفر زمستانی","Winterreise"]],
+ clips:[{f:"schubert-8",t:["سمفونی ۸ «ناتمام» – موومان ۱","Symfoni nr 8 ”Den ofullbordade” – sats 1"],by:"Fulda Symphonic Orchestra, Simon Schindler · EFF Open Audio License"}]},
+{id:"mendelssohn",c:"#ff8a1f",ini:"M",name:["فلیکس مندلسون","Felix Mendelssohn"],y:[1809,1847],place:["هامبورگ – لایپزیگ","Hamburg – Leipzig"],land:["آلمان","Tyskland"],era:["رمانتیک","Romantik"],
+ intro:["نابغهٔ جوانی که در ۱۸۲۹ «مصائب متی» باخ را دوباره اجرا کرد و موسیقی فراموش‌شدهٔ باخ را به صحنه بازگرداند.","Underbarnet som 1829 återupplivade Bachs Matteuspassion och förde Bachs bortglömda musik tillbaka till scenen."],
+ works:[["رؤیای شب نیمهٔ تابستان (با مارش عروسی)","En midsommarnattsdröm (med Bröllopsmarschen)"],["کنسرتو ویولن","Violinkonserten"],["اورتور هبریدز","Hebriderna"],["سمفونی «ایتالیایی»","Italienska symfonin"]],
+ clips:[{f:"mendelssohn-4",t:["سمفونی ۴ «ایتالیایی» – موومان ۱","Symfoni nr 4 ”Italienska” – sats 1"],by:"Czech National Symphony Orchestra, Musopen · Public domain"},
+        {f:"mendelssohn-3",t:["سمفونی ۳ «اسکاتلندی» – موومان ۱","Symfoni nr 3 ”Skotska” – sats 1"],by:"Fulda Symphonic Orchestra · EFF Open Audio License"}]},
+{id:"wagner",c:"#c8202b",ini:"W",name:["ریشارد واگنر","Richard Wagner"],y:[1813,1883],place:["لایپزیگ – ونیز","Leipzig – Venedig"],land:["آلمان","Tyskland"],era:["رمانتیک، اپرا","Romantik, opera"],
+ intro:["اپرا را «درام موسیقایی» می‌دانست و هم موسیقی و هم متن را خودش می‌نوشت. جشنوارهٔ بایرویت را بنیاد گذاشت.","Skapade ”musikdramat”, skrev både musik och libretto och grundade Bayreuthfestivalen."],
+ works:[["چرخهٔ «حلقهٔ نیبلونگ»","Nibelungens ring"],["لوهنگرین (با مارش عروسی)","Lohengrin (med Brudkören)"],["تریستان و ایزولده","Tristan och Isolde"]],
+ clips:[{f:"wagner-valkyries",t:["پرواز والکیری‌ها","Valkyrieritten"],by:"American Symphony Orchestra, Edison 1921 · Public domain"}]},
+{id:"rimsky",c:"#2a6df4",ini:"R",name:["نیکلای ریمسکی‌کورساکوف","Nikolaj Rimskij-Korsakov"],y:[1844,1908],place:["تیخوین – لیوبنسک","Tichvin – Ljubensk"],land:["روسیه","Ryssland"],era:["رمانتیک، مکتب ملی روس","Rysk nationalromantik"],
+ intro:["افسر نیروی دریایی که آهنگساز شد؛ عضو گروه «پنج نفر» آهنگسازان روس و از استادان بزرگ ارکستراسیون.","Marinofficer som blev kompositör, medlem av ”De fem” och en mästare på orkestrering."],
+ works:[["شهرزاد","Scheherazade"],["پرواز زنبور","Humlans flykt"],["کاپریچیو اسپانیول","Capriccio espagnol"]],
+ clips:[{f:"rimsky-bumblebee",t:["پرواز زنبور","Humlans flykt"],by:"US Army Band · Public domain"}]}
+];
+var LS={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+var LANG=LS.get("lang")==="sv"?"sv":"fa";
+function T(fa,sv){return LANG==="sv"?sv:fa}
+function L(a){return LANG==="sv"?a[1]:a[0]}
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function num(n){return LANG==="sv"?String(n):String(n).replace(/\d/g,function(d){return "۰۱۲۳۴۵۶۷۸۹"[d]})}
+function yrs(a){return num(a.y[0])+" – "+num(a.y[1])}
+var ICON_PLAY='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',ICON_PAUSE='<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>';
+var Q=new URLSearchParams(location.search),CUR=C[0],OPEN=false;
+/* پخش: یک پخش‌کننده برای همهٔ تکه‌ها */
+var AU=new Audio(),PLAYING=null;AU.preload="none";
+AU.ontimeupdate=function(){var b=document.querySelector('[data-bar="'+PLAYING+'"]');if(b&&AU.duration)b.style.width=(AU.currentTime/AU.duration*100)+"%"};
+AU.onended=function(){stop()};
+function stop(){AU.pause();var p=PLAYING;PLAYING=null;paint(p)}
+function paint(f){if(!f)return;var b=document.querySelector('[data-f="'+f+'"]');if(b){b.innerHTML=PLAYING===f?ICON_PAUSE:ICON_PLAY;b.setAttribute("aria-label",PLAYING===f?T("توقف","Paus"):T("پخش","Spela"))}
+ var bar=document.querySelector('[data-bar="'+f+'"]');if(bar&&PLAYING!==f)bar.style.width="0"}
+function toggle(f){if(PLAYING===f){stop();return}var old=PLAYING;if(old)stop();AU.src="audio/"+f+".mp3";PLAYING=f;AU.play().catch(function(){});paint(f)}
+function render(){var r=document.documentElement;r.lang=LANG==="sv"?"sv":"fa";r.dir=LANG==="sv"?"ltr":"rtl";
+ document.title=T("موسیقی کلاسیک جهان · انجمن ایرانیان سوندبی‌بری","Klassisk musik från hela världen · Iranska föreningen i Sundbyberg");
+ $("back").textContent=T("→ بازگشت به تارنمای انجمن","← Till föreningens webbplats");
+ $("h1").innerHTML=T("موسیقی کلاسیک جهان","Klassisk musik från hela världen")+"<small>"+T("Klassisk musik från hela världen","موسیقی کلاسیک جهان")+"</small>";
+ $("lng").textContent=LANG==="sv"?"فارسی":"Svenska";
+ $("lead").textContent=T("شناسنامهٔ آهنگسازان بزرگ موسیقی کلاسیک، همراه با تکه‌ای چهل‌ثانیه‌ای از نامدارترین آثارشان. روی هر آهنگساز بزنید تا شناسنامه و قطعه‌هایش باز شود.","Porträtt av de stora klassiska tonsättarna, med 40-sekundersklipp ur deras mest kända verk. Tryck på en tonsättare för att öppna porträttet och lyssna.");
+ $("hArch").textContent=T("آهنگسازان","Tonsättarna");
+ $("arch").innerHTML=C.map(function(a){return '<button type="button" class="ac glass" data-id="'+a.id+'" style="--c:'+a.c+'"><div class="disc"><span>'+a.ini+'</span></div><b>'+esc(L(a.name))+'</b>'+(LANG==="fa"?'<i>'+esc(a.name[1])+'</i>':'')+'<small>'+esc(L(a.land))+(LANG==='sv'?', ':'، ')+yrs(a)+'</small><span class="more">'+T("شناسنامه و "+num(a.clips.length)+" قطعه","Porträtt och "+a.clips.length+(a.clips.length>1?" klipp":" klipp"))+'</span></button>'}).join("");
+ $("note").textContent=T("همهٔ اجراها با مجوز آزاد (مالکیت عمومی یا کریتیو کامنز) از ویکی‌مدیا کامنز و Musopen برداشته شده‌اند؛ نام اجراکننده زیر هر قطعه آمده است.","Alla inspelningar har fri licens (public domain eller Creative Commons) och kommer från Wikimedia Commons och Musopen; den medverkande anges under varje klipp.");
+ $("foot").innerHTML=T("انجمن ایرانیان سوندبی‌بری","Iranska föreningen i Sundbyberg")+' · <a href="../index.html">'+T("صفحهٔ نخست","Startsidan")+'</a>';
+ $("mClose").textContent=T("بستن","Stäng");$("mPrev").textContent=T("→ آهنگساز قبلی","← Föregående");$("mNext").textContent=T("آهنگساز بعدی ←","Nästa →");
+ if(OPEN)detail()}
+function detail(){var a=CUR;$("modal").style.setProperty("--c",a.c);
+ $("dDisc").firstElementChild.textContent=a.ini;
+ $("ttl").innerHTML=esc(L(a.name))+(LANG==="fa"?'<small>'+esc(a.name[1])+'</small>':'');
+ $("chips").innerHTML=[[T("زادروز و درگذشت","Levde"),yrs(a)],[T("زادگاه و جای درگذشت","Född – död i"),L(a.place)],[T("کشور","Land"),L(a.land)],[T("دوره","Epok"),L(a.era)]]
+  .map(function(c){return '<span class="chip"><i>'+c[0]+':</i> '+esc(c[1])+'</span>'}).join("");
+ $("intro").textContent=L(a.intro);
+ $("hClips").textContent=T("گوش کنید","Lyssna");
+ $("clips").innerHTML=a.clips.map(function(c){return '<div class="clip"><button type="button" class="play" data-f="'+c.f+'" aria-label="'+T("پخش","Spela")+'">'+(PLAYING===c.f?ICON_PAUSE:ICON_PLAY)+'</button><div><b>'+esc(L(c.t))+'</b><small dir="ltr" style="text-align:start">'+esc(c.by)+'</small></div><div class="bar"><i data-bar="'+c.f+'"></i></div></div>'}).join("");
+ $("hWorks").textContent=T("آثار نامدار","Kända verk");
+ $("works").innerHTML=a.works.map(function(w){return "<li>"+esc(L(w))+"</li>"}).join("")}
+function setUrl(){var u=new URL(location.href);if(OPEN)u.searchParams.set("c",CUR.id);else u.searchParams.delete("c");history.replaceState(null,"",u)}
+function openC(a){if(PLAYING)stop();CUR=a;OPEN=true;detail();$("modal").hidden=false;document.body.classList.add("locked");$("modal").scrollTop=0;$("mbox").focus();setUrl()}
+function closeC(){if(PLAYING)stop();OPEN=false;$("modal").hidden=true;document.body.classList.remove("locked");setUrl();var b=document.querySelector('#arch [data-id="'+CUR.id+'"]');if(b)b.focus()}
+function step(d){var i=C.indexOf(CUR);openC(C[(i+d+C.length)%C.length])}
+$("arch").onclick=function(e){var b=e.target.closest("[data-id]");if(b)openC(C.filter(function(a){return a.id===b.dataset.id})[0])};
+$("clips").onclick=function(e){var b=e.target.closest("[data-f]");if(b)toggle(b.dataset.f)};
+$("mClose").onclick=closeC;$("mPrev").onclick=function(){step(-1)};$("mNext").onclick=function(){step(1)};
+$("modal").onclick=function(e){if(e.target===this)closeC()};
+document.addEventListener("keydown",function(e){if(OPEN&&e.key==="Escape")closeC()});
+$("lng").onclick=function(){LANG=LANG==="sv"?"fa":"sv";LS.set("lang",LANG);render()};
+render();
+var q=C.filter(function(a){return a.id===Q.get("c")})[0];if(q)openC(q);
+</script>
+</body>
+</html>
