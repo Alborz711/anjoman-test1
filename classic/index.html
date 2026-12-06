@@ -125,7 +125,7 @@ ul.why li::before{content:"";position:absolute;inset-inline-start:4px;top:.62em;
 <script>
 /* هر آهنگساز: نام، سال‌ها، کشور، دوره، معرفی، آثار نامدار و تکه‌های چهل‌ثانیه‌ای */
 var C=[
-{id:"vivaldi",c:"#2ebd59",ini:"V",img:"vivaldi",hole:1,name:["آنتونیو ویوالدی","Antonio Vivaldi"],y:[1678,1741],place:["ونیز – وین","Venedig – Wien"],land:["ایتالیا","Italien"],era:["باروک","Barock"],
+{id:"vivaldi",c:"#2ebd59",ini:"V",img:"vivaldi",name:["آنتونیو ویوالدی","Antonio Vivaldi"],y:[1678,1741],place:["ونیز – وین","Venedig – Wien"],land:["ایتالیا","Italien"],era:["باروک","Barock"],
  intro:["ویولن‌نواز و کشیش بود و به‌خاطر موی سرخش او را «کشیش سرخ» می‌نامیدند. نزدیک به پانصد کنسرتو نوشت و «چهار فصل» او یکی از شنیده‌شده‌ترین آثار موسیقی جهان است.","Violinist och präst, kallad ”den röde prästen” för sitt röda hår. Skrev omkring 500 konserter, och De fyra årstiderna hör till världens mest spelade verk."],
  works:[["چهار فصل","De fyra årstiderna"],["گلوریا","Gloria"],["مجموعهٔ L'estro armonico","L'estro armonico"]],
  clips:[{f:"vivaldi-spring",t:["چهار فصل – بهار، موومان ۱","De fyra årstiderna – Våren, sats 1"],by:"John Harrison (violin), Wichita State University Chamber Players · CC BY-SA"},
@@ -193,14 +193,14 @@ function render(){var r=document.documentElement;r.lang=LANG==="sv"?"sv":"fa";r.
  $("lng").textContent=LANG==="sv"?"فارسی":"Svenska";
  $("lead").textContent=T("شناسنامهٔ آهنگسازان بزرگ موسیقی کلاسیک، همراه با تکه‌ای چهل‌ثانیه‌ای از نامدارترین آثارشان. روی هر آهنگساز بزنید تا شناسنامه و قطعه‌هایش باز شود.","Porträtt av de stora klassiska tonsättarna, med 40-sekundersklipp ur deras mest kända verk. Tryck på en tonsättare för att öppna porträttet och lyssna.");
  $("hArch").textContent=T("آهنگسازان","Tonsättarna");
- $("arch").innerHTML=C.map(function(a){return '<button type="button" class="ac glass" data-id="'+a.id+'" style="--c:'+a.c+'"><div class="disc'+(a.hole?' hole':'')+'">'+face(a)+'</div><b>'+esc(L(a.name))+'</b>'+(LANG==="fa"?'<i>'+esc(a.name[1])+'</i>':'')+'<small>'+esc(L(a.land))+(LANG==='sv'?', ':'، ')+yrs(a)+'</small><span class="more">'+T("شناسنامه و "+num(a.clips.length)+" قطعه","Porträtt och "+a.clips.length+(a.clips.length>1?" klipp":" klipp"))+'</span></button>'}).join("");
+ $("arch").innerHTML=C.map(function(a){return '<button type="button" class="ac glass" data-id="'+a.id+'" style="--c:'+a.c+'"><div class="disc'+(a.img?' hole':'')+'">'+face(a)+'</div><b>'+esc(L(a.name))+'</b>'+(LANG==="fa"?'<i>'+esc(a.name[1])+'</i>':'')+'<small>'+esc(L(a.land))+(LANG==='sv'?', ':'، ')+yrs(a)+'</small><span class="more">'+T("شناسنامه و "+num(a.clips.length)+" قطعه","Porträtt och "+a.clips.length+(a.clips.length>1?" klipp":" klipp"))+'</span></button>'}).join("");
  $("note").textContent=T("همهٔ اجراها با مجوز آزاد (مالکیت عمومی یا کریتیو کامنز) از ویکی‌مدیا کامنز و Musopen برداشته شده‌اند؛ نام اجراکننده زیر هر قطعه آمده است.","Alla inspelningar har fri licens (public domain eller Creative Commons) och kommer från Wikimedia Commons och Musopen; den medverkande anges under varje klipp.");
  $("foot").innerHTML=T("انجمن ایرانیان سوندبی‌بری","Iranska föreningen i Sundbyberg")+' · <a href="../index.html">'+T("صفحهٔ نخست","Startsidan")+'</a>';
  $("mClose").textContent=T("بستن","Stäng");$("mPrev").textContent=T("→ آهنگساز قبلی","← Föregående");$("mNext").textContent=T("آهنگساز بعدی ←","Nästa →");
  if(OPEN)detail()}
 function face(a){return a.img?'<img src="img/'+a.img+'.webp" alt="'+esc(L(a.name))+'" loading="lazy" decoding="async">':'<span>'+a.ini+'</span>'}
 function detail(){var a=CUR;$("modal").style.setProperty("--c",a.c);
- $("dDisc").innerHTML=face(a);$("dDisc").classList.toggle("hole",!!a.hole);
+ $("dDisc").innerHTML=face(a);$("dDisc").classList.toggle("hole",!!a.img);
  $("ttl").innerHTML=esc(L(a.name))+(LANG==="fa"?'<small>'+esc(a.name[1])+'</small>':'');
  $("chips").innerHTML=[[T("زادروز و درگذشت","Levde"),yrs(a)],[T("زادگاه و جای درگذشت","Född – död i"),L(a.place)],[T("کشور","Land"),L(a.land)],[T("دوره","Epok"),L(a.era)]]
   .map(function(c){return '<span class="chip"><i>'+c[0]+':</i> '+esc(c[1])+'</span>'}).join("");
