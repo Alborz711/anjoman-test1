@@ -15,24 +15,26 @@
 @font-face{font-family:Estedad;src:url(fonts/estedad-latin-ext-600-normal.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2C60-2C7F,U+A720-A7FF}
 *{box-sizing:border-box}
 body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;color:#2b2a28;background:#f6efe4;min-height:100vh;overflow-x:hidden}
-.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(160deg,#fdf6ea,#f3eefc 55%,#fde9e1)}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:#f1f8ff}
 .bg span{position:absolute;border-radius:50%;filter:blur(40px);opacity:.75}
 .wrap{max-width:560px;margin:0 auto;padding:16px 14px 40px}
 .glass{background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.85);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);box-shadow:0 8px 30px rgba(90,60,30,.10),inset 0 1px 0 rgba(255,255,255,.9);border-radius:22px}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 .title{text-align:center;padding:18px 14px;margin-bottom:14px}
-.title h1{margin:0;font-family:Lalezar,Vazirmatn,sans-serif;font-size:28px;font-weight:400;line-height:1.5;color:#3a2a14}
-.title p{margin:6px 0 0;font-size:13px;color:#6b5a44}
+.title h1{margin:0;font-family:Lalezar,Vazirmatn,sans-serif;font-size:28px;font-weight:400;line-height:1.5;color:#1d3fbb}
+.title{border-bottom:5px solid;border-image:linear-gradient(90deg,#ff3d6e,#ffb400,#2ebd59,#00b3a4,#2a6df4,#8e3ccb) 1;border-radius:22px}
+.title p{margin:6px 0 0;font-size:13px;color:#4d5f6b}
 .grp{margin-bottom:10px}
-.grp-name{font-size:12.5px;font-weight:500;margin:0 4px 6px}
+.grp-name{font-size:12.5px;font-weight:700;margin:0 4px 6px;color:#4d5f6b}
 .chips{display:flex;flex-wrap:wrap;gap:7px}
 .chip{font-family:Estedad,Vazirmatn,sans-serif;font-weight:600;font-size:13.5px;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 8px rgba(0,0,0,.05);transition:transform .15s;color:#2b2a28;text-decoration:none;display:inline-block}
 .chip:active{transform:scale(.97)}
-.card{padding:14px;margin-top:14px}
+.card{padding:14px;margin-top:14px;--c:#c8202b;border-bottom:4px solid var(--c);transition:background .3s,box-shadow .3s;
+ background:linear-gradient(160deg,rgba(255,255,255,.6),color-mix(in srgb,var(--c) 16%,transparent));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 8px 22px color-mix(in srgb,var(--c) 22%,transparent)}
 .frame{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/9;border:1px solid rgba(255,255,255,.95);box-shadow:0 6px 20px rgba(0,0,0,.15);background:rgba(255,255,255,.35)}
 .frame img{width:100%;height:100%;object-fit:cover;display:block}
 .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:13px}
-.num{position:absolute;top:10px;inset-inline-start:10px;font-size:12px;padding:3px 11px;border-radius:999px;background:rgba(255,255,255,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.9);color:#3a2a14}
 .hd{display:flex;gap:12px;align-items:center;margin:-30px 10px 0;position:relative}
 .emb{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:2px solid rgba(255,255,255,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 4px 14px rgba(0,0,0,.12)}
 .hd h2{margin:26px 0 2px;font-family:Lalezar,Vazirmatn,sans-serif;font-size:27px;font-weight:400;line-height:1.4}
@@ -51,10 +53,10 @@ body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;color:#2b2a28;background:#
 </head>
 <body>
 <div class="bg">
-<span style="width:300px;height:300px;background:#FAC775;top:-60px;right:-80px"></span>
-<span style="width:260px;height:260px;background:#AFA9EC;top:35%;left:-90px"></span>
-<span style="width:280px;height:280px;background:#F0997B;bottom:8%;right:-100px"></span>
-<span style="width:220px;height:220px;background:#9FE1CB;bottom:-60px;left:20%"></span>
+<span style="width:300px;height:300px;background:#c8202b33;top:-60px;right:-80px"></span>
+<span style="width:260px;height:260px;background:#ffb40040;top:35%;left:-90px"></span>
+<span style="width:280px;height:280px;background:#2a6df433;bottom:8%;right:-100px"></span>
+<span style="width:220px;height:220px;background:#8e3ccb2e;bottom:-60px;left:20%"></span>
 </div>
 <div class="wrap">
 <div class="top">
@@ -63,7 +65,7 @@ body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;color:#2b2a28;background:#
 </div>
 <div class="glass title"><h1 id="h1"></h1><p id="sub"></p></div>
 <div id="groups"></div>
-<div class="glass card">
+<div class="glass card" id="card">
 <div class="frame" id="frame"></div>
 <div class="hd" id="hd"></div>
 <div class="tl" id="tl"></div>
@@ -84,7 +86,9 @@ k:{y:'بازهٔ زمانی',o:'خاستگاه',c:'زمینهٔ تاریخی',a:
 sv:{dir:'ltr',h1:'Europas konst från antiken till idag',sub:'Tretton konstepoker i korthet',back:'Tillbaka',lang:'فارسی',prev:'← Föregående epok',next:'Nästa epok →',of:'av',ph:'Bild kommer snart',arr:' → ',ticks:['800 f.Kr.','Kr.f.','Idag'],
 groups:{1:'Antiken och medeltiden',2:'Från renässans till romantik',3:'Modern och samtida konst'},
 k:{y:'Tidsperiod',o:'Ursprung',c:'Historisk bakgrund',a:'Viktiga konstnärer',f:'Huvuddrag',u:'Motiv',m:'Tekniker och material',w:'Viktiga verk',pn:'Före och efter'}}};
-const G={1:['rgba(250,199,117,.5)','#5a3305','#BA7517'],2:['rgba(240,153,123,.45)','#6a2610','#D85A30'],3:['rgba(175,169,236,.55)','#352e80','#7F77DD']};
+/* رنگ‌های مشترک سایت؛ هر دوره یک رنگ */
+const PAL=['#c8202b','#ff8a1f','#ffb400','#2ebd59','#00b3a4','#2a6df4','#1d3fbb','#8e3ccb','#ff3d6e'];
+const PC=i=>{const c=PAL[i%PAL.length];return [`color-mix(in srgb,${c} 24%,rgba(255,255,255,.5))`,`color-mix(in srgb,${c} 62%,#000)`,c]};
 const I=['M6 14 L20 6 L34 14 Z M9 14 V31 M15 14 V31 M20 14 V31 M25 14 V31 M31 14 V31 M5 33 H35','M6 34 V18 A14 14 0 0 1 34 18 V34 M12 34 V20 A8 8 0 0 1 28 20 V34 M4 34 H36','M8 30 A12 12 0 0 1 32 30 M20 18 V11 M17 12 H23 M6 30 H34 V34 H6 Z','M6 34 V16 L20 8 L34 16 V34 Z M15 34 V26 A5 5 0 0 1 25 26 V34','M8 34 V20 Q8 10 20 4 Q32 10 32 20 V34 M14 34 V22 Q14 16 20 12 Q26 16 26 22 V34','M4 34 L20 14 L36 34 M12 34 L20 14 M28 34 L20 14 M8 29 H32 M12 24 H28','M20 20 m-2 0 a2 2 0 1 1 4 0 a5 5 0 1 1 -10 0 a8 8 0 1 1 16 0 a11 11 0 1 1 -22 0','M20 32 L8 14 M20 32 L14 10 M20 32 L20 8 M20 32 L26 10 M20 32 L32 14 M8 14 Q20 2 32 14','M13 32 Q5 21 13 8 M27 32 Q35 21 27 8 M10 25 L6 24 M9 18 L5 16 M30 25 L34 24 M31 18 L35 16','M4 32 L14 16 L20 24 L26 14 L36 32 Z M31 7 a3 3 0 1 0 0.1 0','M15 15 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 M6 25 H14 M18 25 H24 M28 25 H34 M10 30 H17 M21 30 H31','M20 6 L34 13 V27 L20 34 L6 27 V13 Z M20 20 L34 13 M20 20 V34 M20 20 L6 13','M6 6 H22 V22 H6 Z M21 28 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0'];
 const D=[
 {g:1,s:-800,e:-31,
@@ -136,27 +140,27 @@ function build(){const U=UI[L];
 document.documentElement.lang=L;document.documentElement.dir=U.dir;
 $('h1').textContent=U.h1;$('sub').textContent=U.sub;$('back').textContent=U.back;$('lang').textContent=U.lang;$('pv').textContent=U.prev;$('nx').textContent=U.next;
 const gw=$('groups');gw.innerHTML='';
-[1,2,3].forEach(k=>{const g=G[k];const w=document.createElement('div');w.className='grp';
-const n=document.createElement('div');n.className='grp-name';n.style.color=g[1];n.textContent=U.groups[k];w.appendChild(n);
+[1,2,3].forEach(k=>{const w=document.createElement('div');w.className='grp';
+const n=document.createElement('div');n.className='grp-name';n.textContent=U.groups[k];w.appendChild(n);
 const r=document.createElement('div');r.className='chips';
-D.forEach((d,i)=>{if(d.g!==k)return;const b=document.createElement('button');b.className='chip';b.textContent=d[L].t;b.style.color=g[1];b.onclick=()=>show(i);r.appendChild(b);B[i]=b;});
+D.forEach((d,i)=>{if(d.g!==k)return;const b=document.createElement('button');b.className='chip';b.textContent=d[L].t;b.style.color=PC(i)[1];b.style.borderBottom='3px solid '+PC(i)[2];b.onclick=()=>show(i);r.appendChild(b);B[i]=b;});
 w.appendChild(r);gw.appendChild(w);});
 show(cur);}
 const tile=(k,v,col)=>`<div class="tile"><b style="color:${col}">${k}</b>${v}</div>`;
 const S=-800,E=2026,p=v=>(v-S)/(E-S)*100;
-function show(i){cur=(i+N)%N;const d=D[cur],x=d[L],g=G[d.g],U=UI[L];
-B.forEach((b,k)=>{const gg=G[D[k].g];b.style.background=k===cur?gg[0]:'rgba(255,255,255,.45)';b.style.borderColor=k===cur?gg[2]:'rgba(255,255,255,.9)';});
+function show(i){cur=(i+N)%N;const d=D[cur],x=d[L],g=PC(cur),U=UI[L];$('card').style.setProperty('--c',g[2]);
+B.forEach((b,k)=>{const gg=PC(k);b.style.background=k===cur?gg[0]:'rgba(255,255,255,.45)';b.style.borderColor=k===cur?gg[2]:'rgba(255,255,255,.9)';b.style.borderBottomColor=gg[2];});
 const ph=`<div class="ph" style="color:${g[1]}">${ico(cur,g[2],34)}<span>${U.ph}</span></div>`;
-$('frame').innerHTML=`<img src="negare/${IMGS[cur]}" alt="${x.t}" loading="lazy">`+`<span class="num">${num(cur+1)} ${U.of} ${num(N)}</span>`;
+$('frame').innerHTML=`<img src="negare/${IMGS[cur]}" alt="${x.t}" loading="lazy">`;
 const im=$('frame').querySelector('img');im.onerror=()=>{im.outerHTML=ph;};
 $('hd').innerHTML=`<div class="emb" style="background:${g[0]}">${ico(cur,g[1],38)}</div><div><h2 style="color:${g[1]}">${x.t}</h2><span class="pill" style="background:${g[0]};color:${g[1]}">${U.groups[d.g]}</span></div>`;
 $('tl').innerHTML=`<div class="bar"><i style="inset-inline-start:${p(d.s)}%;width:${Math.max(p(d.e)-p(d.s),1.5)}%;background:${g[2]}"></i></div><div class="ticks"><span>${U.ticks[0]}</span><span>${U.ticks[1]}</span><span>${U.ticks[2]}</span></div>`;
 const pr=cur>0?D[cur-1][L].t:'—',nx=cur<N-1?D[cur+1][L].t:'—';
-$('bd').innerHTML=`<div class="tiles"><div class="g2">${tile(U.k.y,num(x.y),g[2])}${tile(U.k.o,x.o,g[2])}</div>
-${tile(U.k.c,x.c,g[2])}${tile(U.k.a,x.a,g[2])}
-${tile(U.k.f,'<ul>'+x.f.map(f=>'<li>'+f+'</li>').join('')+'</ul>',g[2])}
-<div class="g2">${tile(U.k.u,x.u,g[2])}${tile(U.k.m,x.m,g[2])}</div>
-${tile(U.k.w,x.w,g[2])}${tile(U.k.pn,pr+U.arr+'<span style="font-weight:700">'+x.t+'</span>'+U.arr+nx,g[2])}</div>`;}
+$('bd').innerHTML=`<div class="tiles"><div class="g2">${tile(U.k.y,num(x.y),g[1])}${tile(U.k.o,x.o,g[1])}</div>
+${tile(U.k.c,x.c,g[1])}${tile(U.k.a,x.a,g[1])}
+${tile(U.k.f,'<ul>'+x.f.map(f=>'<li>'+f+'</li>').join('')+'</ul>',g[1])}
+<div class="g2">${tile(U.k.u,x.u,g[1])}${tile(U.k.m,x.m,g[1])}</div>
+${tile(U.k.w,x.w,g[1])}${tile(U.k.pn,pr+U.arr+'<span style="font-weight:700">'+x.t+'</span>'+U.arr+nx,g[1])}</div>`;}
 $('pv').onclick=()=>show(cur-1);
 $('nx').onclick=()=>show(cur+1);
 $('lang').onclick=()=>{L=L==='fa'?'sv':'fa';try{localStorage.setItem('honar-lang',L);}catch(e){}build();};
