@@ -20,6 +20,7 @@
 <title>آزمون دانش · Kunskapstest · انجمن ایرانیان سوندبی‌بری</title>
 <meta name="robots" content="noindex">
 <style>
+@font-face{font-family:"Lalezar";src:url("../takhte-shatranj/fonts/Lalezar-arabic.woff2") format("woff2");font-display:swap}
 @font-face{font-family:"Vazirmatn";src:url("../takhte-shatranj/fonts/Vazirmatn-wght.woff2") format("woff2");font-weight:100 900;font-display:swap}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -80,6 +81,7 @@ border:2px solid #ffffff90;box-shadow:0 4px 12px color-mix(in srgb,var(--pc) 45%
 .grid button{font:inherit;font-size:12.5px;font-weight:700;padding:6px 0;border-radius:10px;border:1px solid #c5d3e4;background:#fff;cursor:pointer;color:#22303b}
 .grid button.a{background:#22303b;color:#fff;border-color:#22303b}
 .lvl .pill{min-height:78px;font-size:19px}
+.lvl .pill>.lz{font-family:"Lalezar","Vazirmatn",sans-serif;font-weight:400;font-size:24px;line-height:1.3;letter-spacing:0}
 .hint{font-size:12.5px;color:#566677;margin:14px 4px 0;line-height:1.9}
 .rules li{margin:6px 0;line-height:2}
 .big{font-size:26px;font-weight:700;margin:4px 4px 8px}
@@ -147,6 +149,7 @@ var DATA=null,APP=document.getElementById("app"),FAD="۰۱۲۳۴۵۶۷۸۹";
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function bi(a,b){var l=S.lang;if(l==="fa")return esc(a);if(l==="sv")return esc(b);return esc(a)+'<span class="sv" lang="sv" dir="ltr">'+esc(b)+"</span>"}
 function u(k){return bi(UI[k][0],UI[k][1])}
+function uz(k){var a=UI[k][0],b=UI[k][1],l=S.lang;if(l==="sv")return '<span class="lz">'+esc(b)+"</span>";return '<span class="lz">'+esc(a)+"</span>"+(l==="fa"?"":'<span class="sv" lang="sv" dir="ltr">'+esc(b)+"</span>")}
 function plain(k){return S.lang==="sv"?UI[k][1]:UI[k][0]}
 function nm(n){return S.lang==="sv"?String(n):String(n).replace(/\d/g,function(d){return FAD[d]})}
 function T(o){return bi(o.fa,o.sv)}
@@ -170,8 +173,8 @@ function home(){
   var lv=[["medium","lvM","۱","1"],["hard","lvH","۲","2"]];
   var h='<h1>'+esc(UI.title[0])+'<small lang="sv" dir="ltr">'+esc(UI.title[1])+"</small></h1><p class='lead'>"+u("lead")+"</p><div class='card lvl'><ul class='sub'>";
   lv.forEach(function(x,i){var done=0;DATA.levels[x[0]].sections.forEach(function(s,si){if(S.best[key(x[0],si)]!=null)done++});
-    h+='<li><button type="button" class="pill" role="link" data-go="'+x[0]+'" data-l="'+(S.lang==="sv"?x[3]:x[2])+'" style="--pc:'+COL[i+1]+'">'+u(x[1])+'<span class="pd">'+u("lvD")+(done?bi(FAD[done]+" از ۵ بخش انجام‌شده",done+" av 5 delar klara"):"")+"</span></button></li>"});
-  h+='<li><button type="button" class="pill" role="link" data-go="rules" data-l="?" style="--pc:#f27a10">'+u("lvR")+"</button></li></ul></div>";
+    h+='<li><button type="button" class="pill" role="link" data-go="'+x[0]+'" data-l="'+(S.lang==="sv"?x[3]:x[2])+'" style="--pc:'+COL[i+1]+'">'+uz(x[1])+'<span class="pd">'+u("lvD")+(done?bi(FAD[done]+" از ۵ بخش انجام‌شده",done+" av 5 delar klara"):"")+"</span></button></li>"});
+  h+='<li><button type="button" class="pill" role="link" data-go="rules" data-l="?" style="--pc:#f27a10">'+uz("lvR")+"</button></li></ul></div>";
   APP.innerHTML=h;window.scrollTo(0,0);
 }
 function level(lv){
