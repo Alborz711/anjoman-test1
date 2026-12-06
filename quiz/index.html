@@ -121,7 +121,7 @@ var UI={
  back:["بازگشت","Tillbaka"],
  title:["آزمون دانش","Kunskapstest"],
  lead:["آزمونی دوزبانه برای سرگرمی و یادگیری دربارهٔ ایران و جهان. هر سطح پنج بخش ده‌پرسشی دارد. پس از هر بخش کارنامه‌تان را می‌بینید: پاسخ درست هر پرسش با توضیحی کوتاه. هر چند بار بخواهید می‌توانید دوباره بکوشید.","Ett tvåspråkigt quiz för nöje och lärande om Iran och världen. Varje nivå har fem delar med tio frågor. Efter varje del ser du ditt resultat med rätt svar och en kort förklaring. Du kan försöka igen hur många gånger du vill."],
- lvM:["سطح متوسط","Medelsvår nivå"],lvH:["سطح دشوار","Svår nivå"],lvR:["راهنما","Så fungerar det"],
+ lvE:["سطح آسان","Lätt nivå"],lvM:["سطح متوسط","Medelsvår nivå"],lvH:["سطح دشوار","Svår nivå"],lvR:["راهنما","Så fungerar det"],
  lvD:["۵ بخش · ۵۰ پرسش","5 delar · 50 frågor"],
  secs:["بخش‌ها","Delar"],
  best:["بهترین نتیجه","Bästa resultat"],notyet:["هنوز آزموده نشده","Inte gjord än"],
@@ -138,7 +138,7 @@ var UI={
  m0:["هر آزمون یک درس است. توضیح‌ها را بخوانید و دوباره امتحان کنید.","Varje försök är en lektion. Läs förklaringarna och försök igen."],
  ir:["ایران","Iran"],wd:["جهان","Världen"],
  rulesT:["راهنما","Så fungerar det"],
- r1:["دو سطح داریم: متوسط و دشوار. هر سطح پنج بخش موضوعی دارد و هر بخش ده پرسش.","Det finns två nivåer: medelsvår och svår. Varje nivå har fem ämnesdelar med tio frågor var."],
+ r1:["سه سطح داریم: آسان، متوسط و دشوار. هر سطح پنج بخش موضوعی دارد و هر بخش ده پرسش.","Det finns tre nivåer: lätt, medelsvår och svår. Varje nivå har fem ämnesdelar med tio frågor var."],
  r2:["هر پرسش چهار گزینه دارد و تنها یکی درست است. تا پایان بخش، پاسخ درست نشان داده نمی‌شود.","Varje fråga har fyra alternativ och bara ett är rätt. Rätt svar visas först när delen är klar."],
  r3:["پس از ده پرسش، کارنامهٔ بخش را می‌بینید: پاسخ شما، پاسخ درست و توضیحی کوتاه برای هر پرسش.","Efter tio frågor ser du resultatet: ditt svar, rätt svar och en kort förklaring till varje fråga."],
  r4:["هر بخش را هر چند بار بخواهید می‌توانید دوباره بیازمایید. بهترین نتیجهٔ شما فقط روی همین دستگاه نگه داشته می‌شود.","Du kan göra om varje del hur många gånger du vill. Ditt bästa resultat sparas bara på den här enheten."],
@@ -167,22 +167,22 @@ function lab(i){return S.lang==="fa"?UI.lbl[i]:"ABCD"[i]}
 function key(lv,si){return lv+"-"+si}
 function sec(lv,si){return DATA.levels[lv].sections[si]}
 function route(){
-  var h=location.hash.replace("#",""),m=/^(medium|hard)(?:-(\d))?$/.exec(h);
+  var h=location.hash.replace("#",""),m=/^(easy|medium|hard)(?:-(\d))?$/.exec(h);
   if(h==="rules")return rules();
   if(m){var si=m[2]==null?-1:+m[2]-1;if(si>=0&&si<DATA.levels[m[1]].sections.length)return quiz(m[1],si,S.pos[key(m[1],si)]||0);return level(m[1])}
   home();
 }
 function bestTxt(lv,si){var b=S.best[key(lv,si)];return b==null?bi(UI.notyet[0],UI.notyet[1]):bi(UI.best[0]+": "+String(b).replace(/\d/g,function(d){return FAD[d]})+" از ۱۰",UI.best[1]+": "+b+" av 10")}
 function home(){
-  var lv=[["medium","lvM","۱","1"],["hard","lvH","۲","2"]];
+  var lv=[["easy","lvE","۱","1"],["medium","lvM","۲","2"],["hard","lvH","۳","3"]];
   var h='<div class="hero"><img src="banner.jpg" alt=""><h1>'+esc(UI.title[0])+'<small lang="sv" dir="ltr">'+esc(UI.title[1])+"</small></h1></div><p class='lead'>"+u("lead")+"</p><div class='card lvl'><ul class='sub'>";
   lv.forEach(function(x,i){var done=0;DATA.levels[x[0]].sections.forEach(function(s,si){if(S.best[key(x[0],si)]!=null)done++});
-    h+='<li><button type="button" class="pill" role="link" data-go="'+x[0]+'" data-l="'+(S.lang==="sv"?x[3]:x[2])+'" style="--pc:'+COL[i+1]+'">'+uz(x[1])+'<span class="pd">'+u("lvD")+(done?bi(FAD[done]+" از ۵ بخش انجام‌شده",done+" av 5 delar klara"):"")+"</span></button></li>"});
+    h+='<li><button type="button" class="pill" role="link" data-go="'+x[0]+'" data-l="'+(S.lang==="sv"?x[3]:x[2])+'" style="--pc:'+COL[i]+'">'+uz(x[1])+'<span class="pd">'+u("lvD")+(done?bi(FAD[done]+" از ۵ بخش انجام‌شده",done+" av 5 delar klara"):"")+"</span></button></li>"});
   h+='<li><button type="button" class="pill" role="link" data-go="rules" data-l="?" style="--pc:#f27a10">'+uz("lvR")+"</button></li></ul></div>";
   APP.innerHTML=h;window.scrollTo(0,0);
 }
 function level(lv){
-  var L=DATA.levels[lv],h='<div class="big">'+u(lv==="medium"?"lvM":"lvH")+'</div><div class="card lvl"><ul class="sub">';
+  var L=DATA.levels[lv],h='<div class="big">'+u({easy:"lvE",medium:"lvM",hard:"lvH"}[lv])+'</div><div class="card lvl"><ul class="sub">';
   L.sections.forEach(function(s,si){h+='<li><button type="button" class="pill" role="link" data-go="'+lv+"-"+(si+1)+'" data-l="'+nm(si+1)+'" style="--pc:'+SCOL[si%5]+'">'+T(s.title)+'<span class="pd">'+bestTxt(lv,si)+"</span></button></li>"});
   h+='</ul></div><button class="mini" data-go="home">'+u("home")+"</button>";
   APP.innerHTML=h;window.scrollTo(0,0);
