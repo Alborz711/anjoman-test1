@@ -10,6 +10,9 @@
 @font-face{font-family:Vazirmatn;src:url(fonts/Vazirmatn-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:Vazirmatn;src:url(fonts/Vazirmatn-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:Lalezar;src:url(fonts/Lalezar-arabic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Estedad;src:url(fonts/estedad-arabic-600-normal.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+2010-2011,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Estedad;src:url(fonts/estedad-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Estedad;src:url(fonts/estedad-latin-ext-600-normal.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2C60-2C7F,U+A720-A7FF}
 *{box-sizing:border-box}
 body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;color:#2b2a28;background:#f6efe4;min-height:100vh;overflow-x:hidden}
 .bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(160deg,#fdf6ea,#f3eefc 55%,#fde9e1)}
@@ -23,7 +26,7 @@ body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;color:#2b2a28;background:#
 .grp{margin-bottom:10px}
 .grp-name{font-size:12.5px;font-weight:500;margin:0 4px 6px}
 .chips{display:flex;flex-wrap:wrap;gap:7px}
-.chip{font-family:inherit;font-size:13px;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 8px rgba(0,0,0,.05);transition:transform .15s;color:#2b2a28;text-decoration:none;display:inline-block}
+.chip{font-family:Estedad,Vazirmatn,sans-serif;font-weight:600;font-size:13.5px;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 8px rgba(0,0,0,.05);transition:transform .15s;color:#2b2a28;text-decoration:none;display:inline-block}
 .chip:active{transform:scale(.97)}
 .card{padding:14px;margin-top:14px}
 .frame{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/9;border:1px solid rgba(255,255,255,.95);box-shadow:0 6px 20px rgba(0,0,0,.15);background:rgba(255,255,255,.35)}
