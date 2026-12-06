@@ -1,0 +1,17 @@
+/* دکمهٔ یکسان «بازگشت به تارنمای انجمن» برای همهٔ صفحه‌ها */
+@font-face{font-family:"BZG Vazirmatn";src:url("Vazirmatn-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+a.bzg.bzg{display:inline-flex!important;align-items:center;justify-content:center;box-sizing:border-box!important;height:42px!important;min-height:0!important;width:auto!important;max-width:none!important;flex:0 0 auto;
+ margin:0!important;padding:0 6px 0 4px!important;border-style:solid!important;border-color:transparent!important;border-width:0 21px 0 32px!important;border-radius:0!important;
+ border-image:url("bg-fa.webp") 0 100 0 150 fill / 0 21px 0 32px stretch!important;
+ background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+ filter:drop-shadow(0 3px 5px rgba(80,55,20,.3));font-size:0!important;line-height:1!important;text-decoration:none!important;color:#123432!important;white-space:nowrap!important;
+ transition:transform .18s;cursor:pointer;position:relative}
+a.bzg.bzg>*{display:none!important}
+a.bzg.bzg::before{display:none!important}
+a.bzg.bzg::after{content:"بازگشت به تارنمای انجمن";font:700 13.5px/1 "BZG Vazirmatn",Vazirmatn,Tahoma,sans-serif;color:#123432;text-shadow:0 1px 0 rgba(255,255,255,.7);letter-spacing:0}
+html[lang^="sv"] a.bzg.bzg::after{content:"Tillbaka till föreningen";font-size:13px}
+a.bzg.bzg:hover,a.bzg.bzg:focus-visible{transform:scale(1.04)}
+a.bzg.bzg:focus-visible{outline:2px solid #b8862b;outline-offset:3px}
+@media (max-width:360px){a.bzg.bzg::after{font-size:12.5px}html[lang^="sv"] a.bzg.bzg::after{font-size:12px}}
+header.top:has(>a.bzg)>h1{min-width:0;flex:1 1 auto;text-align:center;font-size:clamp(15px,4.4vw,21px)!important}
+header.top:has(>a.bzg)>.lang{flex-shrink:0}
