@@ -48,6 +48,11 @@ body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;color:#2b2a28;background:#
 .tile{background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.95);border-radius:14px;padding:8px 12px;font-size:15.5px;font-weight:700;line-height:1.7;box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
 .tile b{display:block;font-size:11.5px;font-weight:500}
 .tile ul{margin:0;padding-inline-start:18px}
+.wk{display:inline-flex;align-items:center;gap:8px;vertical-align:middle;cursor:zoom-in;border:0;background:none;padding:0;font:inherit;color:inherit;text-align:start}
+.wk img{width:46px;height:69px;object-fit:cover;border-radius:6px;border:2px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.25);flex-shrink:0}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,13,20,.8);display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+.lb img{max-width:100%;max-height:90vh;border-radius:10px;box-shadow:0 10px 40px #000a}
+.lb[hidden]{display:none}
 .nav{display:flex;justify-content:space-between;margin-top:14px}
 </style>
 </head>
@@ -71,6 +76,7 @@ body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;color:#2b2a28;background:#
 <div class="tl" id="tl"></div>
 <div id="bd"></div>
 </div>
+<div class="lb" id="lb" hidden><img alt=""></div>
 <div class="nav">
 <button class="chip" id="pv"></button>
 <button class="chip" id="nx"></button>
@@ -130,6 +136,9 @@ sv:{t:'Modernism',y:'ca 1900–1945',o:'Paris, München, Wien, Moskva, Zürich',
 {g:3,s:1945,e:2026,
 fa:{t:'هنر معاصر',y:'۱۹۴۵ تا امروز',o:'سراسر اروپا و جهان',c:'جهانی‌شدن، رسانه‌های جمعی، فناوری دیجیتال',a:'بیکن، بویس، ریشتر، آبراموویچ',f:['اهمیت ایده بیش از اثر','هنر مفهومی، پاپ، مینیمال','چیدمان و اجرا'],u:'هویت، جامعه، مصرف، بدن',m:'ویدیو، بدن، فضا، کد',w:'آثار اجرایی، دیوارنگاره‌های خیابانی'},
 sv:{t:'Samtidskonst',y:'1945 till idag',o:'Hela Europa och världen',c:'Globalisering, massmedier, digital teknik',a:'Bacon, Beuys, Richter, Abramović',f:['Idén viktigare än objektet','Konceptkonst, popkonst, minimalism','Installation och performance'],u:'Identitet, samhälle, konsumtion, kroppen',m:'Video, kroppen, rummet, kod',w:'Performanceverk, gatumålningar'}}];
+/* نگارهٔ کوچک کنار نام اثر: [نام فارسی، نام سوئدی، فایل] */
+D[11].wi=[['دوشیزگان آوینیون','Flickorna från Avignon','negare/asar-avignon.jpg']];
+const works=(d,x)=>{let w=x.w;(d.wi||[]).forEach(a=>{const n=L==='fa'?a[0]:a[1];w=w.replace(n,`<button type="button" class="wk" data-img="${a[2]}"><img src="${a[2]}" alt="${n}" loading="lazy">${n}</button>`)});return w};
 const N=D.length;let cur=0,L='fa';const B=[];
 try{const q=new URLSearchParams(location.search).get('lang');const s=localStorage.getItem('honar-lang');L=(q||s)==='sv'?'sv':'fa';}catch(e){}
 const num=s=>L==='fa'?String(s).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]):String(s);
@@ -160,7 +169,10 @@ $('bd').innerHTML=`<div class="tiles"><div class="g2">${tile(U.k.y,num(x.y),g[1]
 ${tile(U.k.c,x.c,g[1])}${tile(U.k.a,x.a,g[1])}
 ${tile(U.k.f,'<ul>'+x.f.map(f=>'<li>'+f+'</li>').join('')+'</ul>',g[1])}
 <div class="g2">${tile(U.k.u,x.u,g[1])}${tile(U.k.m,x.m,g[1])}</div>
-${tile(U.k.w,x.w,g[1])}${tile(U.k.pn,pr+U.arr+'<span style="font-weight:700">'+x.t+'</span>'+U.arr+nx,g[1])}</div>`;}
+${tile(U.k.w,works(d,x),g[1])}${tile(U.k.pn,pr+U.arr+'<span style="font-weight:700">'+x.t+'</span>'+U.arr+nx,g[1])}</div>`;}
+$('bd').onclick=e=>{const b=e.target.closest('[data-img]');if(!b)return;const lb=$('lb');lb.querySelector('img').src=b.dataset.img;lb.querySelector('img').alt=b.textContent;lb.hidden=false};
+$('lb').onclick=()=>{$('lb').hidden=true};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('lb').hidden=true});
 $('pv').onclick=()=>show(cur-1);
 $('nx').onclick=()=>show(cur+1);
 $('lang').onclick=()=>{L=L==='fa'?'sv':'fa';try{localStorage.setItem('honar-lang',L);}catch(e){}build();};
