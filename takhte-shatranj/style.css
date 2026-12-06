@@ -620,3 +620,6 @@ body { background: var(--bg); color: var(--ink); }
 @media (prefers-reduced-motion: reduce) {
   .game-card .gc-go, .game-card .gc-go::after { animation: none; }
 }
+
+/* عنوان بازی با فونت لاله‌زار */
+.top h1 { font-family: 'Lalezar', 'Vazirmatn', sans-serif; font-weight: 400; letter-spacing: 0; }
