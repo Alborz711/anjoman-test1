@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="فیلم‌های ماندگار، انجمن ایرانیان سوندبی‌بری: معرفی فیلم‌های ماندگار ایرانی و سوئدی با پوستر، داستان کوتاه و دانستنی‌ها. Minnesvärda filmer.">
+<meta name="description" content="فیلم‌های ماندگار، انجمن ایرانیان سوندبی‌بری: معرفی فیلم‌های ماندگار ایران، سوئد و جهان با پوستر، داستان کوتاه و دانستنی‌ها. Minnesvärda filmer.">
 <title>فیلم‌های ماندگار · انجمن ایرانیان سوندبی‌بری</title>
 <meta name="theme-color" content="#f1f8ff">
 <link rel="icon" href="../tasvir/banner-logo.png">
@@ -40,6 +40,16 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .lead{text-align:center;font-size:14.5px;color:var(--muted);margin:2px auto 14px;max-width:640px;line-height:1.9}
 .note{text-align:center;font-size:12.5px;color:var(--muted);margin:6px 0 0}
 #gal{margin-top:0}
+/* country filter: ایران / سوئد / جهان */
+.flt{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:4px auto 14px}
+.flt button{border-radius:999px;padding:6px 18px;min-height:44px;font-size:15px;font-weight:800;cursor:pointer;color:var(--ca);
+ border:1px solid var(--wb);border-bottom:3px solid var(--c);
+ background:linear-gradient(160deg,color-mix(in srgb,var(--surface) 70%,transparent),color-mix(in srgb,var(--c) 18%,transparent));
+ -webkit-backdrop-filter:blur(12px) saturate(170%);backdrop-filter:blur(12px) saturate(170%);
+ box-shadow:inset 0 1px 0 #fff9,0 4px 12px color-mix(in srgb,var(--c) 22%,transparent);transition:transform .15s}
+.flt button:hover{transform:translateY(-2px)}
+.flt button[aria-pressed="true"]{color:#fff;text-shadow:0 1px 2px #0006;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 72%,#fff),var(--c) 70%)}
+.flt small{font-size:12px;font-weight:700;opacity:.85;margin-inline-start:6px}
 #detail{scroll-margin-top:80px;margin-top:16px}
 .pv{max-width:640px;margin:0 auto 12px;text-align:center;font-size:12.5px;color:var(--muted);border:1px dashed color-mix(in srgb,var(--c) 50%,transparent);border-radius:12px;padding:6px 10px}
 .month{text-align:center;margin:2px 0 12px}
@@ -161,6 +171,7 @@ body.locked{overflow:hidden}
 </header>
 <main class="wrap">
  <p class="pv" id="pv" hidden></p>
+ <div class="flt" id="flt" role="group"></div>
  <p class="lead" id="lead"></p>
  <section class="sec glass" id="gal" style="--c:#8e3ccb"><h2 id="hArch"></h2><div class="arch" id="arch"></div></section>
 
@@ -225,6 +236,11 @@ var MFA=["ژانویه","فوریه","مارس","آوریل","مه","ژوئن","
 function mLabel(k){var y=+k.slice(0,4),m=+k.slice(5,7)-1;return LANG==="sv"?MSV[m][0].toUpperCase()+MSV[m].slice(1)+" "+y:MFA[m]+" "+num(y)}
 /* ---------- which film ---------- */
 var Q=new URLSearchParams(location.search),ADMIN=Q.has("admin"),OPEN=false;
+/* country group from the poster credit line «ایران | ۱۳۴۸ | درام» */
+function grp(f){var c=((f.credits||{}).foot||"").split("|")[0].trim();return c==="ایران"?"ir":c==="سوئد"?"se":"w"}
+var GRPS=[["all","همه","Alla","#ffb400"],["ir","ایران","Iran","#2ebd59"],["se","سوئد","Sverige","#2a6df4"],["w","جهان","Världen","#c8202b"]];
+var G=GRPS.some(function(g){return g[0]===Q.get("g")})?Q.get("g"):"all";
+function shown(){return G==="all"?FILMS:FILMS.filter(function(f){return grp(f)===G})}
 var F=FILMS.filter(function(f){return f.m===Q.get("f")})[0]||FILMS[0];
 /* ---------- ratings: preview keeps them on this device; final version sends them to Google Sheets ---------- */
 function key(){return "filmmah-"+F.m}
@@ -257,7 +273,7 @@ function render(){var r=document.documentElement;r.lang=LANG==="sv"?"sv":"fa";r.
  $("h1").innerHTML=T("فیلم‌های ماندگار","Minnesvärda filmer")+"<small>"+T("Minnesvärda filmer","فیلم‌های ماندگار")+"</small>";
  $("lng").textContent=LANG==="sv"?"فارسی":"Svenska";
  $("pv").hidden=!ADMIN;$("pv").textContent=T("نمای مدیر: پرامپت نگاره‌ها پایین صفحه دیده می‌شوند.","Adminvy: bildprompter visas längst ned.");
- $("lead").textContent=T("معرفی فیلم‌های ماندگار سینمای ایران و سوئد. روی هر پوستر یا دکمهٔ «داستان و معرفی فیلم» بزنید تا داستان، دانستنی‌ها و شناسنامهٔ آن فیلم باز شود.","Minnesvärda filmer från Iran och Sverige. Tryck på en affisch eller på ”Läs om filmen” för att läsa handling, fakta och medverkande.");
+ $("lead").textContent=T("معرفی فیلم‌های ماندگار سینمای ایران، سوئد و جهان. روی هر پوستر یا دکمهٔ «داستان و معرفی فیلم» بزنید تا داستان، دانستنی‌ها و شناسنامهٔ آن فیلم باز شود.","Minnesvärda filmer från Iran, Sverige och världen. Tryck på en affisch eller på ”Läs om filmen” för att läsa handling, fakta och medverkande.");
  $("rnote").textContent=T("فعلاً امتیاز شما فقط روی همین دستگاه نگه داشته می‌شود.","Ditt betyg sparas än så länge bara på denna enhet.");
  $("art").innerHTML=poster(F);
  $("ttl").innerHTML=esc(L(F.title))+(F.en?'<small class="en" dir="ltr" lang="en">'+esc(F.en)+'</small>':'')+'<small class="sv">'+esc(F.orig)+'</small>';
@@ -268,9 +284,12 @@ function render(){var r=document.documentElement;r.lang=LANG==="sv"?"sv":"fa";r.
  $("hFacts").textContent=T("دانستنی‌ها","Visste du att …");$("facts").innerHTML=F.facts.map(li).join("");
  $("hRate").innerHTML=T("امتیاز و نظر شما","Ditt betyg och omdöme")+"<small>"+T("یک تا پنج ستاره","en till fem stjärnor")+"</small>";
  $("nm").placeholder=T("نام شما","Ditt namn");$("cm").placeholder=T("یک جمله دربارهٔ فیلم (دلخواه)","En mening om filmen (valfritt)");$("send").textContent=T("ثبت امتیاز","Skicka betyg");
- $("hArch").textContent=T("فیلم‌ها","Filmerna");
+ $("flt").setAttribute("aria-label",T("نمایش فیلم‌ها بر پایهٔ کشور","Visa filmer efter land"));
+ $("flt").innerHTML=GRPS.map(function(g){var n=g[0]==="all"?FILMS.length:FILMS.filter(function(f){return grp(f)===g[0]}).length;
+  return '<button type="button" data-g="'+g[0]+'" style="--c:'+g[3]+'" aria-pressed="'+(g[0]===G)+'">'+T(g[1],g[2])+'<small>'+num(n)+'</small></button>'}).join("");
+ $("hArch").textContent=G==="all"?T("فیلم‌ها","Filmerna"):T("فیلم‌های "+GRPS.filter(function(g){return g[0]===G})[0][1],"Filmer: "+GRPS.filter(function(g){return g[0]===G})[0][2]);
  var cols=["#c8202b","#2a6df4","#8e3ccb","#00b3a4","#ff8a1f","#2ebd59"];
- $("arch").innerHTML=FILMS.map(function(a,i){
+ $("arch").innerHTML=shown().map(function(a,i){
   return '<button type="button" class="ac glass'+(OPEN&&a===F?' cur':'')+'" data-m="'+a.m+'" style="--c:'+cols[i%cols.length]+'"><div class="mini">'+poster(a)+'</div><b>'+esc(L(a.title))+'</b>'+(a.en?'<i class="en" dir="ltr" lang="en">'+esc(a.en)+'</i>':'')+'<small>'+esc(T(a.chips[0][2],a.chips[0][3]))+' · '+esc(num(a.orig.split("· ")[1]||""))+'</small><span class="more">'+T("داستان و معرفی فیلم","Läs om filmen")+'</span></button>'}).join("");
  $("brief").hidden=!ADMIN;
  if(ADMIN){$("bSum").textContent=T("برای مدیر و نگارگر: پرامپت نگارهٔ «"+L(F.title)+"»","För admin och illustratör: bildprompt för ”"+L(F.title)+"”");
@@ -278,10 +297,11 @@ function render(){var r=document.documentElement;r.lang=LANG==="sv"?"sv":"fa";r.
  $("foot").innerHTML=T("انجمن ایرانیان سوندبی‌بری","Iranska föreningen i Sundbyberg")+' · <a href="../index.html">'+T("صفحهٔ نخست","Startsidan")+'</a>';
  $("mClose").textContent=T("بستن","Stäng");$("mPrev").textContent=T("→ فیلم قبلی","← Föregående");$("mNext").textContent=T("فیلم بعدی ←","Nästa →");
  renderRate()}
-function setUrl(){var u=new URL(location.href);u.searchParams.delete("m");if(OPEN)u.searchParams.set("f",F.m);else u.searchParams.delete("f");history.replaceState(null,"",u)}
+function setUrl(){var u=new URL(location.href);u.searchParams.delete("m");if(OPEN)u.searchParams.set("f",F.m);else u.searchParams.delete("f");if(G!=="all")u.searchParams.set("g",G);else u.searchParams.delete("g");history.replaceState(null,"",u)}
 function openFilm(f){F=f;pickN=0;OPEN=true;$("msg").textContent="";render();$("modal").hidden=false;document.body.classList.add("locked");$("modal").scrollTop=0;$("mbox").focus();setUrl()}
 function closeFilm(){OPEN=false;$("modal").hidden=true;document.body.classList.remove("locked");setUrl();render();var c=document.querySelector('#arch [data-m="'+F.m+'"]');if(c)c.focus()}
-function step(d){var i=FILMS.indexOf(F);openFilm(FILMS[(i+d+FILMS.length)%FILMS.length])}
+function step(d){var A=shown();if(A.indexOf(F)<0)A=FILMS;var i=A.indexOf(F);openFilm(A[(i+d+A.length)%A.length])}
+$("flt").onclick=function(e){var b=e.target.closest("[data-g]");if(!b||b.dataset.g===G)return;G=b.dataset.g;setUrl();render()};
 $("arch").onclick=function(e){var b=e.target.closest("[data-m]");if(!b)return;openFilm(FILMS.filter(function(f){return f.m===b.dataset.m})[0])};
 $("mClose").onclick=closeFilm;
 $("mPrev").onclick=function(){step(-1)};$("mNext").onclick=function(){step(1)};
