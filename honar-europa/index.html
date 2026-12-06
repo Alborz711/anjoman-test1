@@ -9,6 +9,7 @@
 @font-face{font-family:Vazirmatn;src:url(fonts/Vazirmatn-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Vazirmatn;src:url(fonts/Vazirmatn-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:Vazirmatn;src:url(fonts/Vazirmatn-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Lalezar;src:url(fonts/Lalezar-arabic.woff2) format("woff2");font-display:swap}
 *{box-sizing:border-box}
 body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;color:#2b2a28;background:#f6efe4;min-height:100vh;overflow-x:hidden}
 .bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(160deg,#fdf6ea,#f3eefc 55%,#fde9e1)}
@@ -17,7 +18,7 @@ body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;color:#2b2a28;background:#
 .glass{background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.85);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);box-shadow:0 8px 30px rgba(90,60,30,.10),inset 0 1px 0 rgba(255,255,255,.9);border-radius:22px}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 .title{text-align:center;padding:18px 14px;margin-bottom:14px}
-.title h1{margin:0;font-size:22px;font-weight:700;color:#3a2a14}
+.title h1{margin:0;font-family:Lalezar,Vazirmatn,sans-serif;font-size:28px;font-weight:400;line-height:1.5;color:#3a2a14}
 .title p{margin:6px 0 0;font-size:13px;color:#6b5a44}
 .grp{margin-bottom:10px}
 .grp-name{font-size:12.5px;font-weight:500;margin:0 4px 6px}
@@ -31,7 +32,7 @@ body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;color:#2b2a28;background:#
 .num{position:absolute;top:10px;inset-inline-start:10px;font-size:12px;padding:3px 11px;border-radius:999px;background:rgba(255,255,255,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.9);color:#3a2a14}
 .hd{display:flex;gap:12px;align-items:center;margin:-30px 10px 0;position:relative}
 .emb{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:2px solid rgba(255,255,255,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 4px 14px rgba(0,0,0,.12)}
-.hd h2{margin:26px 0 2px;font-size:23px;font-weight:700}
+.hd h2{margin:26px 0 2px;font-family:Lalezar,Vazirmatn,sans-serif;font-size:27px;font-weight:400;line-height:1.4}
 .pill{display:inline-block;font-size:11.5px;padding:2px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.9)}
 .tl{margin:16px 2px 12px}
 .bar{position:relative;height:12px;border-radius:999px;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 3px rgba(0,0,0,.08)}
