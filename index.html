@@ -60,6 +60,8 @@ nav.menu{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:8px
 #blank{min-height:46vh;padding:20px 0 30px}
 .pbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}.pbar .btn.alt{margin:0}
 #ptitle{font-size:32px;color:var(--lapis);margin:10px 0 14px}
+@font-face{font-family:"Lalezar";src:url("takhte-shatranj/fonts/Lalezar-arabic.woff2") format("woff2");font-display:swap}
+#blank.lzp #ptitle,#blank.lzp #pdyn h1{font-family:"Lalezar",Vazirmatn,Tahoma,sans-serif;font-weight:400;line-height:1.5}
 .tbar{display:flex;flex-wrap:wrap;gap:8px;padding:10px;margin-bottom:12px;background:var(--surface);border:2px solid var(--line);border-radius:12px;position:sticky;top:0;z-index:6}
 .tbar button{background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:8px;padding:2px 12px;min-height:36px}
 .tbar button:hover{border-color:var(--teal)}
@@ -2586,7 +2588,7 @@ function renderPage(){var h=location.hash.slice(1),html="";
  else if(h==="p-join")html=joinBox();
  else if(h==="p-about-us")html=aboutBox();
  else if(h==="p-news")html=newsBox()+'<div class="grid" style="margin-bottom:22px">'+nwHTML(newsList())+'</div>';
- pdyn.innerHTML=html;blank.classList.toggle("hasdyn",!!html);if(h==="p-ava")AVA.mount(pdyn);if(h==="p-jadval")JADVAL.mount(pdyn);if(h==="p-iran")IRAN.mount(pdyn,{lang:lang,noLang:true});if(h==="p-sher")SHER.mount(pdyn,{lang:lang});
+ pdyn.innerHTML=html;blank.classList.toggle("hasdyn",!!html);blank.classList.toggle("lzp",/^p-(ava|jadval|iran|sher)$/.test(h)||!!(h&&document.querySelector('a[data-poet][href="#'+h+'"]')));if(h==="p-ava")AVA.mount(pdyn);if(h==="p-jadval")JADVAL.mount(pdyn);if(h==="p-iran")IRAN.mount(pdyn,{lang:lang,noLang:true});if(h==="p-sher")SHER.mount(pdyn,{lang:lang});
  pdyn.querySelectorAll(".reg").forEach(function(b){b.onclick=function(){openReg(upcoming()[+b.getAttribute("data-k")])}});reveal(pdyn);if(h===PP_PAGE)ppShow();if(h==="p-stadgar-sv")showPdf();if(curId===h)loadContent()}
 var pdfU=null,pdfBytes=null;
 function pdfData(){if(!pdfBytes){var b=atob(STADGAR_PDF);pdfBytes=new Uint8Array(b.length);for(var k=0;k<b.length;k++)pdfBytes[k]=b.charCodeAt(k)}return pdfBytes}
