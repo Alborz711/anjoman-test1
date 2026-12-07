@@ -159,6 +159,28 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
 .cbtn[aria-pressed=true] i{background:#fff;box-shadow:none}
 .cbtn[aria-pressed=true] b{color:#fffc}
 .cbtn:focus-visible{outline:3px solid color-mix(in srgb,var(--k) 55%,#fff);outline-offset:2px}
+
+/* ---------- جستجوی هر واژه (Gemini) ---------- */
+.lk{--c:#2a6df4;--ca:color-mix(in srgb,#2a6df4 62%,#000);border-radius:22px;padding:12px 14px 14px;margin:4px 0 14px;
+ background:linear-gradient(160deg,color-mix(in srgb,var(--surface) 58%,transparent),color-mix(in srgb,var(--c) 22%,transparent));
+ -webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);
+ border:1px solid var(--wb);border-bottom:4px solid var(--c);
+ box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 80%,transparent),0 8px 22px color-mix(in srgb,var(--c) 24%,transparent)}
+@media (prefers-color-scheme:dark){.lk{--ca:color-mix(in srgb,#2a6df4 50%,#fff)}}
+.lk h2{margin:0 0 8px;text-align:center;font-family:"Lalezar","Vazirmatn",sans-serif;font-weight:400;font-size:22px;color:var(--ca)}
+.lkf{display:flex;gap:8px;flex-wrap:wrap}
+.lkf input{flex:1 1 200px;min-height:48px;border-radius:14px;border:1px solid var(--wb);background:color-mix(in srgb,var(--surface) 82%,transparent);padding:8px 14px;font-size:17px;box-shadow:inset 0 1px 3px #0000001a}
+.lkf input::placeholder{color:var(--muted);font-size:15px}
+.lkf .btn{min-height:48px;font-size:15px;font-weight:800}
+.lkr{margin-top:12px;text-align:center}
+.lkr:empty{display:none}
+.lkr .wrow{margin-bottom:4px}
+.lkr .mean{font-size:20px}
+.lkr .msg{color:var(--muted);font-weight:700;line-height:1.8}
+.lkr .msg.bad{color:var(--bad)}
+.lkr .more{display:inline-block;margin-top:6px;font-size:13px;color:var(--ca);font-weight:700;cursor:pointer;background:none;border:0;text-decoration:underline}
+.lk .dots::after{content:"";display:inline-block;width:1.2em;text-align:start;animation:lkd 1.2s steps(4) infinite}
+@keyframes lkd{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
 </style>
 <link rel="stylesheet" href="../bazgasht/bazgasht.css">
 </head>
@@ -169,6 +191,14 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
   <button type="button" class="lng" id="lng" lang="sv">Svenska</button>
 </header>
 <main class="wrap">
+  <section class="lk" id="lk" aria-labelledby="lkT">
+    <h2 id="lkT"></h2>
+    <form class="lkf" id="lkF" autocomplete="off">
+      <input id="lkQ" type="search" lang="sv" dir="ltr" maxlength="60" spellcheck="false" autocapitalize="off" enterkeyhint="search">
+      <button class="btn pri" id="lkB" type="submit"></button>
+    </form>
+    <div class="lkr" id="lkR" aria-live="polite"></div>
+  </section>
   <nav class="catbox" id="cats" aria-label="بخش‌ها"></nav>
   <div class="cat"><h2 id="catT"></h2><small id="catS"></small></div>
   <p class="lead" id="lead"></p>
@@ -298,7 +328,7 @@ function texts(){
  $("fcPrev").textContent=T("→ قبلی","← Föregående");$("fcAgain").textContent=T("↺ دوباره","↺ Igen");$("fcKnow").textContent=T("✓ بلد بودم","✓ Kunde");$("fcShuf").textContent=T("⤮ درهم","⤮ Blanda");
  $("ft").textContent=T("انجمن ایرانیان سوندبی‌بری · ۲۰۲۶","Iranska Föreningen i Sundbyberg · 2026");$("ftHome").textContent=T("صفحهٔ نخست","Startsida");$("ftVoice").textContent=T("صدای سوئدی:","Svensk röst:");
 }
-$("lng").onclick=function(){SV=!SV;try{localStorage.setItem("lang",SV?"sv":"fa")}catch(e){}texts();renderList();renderCard();renderQuiz()};
+$("lng").onclick=function(){SV=!SV;try{localStorage.setItem("lang",SV?"sv":"fa")}catch(e){}texts();lkTexts();renderList();renderCard();renderQuiz()};
 
 /* ---------- list ---------- */
 function forms(w){return artTag(w)+' <span class="sv">'+esc(w.sv)+'</span> · '+T("معرفه","best.")+': <span class="sv">'+esc(w.df)+'</span> · '+T("جمع","plural")+': <span class="sv">'+esc(w.pl)+'</span>'}
@@ -388,6 +418,54 @@ $("views").addEventListener("click",function(e){var t=e.target.closest(".tab");i
 
 $("cats").addEventListener("click",function(e){var t=e.target.closest("[data-cat]");if(!t||t.dataset.cat===CUR)return;stopAll();CUR=t.dataset.cat;try{localStorage.setItem("vazhe-cat",CUR)}catch(x){}
  renderCats();$("q").value="";renderList();deck=inCat();fi=0;known={};renderCard();Q=null;$("qbox").innerHTML="";$("qscore").textContent="";if(!$("vQuiz").hidden)newQuiz();else renderQuiz()});
+
+/* ---------- جستجوی هر واژهٔ سوئدی: معنی فارسی + تلفظ (Apps Script ← Gemini رایگان) ---------- */
+var LOOKUP_URL="";   /* نشانی Web app (…/exec) از jostoju-apps-script.gs */
+var LK={},lkCur=null,lkURL=null;
+function lkBusy(){return T("الان خطوط شلوغ است. لطفاً چند دقیقهٔ دیگر دوباره تلاش کنید.","Linjerna är upptagna just nu. Försök igen om några minuter.")}
+function lkTexts(){$("lkT").textContent=T("هر واژهٔ سوئدی را بنویسید","Skriv vilket svenskt ord som helst");
+ $("lkQ").placeholder=T("مثلاً: kylskåp، försäkring، trött …","t.ex. kylskåp, försäkring, trött …");
+ $("lkB").textContent=T("معنی و تلفظ","Betydelse och uttal");if(lkCur)lkShow(lkCur)}
+function lkPcmToWav(b64,mime){var bin=atob(b64),n=bin.length,u=new Uint8Array(n);for(var i=0;i<n;i++)u[i]=bin.charCodeAt(i);
+ if(u[0]===82&&u[1]===73&&u[2]===70&&u[3]===70)return new Blob([u],{type:"audio/wav"});
+ if(/mpeg|mp3/.test(mime||""))return new Blob([u],{type:"audio/mpeg"});
+ var rate=+((mime||"").match(/rate=(\d+)/)||[0,24000])[1],h=new DataView(new ArrayBuffer(44));
+ function W(o,t){for(var k=0;k<4;k++)h.setUint8(o+k,t.charCodeAt(k))}
+ W(0,"RIFF");h.setUint32(4,36+n,true);W(8,"WAVE");W(12,"fmt ");h.setUint32(16,16,true);h.setUint16(20,1,true);h.setUint16(22,1,true);
+ h.setUint32(24,rate,true);h.setUint32(28,rate*2,true);h.setUint16(32,2,true);h.setUint16(34,16,true);W(36,"data");h.setUint32(40,n,true);
+ return new Blob([h,u],{type:"audio/wav"})}
+function lkPlay(r,slow){stopAll();
+ if(r.local){speak(r.local.sv,slow);return}
+ if(!r.url){r.url=URL.createObjectURL(lkPcmToWav(r.audio,r.mime));r.audio=null}
+ AUD.onended=null;AUD.onerror=null;AUD.src=r.url;AUD.playbackRate=slow?.7:1;AUD.preservesPitch=true;var pr=AUD.play();if(pr&&pr.catch)pr.catch(function(){})}
+function lkShow(r){lkCur=r;var w=r.local,c=w&&CATS.filter(function(x){return x.id===w.c})[0];
+ var sv=w?w.sv:r.sv,a=w?(w.a==="pl"?"":w.a):(r.art||""),fa=w?w.fa:r.fa;
+ $("lkR").innerHTML='<div class="wrow"><span class="word sv" lang="sv">'+(a?'<span class="tag '+esc(a)+'">'+esc(a)+'</span> ':'')+esc(sv)+'</span>'+
+  '<button type="button" class="say" data-lk="1" aria-label="'+T("شنیدن ","Lyssna: ")+esc(sv)+'">'+SPK+'</button>'+
+  '<button type="button" class="say slow" data-lk="slow" aria-label="'+T("شنیدن آهسته","Lyssna långsamt")+'">'+T("آهسته","Långsamt")+'</button></div>'+
+  '<div class="mean" lang="fa" dir="rtl">'+esc(fa)+'</div>'+
+  (c?'<button type="button" class="more" data-lkcat="'+c.id+'" data-lkid="'+w.id+'">'+esc(T("این واژه با تصویر و جملهٔ نمونه در بخش «"+c.fa+"» هست","Ordet finns med bild och exempel under ”"+c.sv+"”"))+'</button>':'')}
+function lkMsg(m,bad){lkCur=null;$("lkR").innerHTML='<p class="msg'+(bad?' bad':'')+'">'+esc(m)+'</p>'}
+function lkLocal(q){var n=norm(q);for(var i=0;i<WORDS.length;i++){var w=WORDS[i];if(norm(w.sv)===n||norm(w.a+" "+w.sv)===n||norm(w.df)===n)return w}return null}
+$("lkF").addEventListener("submit",function(e){e.preventDefault();var q=$("lkQ").value.replace(/\s+/g," ").trim();if(!q)return;
+ var lw=lkLocal(q);if(lw){var r={local:lw};lkShow(r);lkPlay(r);return}
+ if(/[؀-ۿ]/.test(q)||!/^[A-Za-zÅÄÖåäöÉéÜü' \-]+$/.test(q)){lkMsg(T("لطفاً یک واژهٔ سوئدی بنویسید (با حروف لاتین).","Skriv ett svenskt ord (med latinska bokstäver)."),true);return}
+ var k=q.toLowerCase();if(LK[k]){lkShow(LK[k]);lkPlay(LK[k]);return}
+ if(!LOOKUP_URL){lkMsg(lkBusy(),true);return}
+ $("lkB").disabled=true;$("lkR").innerHTML='<p class="msg"><span class="dots">'+esc(T("در حال یافتن معنی و ساختن تلفظ","Hämtar betydelse och uttal"))+'</span></p>';
+ var done=false,timer=setTimeout(function(){if(!done){done=true;$("lkB").disabled=false;lkMsg(lkBusy(),true)}},45000);
+ fetch(LOOKUP_URL+(LOOKUP_URL.indexOf("?")<0?"?":"&")+"w="+encodeURIComponent(q)).then(function(r){return r.json()}).then(function(d){
+  if(done)return;done=true;clearTimeout(timer);$("lkB").disabled=false;
+  if(d&&d.audio&&d.fa){LK[k]=d;lkShow(d);lkPlay(d);return}
+  if(d&&d.err==="notsv"){lkMsg(T("این واژه در زبان سوئدی پیدا نشد. املای آن را بررسی کنید.","Ordet hittades inte på svenska. Kontrollera stavningen."),true);return}
+  lkMsg(lkBusy(),true)})
+ .catch(function(){if(done)return;done=true;clearTimeout(timer);$("lkB").disabled=false;lkMsg(lkBusy(),true)})});
+$("lkR").addEventListener("click",function(e){var t=e.target.closest("[data-lk],[data-lkcat]");if(!t||!lkCur)return;
+ if(t.dataset.lk){lkPlay(lkCur,t.dataset.lk==="slow");return}
+ var id=t.dataset.lkid,b=document.querySelector('#cats [data-cat="'+t.dataset.lkcat+'"]');
+ if(b&&t.dataset.lkcat!==CUR)b.click();var lt=document.querySelector('#views .tab[data-v="list"]');if(lt&&lt.getAttribute("aria-selected")!=="true")lt.click();
+ setTimeout(function(){var el=$("c-"+id);if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("speaking");setTimeout(function(){el.classList.remove("speaking")},2500)}},60)});
+lkTexts();
 texts();renderList();renderCard();renderQuiz();
 })();
 </script>
