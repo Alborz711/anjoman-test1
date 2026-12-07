@@ -65,6 +65,9 @@ p{line-height:1.95;margin:0 0 8px}
 .m-close{background:linear-gradient(180deg,#ffd25c,#ffb400);color:#2a1d00;border-color:#ffe39a}
 .modal .glass{background:linear-gradient(160deg,color-mix(in srgb,var(--surface) 94%,transparent),color-mix(in srgb,var(--c) 14%,var(--surface)))}
 body.locked{overflow:hidden}
+/* keep the page header (back + language button) visible above the open dialog */
+body.locked .top{z-index:60}
+body.locked .modal{top:var(--toph,0px)}
 .hero{border-radius:28px;padding:16px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
 @media (min-width:700px){.hero{grid-template-columns:220px minmax(0,1fr);align-items:start}}
 .hero .disc{width:100%;max-width:220px}
@@ -220,6 +223,7 @@ $("mClose").onclick=closeC;$("mPrev").onclick=function(){step(-1)};$("mNext").on
 $("modal").onclick=function(e){if(e.target===this)closeC()};
 document.addEventListener("keydown",function(e){if(OPEN&&e.key==="Escape")closeC()});
 $("lng").onclick=function(){LANG=LANG==="sv"?"fa":"sv";LS.set("lang",LANG);render()};
+(function(){var t=document.querySelector(".top");if(!t)return;function h(){document.documentElement.style.setProperty("--toph",t.offsetHeight+"px")}h();addEventListener("resize",h);if(window.ResizeObserver)new ResizeObserver(h).observe(t)})();
 render();
 var q=C.filter(function(a){return a.id===Q.get("c")})[0];if(q)openC(q);
 </script>

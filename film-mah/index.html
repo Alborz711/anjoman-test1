@@ -160,6 +160,9 @@ details.brief li{line-height:1.9}
 .m-close{background:linear-gradient(180deg,#ffd25c,#ffb400);color:#2a1d00;border-color:#ffe39a}
 .m-box #detail{margin-top:0}
 body.locked{overflow:hidden}
+/* keep the page header (back + language button) visible above the open dialog */
+body.locked .top{z-index:60}
+body.locked .modal{top:var(--toph,0px)}
 .modal .glass{background:linear-gradient(160deg,color-mix(in srgb,var(--surface) 94%,transparent),color-mix(in srgb,var(--c) 14%,var(--surface)))}
 </style>
 <link rel="stylesheet" href="../bazgasht/bazgasht.css">
@@ -309,6 +312,7 @@ $("mPrev").onclick=function(){step(-1)};$("mNext").onclick=function(){step(1)};
 $("modal").onclick=function(e){if(e.target===this)closeFilm()};
 document.addEventListener("keydown",function(e){if(!OPEN)return;if(e.key==="Escape")closeFilm()});
 $("lng").onclick=function(){LANG=LANG==="sv"?"fa":"sv";LS.set("lang",LANG);render()};
+(function(){var t=document.querySelector(".top");if(!t)return;function h(){document.documentElement.style.setProperty("--toph",t.offsetHeight+"px")}h();addEventListener("resize",h);if(window.ResizeObserver)new ResizeObserver(h).observe(t)})();
 render();
 if(Q.get("f")&&FILMS.some(function(f){return f.m===Q.get("f")}))openFilm(F);
 </script>
