@@ -57,13 +57,13 @@ p{line-height:1.95;margin:0 0 8px}
 .ac .more{display:inline-block;margin-top:8px;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:800;color:#fff;text-shadow:0 1px 2px #0006;
  background:linear-gradient(160deg,color-mix(in srgb,var(--c) 72%,#fff),var(--c) 70%);border:1px solid color-mix(in srgb,var(--c) 60%,#fff);box-shadow:inset 0 1px 0 #fff8,0 4px 10px color-mix(in srgb,var(--c) 35%,transparent)}
 /* dialog */
-.modal{position:relative;padding:14px 10px 40px}
+.cdlg{position:relative;padding:14px 10px 40px}
 .m-box{width:100%;max-width:900px;margin:0 auto;outline:none}
 .m-bar{position:sticky;top:calc(var(--toph,0px) + 8px);z-index:4;display:flex;justify-content:space-between;gap:8px;margin-bottom:10px}
 .m-btn{border:1px solid #ffffff99;border-radius:999px;min-height:44px;padding:6px 16px;font-size:14px;font-weight:800;cursor:pointer;color:var(--ink);
  background:linear-gradient(180deg,color-mix(in srgb,var(--surface) 92%,transparent),color-mix(in srgb,var(--surface) 70%,transparent));box-shadow:0 4px 14px #0006}
 .m-close{background:linear-gradient(180deg,#ffd25c,#ffb400);color:#2a1d00;border-color:#ffe39a}
-.modal .glass{background:linear-gradient(160deg,color-mix(in srgb,var(--surface) 94%,transparent),color-mix(in srgb,var(--c) 14%,var(--surface)))}
+.cdlg .glass{background:linear-gradient(160deg,color-mix(in srgb,var(--surface) 94%,transparent),color-mix(in srgb,var(--c) 14%,var(--surface)))}
 /* keep the page header (back + language button) visible above the open dialog */
 body.locked .top{z-index:60}
 /* شناسنامه در جریان خود صفحه باز می‌شود (نه پنجرهٔ شناور) تا در همهٔ لپ‌تاپ‌ها کامل دیده شود */
@@ -74,7 +74,7 @@ body.locked *,body.locked *::before,body.locked *::after{-webkit-backdrop-filter
 body.locked .top{position:relative;background:var(--surface)}
 body.locked .m-bar{position:static}
 body.locked .disc::after{display:none}
-.modal .glass{-webkit-backdrop-filter:none;backdrop-filter:none}
+.cdlg .glass{-webkit-backdrop-filter:none;backdrop-filter:none}
 #sClips{position:relative;z-index:2}
 .hero{border-radius:28px;padding:16px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
 @media (min-width:700px){.hero{grid-template-columns:220px minmax(0,1fr);align-items:start}}
@@ -115,7 +115,7 @@ ul.why li::before{content:"";position:absolute;inset-inline-start:4px;top:.62em;
  <p class="note" id="note"></p>
  <footer class="foot" id="foot"></footer>
 </main>
-<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="ttl">
+<div class="cdlg" id="cdlg" hidden role="dialog" aria-modal="true" aria-labelledby="ttl">
  <div class="m-box" id="mbox" tabindex="-1">
   <div class="m-bar">
    <button type="button" class="m-btn" id="mPrev"></button>
@@ -212,7 +212,7 @@ function render(){var r=document.documentElement;r.lang=LANG==="sv"?"sv":"fa";r.
  $("mClose").textContent=T("بستن","Stäng");$("mPrev").textContent=T("→ آهنگساز قبلی","← Föregående");$("mNext").textContent=T("آهنگساز بعدی ←","Nästa →");
  if(OPEN)detail()}
 function face(a){return a.img?'<img src="img/'+a.img+'.webp" alt="'+esc(L(a.name))+'" loading="lazy" decoding="async">':'<span>'+a.ini+'</span>'}
-function detail(){var a=CUR;$("modal").style.setProperty("--c",a.c);
+function detail(){var a=CUR;$("cdlg").style.setProperty("--c",a.c);
  $("dDisc").innerHTML=face(a);$("dDisc").classList.toggle("hole",!!a.img);
  $("ttl").innerHTML=esc(L(a.name))+(LANG==="fa"?'<small>'+esc(a.name[1])+'</small>':'');
  $("chips").innerHTML=[[T("زادروز و درگذشت","Levde"),yrs(a)],[T("زادگاه و جای درگذشت","Född – död i"),L(a.place)],[T("کشور","Land"),L(a.land)],[T("دوره","Epok"),L(a.era)]]
@@ -223,13 +223,13 @@ function detail(){var a=CUR;$("modal").style.setProperty("--c",a.c);
  $("hWorks").textContent=T("آثار نامدار","Kända verk");
  $("works").innerHTML=a.works.map(function(w){return "<li>"+esc(L(w))+"</li>"}).join("")}
 function setUrl(){var u=new URL(location.href);if(OPEN)u.searchParams.set("c",CUR.id);else u.searchParams.delete("c");history.replaceState(null,"",u)}
-function openC(a){if(PLAYING)stop();CUR=a;OPEN=true;detail();$("modal").hidden=false;document.body.classList.add("locked");window.scrollTo(0,0);try{$("mbox").focus({preventScroll:true})}catch(e){}setUrl()}
-function closeC(){if(PLAYING)stop();OPEN=false;$("modal").hidden=true;document.body.classList.remove("locked");setUrl();var b=document.querySelector('#arch [data-id="'+CUR.id+'"]');if(b){b.focus({preventScroll:true});b.scrollIntoView({block:"center"})}}
+function openC(a){if(PLAYING)stop();CUR=a;OPEN=true;detail();$("cdlg").hidden=false;document.body.classList.add("locked");window.scrollTo(0,0);try{$("mbox").focus({preventScroll:true})}catch(e){}setUrl()}
+function closeC(){if(PLAYING)stop();OPEN=false;$("cdlg").hidden=true;document.body.classList.remove("locked");setUrl();var b=document.querySelector('#arch [data-id="'+CUR.id+'"]');if(b){b.focus({preventScroll:true});b.scrollIntoView({block:"center"})}}
 function step(d){var i=C.indexOf(CUR);openC(C[(i+d+C.length)%C.length])}
 $("arch").onclick=function(e){var b=e.target.closest("[data-id]");if(b)openC(C.filter(function(a){return a.id===b.dataset.id})[0])};
 $("clips").onclick=function(e){var b=e.target.closest("[data-f]");if(b)toggle(b.dataset.f)};
 $("mClose").onclick=closeC;$("mPrev").onclick=function(){step(-1)};$("mNext").onclick=function(){step(1)};
-$("modal").onclick=function(e){if(e.target===this)closeC()};
+$("cdlg").onclick=function(e){if(e.target===this)closeC()};
 document.addEventListener("keydown",function(e){if(OPEN&&e.key==="Escape")closeC()});
 $("lng").onclick=function(){LANG=LANG==="sv"?"fa":"sv";LS.set("lang",LANG);render()};
 (function(){var t=document.querySelector(".top");if(!t)return;function h(){document.documentElement.style.setProperty("--toph",t.offsetHeight+"px")}h();addEventListener("resize",h);if(window.ResizeObserver)new ResizeObserver(h).observe(t)})();
