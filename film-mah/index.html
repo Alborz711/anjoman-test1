@@ -163,6 +163,14 @@ body.locked{overflow:hidden}
 /* keep the page header (back + language button) visible above the open dialog */
 body.locked .top{z-index:60}
 body.locked .modal{top:var(--toph,0px)}
+/* داستان فیلم در جریان خود صفحه باز می‌شود (نه پنجرهٔ شناور) تا در کروم لپ‌تاپ‌های ویندوزی کامل کشیده شود — مانند «موسیقی کلاسیک جهان» */
+.modal{position:relative;inset:auto;z-index:auto;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;overflow:visible;padding:14px 0 40px}
+body.locked{overflow:visible;background-attachment:scroll}
+body.locked .modal{top:auto}
+body.locked main.wrap>:not(#modal){display:none}
+body.locked *,body.locked *::before,body.locked *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body.locked .top{position:relative;background:var(--surface)}
+body.locked .m-bar{position:static}
 .modal .glass{background:linear-gradient(160deg,color-mix(in srgb,var(--surface) 94%,transparent),color-mix(in srgb,var(--c) 14%,var(--surface)))}
 </style>
 <link rel="stylesheet" href="../bazgasht/bazgasht.css">
@@ -302,14 +310,14 @@ function render(){var r=document.documentElement;r.lang=LANG==="sv"?"sv":"fa";r.
  $("mClose").textContent=T("بستن","Stäng");$("mPrev").textContent=T("→ فیلم قبلی","← Föregående");$("mNext").textContent=T("فیلم بعدی ←","Nästa →");
  renderRate()}
 function setUrl(){var u=new URL(location.href);u.searchParams.delete("m");if(OPEN)u.searchParams.set("f",F.m);else u.searchParams.delete("f");if(G!=="all")u.searchParams.set("g",G);else u.searchParams.delete("g");history.replaceState(null,"",u)}
-function openFilm(f){F=f;pickN=0;OPEN=true;$("msg").textContent="";render();$("modal").hidden=false;document.body.classList.add("locked");$("modal").scrollTop=0;$("mbox").focus();setUrl()}
-function closeFilm(){OPEN=false;$("modal").hidden=true;document.body.classList.remove("locked");setUrl();render();var c=document.querySelector('#arch [data-m="'+F.m+'"]');if(c)c.focus()}
+function openFilm(f){F=f;pickN=0;OPEN=true;$("msg").textContent="";render();$("modal").hidden=false;document.body.classList.add("locked");window.scrollTo(0,0);try{$("mbox").focus({preventScroll:true})}catch(e){}setUrl()}
+function closeFilm(){OPEN=false;$("modal").hidden=true;document.body.classList.remove("locked");setUrl();render();var c=document.querySelector('#arch [data-m="'+F.m+'"]');if(c){try{c.focus({preventScroll:true})}catch(e){}c.scrollIntoView({block:"center"})}}
 function step(d){var A=shown();if(A.indexOf(F)<0)A=FILMS;var i=A.indexOf(F);openFilm(A[(i+d+A.length)%A.length])}
 $("flt").onclick=function(e){var b=e.target.closest("[data-g]");if(!b||b.dataset.g===G)return;G=b.dataset.g;setUrl();render()};
 $("arch").onclick=function(e){var b=e.target.closest("[data-m]");if(!b)return;openFilm(FILMS.filter(function(f){return f.m===b.dataset.m})[0])};
 $("mClose").onclick=closeFilm;
 $("mPrev").onclick=function(){step(-1)};$("mNext").onclick=function(){step(1)};
-$("modal").onclick=function(e){if(e.target===this)closeFilm()};
+
 document.addEventListener("keydown",function(e){if(!OPEN)return;if(e.key==="Escape")closeFilm()});
 $("lng").onclick=function(){LANG=LANG==="sv"?"fa":"sv";LS.set("lang",LANG);render()};
 (function(){var t=document.querySelector(".top");if(!t)return;function h(){document.documentElement.style.setProperty("--toph",t.offsetHeight+"px")}h();addEventListener("resize",h);if(window.ResizeObserver)new ResizeObserver(h).observe(t)})();
