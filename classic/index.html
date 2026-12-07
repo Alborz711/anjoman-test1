@@ -68,6 +68,12 @@ p{line-height:1.95;margin:0 0 8px}
 body.locked .top{z-index:60}
 /* شناسنامه در جریان خود صفحه باز می‌شود (نه پنجرهٔ شناور) تا در همهٔ لپ‌تاپ‌ها کامل دیده شود */
 body.locked main.wrap{display:none}
+/* لپ‌تاپ‌های ویندوزی (کارت گرافیک): در نمای شناسنامه هیچ جلوهٔ تار شدن، پس‌زمینهٔ ثابت یا نوار چسبان نباشد تا همه‌چیز کامل کشیده شود */
+body.locked{background-attachment:scroll}
+body.locked *,body.locked *::before,body.locked *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body.locked .top{position:relative;background:var(--surface)}
+body.locked .m-bar{position:static}
+body.locked .disc::after{display:none}
 .modal .glass{-webkit-backdrop-filter:none;backdrop-filter:none}
 #sClips{position:relative;z-index:2}
 .hero{border-radius:28px;padding:16px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
@@ -183,6 +189,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp
 function num(n){return LANG==="sv"?String(n):String(n).replace(/\d/g,function(d){return "۰۱۲۳۴۵۶۷۸۹"[d]})}
 function yrs(a){return num(a.y[0])+" – "+num(a.y[1])}
 var ICON_PLAY='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',ICON_PAUSE='<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>';
+try{history.scrollRestoration="manual"}catch(e){}
 var Q=new URLSearchParams(location.search),CUR=C[0],OPEN=false;
 /* پخش: یک پخش‌کننده برای همهٔ تکه‌ها */
 var AU=new Audio(),PLAYING=null;AU.preload="none";
