@@ -1352,7 +1352,7 @@ setInterval(function(){if(vis&&!document.hidden&&!playing&&Date.now()-last>18000
 </footer>
 <script>(function(){
 /* «راه‌های تماس» در منو → رفتن به فوتر */
-function go(){if(location.hash==="#p-contact"){history.replaceState(null,"",location.pathname+location.search);window.dispatchEvent(new HashChangeEvent("hashchange"));setTimeout(function(){document.getElementById("tamas").scrollIntoView({behavior:"smooth"})},450)}}
+function go(){if(location.hash==="#p-contact"){history.replaceState(null,"",location.pathname+location.search);window.dispatchEvent(new HashChangeEvent("hashchange"));setTimeout(function(){if(window.cancelHomeRestore)cancelHomeRestore();document.getElementById("tamas").scrollIntoView({behavior:"smooth"})},450)}}
 addEventListener("hashchange",go);go();
 var f=document.getElementById("ftnews"),m=document.getElementById("ftmsg");
 f.addEventListener("submit",function(e){e.preventDefault();var v=f.email.value.trim(),fa=document.documentElement.lang!=="sv";
@@ -1715,10 +1715,21 @@ function delPost(pid){var id=curId,p=pagePosts(id).filter(function(x){return x.i
  api({kind:"postdel",pass:ADM&&ADM.pass,pid:pid}).then(function(r){
   if(r&&r.ok){POSTS=POSTS.filter(function(x){return x.id!==pid});cachePosts();loadContent();stat("نوشتار پاک شد.","Inlägget är borttaget.")}
   else apiErr(r,"پاک کردن نشد","Kunde inte ta bort")},function(){stat("اتصال برقرار نشد؛ دوباره امتحان کنید.","Ingen anslutning; försök igen.","#c62828")})}
+/* بازگشت به همان جای صفحهٔ اصلی */
+try{history.scrollRestoration="manual"}catch(e){}
+var HOMEY=0,HRT=0;try{if(sessionStorage.getItem("homeRet")==="1")HOMEY=+sessionStorage.getItem("homeY")||0;sessionStorage.removeItem("homeRet")}catch(e){}
+function homeVis(){var b=document.getElementById("blank");return b&&b.hidden&&!location.hash.slice(1)}
+function cancelHomeRestore(){HRT=0}
+["wheel","touchstart","keydown","mousedown"].forEach(function(t){addEventListener(t,cancelHomeRestore,{capture:true,passive:true})});
+addEventListener("scroll",function(){if(!HRT&&homeVis()){HOMEY=window.pageYOffset;try{sessionStorage.setItem("homeY",HOMEY)}catch(e){}}},{passive:true});
+addEventListener("pagehide",function(){try{if(homeVis())sessionStorage.setItem("homeY",window.pageYOffset);sessionStorage.setItem("homeRet","1")}catch(e){}});
+function restoreHome(){var y=HOMEY,id=Date.now(),end=id+3000;HRT=id;
+ (function step(){if(HRT!==id)return;if(location.hash.slice(1)){HRT=0;return}jumpTo(y);if(Date.now()<end)setTimeout(step,120);else HRT=0})();
+ requestAnimationFrame(function(){if(HRT===id)jumpTo(y)})}
 function route(){var h=location.hash.slice(1),on=!!PAGES[h];
  if(ed.isContentEditable&&curId&&curId!==h){saveDraft();setEdit(false)}
  ["home0","home1","homecards","home2"].forEach(function(i){document.getElementById(i).hidden=on});(function(b){if(b&&window.OTD)b.style.display=on?"none":""})(document.getElementById("otdbox"));document.querySelector("header.top").style.display=on?"":"none";document.getElementById("blank").hidden=!on;
- if(on){if(curId!==h)stat();curId=h;setEdit(false);loadContent()}else curId=null;if(on||!h)jumpTo(0);if(!h){requestAnimationFrame(function(){jumpTo(0)});setTimeout(function(){if(!location.hash.slice(1))jumpTo(0)},300)}}
+ if(on){if(curId!==h)stat();curId=h;setEdit(false);loadContent()}else curId=null;if(on)jumpTo(0);if(!h)restoreHome()}
 window.addEventListener("hashchange",route);
 btn.addEventListener("click",function(){pageText();loadContent()});btn2.addEventListener("click",function(){pageText();loadContent()});
 pedit.onclick=function(){startEdit(null)};
