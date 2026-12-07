@@ -40,6 +40,7 @@ h2.sec{font-family:"Lalezar","Vazirmatn",sans-serif;font-weight:400;font-size:24
 .ev .cd.live{color:#7ef0b4;font-weight:700}
 .ev .lock{font-size:12.5px;opacity:.85}
 .ev .go{margin-top:4px;border:1px solid var(--gold);background:linear-gradient(180deg,#f0c766,#d49e34);color:#1b2147;font-weight:800;border-radius:14px;min-height:46px;font-size:15.5px;cursor:pointer}
+.msg{grid-column:1/-1;text-align:center;opacity:.85;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--glass)}
 .ev .go:hover{filter:brightness(1.07)}
 /* lobby */
 .ov{position:fixed;inset:0;z-index:20;background:rgba(4,12,24,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:14px}
@@ -134,17 +135,32 @@ input.t{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--lin
 (function(){
 var $=function(i){return document.getElementById(i)};
 var DOMAIN="meet.jit.si", PREFIX="AnjomanSundbyberg-Dorehami-";
-/* نمونه‌داده؛ در نسخهٔ نهایی از Google Sheet خوانده می‌شود */
-var EV=[
- {id:"test",type:"vid",fa:"اتاق آزمایشی",sv:"Testrum",always:true},
- {id:"board",type:"brd",fa:"نشست هیئت مدیره",sv:"Styrelsemöte",at:"2026-12-10T20:00:00+01:00",pw:"1405"},
- {id:"ferdowsi",type:"spk",fa:"سخنرانی: زندگی و کار فردوسی",sv:"Föredrag: Ferdowsis liv och verk",at:"2026-12-14T18:00:00+01:00"},
- {id:"yalda",type:"aud",fa:"شب شعر یلدا",sv:"Yaldas poesikväll",at:"2026-12-21T19:00:00+01:00"}
+/* DOREHAMI_URL: نشانی Web app اسکریپت دورهمی (apps-script.gs) که با /exec تمام می‌شود.
+   خالی = حالت نمایشی با کارت‌های نمونهٔ زیر. */
+var DOREHAMI_URL="";
+var DEMO=[
+ {id:"test",type:"vid",fa:"اتاق آزمایشی",sv:"Testrum",date:"",time:""},
+ {id:"board",type:"brd",fa:"نشست هیئت مدیره",sv:"Styrelsemöte",date:"2026-12-10",time:"20:00",pw:"1405"},
+ {id:"ferdowsi",type:"spk",fa:"سخنرانی: زندگی و کار فردوسی",sv:"Föredrag: Ferdowsis liv och verk",date:"2026-12-14",time:"18:00"},
+ {id:"yalda",type:"aud",fa:"شب شعر یلدا",sv:"Yaldas poesikväll",date:"2026-12-21",time:"19:00"}
 ];
+var EV=DOREHAMI_URL?[]:DEMO,state=DOREHAMI_URL?"load":"ok";
+/* تاریخ و ساعت به وقت استکهلم (زمستان +۱، تابستان +۲) */
+function stoDate(ds,ts){
+ var m=/^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(ds||"");if(!m)return null;
+ var t=/^(\d{1,2}):(\d{2})/.exec(ts||"")||[0,0,0];
+ var guess=Date.UTC(+m[1],+m[2]-1,+m[3],+t[1],+t[2])-36e5;
+ for(var k=0;k<2;k++){var p=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Stockholm",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(guess)).split(":");
+  var diff=((+t[1])*60+(+t[2]))-((+p[0]%24)*60+(+p[1]));if(diff>720)diff-=1440;if(diff<-720)diff+=1440;guess+=diff*6e4}
+ return new Date(guess)}
+function prep(list){list.forEach(function(e){e.always=!e.date;e.at=e.always?null:stoDate(e.date,e.time);if(!e.always&&!e.at)e.always=true});return list}
+prep(EV);
 var T={
  fa:{ttl:"دورهمی مجازی",
   intro:"هموندان انجمن می‌توانند از هر جا، با گوشی یا رایانه، در دورهمی‌ها، شب‌های شعر، سخنرانی‌ها و نشست‌ها با تصویر و صدا کنار هم باشند؛ بی‌نیاز از نصب برنامه.",
-  note:"<b>پیش‌نمایش آزمایشی:</b> این صفحه هنوز به سایت وصل نیست. تماس‌ها اکنون از سرور رایگان meet.jit.si می‌آیند که در حالت جاسازی‌شده فقط چند دقیقه کار می‌کند و ممکن است نخستین نفر را به ورود با حساب گوگل یا گیت‌هاب بخواند. در نسخهٔ نهایی همین صفحه به JaaS وصل می‌شود و این محدودیت‌ها برداشته می‌شوند. گذرواژهٔ آزمایشی نشست هیئت مدیره: <b>۱۴۰۵</b>",
+  note:"<b>پیش‌نمایش آزمایشی:</b> این صفحه هنوز به سایت وصل نیست. تماس‌ها اکنون از سرور رایگان meet.jit.si می‌آیند که در حالت جاسازی‌شده فقط چند دقیقه کار می‌کند و ممکن است نخستین نفر را به ورود با حساب گوگل یا گیت‌هاب بخواند. در نسخهٔ نهایی همین صفحه به JaaS وصل می‌شود و این محدودیت‌ها برداشته می‌شوند.",
+  demo:" کارت‌های زیر نمونه‌اند؛ پس از وصل شدن به گوگل شیت، دورهمی‌ها از برگهٔ «دورهمی‌ها» می‌آیند. گذرواژهٔ آزمایشی نشست هیئت مدیره: <b>۱۴۰۵</b>",
+  loading:"در حال بارگذاری برنامهٔ دورهمی‌ها…",empty:"فعلاً دورهمی‌ای در برنامه نیست.",lerr:"برنامهٔ دورهمی‌ها بارگذاری نشد. اتصال اینترنت را بررسی کنید.",eNet:"اتصال برقرار نشد. دوباره بکوشید.",wait:"لحظه‌ای صبر کنید…",
   up:"دورهمی‌های پیش رو",
   types:{vid:"دورهمی تصویری",aud:"فقط صوتی",spk:"سخنرانی",brd:"نشست هیئت مدیره"},
   always:"همیشه باز است",live:"در حال برگزاری",left:"مانده تا آغاز: ",d:" روز",h:" ساعت",m:" دقیقه",ended:"به پایان رسید",
@@ -161,7 +177,9 @@ var T={
   at:"ساعت "},
  sv:{ttl:"Digital träff",
   intro:"Föreningens medlemmar kan träffas med bild och ljud var de än är, i mobilen eller datorn, på träffar, poesikvällar, föredrag och möten, utan att installera något.",
-  note:"<b>Testversion:</b> sidan är ännu inte kopplad till webbplatsen. Samtalen går nu via den kostnadsfria servern meet.jit.si, som i inbäddat läge bara fungerar några minuter och kan be den första deltagaren logga in med Google eller GitHub. I slutversionen kopplas sidan till JaaS och begränsningarna försvinner. Testlösenord för styrelsemötet: <b>1405</b>",
+  note:"<b>Testversion:</b> sidan är ännu inte kopplad till webbplatsen. Samtalen går nu via den kostnadsfria servern meet.jit.si, som i inbäddat läge bara fungerar några minuter och kan be den första deltagaren logga in med Google eller GitHub. I slutversionen kopplas sidan till JaaS och begränsningarna försvinner.",
+  demo:" Korten nedan är exempel; när sidan kopplas till Google Sheets hämtas träffarna från fliken «دورهمی‌ها». Testlösenord för styrelsemötet: <b>1405</b>",
+  loading:"Läser in träffarna…",empty:"Inga träffar planerade just nu.",lerr:"Träffarna kunde inte läsas in. Kontrollera internetanslutningen.",eNet:"Ingen anslutning. Försök igen.",wait:"Ett ögonblick…",
   up:"Kommande träffar",
   types:{vid:"Videoträff",aud:"Endast ljud",spk:"Föredrag",brd:"Styrelsemöte"},
   always:"Alltid öppet",live:"Pågår nu",left:"Börjar om: ",d:" d",h:" tim",m:" min",ended:"Avslutad",
@@ -178,6 +196,7 @@ var T={
 var lang="fa",cur=null,stream=null,mic=true,cam=true,api=null,raf=0,actx=null;
 function fa(s){return String(s).replace(/\d/g,function(d){return "۰۱۲۳۴۵۶۷۸۹"[d]})}
 function num(s){return lang==="fa"?fa(s):String(s)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function pad(n){return n<10?"0"+n:""+n}
 function when(e){
  if(e.always)return T[lang].always;
@@ -192,7 +211,7 @@ function cd(e){
  var u=T[lang];if(e.always)return {t:u.live,live:true};
  var ms=new Date(e.at)-Date.now();
  if(ms<=0&&ms>-3*3600e3)return {t:u.live,live:true};
- if(ms<=0)return {t:u.ended};
+ if(ms<=0)return {t:u.ended,ended:true};
  var m=Math.floor(ms/6e4),d=Math.floor(m/1440),h=Math.floor(m%1440/60),mm=m%60,s=u.left;
  if(d)s+=num(d)+u.d+(lang==="fa"?"، ":", ");
  s+=num(h)+u.h+(lang==="fa"?" و ":" ")+num(mm)+u.m;
@@ -201,20 +220,21 @@ function cd(e){
 function render(){
  var u=T[lang];
  $("ttl").textContent=u.ttl;document.title=u.ttl+" · "+(lang==="fa"?"انجمن ایرانیان سوندبی‌بری":"Iranska föreningen i Sundbyberg");
- $("intro").textContent=u.intro;$("note").innerHTML=u.note;$("hUp").textContent=u.up;
+ $("intro").textContent=u.intro;$("note").innerHTML=u.note+(DOREHAMI_URL?"":u.demo);$("hUp").textContent=u.up;
  $("legend").innerHTML=["vid","aud","spk","brd"].map(function(k){return '<span><i style="background:var(--'+k+')"></i>'+u.types[k]+'</span>'}).join("");
- $("grid").innerHTML=EV.map(function(e){var c=cd(e);
-  return '<article class="ev" style="--c:var(--'+e.type+')"><span class="tag">'+u.types[e.type]+'</span><h3>'+e[lang]+'</h3><div class="when">'+when(e)+'</div><div class="cd'+(c.live?" live":"")+'" data-cd="'+e.id+'">'+c.t+'</div>'+(e.pw?'<div class="lock">'+u.lock+'</div>':'')+'<button type="button" class="go" data-id="'+e.id+'">'+u.join+'</button></article>'}).join("");
+ if(state!=="ok"||!EV.length){$("grid").innerHTML='<p class="msg">'+(state==="load"?u.loading:state==="err"?u.lerr:u.empty)+'</p>'}
+ else $("grid").innerHTML=EV.map(function(e){var c=cd(e);
+  return '<article class="ev" style="--c:var(--'+(u.types[e.type]?e.type:"vid")+')"><span class="tag">'+(u.types[e.type]||u.types.vid)+'</span><h3>'+esc(e[lang])+'</h3><div class="when">'+when(e)+'</div><div class="cd'+(c.live?" live":"")+'" data-cd="'+esc(e.id)+'">'+c.t+'</div>'+(e.pw?'<div class="lock">'+u.lock+'</div>':'')+(c.ended?'':'<button type="button" class="go" data-id="'+esc(e.id)+'">'+u.join+'</button>')+'</article>'}).join("");
  $("feat").innerHTML=u.feat.map(function(f){return '<div><b>'+f[0]+'</b>'+f[1]+'</div>'}).join("");
  if(cur)lobbyText();
 }
-function tick(){EV.forEach(function(e){var el=document.querySelector('[data-cd="'+e.id+'"]');if(!el)return;var c=cd(e);el.textContent=c.t;el.classList.toggle("live",!!c.live)})}
+function tick(){EV.forEach(function(e){var el=document.querySelector('[data-cd="'+(window.CSS&&CSS.escape?CSS.escape(e.id):e.id)+'"]');if(!el)return;var c=cd(e);el.textContent=c.t;el.classList.toggle("live",!!c.live)})}
 setInterval(tick,30000);
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".go");if(b)openLobby(b.getAttribute("data-id"))});
 
 /* ---------- lobby ---------- */
 function lobbyText(){
- var u=T[lang],e=cur;
+ var u=T[lang],e=cur;if(!e)return;
  $("lbT").textContent=e[lang];$("lbS").textContent=u.lbS[e.type];
  $("nmL").textContent=u.nm;$("pwL").textContent=u.pw;$("enter").textContent=u.enter;$("cancel").textContent=u.cancel;$("appLink").textContent=u.app;
  $("tMic").textContent=u.mic[mic?0:1];$("tCam").textContent=u.cam[cam?0:1];
@@ -222,14 +242,14 @@ function lobbyText(){
  $("tCam").style.display=e.type==="aud"?"none":"";
  $("phT").textContent=stream&&stream.getVideoTracks().length?u.phOff:(e.type==="aud"?"":u.phNo);
 }
-function roomName(e){return PREFIX+e.id}
+function roomName(e){return e.room||PREFIX+e.id}
 function openLobby(id){
  cur=EV.filter(function(x){return x.id===id})[0];if(!cur)return;
  var audio=cur.type==="aud",spk=cur.type==="spk";
  mic=!spk;cam=!audio&&!spk;
  $("err").textContent="";$("pw").value="";$("pwWrap").style.display=cur.pw?"":"none";
  try{$("nm").value=localStorage.getItem("dorehami-name")||""}catch(x){}
- var r=roomName(cur);
+ var r=roomName(cur);$("appLink").style.display=cur.pw?"none":"";
  $("appLink").href=/Android/i.test(navigator.userAgent)?"intent://meet.jit.si/"+r+"#Intent;scheme=org.jitsi.meet;package=org.jitsi.meet;end":"org.jitsi.meet://meet.jit.si/"+r;
  $("lobby").classList.add("on");lobbyText();updAvatar();
  startMedia(!audio);
@@ -237,7 +257,9 @@ function openLobby(id){
 function startMedia(video){
  stopMedia();
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){showPrev();return}
+ var want=cur;
  navigator.mediaDevices.getUserMedia({audio:true,video:video?{facingMode:"user"}:false}).then(function(s){
+  if(cur!==want||!$("lobby").classList.contains("on")){s.getTracks().forEach(function(t){t.stop()});return}
   stream=s;$("vid").srcObject=s;applyTracks();meter();lobbyText();
  }).catch(function(){stream=null;showPrev();lobbyText()});
 }
@@ -262,22 +284,30 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("lobby").
 $("enter").onclick=function(){
  var u=T[lang],n=$("nm").value.trim();
  if(!n){$("err").textContent=u.eName;$("nm").focus();return}
- if(cur.pw&&$("pw").value.trim().replace(/[۰-۹]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹".indexOf(d)})!==cur.pw){$("err").textContent=u.ePw;$("pw").focus();return}
+ var pw=$("pw").value.trim().replace(/[۰-۹]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹".indexOf(d)});
  try{localStorage.setItem("dorehami-name",n)}catch(x){}
- var e=cur;stopMedia();$("lobby").classList.remove("on");enterRoom(e,n);
+ var e=cur,go=function(room){stopMedia();$("lobby").classList.remove("on");cur=null;enterRoom(e,n,room)};
+ if(!DOREHAMI_URL){if(e.pw&&pw!==e.pw){$("err").textContent=u.ePw;$("pw").focus();return}go(PREFIX+e.id);return}
+ if(!e.pw){go(e.room||PREFIX+e.id);return}
+ if(!pw){$("err").textContent=u.ePw;$("pw").focus();return}
+ var b=$("enter");b.disabled=true;$("err").textContent=u.wait;
+ fetch(DOREHAMI_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"join",id:e.id,pw:pw})})
+  .then(function(r){return r.json()}).then(function(d){b.disabled=false;
+   if(d&&d.ok&&d.room){$("err").textContent="";go(d.room)}else{$("err").textContent=u.ePw;$("pw").focus()}})
+  .catch(function(){b.disabled=false;$("err").textContent=u.eNet});
 };
 
 /* ---------- room (Jitsi) ---------- */
 var jsLoaded=null;
 function loadJitsi(){if(jsLoaded)return jsLoaded;jsLoaded=new Promise(function(ok,no){var s=document.createElement("script");s.src="https://"+DOMAIN+"/external_api.js";s.onload=ok;s.onerror=no;document.head.appendChild(s)});return jsLoaded}
-function enterRoom(e,name){
+function enterRoom(e,name,room){
  var u=T[lang],audio=e.type==="aud",spk=e.type==="spk";
  $("rT").textContent=e[lang];$("leave").textContent=u.leave;$("room").classList.add("on");document.body.style.overflow="hidden";
  var tb=["microphone","camera","desktop","chat","raisehand","participants-pane","tileview","fullscreen","settings","hangup"];
  if(audio)tb=tb.filter(function(b){return b!=="camera"&&b!=="desktop"&&b!=="tileview"});
  loadJitsi().then(function(){
   api=new JitsiMeetExternalAPI(DOMAIN,{
-   roomName:roomName(e),parentNode:$("meet"),width:"100%",height:"100%",lang:lang==="fa"?"fa":"sv",
+   roomName:room,parentNode:$("meet"),width:"100%",height:"100%",lang:lang==="fa"?"fa":"sv",
    userInfo:{displayName:name},
    configOverwrite:{prejoinConfig:{enabled:false},prejoinPageEnabled:false,disableDeepLinking:true,
     startWithAudioMuted:!mic,startWithVideoMuted:audio||!cam,startAudioOnly:audio,
@@ -295,6 +325,14 @@ function setLang(l){lang=l;var h=document.documentElement;h.lang=l;h.dir=l==="fa
  $("bFa").setAttribute("aria-pressed",l==="fa");$("bSv").setAttribute("aria-pressed",l==="sv");render()}
 $("bFa").onclick=function(){setLang("fa")};$("bSv").onclick=function(){setLang("sv")};
 setLang("fa");
+if(DOREHAMI_URL){
+ try{var c=JSON.parse(localStorage.getItem("dorehami-cache")||"null");if(c&&Array.isArray(c)){EV=prep(c);state="ok";render()}}catch(x){}
+ fetch(DOREHAMI_URL).then(function(r){return r.json()}).then(function(d){
+  if(!d||!Array.isArray(d.events))throw 0;
+  try{localStorage.setItem("dorehami-cache",JSON.stringify(d.events))}catch(x){}
+  EV=prep(d.events);state="ok";render()
+ }).catch(function(){if(state!=="ok"){state="err";render()}});
+}
 })();
 </script>
 <script>/* lang-sync: follow and update the site-wide language choice */
