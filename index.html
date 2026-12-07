@@ -2,6 +2,8 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
+<script>try{if(sessionStorage.getItem("homeRet")==="1"&&+sessionStorage.getItem("homeY")>0&&!location.hash.slice(1))document.documentElement.className+=" hret"}catch(e){}</script>
+<style>html.hret body{visibility:hidden}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- seo:start -->
 <meta name="description" content="انجمن ایرانیان سوندبی‌بری (Iranska Föreningen i Sundbyberg): جشن‌های ایرانی، شب ادبی، ورزش، موسیقی، آوای کتاب، صدای شاعر و بازی برای هموندان.">
@@ -1723,8 +1725,11 @@ function cancelHomeRestore(){HRT=0}
 ["wheel","touchstart","keydown","mousedown"].forEach(function(t){addEventListener(t,cancelHomeRestore,{capture:true,passive:true})});
 addEventListener("scroll",function(){if(!HRT&&homeVis()){HOMEY=window.pageYOffset;try{sessionStorage.setItem("homeY",HOMEY)}catch(e){}}},{passive:true});
 addEventListener("pagehide",function(){try{if(homeVis())sessionStorage.setItem("homeY",window.pageYOffset);sessionStorage.setItem("homeRet","1")}catch(e){}});
-function restoreHome(){var y=HOMEY,id=Date.now(),end=id+3000;HRT=id;
- (function step(){if(HRT!==id)return;if(location.hash.slice(1)){HRT=0;return}jumpTo(y);if(Date.now()<end)setTimeout(step,120);else HRT=0})();
+function showHome(){document.documentElement.classList.remove("hret")}
+setTimeout(showHome,2000);
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("#blank .bzg");if(!a||e.button||e.ctrlKey||e.metaKey)return;e.preventDefault();try{history.pushState(null,"",location.pathname+location.search)}catch(x){location.hash="";return}route();try{window.dispatchEvent(new HashChangeEvent("hashchange"))}catch(x){}},true);
+function restoreHome(){var y=HOMEY,id=Date.now(),end=id+3000,ok=0,lastH=-1;HRT=id;
+ (function step(){if(HRT!==id){showHome();return}if(location.hash.slice(1)){HRT=0;showHome();return}jumpTo(y);var H=document.documentElement.scrollHeight;if(Math.abs(window.pageYOffset-y)<3&&H===lastH){if(++ok>=5)showHome()}else ok=0;lastH=H;if(Date.now()<end)setTimeout(step,60);else{HRT=0;showHome()}})();
  requestAnimationFrame(function(){if(HRT===id)jumpTo(y)})}
 function route(){var h=location.hash.slice(1),on=!!PAGES[h];
  if(ed.isContentEditable&&curId&&curId!==h){saveDraft();setEdit(false)}
