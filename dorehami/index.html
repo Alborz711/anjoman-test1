@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>دورهمی مجازی · انجمن ایرانیان سوندبی‌بری</title>
+<meta name="theme-color" content="#0f2a4a">
+<link rel="icon" href="https://alborz711.github.io/anjoman-test1/tasvir/banner-logo.png">
+<style>
+@font-face{font-family:"Vazirmatn";src:url("../takhte-shatranj/fonts/Vazirmatn-wght.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Lalezar";src:url("../takhte-shatranj/fonts/Lalezar-arabic.woff2") format("woff2");font-display:swap}
+:root{--gold:#e2b04a;--gold2:#ffd98a;--ink:#f4ecd8;--glass:rgba(255,255,255,.10);--line:rgba(255,255,255,.22);
+ --vid:#3fa7d6;--aud:#9b6bd6;--spk:#e2794a;--brd:#3fb58a}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;font-family:"Vazirmatn",Tahoma,sans-serif;color:var(--ink);background:#0b1f38 radial-gradient(ellipse at 50% 0,#1d4676 0,#0f2a4a 50%,#081829 100%) fixed;-webkit-tap-highlight-color:transparent}
+button,input{font-family:inherit;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.top{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:2px solid var(--gold);background:#081829cc;position:sticky;top:0;z-index:5}
+.top h1{flex:1;margin:0;text-align:center;font-family:"Lalezar","Vazirmatn",sans-serif;font-weight:400;font-size:clamp(24px,6vw,34px);color:var(--gold2)}
+.lang{display:flex;gap:2px;background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;border-radius:999px;padding:4px 10px;font-size:12.5px;cursor:pointer;min-height:32px}
+.lang button[aria-pressed=true]{background:var(--gold);color:#1b2147;font-weight:700}
+.wrap{max-width:860px;margin:0 auto;padding:16px 14px 40px}
+.intro{margin:4px 0 16px;text-align:center;font-size:15px;line-height:1.9;opacity:.92}
+.note{border:1px dashed rgba(255,217,138,.55);background:rgba(226,176,74,.08);border-radius:14px;padding:10px 14px;font-size:13px;line-height:1.9;margin:0 0 18px}
+.note b{color:var(--gold2)}
+h2.sec{font-family:"Lalezar","Vazirmatn",sans-serif;font-weight:400;font-size:24px;color:var(--gold2);margin:8px 0 12px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.legend span{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;border:1px solid var(--line);background:var(--glass);border-radius:999px;padding:4px 12px}
+.legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.ev{position:relative;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.15),rgba(255,255,255,.04));border-radius:18px;padding:14px 14px 12px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.ev::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:5px;background:var(--c)}
+.ev .tag{align-self:flex-start;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 30%,transparent);border:1px solid var(--c)}
+.ev h3{margin:0;font-family:"Lalezar","Vazirmatn",sans-serif;font-weight:400;font-size:22px;line-height:1.35;color:#fff}
+.ev .when{font-size:13.5px;opacity:.9}
+.ev .cd{font-size:13px;color:var(--gold2);min-height:20px}
+.ev .cd.live{color:#7ef0b4;font-weight:700}
+.ev .lock{font-size:12.5px;opacity:.85}
+.ev .go{margin-top:4px;border:1px solid var(--gold);background:linear-gradient(180deg,#f0c766,#d49e34);color:#1b2147;font-weight:800;border-radius:14px;min-height:46px;font-size:15.5px;cursor:pointer}
+.ev .go:hover{filter:brightness(1.07)}
+/* lobby */
+.ov{position:fixed;inset:0;z-index:20;background:rgba(4,12,24,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:14px}
+.ov.on{display:flex}
+.box{width:min(480px,100%);max-height:100%;overflow:auto;border:1px solid var(--line);background:linear-gradient(160deg,#1c3f69,#0f2743);border-radius:20px;padding:16px}
+.box h3{margin:0 0 4px;font-family:"Lalezar","Vazirmatn",sans-serif;font-weight:400;font-size:26px;color:var(--gold2)}
+.box .sub{font-size:13px;opacity:.85;margin:0 0 12px}
+.prev{position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#06121f;border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.prev video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.prev .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:13.5px;opacity:.85;text-align:center;padding:16px}
+.prev .ph .av{width:74px;height:74px;border-radius:50%;background:var(--gold);color:#1b2147;font:400 34px "Lalezar","Vazirmatn",sans-serif;display:flex;align-items:center;justify-content:center}
+.meter{position:absolute;bottom:10px;inset-inline-start:10px;display:flex;gap:3px;align-items:flex-end;height:22px}
+.meter b{width:5px;border-radius:3px;background:#7ef0b4;height:4px;transition:height .08s}
+.tg{display:flex;gap:8px;margin:10px 0}
+.tg button{flex:1;border:1px solid var(--line);background:var(--glass);border-radius:12px;min-height:44px;font-size:14px;cursor:pointer}
+.tg button[aria-pressed=false]{background:rgba(220,70,70,.25);border-color:rgba(255,120,120,.6)}
+label.f{display:block;font-size:13px;margin:10px 0 4px;opacity:.9}
+input.t{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.08);padding:8px 12px;font-size:15.5px}
+.err{color:#ff9d9d;font-size:13px;min-height:18px;margin-top:4px}
+.row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.row button{flex:1 1 140px;min-height:46px;border-radius:14px;font-size:15px;cursor:pointer;border:1px solid var(--line);background:var(--glass)}
+.row .main{background:linear-gradient(180deg,#f0c766,#d49e34);border-color:var(--gold);color:#1b2147;font-weight:800}
+.app{display:block;text-align:center;font-size:13px;color:var(--gold2);margin-top:10px}
+/* room */
+#room{position:fixed;inset:0;z-index:30;background:#050d18;display:none;flex-direction:column}
+#room.on{display:flex}
+#room .bar{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:2px solid var(--gold);background:#081829}
+#room .bar b{flex:1;font-family:"Lalezar","Vazirmatn",sans-serif;font-weight:400;font-size:20px;color:var(--gold2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#room .bar button{border:1px solid rgba(255,120,120,.7);background:rgba(220,60,60,.35);border-radius:12px;min-height:38px;padding:0 14px;font-size:14px;cursor:pointer}
+#meet{flex:1;min-height:0}
+#meet iframe{width:100%;height:100%;border:0}
+.feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:22px}
+.feat div{border:1px solid var(--line);background:var(--glass);border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.8}
+.feat div b{display:block;font-size:14.5px;color:var(--gold2)}
+</style>
+<link rel="stylesheet" href="../bazgasht/bazgasht.css">
+</head>
+<body>
+<header class="top">
+  <a class="bzg" href="../index.html" id="back">→ بازگشت</a>
+  <h1 id="ttl">دورهمی مجازی</h1>
+  <div class="lang"><button type="button" id="bFa" aria-pressed="true">فا</button><button type="button" id="bSv" aria-pressed="false">SV</button></div>
+</header>
+
+<div class="wrap">
+  <p class="intro" id="intro"></p>
+  <div class="note" id="note"></div>
+
+  <h2 class="sec" id="hUp"></h2>
+  <div class="legend" id="legend"></div>
+  <div class="grid" id="grid"></div>
+
+  <div class="feat" id="feat"></div>
+</div>
+
+<!-- lobby -->
+<div class="ov" id="lobby" role="dialog" aria-modal="true" aria-labelledby="lbT">
+  <div class="box">
+    <h3 id="lbT"></h3>
+    <p class="sub" id="lbS"></p>
+    <div class="prev">
+      <video id="vid" playsinline muted autoplay></video>
+      <div class="ph" id="ph"><div class="av" id="av">؟</div><span id="phT"></span></div>
+      <div class="meter" id="meter" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></div>
+    </div>
+    <div class="tg">
+      <button type="button" id="tMic" aria-pressed="true"></button>
+      <button type="button" id="tCam" aria-pressed="true"></button>
+    </div>
+    <label class="f" for="nm" id="nmL"></label>
+    <input class="t" id="nm" autocomplete="name" maxlength="40">
+    <div id="pwWrap">
+      <label class="f" for="pw" id="pwL"></label>
+      <input class="t" id="pw" type="password" autocomplete="off">
+    </div>
+    <div class="err" id="err" role="alert"></div>
+    <div class="row">
+      <button type="button" class="main" id="enter"></button>
+      <button type="button" id="cancel"></button>
+    </div>
+    <a class="app" id="appLink" href="#"></a>
+  </div>
+</div>
+
+<!-- room -->
+<div id="room">
+  <div class="bar"><b id="rT"></b><button type="button" id="leave"></button></div>
+  <div id="meet"></div>
+</div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var DOMAIN="meet.jit.si", PREFIX="AnjomanSundbyberg-Dorehami-";
+/* نمونه‌داده؛ در نسخهٔ نهایی از Google Sheet خوانده می‌شود */
+var EV=[
+ {id:"test",type:"vid",fa:"اتاق آزمایشی",sv:"Testrum",always:true},
+ {id:"board",type:"brd",fa:"نشست هیئت مدیره",sv:"Styrelsemöte",at:"2026-12-10T20:00:00+01:00",pw:"1405"},
+ {id:"ferdowsi",type:"spk",fa:"سخنرانی: زندگی و کار فردوسی",sv:"Föredrag: Ferdowsis liv och verk",at:"2026-12-14T18:00:00+01:00"},
+ {id:"yalda",type:"aud",fa:"شب شعر یلدا",sv:"Yaldas poesikväll",at:"2026-12-21T19:00:00+01:00"}
+];
+var T={
+ fa:{ttl:"دورهمی مجازی",
+  intro:"هموندان انجمن می‌توانند از هر جا، با گوشی یا رایانه، در دورهمی‌ها، شب‌های شعر، سخنرانی‌ها و نشست‌ها با تصویر و صدا کنار هم باشند؛ بی‌نیاز از نصب برنامه.",
+  note:"<b>پیش‌نمایش آزمایشی:</b> این صفحه هنوز به سایت وصل نیست. تماس‌ها اکنون از سرور رایگان meet.jit.si می‌آیند که در حالت جاسازی‌شده فقط چند دقیقه کار می‌کند و ممکن است نخستین نفر را به ورود با حساب گوگل یا گیت‌هاب بخواند. در نسخهٔ نهایی همین صفحه به JaaS وصل می‌شود و این محدودیت‌ها برداشته می‌شوند. گذرواژهٔ آزمایشی نشست هیئت مدیره: <b>۱۴۰۵</b>",
+  up:"دورهمی‌های پیش رو",
+  types:{vid:"دورهمی تصویری",aud:"فقط صوتی",spk:"سخنرانی",brd:"نشست هیئت مدیره"},
+  always:"همیشه باز است",live:"در حال برگزاری",left:"مانده تا آغاز: ",d:" روز",h:" ساعت",m:" دقیقه",ended:"به پایان رسید",
+  lock:"با گذرواژه",join:"پیوستن",
+  lbS:{vid:"دوربین و میکروفون خود را پیش از ورود آزمایش کنید.",aud:"این دورهمی فقط صوتی است؛ دوربین خاموش می‌ماند.",spk:"در سخنرانی، میکروفون شنوندگان بسته است. برای پرسش، دست خود را بالا ببرید.",brd:"این نشست ویژهٔ هیئت مدیره است و گذرواژه دارد."},
+  phOff:"دوربین خاموش است",phNo:"دسترسی به دوربین داده نشد",
+  mic:["میکروفون: روشن","میکروفون: خاموش"],cam:["دوربین: روشن","دوربین: خاموش"],
+  nm:"نام شما (برای دیگران نمایش داده می‌شود)",pw:"گذرواژهٔ نشست",
+  eName:"لطفاً نام خود را بنویسید.",ePw:"گذرواژه درست نیست.",
+  enter:"ورود به دورهمی",cancel:"بازگشت",app:"یا باز کردن در اپ Jitsi روی گوشی",leave:"ترک دورهمی",
+  feat:[["تصویر و صدا","تا ده‌ها نفر هم‌زمان، روی گوشی و رایانه"],["گفت‌وگوی نوشتاری","پیام‌رسانی در کنار تماس"],["دست بالا","برای پرسش در سخنرانی‌ها"],["نمایش صفحه","برای سخنران و نمایش تصویر و نوشته"],["اتاق فقط صوتی","سبک و مناسب شب شعر و کتاب‌خوانی"],["گذرواژه","ورود تنها برای هموندان"]],
+  wd:["یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه","شنبه"],
+  mo:["ژانویه","فوریه","مارس","آوریل","مه","ژوئن","ژوئیه","اوت","سپتامبر","اکتبر","نوامبر","دسامبر"],
+  at:"ساعت "},
+ sv:{ttl:"Digital träff",
+  intro:"Föreningens medlemmar kan träffas med bild och ljud var de än är, i mobilen eller datorn, på träffar, poesikvällar, föredrag och möten, utan att installera något.",
+  note:"<b>Testversion:</b> sidan är ännu inte kopplad till webbplatsen. Samtalen går nu via den kostnadsfria servern meet.jit.si, som i inbäddat läge bara fungerar några minuter och kan be den första deltagaren logga in med Google eller GitHub. I slutversionen kopplas sidan till JaaS och begränsningarna försvinner. Testlösenord för styrelsemötet: <b>1405</b>",
+  up:"Kommande träffar",
+  types:{vid:"Videoträff",aud:"Endast ljud",spk:"Föredrag",brd:"Styrelsemöte"},
+  always:"Alltid öppet",live:"Pågår nu",left:"Börjar om: ",d:" d",h:" tim",m:" min",ended:"Avslutad",
+  lock:"Med lösenord",join:"Gå med",
+  lbS:{vid:"Testa kamera och mikrofon innan du går in.",aud:"Träffen är endast med ljud; kameran förblir avstängd.",spk:"Under föredraget är lyssnarnas mikrofoner avstängda. Räck upp handen för att ställa en fråga.",brd:"Mötet är för styrelsen och kräver lösenord."},
+  phOff:"Kameran är avstängd",phNo:"Ingen åtkomst till kameran",
+  mic:["Mikrofon: på","Mikrofon: av"],cam:["Kamera: på","Kamera: av"],
+  nm:"Ditt namn (visas för andra)",pw:"Lösenord för mötet",
+  eName:"Skriv ditt namn.",ePw:"Fel lösenord.",
+  enter:"Gå in i träffen",cancel:"Tillbaka",app:"eller öppna i Jitsi-appen i mobilen",leave:"Lämna träffen",
+  feat:[["Bild och ljud","Många deltagare samtidigt, i mobil och dator"],["Textchatt","Meddelanden vid sidan av samtalet"],["Räck upp handen","För frågor under föredrag"],["Dela skärm","För talaren att visa bilder och text"],["Endast ljud","Lätt och passande för poesi- och läskvällar"],["Lösenord","Bara för medlemmar"]],
+  at:"kl. "}
+};
+var lang="fa",cur=null,stream=null,mic=true,cam=true,api=null,raf=0,actx=null;
+function fa(s){return String(s).replace(/\d/g,function(d){return "۰۱۲۳۴۵۶۷۸۹"[d]})}
+function num(s){return lang==="fa"?fa(s):String(s)}
+function pad(n){return n<10?"0"+n:""+n}
+function when(e){
+ if(e.always)return T[lang].always;
+ var d=new Date(e.at),u=T[lang];
+ var p=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Stockholm",year:"numeric",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",weekday:"short",hour12:false}).formatToParts(d),o={};
+ p.forEach(function(x){o[x.type]=x.value});
+ var wdi=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(o.weekday),hm=o.hour+":"+o.minute;
+ if(lang==="fa")return u.wd[wdi]+" "+fa(+o.day)+" "+u.mo[+o.month-1]+" "+fa(o.year)+"، "+u.at+fa(hm);
+ return d.toLocaleDateString("sv-SE",{timeZone:"Europe/Stockholm",weekday:"long",day:"numeric",month:"long",year:"numeric"})+", "+u.at+hm;
+}
+function cd(e){
+ var u=T[lang];if(e.always)return {t:u.live,live:true};
+ var ms=new Date(e.at)-Date.now();
+ if(ms<=0&&ms>-3*3600e3)return {t:u.live,live:true};
+ if(ms<=0)return {t:u.ended};
+ var m=Math.floor(ms/6e4),d=Math.floor(m/1440),h=Math.floor(m%1440/60),mm=m%60,s=u.left;
+ if(d)s+=num(d)+u.d+(lang==="fa"?"، ":", ");
+ s+=num(h)+u.h+(lang==="fa"?" و ":" ")+num(mm)+u.m;
+ return {t:s.replace(/\s+/g," ")};
+}
+function render(){
+ var u=T[lang];
+ $("ttl").textContent=u.ttl;document.title=u.ttl+" · "+(lang==="fa"?"انجمن ایرانیان سوندبی‌بری":"Iranska föreningen i Sundbyberg");
+ $("intro").textContent=u.intro;$("note").innerHTML=u.note;$("hUp").textContent=u.up;
+ $("legend").innerHTML=["vid","aud","spk","brd"].map(function(k){return '<span><i style="background:var(--'+k+')"></i>'+u.types[k]+'</span>'}).join("");
+ $("grid").innerHTML=EV.map(function(e){var c=cd(e);
+  return '<article class="ev" style="--c:var(--'+e.type+')"><span class="tag">'+u.types[e.type]+'</span><h3>'+e[lang]+'</h3><div class="when">'+when(e)+'</div><div class="cd'+(c.live?" live":"")+'" data-cd="'+e.id+'">'+c.t+'</div>'+(e.pw?'<div class="lock">'+u.lock+'</div>':'')+'<button type="button" class="go" data-id="'+e.id+'">'+u.join+'</button></article>'}).join("");
+ $("feat").innerHTML=u.feat.map(function(f){return '<div><b>'+f[0]+'</b>'+f[1]+'</div>'}).join("");
+ if(cur)lobbyText();
+}
+function tick(){EV.forEach(function(e){var el=document.querySelector('[data-cd="'+e.id+'"]');if(!el)return;var c=cd(e);el.textContent=c.t;el.classList.toggle("live",!!c.live)})}
+setInterval(tick,30000);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".go");if(b)openLobby(b.getAttribute("data-id"))});
+
+/* ---------- lobby ---------- */
+function lobbyText(){
+ var u=T[lang],e=cur;
+ $("lbT").textContent=e[lang];$("lbS").textContent=u.lbS[e.type];
+ $("nmL").textContent=u.nm;$("pwL").textContent=u.pw;$("enter").textContent=u.enter;$("cancel").textContent=u.cancel;$("appLink").textContent=u.app;
+ $("tMic").textContent=u.mic[mic?0:1];$("tCam").textContent=u.cam[cam?0:1];
+ $("tMic").setAttribute("aria-pressed",mic);$("tCam").setAttribute("aria-pressed",cam);
+ $("tCam").style.display=e.type==="aud"?"none":"";
+ $("phT").textContent=stream&&stream.getVideoTracks().length?u.phOff:(e.type==="aud"?"":u.phNo);
+}
+function roomName(e){return PREFIX+e.id}
+function openLobby(id){
+ cur=EV.filter(function(x){return x.id===id})[0];if(!cur)return;
+ var audio=cur.type==="aud",spk=cur.type==="spk";
+ mic=!spk;cam=!audio&&!spk;
+ $("err").textContent="";$("pw").value="";$("pwWrap").style.display=cur.pw?"":"none";
+ try{$("nm").value=localStorage.getItem("dorehami-name")||""}catch(x){}
+ var r=roomName(cur);
+ $("appLink").href=/Android/i.test(navigator.userAgent)?"intent://meet.jit.si/"+r+"#Intent;scheme=org.jitsi.meet;package=org.jitsi.meet;end":"org.jitsi.meet://meet.jit.si/"+r;
+ $("lobby").classList.add("on");lobbyText();updAvatar();
+ startMedia(!audio);
+}
+function startMedia(video){
+ stopMedia();
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){showPrev();return}
+ navigator.mediaDevices.getUserMedia({audio:true,video:video?{facingMode:"user"}:false}).then(function(s){
+  stream=s;$("vid").srcObject=s;applyTracks();meter();lobbyText();
+ }).catch(function(){stream=null;showPrev();lobbyText()});
+}
+function applyTracks(){if(!stream)return;stream.getAudioTracks().forEach(function(t){t.enabled=mic});stream.getVideoTracks().forEach(function(t){t.enabled=cam});showPrev()}
+function showPrev(){var v=stream&&stream.getVideoTracks().length&&cam;$("vid").style.display=v?"":"none";$("ph").style.display=v?"none":""}
+function meter(){
+ try{var AC=window.AudioContext||window.webkitAudioContext;actx=new AC();var an=actx.createAnalyser();an.fftSize=256;actx.createMediaStreamSource(stream).connect(an);
+  var buf=new Uint8Array(an.frequencyBinCount),bars=$("meter").children;
+  (function loop(){an.getByteFrequencyData(buf);var s=0;for(var i=0;i<buf.length;i++)s+=buf[i];var lv=mic?Math.min(1,s/buf.length/60):0;
+   for(var j=0;j<bars.length;j++)bars[j].style.height=(4+lv*18*(0.6+0.4*Math.sin(j+Date.now()/120)))+"px";raf=requestAnimationFrame(loop)})();
+ }catch(x){}
+}
+function stopMedia(){cancelAnimationFrame(raf);if(actx){try{actx.close()}catch(x){}actx=null}if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}$("vid").srcObject=null}
+function updAvatar(){var n=$("nm").value.trim();$("av").textContent=n?n.charAt(0):"؟"}
+$("nm").addEventListener("input",updAvatar);
+$("tMic").onclick=function(){mic=!mic;applyTracks();lobbyText()};
+$("tCam").onclick=function(){cam=!cam;applyTracks();lobbyText()};
+$("cancel").onclick=closeLobby;
+function closeLobby(){stopMedia();$("lobby").classList.remove("on");cur=null}
+$("lobby").addEventListener("click",function(e){if(e.target===this)closeLobby()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("lobby").classList.contains("on"))closeLobby()});
+$("enter").onclick=function(){
+ var u=T[lang],n=$("nm").value.trim();
+ if(!n){$("err").textContent=u.eName;$("nm").focus();return}
+ if(cur.pw&&$("pw").value.trim().replace(/[۰-۹]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹".indexOf(d)})!==cur.pw){$("err").textContent=u.ePw;$("pw").focus();return}
+ try{localStorage.setItem("dorehami-name",n)}catch(x){}
+ var e=cur;stopMedia();$("lobby").classList.remove("on");enterRoom(e,n);
+};
+
+/* ---------- room (Jitsi) ---------- */
+var jsLoaded=null;
+function loadJitsi(){if(jsLoaded)return jsLoaded;jsLoaded=new Promise(function(ok,no){var s=document.createElement("script");s.src="https://"+DOMAIN+"/external_api.js";s.onload=ok;s.onerror=no;document.head.appendChild(s)});return jsLoaded}
+function enterRoom(e,name){
+ var u=T[lang],audio=e.type==="aud",spk=e.type==="spk";
+ $("rT").textContent=e[lang];$("leave").textContent=u.leave;$("room").classList.add("on");document.body.style.overflow="hidden";
+ var tb=["microphone","camera","desktop","chat","raisehand","participants-pane","tileview","fullscreen","settings","hangup"];
+ if(audio)tb=tb.filter(function(b){return b!=="camera"&&b!=="desktop"&&b!=="tileview"});
+ loadJitsi().then(function(){
+  api=new JitsiMeetExternalAPI(DOMAIN,{
+   roomName:roomName(e),parentNode:$("meet"),width:"100%",height:"100%",lang:lang==="fa"?"fa":"sv",
+   userInfo:{displayName:name},
+   configOverwrite:{prejoinConfig:{enabled:false},prejoinPageEnabled:false,disableDeepLinking:true,
+    startWithAudioMuted:!mic,startWithVideoMuted:audio||!cam,startAudioOnly:audio,
+    subject:e[lang],toolbarButtons:tb,disableInviteFunctions:true},
+   interfaceConfigOverwrite:{SHOW_JITSI_WATERMARK:false,MOBILE_APP_PROMO:false}
+  });
+  api.addListener("readyToClose",leaveRoom);
+ }).catch(function(){$("meet").innerHTML='<p style="padding:20px;text-align:center">'+(lang==="fa"?"بارگذاری تماس ممکن نشد. اتصال اینترنت را بررسی کنید.":"Samtalet kunde inte laddas. Kontrollera internetanslutningen.")+'</p>'});
+}
+function leaveRoom(){if(api){try{api.dispose()}catch(x){}api=null}$("meet").innerHTML="";$("room").classList.remove("on");document.body.style.overflow=""}
+$("leave").onclick=function(){if(api){try{api.executeCommand("hangup")}catch(x){}}setTimeout(leaveRoom,300)};
+
+/* ---------- language ---------- */
+function setLang(l){lang=l;var h=document.documentElement;h.lang=l;h.dir=l==="fa"?"rtl":"ltr";
+ $("bFa").setAttribute("aria-pressed",l==="fa");$("bSv").setAttribute("aria-pressed",l==="sv");render()}
+$("bFa").onclick=function(){setLang("fa")};$("bSv").onclick=function(){setLang("sv")};
+setLang("fa");
+})();
+</script>
+<script>/* lang-sync: follow and update the site-wide language choice */
+(function(){var SV='#bSv',FA='#bFa';
+ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest(SV+","+FA);if(!t)return;try{localStorage.setItem("lang",t.matches(SV)?"sv":"fa")}catch(x){}},true);
+ var want=null;try{want=localStorage.getItem("lang")}catch(x){}
+ function go(){if(!want)return;var b=document.querySelector(want==="sv"?SV:FA),cur=document.documentElement.lang;if(b&&!(want==="sv"?/^sv/.test(cur):/^fa/.test(cur)))b.click()}
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(go,0)});else setTimeout(go,0);
+})();</script>
+</body>
+</html>
