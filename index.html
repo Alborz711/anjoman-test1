@@ -346,19 +346,19 @@ h1.bn-tt{margin:0;font-size:inherit;font-weight:inherit}
 .join .nlink:hover{color:var(--saffron)}
 .swn{display:inline-flex;align-items:center;gap:4px}
 .swi{width:20px;height:20px;flex:none}
-.p1{display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:12px}
-.p1radio{position:relative;display:block;width:min(340px,86vw);aspect-ratio:16/9;padding:0;border:0;background:none;cursor:pointer;border-radius:22px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 0 1px rgba(255,200,61,.18);transition:transform .35s ease,box-shadow .35s ease}
+.p1{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:12px}
+.p1radio{position:relative;display:block;width:min(200px,60vw);aspect-ratio:16/9;padding:0;border:0;background:none;cursor:pointer;border-radius:14px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.45),0 0 0 1px rgba(255,200,61,.18);transition:transform .35s ease,box-shadow .35s ease}
 .p1radio img{display:block;width:100%;height:100%;object-fit:cover;transition:filter .5s ease}
-.p1radio:hover{transform:translateY(-3px);box-shadow:0 20px 40px rgba(0,0,0,.5),0 0 0 1px rgba(255,200,61,.45)}
+.p1radio:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.5),0 0 0 1px rgba(255,200,61,.45)}
 .p1radio:focus-visible{outline:3px solid #ffc83d;outline-offset:4px}
 .p1radio[aria-pressed=false] img{filter:saturate(.85) brightness(.9)}
 .p1glow{position:absolute;left:63.9%;top:40.4%;width:24%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,190,90,.55) 0%,rgba(255,170,60,.25) 45%,rgba(255,150,40,0) 70%);mix-blend-mode:screen;opacity:0;transition:opacity .6s ease;pointer-events:none}
 .p1grill{position:absolute;left:20%;top:19.7%;width:36.5%;height:54.8%;display:flex;align-items:center;justify-content:center;pointer-events:none}
-.p1play{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(27,33,71,.78);border:2px solid rgba(255,200,61,.85);box-shadow:0 4px 14px rgba(0,0,0,.35);transition:opacity .35s ease,transform .35s ease}
-.p1play svg{width:22px;height:22px;fill:#ffc83d;margin-inline-start:3px}
+.p1play{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(27,33,71,.78);border:1.5px solid rgba(255,200,61,.85);box-shadow:0 4px 14px rgba(0,0,0,.35);transition:opacity .35s ease,transform .35s ease}
+.p1play svg{width:14px;height:14px;fill:#ffc83d;margin-inline-start:2px}
 .p1radio:hover .p1play{transform:scale(1.08)}
 .p1bars{position:absolute;display:flex;align-items:flex-end;gap:5%;height:46%;width:62%;opacity:0;transition:opacity .4s ease}
-.p1bars i{flex:1;height:30%;border-radius:3px;background:linear-gradient(to top,#c97a20,#ffd27a);box-shadow:0 0 8px rgba(255,190,90,.6)}
+.p1bars i{flex:1;height:30%;border-radius:2px;background:linear-gradient(to top,#c97a20,#ffd27a);box-shadow:0 0 8px rgba(255,190,90,.6)}
 .p1radio[aria-pressed=true] img{filter:none}
 .p1radio[aria-pressed=true] .p1glow{opacity:1;animation:p1g 2.4s ease-in-out infinite}
 .p1radio[aria-pressed=true] .p1play{opacity:0;transform:scale(.6)}
@@ -369,9 +369,9 @@ h1.bn-tt{margin:0;font-size:inherit;font-weight:inherit}
 @keyframes p1b{0%,100%{height:22%}50%{height:95%}}
 @keyframes p1g{50%{opacity:.7}}
 .p1cap{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
-.p1lbl{font-weight:800;font-size:15px;color:#fff}
-.p1src{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
-.p1dot{width:8px;height:8px;border-radius:50%;background:#7d85a8;transition:background .3s}
+.p1lbl{font-weight:800;font-size:13.5px;color:#fff}
+.p1src{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--muted)}
+.p1dot{width:7px;height:7px;border-radius:50%;background:#7d85a8;transition:background .3s}
 .p1radio[aria-pressed=true]+.p1cap .p1dot{background:#ff4d4d;box-shadow:0 0 0 0 rgba(255,77,77,.6);animation:p1d 1.6s ease-out infinite}
 @keyframes p1d{70%{box-shadow:0 0 0 8px rgba(255,77,77,0)}100%{box-shadow:0 0 0 0 rgba(255,77,77,0)}}
 @media (prefers-reduced-motion:reduce){.p1radio,.p1radio *{animation:none!important;transition:none!important}.p1radio.is-play .p1bars i{height:60%}}
