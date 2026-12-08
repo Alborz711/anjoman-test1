@@ -347,19 +347,19 @@ h1.bn-tt{margin:0;font-size:inherit;font-weight:inherit}
 .swn{display:inline-flex;align-items:center;gap:4px}
 .swi{width:20px;height:20px;flex:none}
 .p1{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:12px}
-.p1radio{position:relative;display:block;width:min(200px,60vw);aspect-ratio:16/9;padding:0;border:0;background:none;cursor:pointer;border-radius:14px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.45),0 0 0 1px rgba(255,200,61,.18);transition:transform .35s ease,box-shadow .35s ease}
-.p1radio img{display:block;width:100%;height:100%;object-fit:cover;transition:filter .5s ease}
-.p1radio:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.5),0 0 0 1px rgba(255,200,61,.45)}
+.p1radio{position:relative;display:block;width:min(190px,58vw);aspect-ratio:1224/781;padding:0;border:0;background:none;cursor:pointer;border-radius:10px;transition:transform .35s ease}
+.p1radio img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(0,0,0,.5));transition:filter .5s ease}
+.p1radio:hover{transform:translateY(-3px)}
 .p1radio:focus-visible{outline:3px solid #ffc83d;outline-offset:4px}
-.p1radio[aria-pressed=false] img{filter:saturate(.85) brightness(.9)}
-.p1glow{position:absolute;left:63.9%;top:40.4%;width:24%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,190,90,.55) 0%,rgba(255,170,60,.25) 45%,rgba(255,150,40,0) 70%);mix-blend-mode:screen;opacity:0;transition:opacity .6s ease;pointer-events:none}
-.p1grill{position:absolute;left:20%;top:19.7%;width:36.5%;height:54.8%;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.p1radio[aria-pressed=false] img{filter:drop-shadow(0 8px 12px rgba(0,0,0,.5)) saturate(.85) brightness(.9)}
+.p1glow{position:absolute;left:68.7%;top:36.7%;width:33%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,190,90,.55) 0%,rgba(255,170,60,.25) 45%,rgba(255,150,40,0) 70%);mix-blend-mode:screen;opacity:0;transition:opacity .6s ease;pointer-events:none}
+.p1grill{position:absolute;left:8.8%;top:11.8%;width:49.8%;height:65.9%;display:flex;align-items:center;justify-content:center;pointer-events:none}
 .p1play{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(27,33,71,.78);border:1.5px solid rgba(255,200,61,.85);box-shadow:0 4px 14px rgba(0,0,0,.35);transition:opacity .35s ease,transform .35s ease}
 .p1play svg{width:14px;height:14px;fill:#ffc83d;margin-inline-start:2px}
 .p1radio:hover .p1play{transform:scale(1.08)}
 .p1bars{position:absolute;display:flex;align-items:flex-end;gap:5%;height:46%;width:62%;opacity:0;transition:opacity .4s ease}
 .p1bars i{flex:1;height:30%;border-radius:2px;background:linear-gradient(to top,#c97a20,#ffd27a);box-shadow:0 0 8px rgba(255,190,90,.6)}
-.p1radio[aria-pressed=true] img{filter:none}
+.p1radio[aria-pressed=true] img{filter:drop-shadow(0 8px 12px rgba(0,0,0,.5)) drop-shadow(0 0 14px rgba(255,180,80,.35))}
 .p1radio[aria-pressed=true] .p1glow{opacity:1;animation:p1g 2.4s ease-in-out infinite}
 .p1radio[aria-pressed=true] .p1play{opacity:0;transform:scale(.6)}
 .p1radio.is-play .p1bars{opacity:1}
@@ -1380,7 +1380,7 @@ setInterval(function(){if(vis&&!document.hidden&&!playing&&Date.now()-last>18000
   </div>
   <div class="p1">
    <button type="button" id="p1btn" class="p1radio" aria-pressed="false" aria-label="پخش زندهٔ رادیو P1">
-    <img src="tasvir/radio-p1.webp" width="800" height="450" alt="" loading="lazy" decoding="async">
+    <img src="tasvir/radio-p1.webp" width="600" height="383" alt="" loading="lazy" decoding="async">
     <span class="p1glow" aria-hidden="true"></span>
     <span class="p1grill" aria-hidden="true">
      <span class="p1play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
