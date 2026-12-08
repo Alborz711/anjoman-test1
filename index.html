@@ -899,13 +899,21 @@ html[dir="ltr"] .ft-news input{border-radius:12px 0 0 12px}html[dir="ltr"] .ft-n
 #otdbox .chip{color:#fff}#otdbox .chip.ir{background:#2b8a3e}#otdbox .chip.se{background:#1c6fd1}#otdbox .chip.wd{background:#d9480f}
 /* background picture (history montage: column, castle, ship, train) — card keeps light-theme colours in both modes */
 #otdbox{--ink:#14202b;--muted:#4a5560;--lapis:#1d3fbb;--surface:#fff;--line:#d5e2e0}
-#otdbox .otd-in{background:linear-gradient(rgba(255,248,236,.42),rgba(255,248,236,.34)),url("tasvir/otd-bg.webp?v=2") center/cover no-repeat,#f3e6cf;-webkit-backdrop-filter:none;backdrop-filter:none}
-#otdbox .otd-tt span{text-shadow:0 1px 0 #fff8,0 0 12px #fff9}
-#otdbox .otd-tt small{color:#4a5560;text-shadow:0 0 8px #fffa}
-#otdbox .otd-btn{background:rgba(255,255,255,.75)}
+#otdbox .otd-in{background:url("tasvir/otd-bg.webp?v=2") center/cover no-repeat,#e9d6b0;-webkit-backdrop-filter:none;backdrop-filter:none;aspect-ratio:1672/941;display:flex;flex-direction:column}
+#otdbox .otd-in:has(.otd-more:not([hidden])){aspect-ratio:auto}
+/* luminous text: light ink with a dark halo, readable on both the parchment and the dark parts of the picture */
+#otdbox{--glow:0 0 1px #2a1703,0 0 2px #2a1703,0 0 4px #2a1703,0 0 10px rgba(20,10,0,.85),0 0 18px rgba(20,10,0,.55)}
+#otdbox .otd-hd{padding:12px 14px 6px}
+#otdbox .otd-tt span{color:#fff4cf;font-size:22px;text-shadow:var(--glow),0 0 26px rgba(255,200,90,.55)}
+#otdbox .otd-tt small{color:#f3e3bb;font-size:13px;text-shadow:var(--glow)}
+#otdbox .otd-run{margin-top:auto;padding:10px 0 14px}
+#otdbox .otd-it{font-size:18px}
+#otdbox .otd-it .tx{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#fff6dc;animation:none;text-shadow:var(--glow),0 0 22px rgba(255,205,110,.5)}
+#otdbox .otd-it .yr{color:#ffd76a;text-shadow:var(--glow)}
+#otdbox .otd-sep{color:#ffd76a;opacity:1;text-shadow:var(--glow)}
+#otdbox .otd-btn{background:rgba(42,23,3,.55);color:#fff4cf;border-color:#ffd76a;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+@media (max-width:560px){#otdbox .otd-in{aspect-ratio:auto;min-height:56vw}#otdbox .otd-tt span{font-size:17px}#otdbox .otd-it{font-size:15px}#otdbox .otd-hd{padding:8px 10px 4px}}
 #otdbox .otd-more{background:rgba(255,250,242,.86)}
-#otdbox .otd-run{background:linear-gradient(90deg,rgba(255,248,236,0),rgba(255,248,236,.72) 12%,rgba(255,248,236,.72) 88%,rgba(255,248,236,0))}
-#otdbox .otd-tt span{background:rgba(255,248,236,.7);border-radius:8px;padding:0 6px}
 /* ===== این روز در تاریخ: end ===== */
 </style>
 <link rel="stylesheet" href="bazgasht/bazgasht.css">
