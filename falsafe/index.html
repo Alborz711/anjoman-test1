@@ -32,6 +32,17 @@ body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;color:#2b2a28;background:#
 .grp-name{font-size:12.5px;font-weight:700;margin:0 4px 6px;color:#4d5f6b}
 .chips{display:flex;flex-wrap:wrap;gap:7px}
 .chip{font-family:Estedad,Vazirmatn,sans-serif;font-weight:600;font-size:13.5px;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 8px rgba(0,0,0,.05);transition:transform .15s;color:#2b2a28;text-decoration:none;display:inline-block}
+.chips.tcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:7px}
+.tc{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;-webkit-tap-highlight-color:transparent}
+.tc[hidden]{display:none}
+.tc .sq{container-type:inline-size;position:relative;width:100%;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#0d2148;border:2px solid rgba(255,255,255,.9);box-shadow:0 3px 10px rgba(13,33,72,.18);transition:transform .2s,box-shadow .2s,border-color .2s}
+.tc .sq img{width:100%;height:100%;object-fit:cover;display:block}
+.tc .sq span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;font-family:Lalezar,Vazirmatn,sans-serif;font-size:calc(var(--fs,18)*1cqw);line-height:1.35;color:#f2c15e}
+.tc .cap{font-family:Estedad,Vazirmatn,sans-serif;font-size:10.5px;font-weight:600;line-height:1.3;text-align:center;color:#4d5f6b;display:none}
+html[lang=sv] .tc .cap{display:block}
+.tc:hover .sq{transform:translateY(-2px)}
+.tc:focus-visible .sq{outline:3px solid #1d3fbb;outline-offset:2px}
+.tc.on .sq{border-color:var(--tc);box-shadow:0 0 0 3px var(--tc),0 6px 16px rgba(13,33,72,.3);transform:translateY(-2px)}
 .chip:active{transform:scale(.97)}
 .chip[hidden]{display:none}
 .card{padding:14px;margin-top:14px;--c:#c8202b;border-bottom:4px solid var(--c);transition:background .3s,box-shadow .3s;
@@ -93,6 +104,8 @@ body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;color:#2b2a28;background:#
 </div>
 <script>
 /* نگاره‌ها: هر فایل را با همین نام در پوشهٔ negare بگذارید (افقی ۱۶:۹) */
+/* کارت‌های عنوان: neshan/02.webp تا 19.webp — کارتی که هنوز نیست با متن نشان داده می‌شود */
+const NESHAN={2:1,3:1,4:1,5:1,6:1,7:1,8:1,9:1,10:1,11:1,12:1,13:1,14:1,15:1,16:1};
 const IMGS=['01-shargh.jpg','02-pish-soghrati.jpg','03-soghrat-aflatoon.jpg','04-arastoo.jpg','05-falsafe-zendegi.jpg','06-abaye-kelisa.jpg','07-iran-eslam.jpg','08-madrasi.jpg','09-renesans.jpg','10-kheradgerayi.jpg','11-tajrobegerayi.jpg','12-roshangari.jpg','13-kant-hegel.jpg','14-gharn-19.jpg','15-tahlili.jpg','16-padidarshenasi.jpg','17-egzistansialism.jpg','18-sakhtargerayi.jpg','19-emrooz.jpg'];
 const UI={
 fa:{dir:'rtl',h1:'سیر اندیشه: فلسفه از آغاز تا امروز',sub:'شناسنامهٔ نوزده مکتب فلسفی',back:'بازگشت',lang:'Svenska',prev:'→ مکتب قبل',next:'مکتب بعد ←',ph:'نگارهٔ این مکتب به‌زودی',arr:' ← ',ticks:['۸۰۰ پ.م','میلاد','امروز'],
@@ -281,22 +294,23 @@ const ico=(i,col,sz)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 40 40" ari
 const vis=i=>!F||D[i].tg.includes(F);
 function filt(){const U=UI[L],w=$('flt');w.innerHTML=`<span>${U.flt}</span>`;
 [['',U.all],...Object.entries(U.tags)].forEach(([k,n])=>{const b=document.createElement('button');b.className='chip'+(F===k?' on':'');b.textContent=n;b.onclick=()=>{F=k;filt();apply();if(!vis(cur))show(D.findIndex((d,i)=>vis(i)));};w.appendChild(b);});}
-function apply(){B.forEach((b,i)=>{b.hidden=!vis(i)});document.querySelectorAll('.grp').forEach(g=>{g.hidden=![...g.querySelectorAll('.chips .chip')].some(c=>!c.hidden)});}
+function apply(){B.forEach((b,i)=>{b.hidden=!vis(i)});document.querySelectorAll('.grp').forEach(g=>{g.hidden=![...g.querySelectorAll('.chips .tc')].some(c=>!c.hidden)});}
 function build(){const U=UI[L];
 document.documentElement.lang=L;document.documentElement.dir=U.dir;
 $('h1').textContent=U.h1;$('sub').textContent=U.sub;$('back').textContent=U.back;$('lang').textContent=U.lang;$('pv').textContent=U.prev;$('nx').textContent=U.next;
 filt();const gw=$('groups');gw.innerHTML='';
 [1,2,3,4].forEach(k=>{const w=document.createElement('div');w.className='grp';
 const n=document.createElement('div');n.className='grp-name';n.textContent=U.groups[k];w.appendChild(n);
-const r=document.createElement('div');r.className='chips';
-D.forEach((d,i)=>{if(d.g!==k)return;const b=document.createElement('button');b.className='chip';b.textContent=d[L].t;b.style.color=PC(i)[1];b.style.borderBottom='3px solid '+PC(i)[2];b.onclick=()=>show(i);r.appendChild(b);B[i]=b;});
+const r=document.createElement('div');r.className='chips tcs';
+D.forEach((d,i)=>{if(d.g!==k)return;const b=document.createElement('button');b.type='button';b.className='tc';b.style.setProperty('--tc',PC(i)[2]);b.setAttribute('aria-label',d[L].t);b.title=d[L].t;
+const nn=String(i+1).padStart(2,'0');b.innerHTML='<span class="sq">'+(NESHAN[i+1]?'<img src="neshan/'+nn+'.webp" alt="" width="240" height="240" loading="lazy">':'<span style="--fs:'+Math.min(19,170/Math.max(...d.fa.t.split(/\s+/).map(w=>w.length)))+'">'+d.fa.t+'</span>')+'</span><span class="cap">'+d.sv.t+'</span>';b.onclick=()=>show(i);r.appendChild(b);B[i]=b;});
 w.appendChild(r);gw.appendChild(w);});
 apply();show(cur);}
 const tile=(k,v,col,c)=>`<div class="tile${c?' '+c:''}"><b style="color:${col}">${k}</b>${v}</div>`;
 const S=-800,E=2026,p=v=>(v-S)/(E-S)*100;
 function step(dir){let i=cur;for(let n=0;n<N;n++){i=(i+dir+N)%N;if(vis(i))return show(i);}}
 function show(i){cur=(i+N)%N;const d=D[cur],x=d[L],g=PC(cur),U=UI[L];$('card').style.setProperty('--c',g[2]);
-B.forEach((b,k)=>{const gg=PC(k);b.style.background=k===cur?gg[0]:'rgba(255,255,255,.45)';b.style.borderColor=k===cur?gg[2]:'rgba(255,255,255,.9)';b.style.borderBottomColor=gg[2];});
+B.forEach((b,k)=>{b.classList.toggle('on',k===cur);b.setAttribute('aria-pressed',k===cur?'true':'false');});
 const ph=`<div class="ph" style="color:${g[1]}">${ico(cur,g[2],34)}<span>${U.ph}</span></div>`;
 $('frame').innerHTML=`<img src="negare/${IMGS[cur]}" alt="${x.t}" loading="lazy">`;
 const im=$('frame').querySelector('img');im.onerror=()=>{im.outerHTML=ph;};
