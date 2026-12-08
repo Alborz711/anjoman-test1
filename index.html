@@ -346,14 +346,35 @@ h1.bn-tt{margin:0;font-size:inherit;font-weight:inherit}
 .join .nlink:hover{color:var(--saffron)}
 .swn{display:inline-flex;align-items:center;gap:4px}
 .swi{width:20px;height:20px;flex:none}
-.p1{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;margin-bottom:12px}
-#p1btn{display:inline-flex;align-items:center;gap:6px;background:var(--surface,#fff);color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:6px 16px;font:inherit;font-weight:600;cursor:pointer;min-height:40px}
-#p1btn:hover{border-color:var(--teal,#00796b)}
-#p1btn[aria-pressed=true]{background:#00796b;color:#fff;border-color:#00796b}
-#p1btn[aria-pressed=true] .p1ico{animation:p1p 1.2s ease-in-out infinite}
-@keyframes p1p{50%{transform:scale(1.2)}}
-.p1src{font-size:12px;color:var(--muted)}
-@media (prefers-reduced-motion:reduce){#p1btn .p1ico{animation:none!important}}
+.p1{display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:12px}
+.p1radio{position:relative;display:block;width:min(340px,86vw);aspect-ratio:16/9;padding:0;border:0;background:none;cursor:pointer;border-radius:22px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 0 1px rgba(255,200,61,.18);transition:transform .35s ease,box-shadow .35s ease}
+.p1radio img{display:block;width:100%;height:100%;object-fit:cover;transition:filter .5s ease}
+.p1radio:hover{transform:translateY(-3px);box-shadow:0 20px 40px rgba(0,0,0,.5),0 0 0 1px rgba(255,200,61,.45)}
+.p1radio:focus-visible{outline:3px solid #ffc83d;outline-offset:4px}
+.p1radio[aria-pressed=false] img{filter:saturate(.85) brightness(.9)}
+.p1glow{position:absolute;left:63.9%;top:40.4%;width:24%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,190,90,.55) 0%,rgba(255,170,60,.25) 45%,rgba(255,150,40,0) 70%);mix-blend-mode:screen;opacity:0;transition:opacity .6s ease;pointer-events:none}
+.p1grill{position:absolute;left:20%;top:19.7%;width:36.5%;height:54.8%;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.p1play{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(27,33,71,.78);border:2px solid rgba(255,200,61,.85);box-shadow:0 4px 14px rgba(0,0,0,.35);transition:opacity .35s ease,transform .35s ease}
+.p1play svg{width:22px;height:22px;fill:#ffc83d;margin-inline-start:3px}
+.p1radio:hover .p1play{transform:scale(1.08)}
+.p1bars{position:absolute;display:flex;align-items:flex-end;gap:5%;height:46%;width:62%;opacity:0;transition:opacity .4s ease}
+.p1bars i{flex:1;height:30%;border-radius:3px;background:linear-gradient(to top,#c97a20,#ffd27a);box-shadow:0 0 8px rgba(255,190,90,.6)}
+.p1radio[aria-pressed=true] img{filter:none}
+.p1radio[aria-pressed=true] .p1glow{opacity:1;animation:p1g 2.4s ease-in-out infinite}
+.p1radio[aria-pressed=true] .p1play{opacity:0;transform:scale(.6)}
+.p1radio.is-play .p1bars{opacity:1}
+.p1radio.is-play .p1bars i{animation:p1b 1s ease-in-out infinite}
+.p1bars i:nth-child(2){animation-delay:-.35s!important}.p1bars i:nth-child(3){animation-delay:-.7s!important}.p1bars i:nth-child(4){animation-delay:-.15s!important}.p1bars i:nth-child(5){animation-delay:-.55s!important}.p1bars i:nth-child(6){animation-delay:-.85s!important}.p1bars i:nth-child(7){animation-delay:-.25s!important}
+.p1radio.is-load .p1bars{opacity:.55}.p1radio.is-load .p1bars i{animation:p1b 1.6s ease-in-out infinite}
+@keyframes p1b{0%,100%{height:22%}50%{height:95%}}
+@keyframes p1g{50%{opacity:.7}}
+.p1cap{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
+.p1lbl{font-weight:800;font-size:15px;color:#fff}
+.p1src{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.p1dot{width:8px;height:8px;border-radius:50%;background:#7d85a8;transition:background .3s}
+.p1radio[aria-pressed=true]+.p1cap .p1dot{background:#ff4d4d;box-shadow:0 0 0 0 rgba(255,77,77,.6);animation:p1d 1.6s ease-out infinite}
+@keyframes p1d{70%{box-shadow:0 0 0 8px rgba(255,77,77,0)}100%{box-shadow:0 0 0 0 rgba(255,77,77,0)}}
+@media (prefers-reduced-motion:reduce){.p1radio,.p1radio *{animation:none!important;transition:none!important}.p1radio.is-play .p1bars i{height:60%}}
 /* ===== festbar: start ===== */
 #festbar{--neon:#39ff88;--gold1:#f7e08a;--gold2:#c9962b;--gold3:#7a5410;--lapis:#0f2a5c;
  max-width:1100px;margin:18px auto;padding:0 16px;box-sizing:border-box}
@@ -1357,8 +1378,20 @@ setInterval(function(){if(vis&&!document.hidden&&!playing&&Date.now()-last>18000
     <form class="ft-news" id="ftnews" novalidate><input type="email" name="email" placeholder="you@example.se" aria-label="E-post"><button type="submit" aria-label="ارسال / Skicka">‹</button></form>
     <div class="ft-msg" id="ftmsg" role="status"></div></div>
   </div>
-  <div class="p1"><button type="button" id="p1btn" aria-pressed="false"><span class="p1ico" aria-hidden="true">📻</span> <span id="p1lbl" data-fa="پخش زندهٔ رادیو P1" data-sv="Lyssna på P1 live">پخش زندهٔ رادیو P1</span></button>
-  <span class="p1src">Sveriges Radio P1</span></div>
+  <div class="p1">
+   <button type="button" id="p1btn" class="p1radio" aria-pressed="false" aria-label="پخش زندهٔ رادیو P1">
+    <img src="tasvir/radio-p1.webp" width="800" height="450" alt="" loading="lazy" decoding="async">
+    <span class="p1glow" aria-hidden="true"></span>
+    <span class="p1grill" aria-hidden="true">
+     <span class="p1play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+     <span class="p1bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    </span>
+   </button>
+   <div class="p1cap">
+    <span id="p1lbl" class="p1lbl" data-fa="پخش زندهٔ رادیو P1" data-sv="Lyssna på P1 live">پخش زندهٔ رادیو P1</span>
+    <span class="p1src"><span class="p1dot" aria-hidden="true"></span>Sveriges Radio P1</span>
+   </div>
+  </div>
  </div>
  <div class="ft-bottom"><div class="ft-in2">
   <div class="ft-logo" data-fa="انجمن ایرانیان سوندبی‌بری" data-sv="Iranska föreningen i Sundbyberg">انجمن ایرانیان سوندبی‌بری</div>
@@ -2812,7 +2845,7 @@ var P1_STREAM="https://sverigesradio.se/topsy/direkt/132-hi.mp3";
 (function(){var b=document.getElementById("p1btn"),l=document.getElementById("p1lbl"),a=null,on=false;
  function fa(){return typeof lang==="undefined"||lang==="fa"}
  function set(st){var t={idle:["پخش زندهٔ رادیو P1","Lyssna på P1 live"],load:["در حال اتصال…","Ansluter…"],play:["توقف رادیو P1","Stoppa P1"],err:["پخش ممکن نشد؛ دوباره بزنید","Kunde inte spela; försök igen"]}[st];
-  l.setAttribute("data-fa",t[0]);l.setAttribute("data-sv",t[1]);l.textContent=fa()?t[0]:t[1];b.setAttribute("aria-pressed",st==="play"||st==="load"?"true":"false")}
+  l.setAttribute("data-fa",t[0]);l.setAttribute("data-sv",t[1]);l.textContent=fa()?t[0]:t[1];b.setAttribute("aria-pressed",st==="play"||st==="load"?"true":"false");b.classList.toggle("is-play",st==="play");b.classList.toggle("is-load",st==="load");b.setAttribute("aria-label",fa()?t[0]:t[1])}
  function stop(){if(a){a.pause();a.removeAttribute("src");a.load();a=null}on=false;set("idle")}
  b.onclick=function(){if(on){stop();return}on=true;set("load");a=new Audio();a.preload="none";
   a.addEventListener("playing",function(){set("play")});
