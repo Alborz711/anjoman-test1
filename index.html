@@ -291,6 +291,13 @@ h1.bn-tt{margin:0;font-size:inherit;font-weight:inherit}
 .next .acts{display:flex;gap:10px;flex-wrap:wrap}
 .next .btn{min-width:0;padding:6px 18px;font-size:15px}
 .next .btn.alt{margin:0;color:#fff;border-color:#ffffff88}
+.next.pic{position:relative;overflow:hidden;isolation:isolate;min-height:300px;align-items:end;padding:26px 28px;background:#120c2a var(--bg) center/cover no-repeat}
+.next.pic::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#0b0820e6 0%,#0b082099 42%,#0b082022 75%,#0b082000 100%)}
+.next.pic h3{font-size:30px;text-shadow:0 2px 10px #000c}
+.next.pic .when{opacity:1;text-shadow:0 1px 6px #000c}
+.next.pic .cd div{background:#0b0820a6;border-color:#ffd27a66;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.next.pic .cd b{color:#ffd27a}
+@media (max-width:760px){.next.pic{min-height:0;padding-top:52%;background-size:100% auto;background-position:center top}.next.pic::before{background:linear-gradient(0deg,#120c2a 0%,#120c2a 40%,#120c2a00 72%)}.next.pic h3{font-size:24px}}
 .cd{display:flex;gap:8px;direction:ltr}
 [dir=rtl] .cd{flex-direction:row-reverse}
 .cd div{min-width:64px;text-align:center;background:#ffffff1c;border:1px solid #ffffff33;border-radius:14px;padding:8px 4px;line-height:1.2}
@@ -1879,10 +1886,14 @@ function dayBox(e){var p=new Intl.DateTimeFormat(loc(),{day:"numeric",month:"sho
 
 /* next-event countdown on the home page */
 var nx=document.getElementById("nextev"),cdTimer=null,nxEv=null;
+/* event card pictures: "img" column in the sheet, or a known festival by title */
+function evImg(e){if(e.img)return esc(e.img);var t=(e.title_fa||"")+" "+(e.title_sv||"");
+ if(/یلدا|Yalda/i.test(t))return innerWidth<=760?"tasvir/yalda-card-768.webp":"tasvir/yalda-card.webp";return ""}
 function renderNext(){var u=upcoming();nxEv=u[0]||null;clearInterval(cdTimer);
  if(!nxEv){nx.innerHTML="";return}
  var pl=L(nxEv,"place");
- nx.innerHTML='<div class="next"><div><span class="lbl">'+T("رویداد بعدی","Nästa evenemang")+'</span><h3>'+esc(L(nxEv,"title"))+'</h3><p class="when">'+esc(fmtDate(nxEv,true))+(pl?" · "+esc(pl):"")+'</p>'+
+ var im=evImg(nxEv);
+ nx.innerHTML='<div class="next'+(im?' pic" style="--bg:url(\''+im+'\')':'')+'"><div><span class="lbl">'+T("رویداد بعدی","Nästa evenemang")+'</span><h3>'+esc(L(nxEv,"title"))+'</h3><p class="when">'+esc(fmtDate(nxEv,true))+(pl?" · "+esc(pl):"")+'</p>'+
   '<div class="acts"><button type="button" class="btn reg" style="background:var(--saffron);color:#1b1b1b">'+T("نام‌نویسی","Anmäl dig")+'</button><a class="btn alt" href="#p-events">'+T("همهٔ رویدادها","Alla evenemang")+'</a></div></div>'+
   '<div class="cd" aria-live="off" id="cd"></div></div>';
  nx.querySelector(".reg").onclick=function(){openReg(nxEv)};
