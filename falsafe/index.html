@@ -293,7 +293,7 @@ const $=id=>document.getElementById(id);
 const ico=(i,col,sz)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 40 40" aria-hidden="true"><path d="${I[i]}" fill="none" stroke="${col}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const vis=i=>!F||D[i].tg.includes(F);
 function filt(){const U=UI[L],w=$('flt');w.innerHTML=`<span>${U.flt}</span>`;
-[['',U.all],...Object.entries(U.tags)].forEach(([k,n])=>{const b=document.createElement('button');b.className='chip'+(F===k?' on':'');b.textContent=n;b.onclick=()=>{F=k;filt();apply();if(!vis(cur))show(D.findIndex((d,i)=>vis(i)));};w.appendChild(b);});}
+[['',U.all],...Object.entries(U.tags)].forEach(([k,n])=>{const b=document.createElement('button');b.className='chip'+(F===k?' on':'');b.textContent=n;b.onclick=()=>{const ch=F!==k;F=k;filt();apply();if(!vis(cur)||(ch&&F))show(D.findIndex((d,i)=>vis(i)));};w.appendChild(b);});}
 function apply(){B.forEach((b,i)=>{b.hidden=!vis(i)});document.querySelectorAll('.grp').forEach(g=>{g.hidden=![...g.querySelectorAll('.chips .tc')].some(c=>!c.hidden)});}
 function build(){const U=UI[L];
 document.documentElement.lang=L;document.documentElement.dir=U.dir;
