@@ -582,7 +582,7 @@ function renderStops(){
   $('stops').innerHTML=city.stops.map((s,i)=>`<button class="stop" data-i="${i}" aria-current="${i===cur}"><b>${fd(i+1)}</b><span>${esc(s[lang].name)}<small>${s.type==='pano'?UI[lang].badgeP:UI[lang].badgeF}</small></span></button>`).join('');
 }
 /* روایت صوتی: فقط ایستگاه‌هایی که فایلشان در seda/ هست دکمهٔ پخش می‌گیرند */
-const SEDA={esfahan:5,shiraz:4,bukhara:3,stockholm:2};
+const SEDA={esfahan:5,shiraz:4,yazd:2,samarkand:2,bukhara:3,stockholm:2};
 const narr=new Audio();narr.preload='none';
 function sedaFile(){return (lang==='fa'&&SEDA[city.id]>=cur+1)?`seda/${city.id}-${cur+1}-fa.mp3`:''}
 function audioHTML(){
