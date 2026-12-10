@@ -2910,11 +2910,53 @@ if(DATA_URL){try{useData(JSON.parse(localStorage.getItem("dyn")||"null"))}catch(
   var l=b.parentNode.querySelector(".p1lbl"),a=null,on=false;
   function set(st){var t={idle:[b.dataset.faIdle,b.dataset.svIdle],load:["در حال اتصال…","Ansluter…"],play:[b.dataset.faStop,b.dataset.svStop],err:["پخش ممکن نشد؛ دوباره بزنید","Kunde inte spela; försök igen"]}[st];
    l.setAttribute("data-fa",t[0]);l.setAttribute("data-sv",t[1]);l.textContent=fa()?t[0]:t[1];b.setAttribute("aria-pressed",st==="play"||st==="load"?"true":"false");b.classList.toggle("is-play",st==="play");b.classList.toggle("is-load",st==="load");b.setAttribute("aria-label",fa()?t[0]:t[1])}
-  function stop(){if(a){a.pause();a.removeAttribute("src");a.load();a=null}on=false;if(cur===stop)cur=null;set("idle")}
+  function stop(){if(a){a.pause();a.removeAttribute("src");a.load();a=null}on=false;if(cur===stop)cur=null;set("idle");document.dispatchEvent(new Event("radiochange"))}
+  stop.src=b.parentNode.querySelector(".p1src").textContent;
   b.onclick=function(){if(on){stop();return}if(cur)cur();cur=stop;on=true;set("load");a=new Audio();a.preload="none";
-   a.addEventListener("playing",function(){set("play")});
+   a.addEventListener("playing",function(){set("play");document.dispatchEvent(new Event("radiochange"))});
    a.addEventListener("error",function(){if(on){on=false;a=null;set("err")}});
-   a.src=b.dataset.stream;var p=a.play();if(p&&p.catch)p.catch(function(){if(on){on=false;a=null;set("err")}})}})})();
+   a.src=b.dataset.stream;var p=a.play();if(p&&p.catch)p.catch(function(){if(on){on=false;a=null;set("err")}})}})
+ window.RADIO={on:function(){return !!cur},stop:function(){if(cur)cur()},name:function(){return cur?cur.src:""}}})();
+/* ===== رادیو هنگام رفتن به صفحه‌های دیگر قطع نشود: صفحه درون یک قاب تمام‌صفحه باز می‌شود و پخش ادامه دارد ===== */
+(function(){
+ var css=document.createElement("style");css.textContent=
+  "#rframe{position:fixed;inset:0;z-index:9990;background:#0b1f38}#rframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}"+
+  "#rmini{position:fixed;z-index:9995;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:6px 8px 6px 14px;border-radius:999px;background:rgba(15,32,58,.94);color:#fff;font:600 13.5px Vazirmatn,Tahoma,sans-serif;box-shadow:0 8px 22px rgba(0,0,0,.4);border:1px solid #e2b04a;max-width:calc(100vw - 24px)}"+
+  "#rmini[hidden]{display:none}#rmini .rb{display:flex;gap:2px;align-items:flex-end;height:16px}#rmini .rb i{width:3px;background:#ffd98a;border-radius:2px;animation:rmb .9s ease-in-out infinite}"+
+  "#rmini .rb i:nth-child(2){animation-delay:.2s}#rmini .rb i:nth-child(3){animation-delay:.4s}#rmini .rb i:nth-child(4){animation-delay:.1s}"+
+  "@keyframes rmb{0%,100%{height:4px}50%{height:16px}}#rmini .rn{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"+
+  "#rmini button{white-space:nowrap;flex:none;font:inherit;border:0;border-radius:999px;min-height:36px;padding:0 14px;cursor:pointer;background:#e2b04a;color:#1b2147;font-weight:800}#rmini button.rh{background:#ffffff1f;color:#fff}"+
+  "@media (prefers-reduced-motion:reduce){#rmini .rb i{animation:none;height:10px}}";
+ document.head.appendChild(css);
+ var mini=document.createElement("div");mini.id="rmini";mini.hidden=true;mini.setAttribute("role","region");
+ mini.innerHTML='<span class="rb" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="rn"></span><button type="button" class="rh"></button><button type="button" class="rs"></button>';
+ document.body.appendChild(mini);
+ var fr=null,home=location.pathname;
+ function fa(){return (document.documentElement.lang||"fa").slice(0,2)!=="sv"}
+ function ui(){var on=window.RADIO&&RADIO.on();mini.hidden=!on;
+  mini.setAttribute("aria-label",fa()?"رادیو":"Radio");
+  mini.querySelector(".rn").textContent=(fa()?"در حال پخش: ":"Spelar: ")+(on?RADIO.name():"");
+  mini.querySelector(".rs").textContent=fa()?"توقف":"Stoppa";
+  var h=mini.querySelector(".rh");h.hidden=!fr;h.textContent=fa()?"صفحهٔ اصلی":"Startsidan"}
+ function close(){if(!fr)return;fr.remove();fr=null;document.documentElement.style.overflow="";ui()}
+ function open(url){if(!fr){fr=document.createElement("div");fr.id="rframe";fr.innerHTML='<iframe title="page"></iframe>';document.body.appendChild(fr);document.documentElement.style.overflow="hidden";
+   var f=fr.querySelector("iframe");f.addEventListener("load",function(){try{var l=f.contentWindow.location;
+     if(l.pathname===home||l.pathname===home.replace(/index\.html$/,"")||l.pathname.replace(/index\.html$/,"")===home.replace(/index\.html$/,"")){var hs=l.hash;close();if(hs&&hs!==location.hash)location.hash=hs;return}
+     document.title=f.contentDocument.title||document.title}catch(e){}});
+   history.pushState({rf:1},"",location.href)}
+  fr.querySelector("iframe").src=url;ui()}
+ addEventListener("popstate",function(e){if(fr&&!(e.state&&e.state.rf))close()});
+ mini.querySelector(".rs").onclick=function(){if(window.RADIO)RADIO.stop()};
+ mini.querySelector(".rh").onclick=function(){history.back()};
+ document.addEventListener("radiochange",ui);
+ new MutationObserver(ui).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+ document.addEventListener("click",function(e){
+  if(!window.RADIO||!RADIO.on()||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  var a=e.target.closest&&e.target.closest("a[href]");if(!a||a.target&&a.target!=="_self"||a.hasAttribute("download"))return;
+  var u;try{u=new URL(a.getAttribute("href"),location.href)}catch(x){return}
+  if(u.origin!==location.origin||u.pathname===location.pathname)return;
+  e.preventDefault();open(u.href)},true);
+})();
 </script>
 <script>
 /* ================= آمار بازدید / Besöksstatistik (GoatCounter) =================
