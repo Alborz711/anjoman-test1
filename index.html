@@ -1992,7 +1992,7 @@ function dayBox(e){var p=new Intl.DateTimeFormat(loc(),{day:"numeric",month:"sho
 var nx=document.getElementById("nextev"),cdTimer=null,nxEv=null;
 /* event card pictures: "img" column in the sheet, or a known festival by title */
 function evImg(e){if(e.img)return esc(e.img);var t=(e.title_fa||"")+" "+(e.title_sv||"");
- if(/یلدا|Yalda/i.test(t))return innerWidth<=760?"tasvir/yalda-card-768.webp":"tasvir/yalda-card.webp";return ""}
+ if(/یلدا|Yalda/i.test(t))return innerWidth<=760?"tasvir/yalda-card-768.webp?v=2":"tasvir/yalda-card.webp?v=2";return ""}
 function renderNext(){var u=upcoming();nxEv=u[0]||null;clearInterval(cdTimer);
  if(!nxEv){nx.innerHTML="";return}
  var pl=L(nxEv,"place");
