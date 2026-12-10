@@ -1124,19 +1124,64 @@ html[dir="ltr"] .ft-news input{border-radius:12px 0 0 12px}html[dir="ltr"] .ft-n
 @keyframes kpulse2{0%,40%,100%{transform:scale(1)}8%,24%{background:color-mix(in srgb,var(--pc) 30%,var(--surface))}16%,32%{background:color-mix(in srgb,var(--surface) 60%,transparent)}75%,84%{transform:scale(1.07);background:color-mix(in srgb,var(--pc) 16%,var(--surface));box-shadow:0 0 0 2px color-mix(in srgb,var(--pc) 55%,transparent),0 12px 24px -8px #0005}}
 @media (prefers-reduced-motion:reduce){#cal .k-pulse{animation:none!important}}
 @media (prefers-reduced-motion:reduce){#cal .k-shard{display:none}#cal .k-logo3 img{animation:none!important}#cal .k-logo3.k-anim img{opacity:1}#cal .k-sheet.k-up,#cal .k-sheet.k-down{animation-duration:.01s}}
+
+/* ===== calendar: illustrated paper design ===== */
+#cal .calwrap{max-width:560px;padding-top:0}
+#cal .k-pad{--ink:#1d3557;--muted:#5f6b74;--surface:#fbf6ea;--line:#b9c4b2;--paper:#f1e9d9;border-radius:6px;background:var(--paper);-webkit-backdrop-filter:none;backdrop-filter:none;padding:14px 22px 70px;box-shadow:0 14px 30px rgba(40,30,10,.28);border:1px solid #d8ccb3;color:var(--ink);overflow:visible}
+#cal .k-pad::before,#cal .k-pad::after{content:"";position:absolute;top:120px;bottom:60px;width:1px;background:#b8683c;opacity:.75}
+#cal .k-pad::before{right:9px}#cal .k-pad::after{left:9px}
+#cal .k-orn{position:absolute;bottom:2px;width:64px;height:auto;pointer-events:none;z-index:2}
+#cal .k-o1{left:2px}#cal .k-o2{right:2px;transform:scaleX(-1)}
+#cal .k-side{position:absolute;top:52%;width:20px;height:auto;margin-top:-19px;pointer-events:none;z-index:2}
+#cal .k-s1{right:0}#cal .k-s2{left:0}
+#cal .k-band{height:auto;padding:0;background:none;display:block;margin:0 -12px;border-radius:0}
+#cal .k-ban{display:block;width:100%;height:auto}
+#cal .k-logo3{top:-6px;width:74px;height:74px;margin-left:-37px;z-index:4}
+#cal .k-logo3 img{box-shadow:0 0 0 3px #f1e9d9,0 0 0 4px #c9a25a,0 6px 14px #0006}
+#cal .k-title{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:12px 4px 10px;border-bottom:1px solid var(--line);margin-bottom:12px}
+#cal .k-mo{font-size:26px;font-weight:900;line-height:1.15;color:var(--ink)}
+#cal .k-mo small{display:block;font-size:13px;font-weight:600;color:#9a5a2e;opacity:1}
+#cal .k-yr{font-size:32px;font-weight:900;line-height:1;color:#b8683c}
+#cal .k-sheet{padding:0;background:none}
+#cal .k-sheet.k-flip{background:var(--paper)}
+#cal .k-grid{row-gap:0;border:1px solid var(--line);border-radius:8px;background:#f6f0e3}
+#cal .k-wd{position:relative;padding:10px 0 9px;font-size:13px;font-weight:800;color:var(--ink);border-bottom:1px solid var(--line)}
+#cal .k-wd.k-we{color:#b3261e}
+#cal .k-wd:not(:nth-child(7n))::after{content:"";position:absolute;inset-inline-end:-4px;top:50%;width:6px;height:6px;margin-top:-3px;transform:rotate(45deg);background:#c9a25a;box-shadow:0 0 0 1.5px #f6f0e3;z-index:1}
+#cal .k-c,#cal .k-x{min-height:66px;border-radius:0;border-bottom:1px solid var(--line);border-inline-start:1px solid var(--line);text-align:start;padding:6px 8px 14px}
+#cal .k-grid>:nth-child(7n+1){border-inline-start:0}
+#cal .k-c b{font-size:19px;font-weight:700;color:var(--ink);line-height:1.1}
+#cal .k-c .k-j{margin-top:3px;font-size:10.5px;color:var(--muted)}
+#cal .k-c.k-we b{color:#b3261e}
+#cal .k-c.k-today{background:color-mix(in srgb,#c8202b 12%,transparent);box-shadow:inset 0 0 0 2px #c8202b99}
+#cal .k-c.k-ev:hover,#cal .k-c.k-sel{background:color-mix(in srgb,#ffd75e 40%,transparent)}
+#cal .k-c .k-dt{bottom:6px}
+#cal .k-notes{position:relative;margin:14px 0 0;padding:6px 16px 10px;border:1px solid var(--line);border-radius:10px;background:#f6f0e3}
+#cal .k-nh{font-size:13px;font-weight:800;color:#9a5a2e;height:34px;display:flex;align-items:center;border-bottom:1px solid #c4cbbb}
+#cal .k-evs{margin:0;max-width:none;gap:0}
+#cal .k-evs li{min-height:46px;padding:4px 6px;border-radius:0;background:transparent;border:0;border-bottom:1px solid #c4cbbb;-webkit-backdrop-filter:none;backdrop-filter:none;color:var(--ink)}
+#cal .k-evs li.k-hl{background:color-mix(in srgb,#ffd75e 45%,transparent)}
+#cal .k-evs .k-d{color:var(--muted)}
+#cal .k-foot{padding:14px 0 0}
+#cal .k-arr{background:#1d3557;border-color:#c9a25a}
+#cal .k-leg{color:var(--muted)}
+#cal .k-todayb{background:#fbf6ea;color:var(--ink);border-color:#c9a25a}
+@media (max-width:520px){#cal .k-pad{padding:10px 14px 54px}#cal .k-band{margin:0 -8px}#cal .k-c,#cal .k-x{min-height:52px;padding:4px 5px 12px}#cal .k-c b{font-size:15px}#cal .k-wd{font-size:10.5px;padding:8px 0 7px}#cal .k-logo3{width:56px;height:56px;margin-left:-28px}#cal .k-mo{font-size:21px}#cal .k-yr{font-size:26px}#cal .k-orn{width:46px}#cal .k-side{width:14px}#cal .k-pad::before{right:6px}#cal .k-pad::after{left:6px}#cal .k-s1{right:-1px}#cal .k-s2{left:-1px}}
 </style>
 <div class="calwrap">
- <span class="k-ring k-r1"></span><span class="k-ring k-r2"></span>
  <div class="k-pad">
-  <div class="k-band"><canvas class="k-shard" id="calshard" aria-hidden="true"></canvas><div class="k-logo3"><img id="callogo" alt=""></div><div class="k-mo" id="calmo"></div><div class="k-yr" id="calyr"></div></div>
+  <img class="k-orn k-o1" src="tasvir/cal-corner.webp" alt="" aria-hidden="true"><img class="k-orn k-o2" src="tasvir/cal-corner.webp" alt="" aria-hidden="true">
+  <img class="k-side k-s1" src="tasvir/cal-side.webp" alt="" aria-hidden="true"><img class="k-side k-s2" src="tasvir/cal-side.webp" alt="" aria-hidden="true">
+  <div class="k-band"><img class="k-ban" src="tasvir/cal-banner.webp" width="1024" height="422" alt="" loading="lazy" decoding="async"><canvas class="k-shard" id="calshard" aria-hidden="true"></canvas><div class="k-logo3"><img id="callogo" alt=""></div></div>
+  <div class="k-title"><div class="k-mo" id="calmo"></div><div class="k-yr" id="calyr"></div></div>
   <div class="k-stage" id="calstage"><div class="k-sheet" id="calsheet"></div></div>
+  <div class="k-notes"><div class="k-nh" data-fa="مناسبت‌های این ماه" data-sv="Högtider denna månad">مناسبت‌های این ماه</div><ul class="k-evs" id="calev"></ul></div>
   <div class="k-foot">
    <button type="button" class="k-arr" id="calR"></button>
    <div class="k-leg"><span><span><i class="k-i-ir"></i> <span data-fa="ایرانی" data-sv="Iranska">ایرانی</span></span> · <span><i class="k-i-se"></i> <span data-fa="سوئدی" data-sv="Svenska">سوئدی</span></span></span><button type="button" class="k-todayb" id="caltoday" data-fa="امروز" data-sv="Idag">امروز</button></div>
    <button type="button" class="k-arr" id="calL"></button>
   </div>
  </div>
- <ul class="k-evs" id="calev"></ul>
 </div>
 <script>
 (function(){
@@ -1173,12 +1218,13 @@ function events(y){if(cache[y])return cache[y];var E={};function put(d,t,fa,sv){
 var now=new Date(),Y=now.getFullYear(),M=now.getMonth(),sel=null,busy=false;
 function L(){return document.documentElement.lang==="sv"?"sv":"fa"}
 function sheetHTML(){var fa=L()==="fa",E=events(Y),first=U(Y,M,1),last=U(Y,M+1,0);
- var wd=fa?["دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه","شنبه","یکشنبه"]:["MÅN","TIS","ONS","TOR","FRE","LÖR","SÖN"],h='<div class="k-grid">';
- wd.forEach(function(w,i){h+='<div class="k-wd'+(i>4?" k-we":"")+'">'+(fa&&innerWidth<420?"دسچپجشی"[i]:w)+'</div>'});
- for(var i=0,off=(first.getUTCDay()+6)%7;i<off;i++)h+="<div></div>";
+ var wd=fa?["شنبه","یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه"]:["MÅN","TIS","ONS","TOR","FRE","LÖR","SÖN"],h='<div class="k-grid">',col=function(dd){return fa?(dd.getUTCDay()+1)%7:(dd.getUTCDay()+6)%7},we=function(i){return fa?i<2:i>4};
+ wd.forEach(function(w,i){h+='<div class="k-wd'+(we(i)?" k-we":"")+'">'+(fa&&innerWidth<420?"شیدسچپج"[i]:w)+'</div>'});
+ for(var i=0,off=col(first);i<off;i++)h+='<div class="k-x"></div>';
  var nf=new Intl.NumberFormat(fa?"fa-IR":"sv-SE"),jn=new Intl.NumberFormat("fa-IR"),tk=key(U(now.getFullYear(),now.getMonth(),now.getDate()));
- for(var d=1;d<=last.getUTCDate();d++){var dt=U(Y,M,d),k=key(dt),ev=E[k]||[],c="k-c"+(((dt.getUTCDay()+6)%7)>4?" k-we":"")+(k===tk?" k-today":"")+(ev.length?" k-ev":"")+(k===sel?" k-sel":"");
+ for(var d=1;d<=last.getUTCDate();d++){var dt=U(Y,M,d),k=key(dt),ev=E[k]||[],c="k-c"+(we(col(dt))?" k-we":"")+(k===tk?" k-today":"")+(ev.length?" k-ev":"")+(k===sel?" k-sel":"");
   h+='<div class="'+c+'" data-k="'+k+'"'+(ev.length?' title="'+ev.map(function(e){return fa?e.fa:e.sv}).join(" · ")+'" tabindex="0" role="button"':"")+'><b>'+nf.format(d)+'</b><span class="k-j">'+(fa?jn.format(jal(dt).day):jal(dt).day)+'</span>'+(ev.length?'<span class="k-dt">'+ev.map(function(e){return '<i class="k-i-'+e.t+'"></i>'}).join("")+'</span>':"")+'</div>'}
+ for(var t=(off+last.getUTCDate())%7;t&&t<7;t++)h+='<div class="k-x"></div>';
  return h+'</div>'}
 function head(){var fa=L()==="fa",loc=fa?"fa-IR-u-ca-gregory":"sv-SE",first=U(Y,M,1),last=U(Y,M+1,0),pc=fa?"fa-IR-u-ca-persian":"sv-SE-u-ca-persian";
  var jm=new Intl.DateTimeFormat(pc,{month:"long",timeZone:"UTC"}),j1=jm.format(first),j2=jm.format(last),jy=new Intl.DateTimeFormat(pc,{year:"numeric",timeZone:"UTC"}).format(last).replace(/\s*AP$/,"").replace(/\s*ه‍?\.?\s*ش\.?$/,"");
