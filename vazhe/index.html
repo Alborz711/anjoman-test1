@@ -421,7 +421,7 @@ $("cats").addEventListener("click",function(e){var t=e.target.closest("[data-cat
  renderCats();$("q").value="";renderList();deck=inCat();fi=0;known={};renderCard();Q=null;$("qbox").innerHTML="";$("qscore").textContent="";if(!$("vQuiz").hidden)newQuiz();else renderQuiz()});
 
 /* ---------- جستجوی هر واژهٔ سوئدی: معنی فارسی + تلفظ (Apps Script ← Gemini رایگان) ---------- */
-var LOOKUP_URL="";   /* نشانی Web app (…/exec) از jostoju-apps-script.gs */
+var LOOKUP_URL="https://script.google.com/macros/s/AKfycbzOdVZbW1hU0xLT4l-x1Si30pfBrrs0kYPR1rWCkmIYuovRvmkY-hzK3i4jQV70K_fv/exec";   /* نشانی Web app (…/exec) از jostoju-apps-script.gs */
 var LK={},lkCur=null,lkURL=null;
 function lkBusy(){return T("الان خطوط شلوغ است. لطفاً چند دقیقهٔ دیگر دوباره تلاش کنید.","Linjerna är upptagna just nu. Försök igen om några minuter.")}
 function lkTexts(){$("lkT").textContent=T("هر واژهٔ سوئدی را بنویسید","Skriv vilket svenskt ord som helst");
@@ -454,7 +454,7 @@ $("lkF").addEventListener("submit",function(e){e.preventDefault();var q=$("lkQ")
  var k=q.toLowerCase();if(LK[k]){lkShow(LK[k]);lkPlay(LK[k]);return}
  if(!LOOKUP_URL){lkMsg(lkBusy(),true);return}
  $("lkB").disabled=true;$("lkR").innerHTML='<p class="msg"><span class="dots">'+esc(T("در حال یافتن معنی و ساختن تلفظ","Hämtar betydelse och uttal"))+'</span></p>';
- var done=false,timer=setTimeout(function(){if(!done){done=true;$("lkB").disabled=false;lkMsg(lkBusy(),true)}},45000);
+ var done=false,timer=setTimeout(function(){if(!done){done=true;$("lkB").disabled=false;lkMsg(lkBusy(),true)}},100000);
  fetch(LOOKUP_URL+(LOOKUP_URL.indexOf("?")<0?"?":"&")+"w="+encodeURIComponent(q)).then(function(r){return r.json()}).then(function(d){
   if(done)return;done=true;clearTimeout(timer);$("lkB").disabled=false;
   if(d&&d.audio&&d.fa){LK[k]=d;lkShow(d);lkPlay(d);return}
