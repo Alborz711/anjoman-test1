@@ -130,6 +130,7 @@ html[dir=rtl] .arw svg{transform:scaleX(-1)}
 .dots button.on{width:22px;background:var(--c)}
 .blk{border-radius:18px;padding:12px;margin-top:12px;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
 .blk>h4{margin:0 2px 8px;font-family:Lalezar,Vazirmatn,sans-serif;font-weight:400;font-size:18px;color:#1d3fbb}
+.au[hidden]{display:none}
 .au{display:flex;align-items:center;gap:12px}
 .au .pb{all:unset;cursor:pointer;flex:0 0 48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--c);box-shadow:0 4px 14px color-mix(in srgb,var(--c) 45%,transparent);border:2px solid rgba(255,255,255,.95)}
 .au .pb svg{width:20px;height:20px;fill:#fff}
@@ -207,7 +208,7 @@ details.more[open] summary{margin-bottom:10px}
 <button class="arw nx" id="snx" aria-label="next"><svg viewBox="0 0 16 16"><path d="M6 3 L11 8 L6 13"/></svg></button></div>
 <div class="dots" id="dots"></div>
 <div class="box warn" id="warn2" hidden><b id="warn2h"></b><p id="warn2p"></p></div>
-<div class="blk au"><button class="pb" id="play" aria-label="play"></button><div class="mid"><b id="aut"></b><div class="bar" id="bar"><i id="abar"></i></div><small id="asoon" hidden></small></div><span class="tm" id="atm"></span><audio id="audio" preload="none"></audio></div>
+<div class="blk au" id="aublk"><button class="pb" id="play" aria-label="play"></button><div class="mid"><b id="aut"></b><div class="bar" id="bar"><i id="abar"></i></div><small id="asoon" hidden></small></div><span class="tm" id="atm"></span><audio id="audio" preload="none"></audio></div>
 <div class="blk" id="gblk"><h4 id="gh"></h4><div class="tabs" id="tabs"></div><label class="inp"><span id="gin"></span><input id="gval" type="number" inputmode="decimal" min="1" max="500"></label><div class="rows" id="rows"></div><p class="gn" id="gnote"></p></div>
 <div class="blk"><h4 id="qzh"></h4><p class="qq" id="qq"></p><div class="opts" id="opts"></div><p class="qe" id="qe" hidden></p></div>
 <details class="more" id="more"><summary id="moreh"></summary><div class="bd" id="morebd"></div></details>
@@ -683,6 +684,7 @@ const HAS_AUDIO=new Set(['00-sun.mp3','01-tir.mp3','1-1-keyhan.mp3','1-3-gozasht
 const PLAY='<svg viewBox="0 0 20 20"><path d="M6 3 L17 10 L6 17Z"/></svg>',PAUSE='<svg viewBox="0 0 20 20"><rect x="4" y="3" width="4.5" height="14" rx="1"/><rect x="11.5" y="3" width="4.5" height="14" rx="1"/></svg>';
 const AUF={sun:'00-sun.mp3',mercury:'01-tir.mp3',venus:'02-nahid.mp3',earth:'03-zamin.mp3',mars:'04-bahram.mp3',jupiter:'05-hormozd.mp3',saturn:'06-keyvan.mp3',uranus:'07-uranus.mp3',neptune:'08-neptune.mp3',small:'09-sayarak.mp3'};
 function audioSetup(){const u=UI[L],id=P[cur].id,a=$('audio'),pb=$('play');
+ $('aublk').hidden=L!=='fa';
  a.pause();a.removeAttribute('src');$('abar').style.width='0';pb.innerHTML=PLAY;pb.disabled=false;
  $('aut').textContent=u.au+' '+T[id][L].n;$('atm').textContent='';
  const src=`seda/${L}/${AUF[id]||''}`;
