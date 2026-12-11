@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>کیهان به زبان ساده: سامانهٔ خورشیدی | انجمن ایرانیان سوندبی‌بری</title>
+<meta name="description" content="سفری از زمین تا لبهٔ کیهان به زبان ساده — ایستگاه سامانهٔ خورشیدی: خورشید، هشت سیاره، سیارک‌ها و دنباله‌دارها. Universum på enkel svenska – solsystemet.">
+<style>
+@font-face{font-family:Vazirmatn;src:url(fonts/Vazirmatn-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url(fonts/Vazirmatn-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url(fonts/Vazirmatn-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Lalezar;src:url(fonts/Lalezar-arabic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Estedad;src:url(fonts/estedad-arabic-600-normal.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+2010-2011,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Estedad;src:url(fonts/estedad-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+*{box-sizing:border-box}
+body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;color:#2b2a28;background:#f1f8ff;min-height:100vh;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:#f1f8ff}
+.bg span{position:absolute;border-radius:50%;filter:blur(40px);opacity:.75}
+.wrap{max-width:560px;margin:0 auto;padding:16px 14px 40px}
+.glass{background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.85);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);box-shadow:0 8px 30px rgba(90,60,30,.10),inset 0 1px 0 rgba(255,255,255,.9);border-radius:22px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.chip{font-family:Estedad,Vazirmatn,sans-serif;font-weight:600;font-size:13.5px;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 8px rgba(0,0,0,.05);transition:transform .15s;color:#2b2a28;text-decoration:none;display:inline-block}
+.chip:active{transform:scale(.97)}
+.title{text-align:center;padding:18px 14px;margin-bottom:14px;border-bottom:5px solid;border-image:linear-gradient(90deg,#ff3d6e,#ffb400,#2ebd59,#00b3a4,#2a6df4,#8e3ccb) 1;border-radius:22px}
+.title h1{margin:0;font-family:Lalezar,Vazirmatn,sans-serif;font-size:28px;font-weight:400;line-height:1.5;color:#1d3fbb}
+.title p{margin:6px 0 0;font-size:13px;color:#4d5f6b}
+
+/* مسیر سفر: هفت ایستگاه */
+.jr{padding:12px 10px 10px;margin-bottom:14px}
+.jr-h{font-family:Lalezar,Vazirmatn,sans-serif;font-size:17px;color:#1d3fbb;margin:0 6px 8px}
+.stops{display:flex;gap:0;overflow-x:auto;padding:4px 2px 6px;scrollbar-width:none}
+.stops::-webkit-scrollbar{display:none}
+.st{all:unset;box-sizing:border-box;flex:0 0 74px;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent}
+.st:not(:last-child)::after{content:"";position:absolute;top:21px;inset-inline-start:52px;width:44px;border-top:2px dashed rgba(29,63,187,.3)}
+.st .dot{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:Lalezar,Vazirmatn,sans-serif;font-size:19px;color:#fff;border:2px solid rgba(255,255,255,.95);box-shadow:0 3px 10px rgba(13,33,72,.18);background:var(--c);opacity:.55;transition:transform .2s,opacity .2s}
+.st .nm{font-family:Estedad,Vazirmatn,sans-serif;font-size:11px;font-weight:600;line-height:1.35;text-align:center;color:#4d5f6b}
+.st .soon{font-size:9.5px;color:#8a97a3;margin-top:-3px}
+.st.on .dot{opacity:1;transform:scale(1.12);box-shadow:0 0 0 3px var(--c),0 6px 16px rgba(13,33,72,.3)}
+.st.on .nm{color:#1d3fbb}
+.st:focus-visible .dot{outline:3px solid #1d3fbb;outline-offset:2px}
+
+/* منظومه */
+.sec{padding:14px 12px 12px;margin-bottom:14px}
+.sec h2{margin:0 4px 4px;font-family:Lalezar,Vazirmatn,sans-serif;font-size:22px;font-weight:400;color:#1d3fbb}
+.sec .in{margin:0 4px 10px;font-size:13.5px;line-height:1.9;color:#3d4a55}
+.orb{position:relative;border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 50% 50%,#1b2d63 0%,#0d1838 60%,#070d22 100%);border:1px solid rgba(255,255,255,.95);box-shadow:0 6px 20px rgba(13,33,72,.25)}
+.orb svg{display:block;width:100%;height:auto}
+.orb .note{position:absolute;bottom:6px;inset-inline-start:10px;font-size:10.5px;color:rgba(255,255,255,.7)}
+.orb .pl{cursor:pointer}
+.orb .pl:focus{outline:none}
+.orb .pl:focus-visible circle.hit{stroke:#fff;stroke-width:1.5}
+.orb .sel{fill:none;stroke:#ffd76a;stroke-width:1.6;stroke-dasharray:3 3}
+.pick{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:10px}
+.tc{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;-webkit-tap-highlight-color:transparent}
+.tc .sq{position:relative;width:100%;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#0d1838;border:2px solid rgba(255,255,255,.9);box-shadow:0 3px 10px rgba(13,33,72,.18);transition:transform .2s,box-shadow .2s,border-color .2s;display:flex;align-items:center;justify-content:center}
+.tc .sq svg{width:78%;height:78%}
+.tc .cap{font-family:Estedad,Vazirmatn,sans-serif;font-size:11px;font-weight:600;line-height:1.3;text-align:center;color:#4d5f6b}
+.tc:hover .sq{transform:translateY(-2px)}
+.tc:focus-visible .sq{outline:3px solid #1d3fbb;outline-offset:2px}
+.tc.on .sq{border-color:var(--c);box-shadow:0 0 0 3px var(--c),0 6px 16px rgba(13,33,72,.3);transform:translateY(-2px)}
+.tc.on .cap{color:#1d3fbb}
+
+/* کارت نوشتار */
+.card{padding:14px;--c:#ffb400;border-bottom:4px solid var(--c);
+ background:linear-gradient(160deg,rgba(255,255,255,.6),color-mix(in srgb,var(--c) 16%,transparent));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 8px 22px color-mix(in srgb,var(--c) 22%,transparent)}
+.frame{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/9;border:1px solid rgba(255,255,255,.95);box-shadow:0 6px 20px rgba(0,0,0,.15);background:#0d1838}
+.frame svg,.frame img{width:100%;height:100%;display:block;object-fit:cover}
+.lvl{display:inline-block;margin:12px 2px 0;font-family:Estedad,Vazirmatn,sans-serif;font-size:11.5px;font-weight:600;padding:3px 11px;border-radius:999px;color:#fff;background:var(--lc)}
+.card h3{margin:6px 2px 10px;font-family:Lalezar,Vazirmatn,sans-serif;font-size:23px;font-weight:400;line-height:1.5;color:color-mix(in srgb,var(--c) 55%,#0d1838)}
+.box{border-radius:16px;padding:10px 12px;margin:10px 0;border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+.box b{display:block;font-family:Estedad,Vazirmatn,sans-serif;font-weight:600;font-size:12.5px;margin-bottom:3px}
+.box p{margin:0;font-size:14px;line-height:1.95}
+.one{background:color-mix(in srgb,var(--c) 22%,rgba(255,255,255,.55))}
+.one b{color:color-mix(in srgb,var(--c) 55%,#000)}
+.one p{font-weight:700}
+.bd p{font-size:14.5px;line-height:2.05;margin:0 2px 10px;color:#2b2a28}
+.gl{border-bottom:2px dotted #2a6df4;color:#1d3fbb;cursor:pointer;font-weight:500}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:12px 0}
+.fc{border-radius:14px;padding:8px 10px;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.9)}
+.fc i{display:block;font-style:normal;font-size:11px;color:#5b6a76;font-family:Estedad,Vazirmatn,sans-serif;font-weight:600}
+.fc span{display:block;font-size:13.5px;font-weight:700;line-height:1.6;color:#1b2430}
+.know{background:rgba(42,109,244,.12)}
+.know b{color:#1d3fbb}
+.ex{background:rgba(46,189,89,.14)}
+.ex b{color:#1d7a3c}
+.warn{background:rgba(200,32,43,.12)}
+.warn b{color:#a3161f}
+.nav{display:flex;justify-content:space-between;margin-top:14px}
+.foot{margin-top:16px;text-align:center;font-size:11.5px;color:#6b7782;line-height:1.8}
+
+/* واژه‌نامهٔ کوچک */
+.tip{visibility:hidden;position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);width:min(520px,calc(100% - 24px));padding:12px 14px;z-index:9;transition:transform .25s;border-radius:18px;background:rgba(255,255,255,.82)}
+.tip.show{transform:translate(-50%,0);visibility:visible}
+.tip b{font-family:Lalezar,Vazirmatn,sans-serif;font-weight:400;font-size:17px;color:#1d3fbb}
+.tip p{margin:4px 0 0;font-size:13.5px;line-height:1.9}
+.tip button{position:absolute;top:8px;inset-inline-end:10px;all:unset;cursor:pointer;font-size:18px;color:#4d5f6b;padding:2px 8px}
+.toast{visibility:hidden;position:fixed;left:50%;top:18px;transform:translate(-50%,-160%);padding:9px 16px;z-index:10;font-size:13px;transition:transform .25s;border-radius:999px;background:rgba(255,255,255,.85);white-space:nowrap}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+
+/* قالب تازه: اسلاید + صدا + بازی + پرسش */
+.sl{position:relative;overflow:hidden;border-radius:18px;touch-action:pan-y}
+.trk{display:flex;transition:transform .35s ease}
+.sd{flex:0 0 100%;min-width:0;display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.95)}
+.sd .art{aspect-ratio:16/9;background:#0b1532}
+.sd .art svg{width:100%;height:100%;display:block}
+.sd .tx{padding:12px 16px 16px;min-height:132px;display:flex;flex-direction:column;justify-content:center}
+.sd .tx i{font-style:normal;font-family:Estedad,Vazirmatn,sans-serif;font-weight:600;font-size:12px;color:color-mix(in srgb,var(--c) 60%,#000)}
+.sd .tx p{margin:4px 0 0;font-size:17px;font-weight:700;line-height:1.85;color:#1b2430}
+.sd .tx h3{margin:2px 0 0;font-size:25px}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:14px;flex:1;align-content:center}
+.num{border-radius:16px;padding:12px 10px;text-align:center;background:color-mix(in srgb,var(--c) 14%,rgba(255,255,255,.6));border:1px solid rgba(255,255,255,.95)}
+.num svg{width:34px;height:34px;display:block;margin:0 auto 4px;stroke:color-mix(in srgb,var(--c) 70%,#000);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.num i{display:block;font-style:normal;font-size:11.5px;color:#5b6a76;font-family:Estedad,Vazirmatn,sans-serif;font-weight:600}
+.num b{display:block;font-size:16px;line-height:1.6;color:#1b2430}
+.sd .nh{padding:14px 16px 0;font-family:Estedad,Vazirmatn,sans-serif;font-weight:600;font-size:12px;color:color-mix(in srgb,var(--c) 60%,#000)}
+.arw{position:absolute;top:28%;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 3px 10px rgba(0,0,0,.15);padding:0}
+.arw svg{width:16px;height:16px;stroke:#1d3fbb;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.arw.nx{inset-inline-end:8px}.arw.pv{inset-inline-start:8px}
+html[dir=rtl] .arw svg{transform:scaleX(-1)}
+.arw[disabled]{opacity:0;pointer-events:none}
+.dots{display:flex;justify-content:center;gap:6px;margin:9px 0 4px}
+.dots button{all:unset;cursor:pointer;width:8px;height:8px;border-radius:999px;background:rgba(29,63,187,.22);transition:width .25s,background .25s}
+.dots button.on{width:22px;background:var(--c)}
+.blk{border-radius:18px;padding:12px;margin-top:12px;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+.blk>h4{margin:0 2px 8px;font-family:Lalezar,Vazirmatn,sans-serif;font-weight:400;font-size:18px;color:#1d3fbb}
+.au{display:flex;align-items:center;gap:12px}
+.au .pb{all:unset;cursor:pointer;flex:0 0 48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--c);box-shadow:0 4px 14px color-mix(in srgb,var(--c) 45%,transparent);border:2px solid rgba(255,255,255,.95)}
+.au .pb svg{width:20px;height:20px;fill:#fff}
+.au .pb[disabled]{background:#b8c2cc;box-shadow:none;cursor:default}
+.au .mid{flex:1;min-width:0}
+.au .mid b{display:block;font-family:Lalezar,Vazirmatn,sans-serif;font-weight:400;font-size:17px;color:#1b2430}
+.au .bar{height:6px;border-radius:9px;background:rgba(29,63,187,.14);margin-top:6px;overflow:hidden;cursor:pointer}
+.au .bar i{display:block;height:100%;width:0;background:var(--c);border-radius:9px}
+.au small{display:block;margin-top:5px;font-size:11.5px;color:#6b7782}
+.au .tm{font-size:12px;color:#5b6a76;min-width:42px;text-align:center}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tabs .chip.on{background:#1d3fbb;color:#fff;border-color:#1d3fbb}
+.inp{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:13.5px;font-weight:500}
+.inp input{width:90px;font:700 16px Vazirmatn,sans-serif;text-align:center;padding:7px 8px;border-radius:12px;border:1px solid rgba(29,63,187,.25);background:rgba(255,255,255,.8);color:#1b2430}
+.rows{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.row{display:flex;align-items:center;gap:7px;padding:6px 8px;border-radius:12px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9);font-size:13px}
+.row svg{width:24px;height:24px;flex:0 0 24px}
+.row span{flex:1;min-width:0;color:#4d5f6b}
+.row b{font-size:14px;color:#1b2430;white-space:nowrap}
+.row.me{border-color:var(--c);box-shadow:0 0 0 2px var(--c);background:color-mix(in srgb,var(--c) 14%,rgba(255,255,255,.6))}
+.gn{margin:8px 2px 0;font-size:11.5px;color:#6b7782;line-height:1.8}
+.qq{margin:0 2px 10px;font-size:15px;font-weight:700;line-height:1.8}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;padding:9px 14px;border-radius:14px;font-size:14px;font-weight:500;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.95);box-shadow:0 2px 8px rgba(0,0,0,.05);transition:background .2s}
+.opt.ok{background:#2ebd59;color:#fff;border-color:#2ebd59}
+.opt.no{background:#c8202b;color:#fff;border-color:#c8202b}
+.opt[disabled]{cursor:default}
+.qe{margin:10px 2px 0;font-size:13.5px;line-height:1.9;font-weight:500}
+details.more{margin-top:12px}
+details.more summary{cursor:pointer;list-style:none;text-align:center;font-family:Estedad,Vazirmatn,sans-serif;font-weight:600;font-size:13.5px;color:#1d3fbb;padding:9px;border-radius:999px;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.95)}
+details.more summary::-webkit-details-marker{display:none}
+details.more[open] summary{margin-bottom:10px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<link rel="stylesheet" href="../bazgasht/bazgasht.css">
+</head>
+<body>
+<div class="bg">
+<span style="width:300px;height:300px;background:#2a6df433;top:-60px;right:-80px"></span>
+<span style="width:260px;height:260px;background:#ffb40040;top:35%;left:-90px"></span>
+<span style="width:280px;height:280px;background:#8e3ccb2e;bottom:8%;right:-100px"></span>
+<span style="width:220px;height:220px;background:#00b3a42e;bottom:-60px;left:20%"></span>
+</div>
+<div class="wrap">
+<div class="top">
+<a class="chip bzg" id="back" href="../index.html"></a>
+<button class="chip" id="lang"></button>
+</div>
+<div class="glass title"><h1 id="h1"></h1><p id="sub"></p></div>
+
+<div class="glass jr"><div class="jr-h" id="jrh"></div><div class="stops" id="stops"></div></div>
+
+<div class="glass sec">
+<h2 id="sech"></h2>
+<p class="in" id="secin"></p>
+<div class="orb"><svg id="orb" viewBox="0 0 520 300" role="img"></svg><div class="note" id="note"></div></div>
+<div class="pick" id="pick"></div>
+</div>
+
+<div class="glass card" id="card">
+<div id="old">
+<div class="frame" id="frame"></div>
+<span class="lvl" id="lvl"></span>
+<h3 id="q"></h3>
+<div class="box one"><b id="oneh"></b><p id="one"></p></div>
+<div class="bd" id="bd"></div>
+<div class="facts" id="facts"></div>
+<div class="box warn" id="warnb" hidden><b id="warnh"></b><p id="warn"></p></div>
+<div class="box know"><b id="knowh"></b><p id="know"></p></div>
+<div class="box ex"><b id="exh"></b><p id="ex"></p></div>
+</div>
+<div id="neu" hidden>
+<div class="sl" id="sl"><div class="trk" id="trk"></div>
+<button class="arw pv" id="spv" aria-label="prev"><svg viewBox="0 0 16 16"><path d="M10 3 L5 8 L10 13"/></svg></button>
+<button class="arw nx" id="snx" aria-label="next"><svg viewBox="0 0 16 16"><path d="M6 3 L11 8 L6 13"/></svg></button></div>
+<div class="dots" id="dots"></div>
+<div class="box warn" id="warn2" hidden><b id="warn2h"></b><p id="warn2p"></p></div>
+<div class="blk au"><button class="pb" id="play" aria-label="play"></button><div class="mid"><b id="aut"></b><div class="bar" id="bar"><i id="abar"></i></div><small id="asoon" hidden></small></div><span class="tm" id="atm"></span><audio id="audio" preload="none"></audio></div>
+<div class="blk"><h4 id="gh"></h4><div class="tabs" id="tabs"></div><label class="inp"><span id="gin"></span><input id="gval" type="number" inputmode="decimal" min="1" max="500"></label><div class="rows" id="rows"></div><p class="gn" id="gnote"></p></div>
+<div class="blk"><h4 id="qzh"></h4><p class="qq" id="qq"></p><div class="opts" id="opts"></div><p class="qe" id="qe" hidden></p></div>
+<details class="more" id="more"><summary id="moreh"></summary><div class="bd" id="morebd"></div></details>
+</div>
+</div>
+<div class="nav"><button class="chip" id="pv"></button><button class="chip" id="nx"></button></div>
+<div class="foot" id="foot"></div>
+</div>
+
+<div class="glass tip" id="tip" role="dialog" aria-live="polite"><button id="tipx" aria-label="بستن">×</button><b id="tipt"></b><p id="tipd"></p></div>
+<div class="glass toast" id="toast"></div>
+
+<script>
+/* نگاره‌ها: اگر برای سیاره‌ای نگارهٔ خودتان (۱۶:۹) را در پوشهٔ negare گذاشتید، نام فایل را اینجا بنویسید؛ وگرنه تصویر کشیده‌شده نشان داده می‌شود */
+const IMGS={/* sun:'00-khorshid.jpg', mercury:'01-otarod.jpg' */};
+
+const UI={
+fa:{dir:'rtl',h1:'کیهان به زبان ساده',sub:'سفری از زمین تا لبهٔ کیهان',lang:'Svenska',jr:'مسیر سفر',soon:'به‌زودی',
+soonMsg:'این ایستگاه به‌زودی آماده می‌شود',
+stops:['آغاز سفر','زمین و ماه','سامانهٔ خورشیدی','ستاره‌ها','کهکشان‌ها','کل کیهان','پرسش‌های بزرگ'],
+sech:'ایستگاه ۳: سامانهٔ خورشیدی',
+secin:'خورشید و هر چه به گردش می‌چرخد: هشت سیاره، قمرهایشان، سیارک‌ها و دنباله‌دارها. روی هر سیاره بزنید تا داستانش را بخوانید.',
+note:'اندازه‌ها و فاصله‌ها به مقیاس نیستند',
+oneh:'پاسخ در یک جمله',knowh:'می‌دانستید؟',exh:'با یک مثال از زندگی روزمره',warnh:'هشدار',
+lv:{a:'مقدماتی',b:'برای کنجکاوها'},sl:['پرسش','پاسخ در یک جمله','در یک نگاه','می‌دانستید؟','با یک مثال از زندگی روزمره'],more:'بیشتر بخوانید',less:'بستن',au:'یک دقیقه با',auSoon:'صدا به‌زودی آماده می‌شود',gh:'شما روی سیاره‌ها',tw:'وزن',ta:'سن',inW:'وزن شما (کیلوگرم):',inA:'سن شما (سال):',kg:'کیلو',yr:'سال',noteW:'غول‌های گازی و یخی سطح سفتی ندارند؛ وزن در بالای ابرها حساب شده است.',noteA:'هر «سال» یعنی یک دور کامل به گرد خورشید؛ هرچه سیاره دورتر باشد، سالش بلندتر است.',qzh:'یک پرسش',ok:'آفرین! ',no:'نه، ',prev:'→ قبلی',next:'بعدی ←',
+foot:'شمار قمرها با کشف‌های تازه پیوسته بیشتر می‌شود؛ عددها تا پایان ۲۰۲۵ است.<br>روی واژه‌های آبیِ نقطه‌چین بزنید تا معنایشان را ببینید.'},
+sv:{dir:'ltr',h1:'Universum på enkel svenska',sub:'En resa från jorden till universums utkant',lang:'فارسی',jr:'Resvägen',soon:'Snart',
+soonMsg:'Den här stationen kommer snart',
+stops:['Resan börjar','Jorden och månen','Solsystemet','Stjärnorna','Galaxerna','Hela universum','De stora frågorna'],
+sech:'Station 3: Solsystemet',
+secin:'Solen och allt som kretsar kring den: åtta planeter, deras månar, asteroider och kometer. Tryck på en planet för att läsa dess berättelse.',
+note:'Storlekar och avstånd är inte skalenliga',
+oneh:'Svaret i en mening',knowh:'Visste du?',exh:'Ett exempel från vardagen',warnh:'Varning',
+lv:{a:'Grundnivå',b:'För nyfikna'},sl:['Frågan','Svaret i en mening','I korthet','Visste du?','Ett exempel från vardagen'],more:'Läs mer',less:'Stäng',au:'En minut med',auSoon:'Ljudet kommer snart',gh:'Du på planeterna',tw:'Vikt',ta:'Ålder',inW:'Din vikt (kg):',inA:'Din ålder (år):',kg:'kg',yr:'år',noteW:'Gas- och isjättarna saknar fast yta; vikten är räknad vid molntopparna.',noteA:'Ett ”år” är ett helt varv runt solen; ju längre bort planeten är, desto längre år.',qzh:'En fråga',ok:'Rätt! ',no:'Nej, ',prev:'← Föregående',next:'Nästa →',
+foot:'Antalet månar ökar hela tiden med nya upptäckter; siffrorna gäller till slutet av 2025.<br>Tryck på de blå prickade orden för att se vad de betyder.'}};
+
+const STOPC=['#ff8a1f','#00b3a4','#ffb400','#ff3d6e','#8e3ccb','#2a6df4','#2ebd59'];
+
+/* واژه‌نامه */
+const GL={
+madar:{fa:['مدار','مسیری که یک جرم آسمانی، به خاطر کشش گرانش، بارها و بارها به گرد جرم دیگری می‌پیماید؛ مانند مسیر زمین به گرد خورشید.'],sv:['Omloppsbana','Den bana som en himlakropp följer runt en annan, hållen på plats av gravitationen – som jordens bana runt solen.']},
+ghamar:{fa:['قمر','جرمی که به گرد یک سیاره می‌چرخد. ماهِ ما قمرِ زمین است.'],sv:['Måne','En himlakropp som kretsar runt en planet. Vår måne är jordens måne.']},
+jav:{fa:['جو (هوا)','لایهٔ گازی که گرداگرد یک سیاره را گرفته است. جو زمین همان هوایی است که نفس می‌کشیم.'],sv:['Atmosfär','Gaslagret som omger en planet. Jordens atmosfär är luften vi andas.']},
+hamjooshi:{fa:['همجوشی هسته‌ای','به هم پیوستن اتم‌های سبک (مانند هیدروژن) و ساختن اتم سنگین‌تر (هلیوم). در این کار انرژی بسیار زیادی آزاد می‌شود.'],sv:['Fusion','När lätta atomer (som väte) slås ihop till en tyngre (helium). Då frigörs enormt mycket energi.']},
+kootole:{fa:['سیارهٔ کوتوله','جرمی گرد که به گرد خورشید می‌چرخد اما آن‌قدر بزرگ نیست که مسیرش را از سنگ‌ها و یخ‌های دیگر پاک کند؛ مانند پلوتو و سرس.'],sv:['Dvärgplanet','En rund himlakropp som kretsar runt solen men inte är stor nog att rensa sin bana från andra objekt – som Pluto och Ceres.']},
+ghool:{fa:['غول گازی','سیاره‌ای بسیار بزرگ که بیشتر از گاز ساخته شده و سطح سفتی ندارد؛ مانند هرمزد و کیوان.'],sv:['Gasjätte','En mycket stor planet som mest består av gas och saknar fast yta – som Jupiter och Saturnus.']},
+gheyl:{fa:['غول یخی','سیاره‌ای بزرگ که بیشترش از آب، آمونیاک و متانِ یخ‌زده ساخته شده است؛ اورانوس و نپتون.'],sv:['Isjätte','En stor planet som mest består av fruset vatten, ammoniak och metan – Uranus och Neptunus.']},
+geranesh:{fa:['گرانش','نیرویی که جرم‌ها را به سوی هم می‌کشد. همین نیرو ما را روی زمین نگه می‌دارد و سیاره‌ها را در مدارشان.'],sv:['Gravitation','Kraften som drar massor mot varandra. Den håller oss kvar på jorden och planeterna i sina banor.']}
+};
+
+/* سیاره‌ها و رنگ‌ها: o = شعاع مدار در نمودار، r = اندازهٔ نمایشی، sp = سرعت گردش در نمودار */
+const P=[
+{id:'sun',c:'#ffb400',o:0,r:22,sp:0,lv:'a'},
+{id:'mercury',c:'#9a8f86',o:46,r:3.6,sp:4.1,lv:'a'},
+{id:'venus',c:'#e3b25a',o:68,r:5.6,sp:1.6,lv:'b'},
+{id:'earth',c:'#2a6df4',o:92,r:6,sp:1,lv:'a'},
+{id:'mars',c:'#d2512c',o:114,r:4.6,sp:.53,lv:'a'},
+{id:'jupiter',c:'#c88a55',o:146,r:12,sp:.084,lv:'a'},
+{id:'saturn',c:'#d9b56a',o:180,r:10,sp:.034,lv:'b'},
+{id:'uranus',c:'#5fc9d3',o:208,r:7.5,sp:.012,lv:'b'},
+{id:'neptune',c:'#3b5fd6',o:234,r:7.3,sp:.006,lv:'b'},
+{id:'small',c:'#8e3ccb',o:0,r:0,sp:0,lv:'a'}];
+
+/* متن‌ها؛ [[کلید|واژه]] یعنی واژه‌ای که به واژه‌نامه پیوند دارد */
+const T={
+sun:{fa:{n:'خورشید',q:'خورشید چیست و چرا این‌قدر داغ است؟',one:'خورشید یک ستارهٔ معمولی است: گوی بزرگی از گاز داغ که در دلش اتم‌ها به هم جوش می‌خورند و نور و گرما می‌سازند.',
+bd:['خورشید نزدیک‌ترین ستاره به ماست. آن‌قدر بزرگ است که حدود یک میلیون و سیصد هزار زمین در آن جا می‌گیرد، و بیش از ۹۹ درصد جرم کل سامانهٔ خورشیدی از آنِ خورشید است.','در مرکز خورشید دما به حدود ۱۵ میلیون درجه می‌رسد. در این گرما اتم‌های هیدروژن به هم می‌پیوندند و هلیوم می‌سازند. به این کار [[hamjooshi|همجوشی هسته‌ای]] می‌گویند و انرژی خورشید از همین‌جا می‌آید.','[[geranesh|گرانش]] خورشید همهٔ سیاره‌ها را در [[madar|مدار]] خود نگه می‌دارد. خورشید حدود ۴٫۶ میلیارد سال سن دارد و تقریباً نیمی از عمرش را گذرانده است.'],
+f:[['فاصله از زمین','۱۵۰ میلیون کیلومتر'],['قطر','۱۰۹ برابر زمین'],['دمای سطح','حدود ۵٬۵۰۰ درجه'],['سن','حدود ۴٫۶ میلیارد سال']],
+w:'هرگز مستقیم به خورشید نگاه نکنید، حتی با عینک آفتابی یا از پشت دوربین؛ به چشم آسیب همیشگی می‌زند.',
+k:'نوری که الان از خورشید می‌بینید، حدود ۸ دقیقه و ۲۰ ثانیه پیش راه افتاده است. پس ما همیشه خورشیدِ هشت دقیقه پیش را می‌بینیم.',
+x:'اگر خورشید اندازهٔ یک توپ فوتبال بود، زمین دانهٔ فلفلی بود به فاصلهٔ حدود ۲۴ متر از آن.'},
+sv:{n:'Solen',q:'Vad är solen och varför är den så het?',one:'Solen är en helt vanlig stjärna: ett enormt klot av het gas där atomer smälter samman och bildar ljus och värme.',
+bd:['Solen är den stjärna som ligger närmast oss. Den är så stor att ungefär 1,3 miljoner jordklot skulle få plats i den, och mer än 99 procent av solsystemets massa finns i solen.','I solens kärna är det runt 15 miljoner grader. I den värmen slås väteatomer ihop till helium. Det kallas [[hamjooshi|fusion]], och det är därifrån solens energi kommer.','Solens [[geranesh|gravitation]] håller alla planeter i sina [[madar|omloppsbanor]]. Solen är ungefär 4,6 miljarder år gammal och har levt ungefär halva sitt liv.'],
+f:[['Avstånd från jorden','150 miljoner km'],['Diameter','109 gånger jordens'],['Yttemperatur','ca 5 500 grader'],['Ålder','ca 4,6 miljarder år']],
+w:'Titta aldrig direkt på solen, inte ens med solglasögon eller genom en kamera – det kan ge bestående ögonskador.',
+k:'Ljuset du ser från solen just nu lämnade den för ungefär 8 minuter och 20 sekunder sedan. Vi ser alltså alltid solen som den var för åtta minuter sedan.',
+x:'Om solen vore stor som en fotboll skulle jorden vara ett pepparkorn ungefär 24 meter bort.'}},
+
+mercury:{fa:{n:'تیر',q:'تیر: کوچک‌ترین و تندروترین سیاره',one:'تیر نزدیک‌ترین سیاره به خورشید است و در ۸۸ روز یک دور کامل به گرد آن می‌زند.',
+bd:['تیر (با نام عربی «عطارد») کمی بزرگ‌تر از ماهِ ماست و سطحش پر از گودال‌هایی است که سنگ‌های آسمانی در آن کنده‌اند.','تیر تقریباً [[jav|جو]] ندارد که گرما را نگه دارد. برای همین روزهایش تا ۴۳۰ درجه داغ و شب‌هایش تا ۱۸۰ درجه زیر صفر سرد می‌شود.'],
+f:[['فاصله از خورشید','۵۸ میلیون کیلومتر'],['یک سال','۸۸ روز زمینی'],['یک روز (طلوع تا طلوع)','۱۷۶ روز زمینی'],['قمر','ندارد']],
+k:'روزِ تیر، از یک طلوع خورشید تا طلوع بعدی، دو برابر سالِ آن طول می‌کشد.',
+x:'در همان مدلِ توپ فوتبال، تیر دانه‌ای کوچک‌تر از یک میلی‌متر است، حدود ۹ متر دورتر از توپ.'},
+sv:{n:'Merkurius',q:'Merkurius: den minsta och snabbaste planeten',one:'Merkurius är planeten närmast solen och åker ett varv runt den på 88 dagar.',
+bd:['Merkurius är bara lite större än vår måne, och ytan är full av kratrar efter nedslag.','Merkurius har nästan ingen [[jav|atmosfär]] som håller kvar värmen. Därför blir dagarna upp till 430 grader varma och nätterna ner till 180 minusgrader.'],
+f:[['Avstånd från solen','58 miljoner km'],['Ett år','88 jorddygn'],['Ett dygn (soluppgång till soluppgång)','176 jorddygn'],['Månar','Inga']],
+k:'Ett dygn på Merkurius, från en soluppgång till nästa, är dubbelt så långt som dess år.',
+x:'Med solen som en fotboll är Merkurius ett korn mindre än en millimeter, ungefär 9 meter bort.'}},
+
+venus:{fa:{n:'ناهید',q:'چرا ناهید داغ‌ترین سیاره است، با این‌که اولی نیست؟',one:'ناهید پتوی ضخیمی از گاز کربن‌دی‌اکسید دارد که گرمای خورشید را زندانی می‌کند.',
+bd:['ناهید (با نام عربی «زهره») تقریباً هم‌اندازهٔ زمین است. اما [[jav|جو]] آن حدود ۹۰ برابر سنگین‌تر از هوای زمین است و ابرهایش از اسید سولفوریک ساخته شده‌اند.','این جوِ ضخیم مانند شیشهٔ گلخانه کار می‌کند: نور خورشید وارد می‌شود اما گرما بیرون نمی‌رود. نتیجه دمای حدود ۴۶۵ درجه است؛ آن‌قدر داغ که سرب در آن ذوب می‌شود.','ناهید پس از ماه درخشان‌ترین چیز آسمان شب است و چون پیش از طلوع یا پس از غروب دیده می‌شود، به آن «ستارهٔ صبح» و «ستارهٔ شامگاهی» هم می‌گویند.'],
+f:[['فاصله از خورشید','۱۰۸ میلیون کیلومتر'],['یک سال','۲۲۵ روز زمینی'],['چرخش به دور خود','۲۴۳ روز زمینی'],['قمر','ندارد']],
+k:'ناهید برعکسِ بیشتر سیاره‌ها به دور خود می‌چرخد؛ آنجا خورشید از غرب طلوع می‌کند.',
+x:'خودرویی که در آفتاب تابستان با شیشه‌های بسته پارک شده، نمونهٔ کوچکی از ناهید است: گرما وارد می‌شود و بیرون نمی‌رود.'},
+sv:{n:'Venus',q:'Varför är Venus hetast fast den inte ligger närmast solen?',one:'Venus har ett tjockt täcke av koldioxid som stänger inne solens värme.',
+bd:['Venus är nästan lika stor som jorden. Men dess [[jav|atmosfär]] är ungefär 90 gånger tyngre än jordens luft, och molnen består av svavelsyra.','Den tjocka atmosfären fungerar som glaset i ett växthus: solljuset kommer in men värmen kommer inte ut. Resultatet är runt 465 grader – så hett att bly smälter.','Efter månen är Venus det ljusaste på natthimlen. Eftersom den syns före soluppgången eller efter solnedgången kallas den också morgonstjärnan och aftonstjärnan.'],
+f:[['Avstånd från solen','108 miljoner km'],['Ett år','225 jorddygn'],['Rotation','243 jorddygn'],['Månar','Inga']],
+k:'Venus snurrar åt motsatt håll mot de flesta planeter; där går solen upp i väster.',
+x:'En bil som står parkerad i sommarsolen med stängda rutor är ett litet Venus: värmen kommer in men inte ut.'}},
+
+earth:{fa:{n:'زمین',q:'چه چیزی زمین را برای زندگی مناسب می‌کند؟',one:'زمین در فاصلهٔ درستی از خورشید است: نه آن‌قدر نزدیک که آب بجوشد، نه آن‌قدر دور که همه‌چیز یخ بزند.',
+bd:['زمین تنها سیاره‌ای است که می‌دانیم روی سطحش آب مایع و زندگی هست. حدود ۷۱ درصد سطح آن را آب پوشانده است.','[[jav|جو]] زمین مانند پتویی نازک است: هوای تنفس را فراهم می‌کند، گرما را به اندازه نگه می‌دارد و بیشتر سنگ‌های آسمانیِ کوچک را پیش از رسیدن به زمین می‌سوزاند.','میدان مغناطیسی زمین هم مانند سپری نامرئی ذره‌های پرانرژی خورشید را دور می‌کند. شفق قطبی، که در شمال سوئد دیده می‌شود، از برخورد همین ذره‌ها با جو پدید می‌آید.'],
+f:[['فاصله از خورشید','۱۵۰ میلیون کیلومتر'],['یک سال','۳۶۵ روز و ۶ ساعت'],['یک روز','۲۴ ساعت'],['قمر','۱ (ماه)']],
+k:'زمین با سرعت حدود ۱۰۷ هزار کیلومتر در ساعت به گرد خورشید می‌گردد، اما ما هیچ چیزی حس نمی‌کنیم.',
+x:'اگر زمین اندازهٔ یک سیب بود، جوِ آن تقریباً به نازکی پوست سیب می‌شد.'},
+sv:{n:'Jorden',q:'Vad gör jorden lämplig för liv?',one:'Jorden ligger på rätt avstånd från solen: inte så nära att vattnet kokar, inte så långt bort att allt fryser.',
+bd:['Jorden är den enda planet där vi vet att det finns flytande vatten och liv på ytan. Ungefär 71 procent av ytan är täckt av vatten.','Jordens [[jav|atmosfär]] är som en tunn filt: den ger oss luft att andas, håller lagom värme och bränner upp de flesta små stenar från rymden innan de når marken.','Jordens magnetfält är som en osynlig sköld som leder bort solens energirika partiklar. Norrskenet, som syns i norra Sverige, uppstår när de partiklarna träffar atmosfären.'],
+f:[['Avstånd från solen','150 miljoner km'],['Ett år','365 dygn och 6 timmar'],['Ett dygn','24 timmar'],['Månar','1 (månen)']],
+k:'Jorden rör sig runt solen i ungefär 107 000 km/h, men vi känner ingenting.',
+x:'Om jorden vore stor som ett äpple skulle atmosfären vara ungefär lika tunn som äppelskalet.'}},
+
+mars:{fa:{n:'بهرام',q:'چرا بهرام سرخ است؟',one:'خاک بهرام پر از آهنِ زنگ‌زده (اکسید آهن) است و همین به آن رنگ سرخ می‌دهد.',
+bd:['بهرام (با نام عربی «مریخ») تقریباً نصف زمین است و [[jav|جو]] بسیار رقیقی دارد. میانگین دمایش حدود ۶۰ درجه زیر صفر است.','نشانه‌های بسیاری نشان می‌دهد که میلیاردها سال پیش رودها و دریاچه‌هایی روی بهرام جریان داشته است. امروز آب بیشتر به شکل یخ در قطب‌ها و زیر خاک مانده است.','کاوشگرهای چرخ‌دار (روبات‌هایی به اندازهٔ یک خودرو) روی بهرام فرود آمده‌اند و در سنگ‌ها و خاکش دنبال نشانه‌های زندگی در گذشته می‌گردند.'],
+f:[['فاصله از خورشید','۲۲۸ میلیون کیلومتر'],['یک سال','۶۸۷ روز زمینی'],['یک روز','۲۴ ساعت و ۳۷ دقیقه'],['قمر','۲ (فوبوس و دیموس)']],
+k:'بلندترین آتشفشان سامانهٔ خورشیدی، المپوس، روی بهرام است: حدود ۲۲ کیلومتر بلندی دارد، تقریباً دو و نیم برابر اورست.',
+x:'اگر میخی آهنی را مدتی در هوای نمناک بگذارید، زنگ می‌زند و سرخ‌قهوه‌ای می‌شود؛ رنگ بهرام هم از همین است.',
+sl:{a:'خاکش پر از آهنِ زنگ‌زده است.',k:'بلندترین کوه سامانهٔ خورشیدی روی بهرام است: آتشفشان المپوس، دو و نیم برابر اورست.',x:'میخ آهنی در هوای نمناک زنگ می‌زند و سرخ می‌شود. خاک بهرام هم همین‌طور سرخ شده است.',
+m:['اورست','۸٫۸ کیلومتر','المپوس','۲۲ کیلومتر'],
+qz:{q:'رنگ سرخ بهرام از کجا می‌آید؟',o:['گدازهٔ داغ آتشفشان‌ها','آهنِ زنگ‌زده در خاک','بازتاب نور خورشید'],a:1,e:'رنگ سرخ از اکسید آهن است، یعنی همان زنگ آهن که خاک بهرام را پوشانده است.'}}},
+sv:{n:'Mars',q:'Varför är Mars röd?',one:'Marsjorden är full av rostigt järn (järnoxid), och det ger planeten dess röda färg.',
+bd:['Mars är ungefär hälften så stor som jorden och har en mycket tunn [[jav|atmosfär]]. Medeltemperaturen är runt 60 minusgrader.','Många spår visar att det för miljarder år sedan rann floder och fanns sjöar på Mars. I dag finns vattnet mest som is vid polerna och under marken.','Rovrar – robotar stora som en bil – har landat på Mars och letar i stenar och jord efter spår av liv i det förflutna.'],
+f:[['Avstånd från solen','228 miljoner km'],['Ett år','687 jorddygn'],['Ett dygn','24 timmar och 37 minuter'],['Månar','2 (Phobos och Deimos)']],
+k:'Solsystemets högsta vulkan, Olympus Mons, finns på Mars: ungefär 22 km hög, nästan två och en halv gånger Mount Everest.',
+x:'Lämnar du en järnspik i fuktig luft rostar den och blir rödbrun – det är samma sak som ger Mars dess färg.',
+sl:{a:'Marken är full av rostigt järn.',k:'Solsystemets högsta berg finns på Mars: vulkanen Olympus Mons, två och en halv gånger så hög som Mount Everest.',x:'En järnspik i fuktig luft rostar och blir röd. Marsjorden har blivit röd på samma sätt.',
+m:['Everest','8,8 km','Olympus Mons','22 km'],
+qz:{q:'Var kommer Mars röda färg ifrån?',o:['Het lava från vulkaner','Rostigt järn i marken','Solljus som reflekteras'],a:1,e:'Den röda färgen kommer från järnoxid – rost – som täcker marken på Mars.'}}}},
+
+jupiter:{fa:{n:'هرمزد',q:'هرمزد، غولِ سامانهٔ خورشیدی',one:'هرمزد بزرگ‌ترین سیاره است: گوی عظیمی از گاز که حدود ۱۳۰۰ زمین در آن جا می‌گیرد.',
+bd:['هرمزد (با نام عربی «مشتری») یک [[ghool|غول گازی]] است و سطح سفتی ندارد که بتوان رویش ایستاد. بیشتر از هیدروژن و هلیوم ساخته شده، همان موادی که خورشید از آن ساخته شده است.','نوارهای رنگی آن ابرهایی هستند که با بادهای تند جابه‌جا می‌شوند. «لکهٔ سرخ بزرگ» توفانی است که دست‌کم ۱۵۰ سال است می‌وزد و از کل زمین بزرگ‌تر است.','[[geranesh|گرانش]] نیرومند هرمزد مسیر بسیاری از سیارک‌ها و دنباله‌دارها را تغییر می‌دهد.'],
+f:[['فاصله از خورشید','۷۷۸ میلیون کیلومتر'],['یک سال','حدود ۱۲ سال زمینی'],['یک روز','حدود ۱۰ ساعت'],['[[ghamar|قمر]]','بیش از ۹۰']],
+k:'گانیمد، یکی از قمرهای هرمزد، بزرگ‌ترین قمر سامانهٔ خورشیدی است و حتی از سیارهٔ تیر هم بزرگ‌تر است.',
+x:'در مدلِ توپ فوتبال، هرمزد اندازهٔ یک تیله است، حدود ۱۲۰ متر دورتر از توپ.'},
+sv:{n:'Jupiter',q:'Jupiter, solsystemets jätte',one:'Jupiter är den största planeten: ett enormt gasklot där ungefär 1 300 jordklot skulle få plats.',
+bd:['Jupiter är en [[ghool|gasjätte]] och saknar fast yta att stå på. Den består mest av väte och helium – samma ämnen som solen.','De färgade banden är moln som drivs av hårda vindar. Den stora röda fläcken är en storm som har rasat i minst 150 år och är större än hela jorden.','Jupiters starka [[geranesh|gravitation]] ändrar banorna för många asteroider och kometer.'],
+f:[['Avstånd från solen','778 miljoner km'],['Ett år','ca 12 jordår'],['Ett dygn','ca 10 timmar'],['[[ghamar|Månar]]','fler än 90']],
+k:'Ganymedes, en av Jupiters månar, är solsystemets största måne och till och med större än planeten Merkurius.',
+x:'Med solen som en fotboll är Jupiter stor som en kula, ungefär 120 meter bort.'}},
+
+saturn:{fa:{n:'کیوان',q:'حلقه‌های کیوان از چه ساخته شده‌اند؟',one:'حلقه‌های کیوان از میلیاردها تکه یخ و سنگ ساخته شده‌اند، از دانهٔ شن تا اندازهٔ یک خانه.',
+bd:['کیوان (با نام عربی «زحل») دومین سیارهٔ بزرگ است و مانند هرمزد یک [[ghool|غول گازی]] است.','حلقه‌های اصلی‌اش از یک سو تا سوی دیگر حدود ۲۸۰ هزار کیلومتر پهنا دارند، اما ضخامتشان بیشتر جاها فقط از ده متر تا یک کیلومتر است. هر تکه یخ مانند یک قمرِ بسیار کوچک به گرد کیوان می‌چرخد.','تیتان، بزرگ‌ترین [[ghamar|قمر]] کیوان، [[jav|جو]] ضخیمی دارد و روی آن دریاچه‌هایی از متانِ مایع هست.'],
+f:[['فاصله از خورشید','۱٫۴ میلیارد کیلومتر'],['یک سال','حدود ۲۹٫۵ سال زمینی'],['یک روز','حدود ۱۰٫۵ ساعت'],['قمر','بیش از ۲۷۰ (بیشترین)']],
+k:'کیوان آن‌قدر سبک است که اگر وان آبی به اندازهٔ کافی بزرگ پیدا می‌شد، روی آب شناور می‌ماند.',
+x:'در مدلِ توپ فوتبال، کیوان اندازهٔ یک تیلهٔ کوچک است، حدود ۲۳۰ متر دورتر از توپ.',
+sl:{a:'حلقه‌هایش از میلیاردها تکه یخ و سنگ ساخته شده‌اند.',k:'کیوان آن‌قدر سبک است که در یک وانِ آبِ به‌اندازهٔ کافی بزرگ، روی آب شناور می‌ماند.',x:'اگر حلقه‌ها را تا اندازهٔ یک زمین فوتبال کوچک کنیم، بیشتر جاها از یک برگ کاغذ هم نازک‌تر می‌شوند.',
+m:['ضخامت: نازک‌تر از یک برگ کاغذ'],
+qz:{q:'کدام سیاره بیشترین قمر را دارد؟',o:['هرمزد','زمین','کیوان'],a:2,e:'کیوان با بیش از ۲۷۰ قمر رکورددار است؛ بیشترشان تکه‌سنگ‌ها و یخ‌های کوچک‌اند.'}}},
+sv:{n:'Saturnus',q:'Vad är Saturnus ringar gjorda av?',one:'Saturnus ringar består av miljarder bitar av is och sten, från sandkorn till husstora block.',
+bd:['Saturnus är den näst största planeten och är, precis som Jupiter, en [[ghool|gasjätte]].','Huvudringarna är ungefär 280 000 km breda från kant till kant, men på de flesta ställen bara mellan tio meter och en kilometer tjocka. Varje isbit kretsar runt Saturnus som en pytteliten måne.','Titan, Saturnus största [[ghamar|måne]], har en tjock [[jav|atmosfär]] och sjöar av flytande metan.'],
+f:[['Avstånd från solen','1,4 miljarder km'],['Ett år','ca 29,5 jordår'],['Ett dygn','ca 10,5 timmar'],['Månar','fler än 270 (flest av alla)']],
+k:'Saturnus är så lätt att den skulle flyta om man hittade ett tillräckligt stort badkar.',
+x:'Med solen som en fotboll är Saturnus en liten kula, ungefär 230 meter bort.',
+sl:{a:'Ringarna består av miljarder bitar av is och sten.',k:'Saturnus är så lätt att den skulle flyta i ett tillräckligt stort badkar.',x:'Om ringarna krympte till en fotbollsplan skulle de på de flesta ställen vara tunnare än ett pappersark.',
+m:['Tjocklek: tunnare än ett pappersark'],
+qz:{q:'Vilken planet har flest månar?',o:['Jupiter','Jorden','Saturnus'],a:2,e:'Saturnus har över 270 månar – de flesta är små klumpar av sten och is.'}}}},
+
+uranus:{fa:{n:'اورانوس',q:'اورانوس: سیاره‌ای که به پهلو خوابیده',one:'اورانوس چنان کج است که تقریباً به پهلو به گرد خورشید می‌غلتد.',
+bd:['اورانوس یک [[gheyl|غول یخی]] است. متانِ [[jav|جو]] آن رنگ آبی‌سبزِ زیبایی به آن داده است.','دانشمندان گمان می‌کنند در گذشته‌های دور جرم بزرگی به آن خورده و آن را کج کرده است.','اورانوس نخستین سیاره‌ای بود که با تلسکوپ کشف شد: ویلیام هرشل در سال ۱۷۸۱ آن را یافت.'],
+f:[['فاصله از خورشید','۲٫۹ میلیارد کیلومتر'],['یک سال','۸۴ سال زمینی'],['یک روز','حدود ۱۷ ساعت'],['قمر','۲۸']],
+k:'به خاطر این کجی، هر قطب اورانوس حدود ۴۲ سال پیاپی آفتاب دارد و سپس ۴۲ سال در تاریکی است.',
+x:'زمین مانند فرفره‌ای کمی کج می‌چرخد؛ اورانوس مانند توپی است که روی زمین غلت می‌خورد.'},
+sv:{n:'Uranus',q:'Uranus: planeten som ligger på sidan',one:'Uranus lutar så mycket att den nästan rullar fram på sidan runt solen.',
+bd:['Uranus är en [[gheyl|isjätte]]. Metanet i [[jav|atmosfären]] ger den en vacker blågrön färg.','Forskarna tror att en stor himlakropp krockade med den för länge sedan och fick den att tippa.','Uranus var den första planeten som upptäcktes med teleskop: William Herschel hittade den år 1781.'],
+f:[['Avstånd från solen','2,9 miljarder km'],['Ett år','84 jordår'],['Ett dygn','ca 17 timmar'],['Månar','28']],
+k:'På grund av lutningen har varje pol på Uranus sol i ungefär 42 år i sträck och sedan mörker i 42 år.',
+x:'Jorden snurrar som en snurra som lutar lite; Uranus är som en boll som rullar på golvet.'}},
+
+neptune:{fa:{n:'نپتون',q:'نپتون، سیاره‌ای که با حساب کشف شد',one:'نپتون دورترین سیاره است و پیش از آن‌که با تلسکوپ دیده شود، جایش با ریاضی پیش‌بینی شده بود.',
+bd:['ستاره‌شناسان دیدند اورانوس کمی از مسیرِ حساب‌شده‌اش بیرون می‌زند. حدس زدند سیارهٔ دیگری آن را می‌کشد، جایش را حساب کردند و در سال ۱۸۴۶ نپتون درست همان نزدیکی پیدا شد.','نپتون هم یک [[gheyl|غول یخی]] است. تندترین بادهای سامانهٔ خورشیدی در آن می‌وزد: بیش از ۲۰۰۰ کیلومتر در ساعت.','نور خورشید حدود ۴ ساعت راه می‌آید تا به نپتون برسد.'],
+f:[['فاصله از خورشید','۴٫۵ میلیارد کیلومتر'],['یک سال','۱۶۵ سال زمینی'],['یک روز','حدود ۱۶ ساعت'],['قمر','۱۶']],
+k:'نپتون از زمان کشفش در ۱۸۴۶ تا سال ۲۰۱۱ تازه یک دور کامل به گرد خورشید زده بود.',
+x:'در مدلِ توپ فوتبال، نپتون دانه‌ای حدود ۸ میلی‌متری است، بیش از ۷۰۰ متر دورتر از توپ؛ نزدیک به ده دقیقه پیاده‌روی.'},
+sv:{n:'Neptunus',q:'Neptunus, planeten som hittades med matematik',one:'Neptunus är den yttersta planeten, och dess plats räknades ut med matematik innan någon såg den i teleskop.',
+bd:['Astronomerna såg att Uranus avvek lite från sin beräknade bana. De gissade att en annan planet drog i den, räknade ut var den borde finnas – och år 1846 hittades Neptunus just där.','Även Neptunus är en [[gheyl|isjätte]]. Här blåser solsystemets hårdaste vindar: över 2 000 km/h.','Solljuset tar ungefär 4 timmar på sig att nå Neptunus.'],
+f:[['Avstånd från solen','4,5 miljarder km'],['Ett år','165 jordår'],['Ett dygn','ca 16 timmar'],['Månar','16']],
+k:'Från upptäckten 1846 till år 2011 hade Neptunus gått precis ett enda varv runt solen.',
+x:'Med solen som en fotboll är Neptunus ett korn på ungefär 8 mm, över 700 meter bort – nästan tio minuters promenad.'}},
+
+small:{fa:{n:'سیارک و دنباله‌دار',q:'سیارک، دنباله‌دار و شهاب چه فرقی دارند؟',one:'سیارک تکه‌سنگی است که به گرد خورشید می‌گردد، دنباله‌دار گلوله‌ای از یخ و غبار است، و شهاب ردِ نوری است که ذره‌ای کوچک هنگام سوختن در جو زمین می‌سازد.',
+bd:['بیشتر سیارک‌ها در «کمربند سیارک‌ها» میان بهرام و هرمزد می‌چرخند. بزرگ‌ترینشان، سرس، یک [[kootole|سیارهٔ کوتوله]] است.','دنباله‌دارها وقتی به خورشید نزدیک می‌شوند گرم می‌شوند و گاز و غبار از آن‌ها بیرون می‌زند. همین، دنبالهٔ درخشانی را می‌سازد که همیشه رو به سوی مخالفِ خورشید است.','بیشتر شهاب‌ها از ذره‌هایی به اندازهٔ دانهٔ شن پدید می‌آیند که در [[jav|جو]] می‌سوزند. سنگی که از جو بگذرد و به زمین برسد «شهاب‌سنگ» نام دارد.','پلوتو، که تا سال ۲۰۰۶ سیارهٔ نهم شمرده می‌شد، امروز یک [[kootole|سیارهٔ کوتوله]] است.'],
+f:[['کمربند سیارک‌ها','میان بهرام و هرمزد'],['دنباله‌دار هالی','هر ۷۵ تا ۷۶ سال؛ بازگشت بعدی ۲۰۶۱'],['اندازهٔ ذرهٔ شهاب','اغلب به اندازهٔ دانهٔ شن'],['پلوتو','سیارهٔ کوتوله از ۲۰۰۶']],
+k:'بارش شهابیِ «برساووشی» هر سال نزدیک نیمهٔ اوت به اوج می‌رسد. در شب‌های تاریکِ اوت در سوئد، دور از نور شهر، در هر ساعت ده‌ها شهاب می‌توان دید.',
+x:'دنبالهٔ دنباله‌دار مانند موی کسی است که رو به باد ایستاده: همیشه به سوی مخالفِ «بادِ» خورشید کشیده می‌شود.'},
+sv:{n:'Asteroider och kometer',q:'Vad är skillnaden mellan asteroid, komet och meteor?',one:'En asteroid är ett stenblock som kretsar runt solen, en komet är ett klot av is och damm, och en meteor är ljusstrimman som ett litet korn gör när det brinner upp i jordens atmosfär.',
+bd:['De flesta asteroider kretsar i asteroidbältet mellan Mars och Jupiter. Den största, Ceres, är en [[kootole|dvärgplanet]].','När en komet kommer nära solen värms den upp och gas och damm sprutar ut. Det bildar den lysande svansen, som alltid pekar bort från solen.','De flesta meteorer, eller stjärnfall, kommer från korn stora som sandkorn som brinner upp i [[jav|atmosfären]]. En sten som tar sig igenom och når marken kallas meteorit.','Pluto, som räknades som den nionde planeten fram till 2006, är i dag en [[kootole|dvärgplanet]].'],
+f:[['Asteroidbältet','mellan Mars och Jupiter'],['Halleys komet','vart 75–76:e år; nästa gång 2061'],['Storlek på en meteor','oftast som ett sandkorn'],['Pluto','dvärgplanet sedan 2006']],
+k:'Meteorsvärmen Perseiderna når sin topp varje år kring mitten av augusti. En mörk augustinatt i Sverige, långt från stadsljus, kan man se tiotals stjärnfall i timmen.',
+x:'En komets svans är som håret på någon som står i motvind: den blåser alltid bort från solens ”vind”.'}}
+};
+
+/* ---------- رسم سیاره‌ها ---------- */
+const GRAD={sun:['#fff6c8','#ffc21a','#ff7a00'],mercury:['#d6cfc8','#9a8f86','#4f4740'],venus:['#fff0c4','#e3b25a','#8c5b1e'],earth:['#9fd0ff','#2a6df4','#0b2a7a'],mars:['#ffb08a','#d2512c','#6e1d0b'],jupiter:['#f6dfc0','#c88a55','#6b3f1e'],saturn:['#fbedc6','#d9b56a','#7d5a22'],uranus:['#d8fbff','#5fc9d3','#1f6b78'],neptune:['#9fb6ff','#3b5fd6','#13246b']};
+function defs(pfx){let s='<defs>';for(const k in GRAD){const g=GRAD[k];s+=`<radialGradient id="${pfx}${k}" cx="35%" cy="32%" r="75%"><stop offset="0" stop-color="${g[0]}"/><stop offset=".45" stop-color="${g[1]}"/><stop offset="1" stop-color="${g[2]}"/></radialGradient>`}
+s+=`<radialGradient id="${pfx}glow"><stop offset="0" stop-color="#ffd24a" stop-opacity=".75"/><stop offset=".5" stop-color="#ff9a00" stop-opacity=".22"/><stop offset="1" stop-color="#ff9a00" stop-opacity="0"/></radialGradient></defs>`;return s}
+function planet(id,x,y,r,pfx){
+ if(id==='sun')return `<circle cx="${x}" cy="${y}" r="${r*2.3}" fill="url(#${pfx}glow)"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#${pfx}sun)"/>`;
+ let s='';
+ if(id==='saturn')s+=`<ellipse cx="${x}" cy="${y}" rx="${r*2.1}" ry="${r*.62}" fill="none" stroke="#e8d3a0" stroke-opacity=".55" stroke-width="${r*.32}" transform="rotate(-14 ${x} ${y})"/>`;
+ s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#${pfx}${id})"/>`;
+ if(id==='jupiter'){for(const [dy,w,c] of [[-.45,.14,'#8a5a32'],[-.1,.12,'#f3e2c8'],[.22,.16,'#9b6236'],[.55,.1,'#e8cfae']])s+=`<ellipse cx="${x}" cy="${y+dy*r}" rx="${r*Math.sqrt(1-dy*dy)*.98}" ry="${r*w}" fill="${c}" opacity=".55"/>`;s+=`<ellipse cx="${x+r*.3}" cy="${y+r*.3}" rx="${r*.2}" ry="${r*.11}" fill="#b33a1e" opacity=".85"/>`}
+ if(id==='earth')s+=`<path d="M${x-r*.5} ${y-r*.35} q${r*.3} ${-r*.3} ${r*.55} ${-r*.05} q${r*.1} ${r*.35} ${-r*.2} ${r*.55} q${-r*.3} ${r*.05} ${-r*.35} ${-r*.5}Z M${x+r*.15} ${y+r*.15} q${r*.35} ${-r*.1} ${r*.5} ${r*.2} q${-r*.05} ${r*.4} ${-r*.4} ${r*.3}Z" fill="#3fbf6a" opacity=".85"/>`;
+ if(id==='mars')s+=`<ellipse cx="${x}" cy="${y-r*.86}" rx="${r*.38}" ry="${r*.13}" fill="#fff" opacity=".8"/>`;
+ if(id==='saturn')s+=`<path d="M${x-r*2.1*Math.cos(.244)} ${y+r*2.1*Math.sin(.244)} A${r*2.1} ${r*.62} -14 0 0 ${x+r*2.1*Math.cos(.244)} ${y-r*2.1*Math.sin(.244)}" fill="none" stroke="#e8d3a0" stroke-opacity=".8" stroke-width="${r*.32}"/>`;
+ return s}
+function stars(w,h,n,seed){let s='',a=seed;const rnd=()=>(a=(a*9301+49297)%233280)/233280;for(let i=0;i<n;i++)s+=`<circle cx="${(rnd()*w).toFixed(1)}" cy="${(rnd()*h).toFixed(1)}" r="${(rnd()*1.1+.2).toFixed(2)}" fill="#fff" opacity="${(rnd()*.6+.2).toFixed(2)}"/>`;return s}
+function smallBodies(x,y,s,pfx){ // سیارک‌ها و یک دنباله‌دار
+ let o='';let a=7;const rnd=()=>(a=(a*9301+49297)%233280)/233280;
+ o+=`<defs><linearGradient id="${pfx}tail" x1="0" x2="1"><stop offset="0" stop-color="#bfe8ff" stop-opacity=".9"/><stop offset="1" stop-color="#bfe8ff" stop-opacity="0"/></linearGradient></defs>`;
+ o+=`<path d="M${x+s*.2} ${y-s*.25} L${x+s*1.6} ${y-s*.9} L${x+s*1.7} ${y-s*.55} Z" fill="url(#${pfx}tail)"/><circle cx="${x+s*.2}" cy="${y-s*.25}" r="${s*.09}" fill="#eaf8ff"/>`;
+ for(let i=0;i<22;i++){const r=rnd()*s*.07+s*.02;const px=x-s*.9+rnd()*s*1.4,py=y+s*.1+rnd()*s*.6;o+=`<ellipse cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" rx="${r.toFixed(1)}" ry="${(r*.75).toFixed(1)}" fill="#a59a8f" transform="rotate(${(rnd()*90)|0} ${px.toFixed(1)} ${py.toFixed(1)})"/>`}
+ return o}
+function frameSVG(id){
+ const W=640,H=360;let s=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${defs('f')}<rect width="${W}" height="${H}" fill="#0b1532"/>${stars(W,H,140,id.length*37+11)}`;
+ if(id==='sun')s+=planet('sun',W/2,H/2,95,'f');
+ else if(id==='small')s+=smallBodies(W/2-40,H/2,220,'f')+`<circle cx="${W-40}" cy="40" r="22" fill="url(#fsun)"/>`;
+ else{s+=`<circle cx="-30" cy="${H/2}" r="120" fill="url(#fglow)"/><circle cx="-70" cy="${H/2}" r="80" fill="url(#fsun)"/>`;s+=planet(id,W*.56,H/2,id==='saturn'?80:id==='jupiter'?118:100,'f')}
+ return s+'</svg>'}
+function tileSVG(id){
+ let s=`<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">${defs('t'+id)}`;
+ if(id==='small')s+=smallBodies(28,32,34,'t'+id);
+ else s+=planet(id,30,30,id==='sun'?17:id==='saturn'?13:id==='mercury'?12:20,'t'+id);
+ return s+'</svg>'}
+
+
+/* ---------- قالب تازه ---------- */
+const GRAV={mercury:.38,venus:.91,earth:1,mars:.38,jupiter:2.53,saturn:1.07,uranus:.89,neptune:1.14};
+const YEAR={mercury:.2408,venus:.6152,earth:1,mars:1.8808,jupiter:11.862,saturn:29.457,uranus:84.02,neptune:164.8};
+const ICON={dist:'<circle cx="7" cy="17" r="4"/><path d="M13 17 H25" stroke-dasharray="2 3"/><circle cx="29" cy="17" r="2.2"/><path d="M7 9 V11 M7 23 V25 M1 17 H2"/>',
+clock:'<circle cx="17" cy="17" r="12"/><path d="M17 10 V17 L22 20"/>',
+cal:'<rect x="6" y="8" width="22" height="20" rx="3"/><path d="M6 14 H28 M12 5 V10 M22 5 V10 M11 19 H13 M16 19 H18 M21 19 H23 M11 23 H13 M16 23 H18"/>',
+moon:'<path d="M22 6 A11 11 0 1 0 28 22 A9 9 0 1 1 22 6 Z"/>'};
+const fmt=(n,d)=>n.toLocaleString(L==='fa'?'fa-IR':'sv-SE',{maximumFractionDigits:d});
+function marsScene(){return `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="msky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9a27a"/><stop offset="1" stop-color="#f4c9a6"/></linearGradient></defs>
+<rect width="640" height="360" fill="url(#msky)"/><circle cx="470" cy="80" r="16" fill="#fff5e6" opacity=".8"/>
+<path d="M0 210 Q120 170 250 205 T520 190 T640 200 V360 H0Z" fill="#c4532d"/><path d="M0 260 Q160 220 330 255 T640 245 V360 H0Z" fill="#a8401f"/><path d="M0 310 Q200 285 400 305 T640 300 V360 H0Z" fill="#8a3216"/>
+<ellipse cx="140" cy="300" rx="26" ry="11" fill="#5e2210"/><ellipse cx="420" cy="330" rx="38" ry="14" fill="#5e2210"/><ellipse cx="530" cy="268" rx="14" ry="6" fill="#6b2712"/><ellipse cx="300" cy="275" rx="9" ry="4" fill="#6b2712"/></svg>`}
+function mountSVG(m){const rtl=L==='fa';return `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="msk2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe3ff"/><stop offset="1" stop-color="#fbeadb"/></linearGradient></defs>
+<rect width="640" height="360" fill="url(#msk2)"/>
+<path d="M30 70 H620" stroke="#c4532d" stroke-width="1.5" stroke-dasharray="5 5"/><path d="M30 216 H620" stroke="#5b6a76" stroke-width="1.5" stroke-dasharray="5 5"/>
+<path d="M60 320 L130 216 L200 320Z" fill="#8a97a3"/><path d="M114 240 L130 216 L146 240 L138 236 L130 244 L122 236Z" fill="#fff"/>
+<path d="M250 320 Q440 -180 630 320Z" fill="#c4532d"/><path d="M250 320 Q440 -180 630 320" fill="none" stroke="#8a3216" stroke-width="3"/>
+<rect x="0" y="320" width="640" height="40" fill="#e8d6c4"/>
+<g font-family="Vazirmatn,sans-serif" font-weight="700" text-anchor="middle" direction="${rtl?'rtl':'ltr'}">
+<text x="130" y="200" font-size="20" fill="#3d4a55">${m[0]}</text><text x="130" y="345" font-size="17" fill="#3d4a55">${m[1]}</text>
+<text x="440" y="56" font-size="22" fill="#8a3216">${m[2]}</text><text x="440" y="345" font-size="17" fill="#8a3216">${m[3]}</text></g></svg>`}
+function nailSVG(){return `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="nl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9ced3"/><stop offset=".5" stop-color="#8d959c"/><stop offset="1" stop-color="#5d656c"/></linearGradient>${defs('n')}</defs>
+<rect width="640" height="360" fill="#fdf1e6"/>
+<path d="M70 160 V200 M78 170 L84 160 L90 170 A6 6 0 1 1 78 170Z" fill="#7cc4f2" stroke="none"/><path d="M118 120 L124 110 L130 120 A6 6 0 1 1 118 120Z M100 230 L106 220 L112 230 A6 6 0 1 1 100 230Z" fill="#7cc4f2"/>
+<rect x="150" y="150" width="20" height="60" rx="4" fill="url(#nl)"/><rect x="168" y="170" width="200" height="20" fill="url(#nl)"/><path d="M368 170 L400 180 L368 190Z" fill="#5d656c"/>
+<ellipse cx="230" cy="178" rx="26" ry="8" fill="#a4441c" opacity=".85"/><ellipse cx="300" cy="183" rx="34" ry="8" fill="#b8521f" opacity=".8"/><ellipse cx="350" cy="176" rx="12" ry="6" fill="#8f3415" opacity=".85"/><ellipse cx="162" cy="165" rx="8" ry="12" fill="#a4441c" opacity=".7"/>
+<path d="M420 180 H470 M460 170 L472 180 L460 190" stroke="#8a3216" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+${planet('mars',545,180,56,'n')}</svg>`}
+
+function ringScene(){let a=19;const rnd=()=>(a=(a*9301+49297)%233280)/233280;let o='';
+ for(let i=0;i<140;i++){const t=rnd();const x=t*700-30,y=250-t*150+(rnd()-.5)*120;const near=1-(y/360);const r=(rnd()*10+2)*(1.6-near);
+  const c=rnd()<.75?(rnd()<.5?'#eef3f8':'#c9d3de'):'#b9a890';o+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${r.toFixed(1)}" ry="${(r*.7).toFixed(1)}" fill="${c}" opacity="${(.6+rnd()*.4).toFixed(2)}" transform="rotate(${(rnd()*180)|0} ${x.toFixed(1)} ${y.toFixed(1)})"/>`}
+ return `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">${defs('rs')}<rect width="640" height="360" fill="#0b1532"/>${stars(640,360,90,77)}<circle cx="600" cy="-60" r="190" fill="url(#rssaturn)"/>${o}</svg>`}
+function tubSVG(){return `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">${defs('tb')}<defs><pattern id="tile" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#e6f2fa"/><path d="M40 0 V40 H0" fill="none" stroke="#cfe2ef" stroke-width="2"/></pattern></defs>
+<rect width="640" height="360" fill="url(#tile)"/><rect y="300" width="640" height="60" fill="#d9c7b4"/>
+<path d="M150 312 l-10 26 h22 l6 -26Z M490 312 l10 26 h-22 l-6 -26Z" fill="#b8a07a"/>
+${planet('saturn',320,170,62,'tb')}
+<path d="M90 190 H550 V250 Q550 318 480 318 H160 Q90 318 90 250Z" fill="#7cc4f2" opacity=".72"/>
+<path d="M90 190 H550" stroke="#4aa3dc" stroke-width="3"/>
+<path d="M76 186 H564 V250 Q564 332 482 332 H158 Q76 332 76 250Z M90 196 V250 Q90 318 160 318 H480 Q550 318 550 250 V196Z" fill="#fff" fill-rule="evenodd" stroke="#d7e3ec" stroke-width="2"/>
+<circle cx="210" cy="176" r="6" fill="none" stroke="#fff" stroke-width="2"/><circle cx="440" cy="170" r="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="470" cy="178" r="7" fill="none" stroke="#fff" stroke-width="2"/></svg>`}
+function pitchSVG(m){const rtl=L==='fa';return `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="360" fill="#3a9d4c"/>
+${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${40+i*70}" y="30" width="35" height="250" fill="#43ad56"/>`).join('')}
+<g fill="none" stroke="#fff" stroke-width="3"><rect x="40" y="30" width="560" height="250"/><path d="M320 30 V280"/><circle cx="320" cy="155" r="38"/><rect x="40" y="90" width="70" height="130"/><rect x="530" y="90" width="70" height="130"/></g>
+<ellipse cx="320" cy="155" rx="300" ry="96" fill="none" stroke="#e8d3a0" stroke-width="30" opacity=".85"/><ellipse cx="320" cy="155" rx="300" ry="96" fill="none" stroke="#c9a65e" stroke-width="2" opacity=".9"/>
+<rect x="120" y="296" width="400" height="48" rx="14" fill="#fff" opacity=".92"/>
+<g transform="translate(${rtl?474:132} 304)"><rect width="26" height="32" rx="2" fill="#fff" stroke="#8a97a3" stroke-width="2"/><path d="M5 9 H21 M5 15 H21 M5 21 H16" stroke="#b8c2cc" stroke-width="2"/></g>
+<text x="${rtl?462:170}" y="326" font-family="Vazirmatn,sans-serif" font-weight="700" font-size="18" fill="#1b2430" text-anchor="start" direction="${rtl?'rtl':'ltr'}">${m[0]}</text></svg>`}
+const ART={mars:z=>[marsScene(),mountSVG(z.m),nailSVG()],saturn:z=>[ringScene(),tubSVG(),pitchSVG(z.m)]};
+/* ---------- اسلایدهای همهٔ سیاره‌ها ---------- */
+const SL={
+sun:{fa:{a:'خورشید یک ستاره است: گوی بزرگی از گاز داغ که در دلش اتم‌ها به هم جوش می‌خورند و نور و گرما می‌سازند.',k:'نوری که الان از خورشید می‌بینید، ۸ دقیقه و ۲۰ ثانیه پیش راه افتاده است.',x:'اگر خورشید اندازهٔ یک توپ فوتبال بود، زمین دانهٔ فلفلی بود در ۲۴ متری آن.',
+m:['هسته: ۱۵ میلیون درجه','۸ دقیقه و ۲۰ ثانیه','۲۴ متر','زمین'],ic:['dist','size','temp','hour'],
+qz:{q:'انرژی خورشید از کجا می‌آید؟',o:['سوختن زغال‌سنگ و گاز','به هم پیوستن اتم‌ها (همجوشی)','آتشفشان‌های روی خورشید'],a:1,e:'در دل خورشید اتم‌های هیدروژن به هم می‌پیوندند و هلیوم می‌سازند؛ این کار انرژی بسیار زیادی آزاد می‌کند.'}},
+sv:{a:'Solen är en stjärna: ett enormt klot av het gas där atomer smälter samman och bildar ljus och värme.',k:'Ljuset du ser från solen just nu lämnade den för 8 minuter och 20 sekunder sedan.',x:'Om solen vore stor som en fotboll skulle jorden vara ett pepparkorn 24 meter bort.',
+m:['Kärnan: 15 miljoner grader','8 min 20 s','24 meter','Jorden'],
+qz:{q:'Var kommer solens energi ifrån?',o:['Kol och gas som brinner','Atomer som slås ihop (fusion)','Vulkaner på solen'],a:1,e:'I solens kärna slås väteatomer ihop till helium, och då frigörs enormt mycket energi.'}}},
+mercury:{fa:{a:'تیر نزدیک‌ترین سیاره به خورشید است و هر ۸۸ روز یک دور کامل به گرد آن می‌زند.',k:'روزِ تیر، از یک طلوع تا طلوع بعد، دو برابر سالِ آن طول می‌کشد.',x:'بیابان چون ابر ندارد، شب‌ها زود سرد می‌شود. تیر که هیچ هوایی ندارد، همین را بسیار شدیدتر دارد: روز ۴۳۰ درجه، شب ۱۸۰ درجه زیر صفر.',
+m:['یک سال: ۸۸ روز','یک روز: ۱۷۶ روز','۴۳۰ درجه','۱۸۰- درجه'],
+qz:{q:'کدام سیاره نزدیک‌ترین به خورشید است؟',o:['ناهید','تیر','بهرام'],a:1,e:'تیر نزدیک‌ترین و کوچک‌ترین سیارهٔ سامانهٔ خورشیدی است.'}},
+sv:{a:'Merkurius är planeten närmast solen och går ett helt varv runt den på 88 dagar.',k:'Ett dygn på Merkurius, från en soluppgång till nästa, är dubbelt så långt som dess år.',x:'Öknen blir snabbt kall på natten eftersom den saknar moln. Merkurius saknar luft helt och hållet: 430 grader på dagen, minus 180 på natten.',
+m:['Ett år: 88 dygn','Ett dygn: 176 dygn','430 grader','−180 grader'],
+qz:{q:'Vilken planet ligger närmast solen?',o:['Venus','Merkurius','Mars'],a:1,e:'Merkurius är solsystemets innersta och minsta planet.'}}},
+venus:{fa:{a:'پتوی ضخیمی از گاز کربن‌دی‌اکسید گرمای خورشید را در ناهید زندانی می‌کند.',k:'ناهید برعکسِ بیشتر سیاره‌ها می‌چرخد؛ آنجا خورشید از غرب طلوع می‌کند.',x:'خودرویی که در آفتاب تابستان با شیشه‌های بسته پارک شده، یک ناهیدِ کوچک است: گرما وارد می‌شود و بیرون نمی‌رود.',
+m:['غرب','شرق'],ic:['dist','cal','spin','moon'],
+qz:{q:'چرا ناهید از تیر داغ‌تر است، با این‌که دورتر است؟',o:['چون آتشفشان‌هایش همیشه فعال‌اند','چون جوِ ضخیمش گرما را نگه می‌دارد','چون از تیر بزرگ‌تر است'],a:1,e:'جوِ ضخیم کربن‌دی‌اکسید مانند شیشهٔ گلخانه گرما را در ناهید زندانی می‌کند.'}},
+sv:{a:'Ett tjockt täcke av koldioxid stänger inne solens värme på Venus.',k:'Venus snurrar åt motsatt håll mot de flesta planeter; där går solen upp i väster.',x:'En bil som står i sommarsolen med stängda rutor är ett litet Venus: värmen kommer in men inte ut.',
+m:['Väster','Öster'],
+qz:{q:'Varför är Venus hetare än Merkurius, fast den ligger längre bort?',o:['Vulkanerna är alltid aktiva','Den tjocka atmosfären håller kvar värmen','Den är större än Merkurius'],a:1,e:'Den tjocka koldioxidatmosfären stänger inne värmen som glaset i ett växthus.'}}},
+earth:{fa:{a:'زمین در فاصلهٔ درستی از خورشید است: نه آن‌قدر نزدیک که آب بجوشد، نه آن‌قدر دور که همه‌چیز یخ بزند.',k:'زمین با سرعت حدود ۱۰۷ هزار کیلومتر در ساعت به گرد خورشید می‌گردد، اما ما چیزی حس نمی‌کنیم.',x:'اگر زمین اندازهٔ یک سیب بود، جوِ آن تقریباً به نازکی پوست سیب می‌شد.',
+m:['بسیار داغ','درست','بسیار سرد','۱۰۷٬۰۰۰ کیلومتر در ساعت'],
+qz:{q:'شفق قطبی از چه پدید می‌آید؟',o:['بازتاب نور ماه روی یخ‌ها','برخورد ذره‌های خورشید با جو زمین','نور شهرها در آسمان'],a:1,e:'ذره‌های پرانرژی خورشید به جو زمین می‌خورند و آن را به درخشش درمی‌آورند؛ در شمال سوئد بیشتر دیده می‌شود.'}},
+sv:{a:'Jorden ligger på rätt avstånd från solen: inte så nära att vattnet kokar, inte så långt bort att allt fryser.',k:'Jorden rör sig runt solen i ungefär 107 000 km/h, men vi känner ingenting.',x:'Om jorden vore stor som ett äpple skulle atmosfären vara ungefär lika tunn som äppelskalet.',
+m:['För varmt','Lagom','För kallt','107 000 km/h'],
+qz:{q:'Hur uppstår norrsken?',o:['Månljus som speglas i isen','Solens partiklar träffar jordens atmosfär','Ljus från städer på himlen'],a:1,e:'Energirika partiklar från solen träffar atmosfären och får den att lysa – oftast synligt i norra Sverige.'}}},
+jupiter:{fa:{a:'هرمزد بزرگ‌ترین سیاره است: حدود ۱۳۰۰ زمین در آن جا می‌گیرد.',k:'لکهٔ سرخ بزرگ توفانی است که دست‌کم ۱۵۰ سال است می‌وزد و از کل زمین بزرگ‌تر است.',x:'اگر خورشید اندازهٔ یک توپ فوتبال بود، هرمزد تیله‌ای بود در ۱۲۰ متری آن.',
+m:['زمین','۱۲۰ متر','هرمزد'],
+qz:{q:'هرمزد بیشتر از چه ساخته شده است؟',o:['سنگ و آهن','هیدروژن و هلیوم','آب یخ‌زده'],a:1,e:'هرمزد یک غول گازی است و بیشتر از هیدروژن و هلیوم ساخته شده، همان موادی که خورشید از آن ساخته شده است.'}},
+sv:{a:'Jupiter är den största planeten: ungefär 1 300 jordklot skulle få plats i den.',k:'Den stora röda fläcken är en storm som har rasat i minst 150 år och är större än hela jorden.',x:'Om solen vore stor som en fotboll skulle Jupiter vara en kula 120 meter bort.',
+m:['Jorden','120 meter','Jupiter'],
+qz:{q:'Vad består Jupiter mest av?',o:['Sten och järn','Väte och helium','Fruset vatten'],a:1,e:'Jupiter är en gasjätte som mest består av väte och helium – samma ämnen som solen.'}}},
+uranus:{fa:{a:'اورانوس چنان کج است که تقریباً به پهلو به گرد خورشید می‌غلتد.',k:'هر قطب اورانوس حدود ۴۲ سال پیاپی آفتاب دارد و سپس ۴۲ سال در تاریکی است.',x:'زمین مانند فرفره‌ای کمی کج می‌چرخد؛ اورانوس مانند توپی است که روی زمین غلت می‌خورد.',
+m:['زمین','اورانوس','۴۲ سال روز','۴۲ سال شب'],
+qz:{q:'اورانوس چگونه کشف شد؟',o:['با چشم، در دوران باستان','با تلسکوپ، در سال ۱۷۸۱','با فضاپیما، در سال ۱۹۸۶'],a:1,e:'ویلیام هرشل در سال ۱۷۸۱ با تلسکوپ آن را یافت؛ اورانوس نخستین سیاره‌ای بود که با تلسکوپ کشف شد.'}},
+sv:{a:'Uranus lutar så mycket att den nästan rullar fram på sidan runt solen.',k:'Varje pol på Uranus har sol i ungefär 42 år i sträck och sedan mörker i 42 år.',x:'Jorden snurrar som en snurra som lutar lite; Uranus är som en boll som rullar på golvet.',
+m:['Jorden','Uranus','42 år dag','42 år natt'],
+qz:{q:'Hur upptäcktes Uranus?',o:['Med blotta ögat i forntiden','Med teleskop år 1781','Med en rymdsond år 1986'],a:1,e:'William Herschel hittade den med teleskop 1781 – den första planeten som upptäcktes med teleskop.'}}},
+neptune:{fa:{a:'نپتون دورترین سیاره است و پیش از آن‌که دیده شود، جایش با ریاضی پیش‌بینی شده بود.',k:'تندترین بادهای سامانهٔ خورشیدی در نپتون می‌وزد: بیش از ۲۰۰۰ کیلومتر در ساعت.',x:'اگر خورشید اندازهٔ یک توپ فوتبال بود، نپتون دانه‌ای ۸ میلی‌متری بود، بیش از ۷۰۰ متر دورتر؛ نزدیک به ده دقیقه پیاده‌روی.',
+m:['سال ۱۸۴۶','بیش از ۲۰۰۰ کیلومتر در ساعت','بیش از ۷۰۰ متر','نپتون'],
+qz:{q:'یک سالِ نپتون چقدر طول می‌کشد؟',o:['۱۶ سال زمینی','۸۴ سال زمینی','۱۶۵ سال زمینی'],a:2,e:'نپتون در ۱۶۵ سال زمینی یک دور به گرد خورشید می‌زند؛ از کشفش در ۱۸۴۶ تا ۲۰۱۱ تازه یک دور کامل زده بود.'}},
+sv:{a:'Neptunus är den yttersta planeten, och dess plats räknades ut med matematik innan någon såg den.',k:'Solsystemets hårdaste vindar blåser på Neptunus: över 2 000 km/h.',x:'Om solen vore stor som en fotboll skulle Neptunus vara ett korn på 8 mm över 700 meter bort – nästan tio minuters promenad.',
+m:['År 1846','över 2 000 km/h','över 700 meter','Neptunus'],
+qz:{q:'Hur långt är ett år på Neptunus?',o:['16 jordår','84 jordår','165 jordår'],a:2,e:'Neptunus behöver 165 jordår för ett varv runt solen; från upptäckten 1846 till 2011 hade den gått precis ett varv.'}}},
+small:{fa:{a:'سیارک تکه‌سنگ است، دنباله‌دار گلوله‌ای از یخ و غبار، و شهاب ردِ نورِ ذره‌ای کوچک که در هوا می‌سوزد.',k:'بارش شهابیِ برساووشی هر سال نزدیک نیمهٔ اوت به اوج می‌رسد؛ در شب‌های تاریک سوئد، دور از نور شهر، ده‌ها شهاب در ساعت دیده می‌شود.',x:'دنبالهٔ دنباله‌دار مانند موی کسی است که رو به باد ایستاده: همیشه به سوی مخالفِ «بادِ» خورشید کشیده می‌شود.',
+m:['سیارک','دنباله‌دار','شهاب'],ic:['belt','comet','grain','dwarf'],
+qz:{q:'دنبالهٔ دنباله‌دار به کدام سو است؟',o:['همیشه پشت سرش، در مسیر حرکت','همیشه رو به سوی مخالف خورشید','همیشه رو به زمین'],a:1,e:'«بادِ» خورشید گاز و غبار دنباله‌دار را به عقب می‌راند، پس دنباله همیشه رو به سوی مخالف خورشید است.'}},
+sv:{a:'En asteroid är en sten, en komet är ett klot av is och damm, och en meteor är ljusstrimman från ett litet korn som brinner upp i luften.',k:'Perseiderna når sin topp kring mitten av augusti; en mörk natt i Sverige, långt från stadsljus, syns tiotals stjärnfall i timmen.',x:'En komets svans är som håret på någon som står i motvind: den blåser alltid bort från solens ”vind”.',
+m:['Asteroid','Komet','Meteor'],
+qz:{q:'Åt vilket håll pekar en komets svans?',o:['Alltid bakåt, längs banan','Alltid bort från solen','Alltid mot jorden'],a:1,e:'Solvinden blåser kometens gas och damm bakåt, så svansen pekar alltid bort från solen.'}}}
+};
+for(const k in SL){T[k].fa.sl=SL[k].fa;T[k].sv.sl=Object.assign({ic:SL[k].fa.ic},SL[k].sv)}
+
+Object.assign(ICON,{
+size:'<circle cx="13" cy="19" r="9"/><circle cx="27" cy="23" r="3"/>',
+temp:'<path d="M14 6 a3 3 0 0 1 6 0 V20 a6 6 0 1 1 -6 0Z"/><path d="M17 12 V23"/>',
+hour:'<path d="M9 5 H25 M9 29 H25 M11 5 Q11 14 17 17 Q23 14 23 5 M11 29 Q11 20 17 17 Q23 20 23 29"/>',
+spin:'<path d="M27 13 A11 11 0 1 0 28 20"/><path d="M28 7 V13 H22"/>',
+belt:'<ellipse cx="17" cy="17" rx="14" ry="6"/><circle cx="9" cy="15" r="1.3"/><circle cx="24" cy="19" r="1.3"/><circle cx="17" cy="23" r="1.3"/><circle cx="20" cy="11" r="1.3"/>',
+comet:'<circle cx="10" cy="24" r="4"/><path d="M13 21 L29 7 M14 25 L30 14 M11 20 L22 6"/>',
+grain:'<circle cx="11" cy="13" r="2"/><circle cx="20" cy="10" r="1.5"/><circle cx="24" cy="20" r="2.2"/><circle cx="14" cy="23" r="1.6"/>',
+dwarf:'<circle cx="17" cy="17" r="7"/><path d="M5 30 L29 4" stroke-dasharray="2 3"/>'});
+
+/* ابزار رسم */
+const TX=(x,y,t,fs,c,an)=>`<text x="${x}" y="${y}" font-family="Vazirmatn,sans-serif" font-weight="700" font-size="${fs||18}" fill="${c||'#1b2430'}" text-anchor="${an||'middle'}" direction="${L==='fa'?'rtl':'ltr'}">${esc(t)}</text>`;
+const SPACE=(n,seed)=>`<rect width="640" height="360" fill="#0b1532"/>${stars(640,360,n||90,seed||3)}`;
+function ball(x,y,r){let s=`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#333" stroke-width="2"/>`;
+ const pent=(cx,cy,rr)=>{let d='';for(let i=0;i<5;i++){const a=-Math.PI/2+i*2*Math.PI/5;d+=(i?'L':'M')+(cx+rr*Math.cos(a)).toFixed(1)+' '+(cy+rr*Math.sin(a)).toFixed(1)}return `<path d="${d}Z" fill="#222"/>`};
+ s+=pent(x,y,r*.3);for(let i=0;i<5;i++){const a=-Math.PI/2+i*2*Math.PI/5+Math.PI/5;s+=`<g clip-path="url(#bc)">${pent(x+r*.82*Math.cos(a),y+r*.82*Math.sin(a),r*.28)}</g>`}
+ return `<defs><clipPath id="bc"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath></defs>`+s}
+function modelSVG(id,pr,dist,lab){return `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">${defs('md')}<rect width="640" height="360" fill="#3a9d4c"/><rect y="0" width="640" height="190" fill="#cfe6fb"/>
+${ball(110,235,62)}<path d="M180 245 H540" stroke="#fff" stroke-width="3" stroke-dasharray="8 8"/>
+${planet(id,565,245,pr,'md')}${TX(360,230,dist,22,'#fff')}${TX(565,245-pr-14,lab,18,'#1b2430')}</svg>`}
+function sunCore(m){return `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">${defs('sc')}${SPACE(70,9)}
+<circle cx="320" cy="180" r="220" fill="url(#scglow)"/><circle cx="320" cy="180" r="150" fill="#ff8a1f"/><circle cx="320" cy="180" r="110" fill="#ffb400"/><circle cx="320" cy="180" r="66" fill="#ffe27a"/><circle cx="320" cy="180" r="34" fill="#fffbe6"/>
+<circle cx="305" cy="180" r="6" fill="#2a6df4"/><circle cx="335" cy="180" r="6" fill="#2a6df4"/><path d="M313 180 H327" stroke="#c8202b" stroke-width="2"/>
+<rect x="190" y="318" width="260" height="34" rx="12" fill="#fff" opacity=".9"/>${TX(320,341,m[0],17)}</svg>`}
+function lightTrip(m){return `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">${defs('lt')}${SPACE(80,4)}
+<circle cx="30" cy="180" r="170" fill="url(#ltglow)"/><circle cx="-10" cy="180" r="110" fill="url(#ltsun)"/>${planet('earth',570,180,26,'lt')}
+<path d="M120 180 H530" stroke="#ffe27a" stroke-width="3" stroke-dasharray="10 8"/><path d="M520 170 L534 180 L520 190" fill="none" stroke="#ffe27a" stroke-width="3"/>
+<circle cx="325" cy="118" r="30" fill="#fff" opacity=".92"/><path d="M325 98 V118 L340 126" stroke="#1d3fbb" stroke-width="3" fill="none" stroke-linecap="round"/>
+<rect x="215" y="210" width="220" height="38" rx="12" fill="#fff" opacity=".92"/>${TX(325,236,m[1],18)}</svg>`}
+function sunModel(m){return `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">${defs('sm')}<rect width="640" height="360" fill="#3a9d4c"/><rect width="640" height="190" fill="#cfe6fb"/>
+${ball(110,235,62)}<path d="M180 245 H540" stroke="#fff" stroke-width="3" stroke-dasharray="8 8"/><circle cx="560" cy="245" r="4" fill="#5a3b1e"/>${TX(360,230,m[2],22,'#fff')}${TX(560,222,m[3],18)}</svg>`}
+function tirOrbit(){return `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">${defs('to')}${SPACE(80,6)}
+<circle cx="320" cy="180" r="150" fill="url(#toglow)"/><circle cx="320" cy="180" r="70" fill="url(#tosun)"/>
+<ellipse cx="320" cy="180" rx="200" ry="110" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2"/>
+<path d="M410 82 Q470 100 505 140" stroke="#fff" stroke-width="3" fill="none" stroke-opacity=".5" stroke-dasharray="2 8" stroke-linecap="round"/>${planet('mercury',515,160,14,'to')}</svg>`}
+function bars(m,c1,c2){return `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="360" fill="#f3f6fb"/>
+${L==='fa'?`<rect x="400" y="95" width="180" height="50" rx="14" fill="${c1}"/><rect x="220" y="205" width="360" height="50" rx="14" fill="${c2}"/>${TX(580,80,m[0],20,'#1b2430','start')}${TX(580,190,m[1],20,'#1b2430','start')}`
+:`<rect x="60" y="95" width="180" height="50" rx="14" fill="${c1}"/><rect x="60" y="205" width="360" height="50" rx="14" fill="${c2}"/>${TX(60,80,m[0],20,'#1b2430','start')}${TX(60,190,m[1],20,'#1b2430','start')}`}</svg>`}
+function dayNight(m){return `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="360" fill="#f7c98a"/><rect x="320" width="320" height="360" fill="#141b3a"/>${stars(640,200,40,12).replace(/<circle cx="([0-9.]+)"/g,(a,x)=>+x<330?'<circle cx="-9"':a)}
+<circle cx="90" cy="70" r="34" fill="#fff4c0"/><path d="M0 270 Q160 240 320 268 T640 262 V360 H0Z" fill="#9a8f86"/><path d="M0 300 Q200 280 400 300 T640 296 V360 H0Z" fill="#6f665e"/>
+<rect x="110" y="150" width="120" height="44" rx="14" fill="#fff" opacity=".92"/>${TX(170,180,m[2],20,'#c8202b')}<rect x="410" y="150" width="120" height="44" rx="14" fill="#fff" opacity=".92"/>${TX(470,180,m[3],20,'#1d3fbb')}</svg>`}
+function greenhouse(){return `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="360" fill="#fbe7b8"/>
+<rect y="70" width="640" height="80" fill="#e0b25a" opacity=".85"/><path d="M0 300 Q200 270 400 296 T640 288 V360 H0Z" fill="#a8742e"/>
+<g stroke="#ffb400" stroke-width="6" fill="none" stroke-linecap="round"><path d="M120 10 L200 270"/><path d="M300 10 L340 270"/><path d="M470 10 L440 270"/></g>
+<g stroke="#c8202b" stroke-width="4" fill="none" stroke-linecap="round"><path d="M230 270 q-15 -20 0 -40 t0 -40 t0 -40 M226 110 l4 -12 l8 10"/><path d="M390 270 q15 -20 0 -40 t0 -40 t0 -40 M386 110 l4 -12 l8 10"/></g>
+<g stroke="#c8202b" stroke-width="3" fill="none"><path d="M230 150 q20 12 40 0"/><path d="M390 150 q-20 12 -40 0"/></g></svg>`}
+function westSun(m){return `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ws" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6cf8a"/><stop offset="1" stop-color="#e79a4f"/></linearGradient></defs><rect width="640" height="360" fill="url(#ws)"/>
+<circle cx="${L==='fa'?520:120}" cy="250" r="40" fill="#fff2c4"/><path d="M0 255 Q200 235 400 252 T640 248 V360 H0Z" fill="#b7782f"/>
+<path d="M${L==='fa'?520:120} 200 V150" stroke="#fff" stroke-width="3"/><path d="M${L==='fa'?510:110} 160 L${L==='fa'?520:120} 146 L${L==='fa'?530:130} 160" fill="none" stroke="#fff" stroke-width="3"/>
+<rect x="${L==='fa'?470:70}" y="300" width="100" height="40" rx="12" fill="#fff" opacity=".92"/>${TX(L==='fa'?520:120,327,m[0],20,'#c8202b')}
+<rect x="${L==='fa'?70:470}" y="300" width="100" height="40" rx="12" fill="#fff" opacity=".6"/>${TX(L==='fa'?120:520,327,m[1],20,'#5b6a76')}</svg>`}
+function hotCar(){return `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="360" fill="#cfe6fb"/><circle cx="540" cy="70" r="40" fill="#ffd24a"/><rect y="290" width="640" height="70" fill="#9aa5ae"/>
+<path d="M140 280 V220 Q150 190 200 185 L250 140 H410 L470 185 Q520 192 520 225 V280Z" fill="#c8202b"/><path d="M262 152 H330 V188 H228Z M345 152 H402 L448 188 H345Z" fill="#9ed2f5"/>
+<circle cx="220" cy="285" r="28" fill="#222"/><circle cx="440" cy="285" r="28" fill="#222"/><circle cx="220" cy="285" r="11" fill="#aaa"/><circle cx="440" cy="285" r="11" fill="#aaa"/>
+<g stroke="#ff8a1f" stroke-width="3" fill="none"><path d="M280 180 q-8 -10 0 -20"/><path d="M300 182 q-8 -10 0 -20"/><path d="M380 180 q-8 -10 0 -20"/></g>
+<g stroke="#ffb400" stroke-width="4" stroke-linecap="round"><path d="M505 105 L440 150"/><path d="M490 90 L400 140"/></g></svg>`}
+function zones(m){return `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">${defs('zn')}<rect width="640" height="360" fill="#0b1532"/>
+<rect x="110" width="140" height="300" fill="#c8202b" opacity=".35"/><rect x="250" width="160" height="300" fill="#2ebd59" opacity=".35"/><rect x="410" width="230" height="300" fill="#2a6df4" opacity=".35"/>
+<circle cx="0" cy="150" r="150" fill="url(#znglow)"/><circle cx="-20" cy="150" r="100" fill="url(#znsun)"/>${planet('earth',330,150,24,'zn')}
+<rect y="300" width="640" height="60" fill="#0b1532"/>${TX(180,338,m[0],17,'#ff9aa0')}${TX(330,338,m[1],17,'#8df0ae')}${TX(525,338,m[2],17,'#9fc0ff')}</svg>`}
+function speedEarth(m){return `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">${defs('sp')}${SPACE(80,21)}
+<g stroke="#9fd0ff" stroke-width="4" stroke-linecap="round" opacity=".6"><path d="M${L==='fa'?420:220} 140 H${L==='fa'?600:40}"/><path d="M${L==='fa'?430:210} 180 H${L==='fa'?620:20}"/><path d="M${L==='fa'?420:220} 220 H${L==='fa'?580:60}"/></g>
+${planet('earth',320,180,80,'sp')}<rect x="190" y="292" width="260" height="42" rx="14" fill="#fff" opacity=".92"/>${TX(320,320,m[3],19)}</svg>`}
+function apple(){return `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">${defs('ap')}<rect width="640" height="360" fill="#f6fbf3"/>
+<path d="M200 110 C140 80 90 130 100 200 C110 270 160 310 200 300 C230 292 240 300 260 302 C300 306 330 250 320 190 C312 120 260 90 200 110Z" fill="#c8202b" stroke="#8d1520" stroke-width="5"/>
+<path d="M205 108 Q210 80 225 64" stroke="#6b3f1e" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M215 80 Q250 60 268 84 Q240 96 215 80Z" fill="#2ebd59"/>
+<circle cx="470" cy="200" r="98" fill="#9fd0ff" opacity=".5"/>${planet('earth',470,200,92,'ap')}<circle cx="470" cy="200" r="96" fill="none" stroke="#bfe3ff" stroke-width="3"/>
+<path d="M335 200 H360" stroke="#5b6a76" stroke-width="3" stroke-dasharray="4 5"/></svg>`}
+function jupiterEarth(m){return `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">${defs('je')}${SPACE(70,31)}
+${planet('jupiter',260,180,150,'je')}${planet('earth',540,180,13.6,'je')}${TX(540,152,m[0],18,'#fff')}</svg>`}
+function redSpot(){return `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="360" fill="#d8a878"/>
+${[30,80,130,200,250,300].map((y,i)=>`<path d="M0 ${y} Q160 ${y-12} 320 ${y} T640 ${y}" stroke="${i%2?'#f3e2c8':'#a86a3c'}" stroke-width="${14+i*3}" fill="none" opacity=".7"/>`).join('')}
+<ellipse cx="320" cy="180" rx="170" ry="92" fill="#b33a1e"/><ellipse cx="320" cy="180" rx="120" ry="62" fill="#c9543a"/><ellipse cx="320" cy="180" rx="66" ry="32" fill="#de7a5c"/>
+<path d="M200 180 Q260 120 340 140 M440 180 Q380 240 300 220" stroke="#f0b49c" stroke-width="3" fill="none"/>
+<circle cx="320" cy="180" r="62" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="7 6"/>${TX(320,186,L==='fa'?'زمین':'Jorden',18,'#fff')}</svg>`}
+function tilt(m){const axis=(x,y,deg,len)=>{const r=deg*Math.PI/180;return `<path d="M${x-len*Math.sin(r)} ${y-len*Math.cos(r)} L${x+len*Math.sin(r)} ${y+len*Math.cos(r)}" stroke="#ffd76a" stroke-width="3" stroke-dasharray="6 5"/>`};
+ return `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">${defs('tl')}${SPACE(70,41)}
+ ${planet('earth',180,170,70,'tl')}${axis(180,170,23.4,110)}${planet('uranus',460,170,70,'tl')}${axis(460,170,98,110)}
+ <ellipse cx="460" cy="170" rx="22" ry="100" fill="none" stroke="#bff4f8" stroke-width="3" opacity=".55"/>${TX(180,330,m[0],20,'#fff')}${TX(460,330,m[1],20,'#fff')}</svg>`}
+function poles(m){return `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">${defs('pl')}${SPACE(60,51)}
+<circle cx="-40" cy="180" r="160" fill="url(#plglow)"/><circle cx="-60" cy="180" r="90" fill="url(#plsun)"/>
+${planet('uranus',380,180,110,'pl')}<path d="M380 70 A110 110 0 0 1 380 290 Z" fill="#000" opacity=".55"/>
+<path d="M230 180 H530" stroke="#ffd76a" stroke-width="3" stroke-dasharray="6 5"/>
+<rect x="150" y="300" width="160" height="38" rx="12" fill="#fff" opacity=".92"/>${TX(230,326,m[2],17,'#c88a00')}
+<rect x="400" y="300" width="160" height="38" rx="12" fill="#fff" opacity=".7"/>${TX(480,326,m[3],17,'#1d3fbb')}</svg>`}
+function topBall(){return `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="360" fill="#f3efe7"/><rect y="290" width="640" height="70" fill="#d9c7b4"/>
+<g transform="rotate(12 180 200)"><path d="M180 110 V130" stroke="#6b3f1e" stroke-width="8" stroke-linecap="round"/><path d="M110 150 Q180 120 250 150 L180 290Z" fill="#2a6df4"/><ellipse cx="180" cy="150" rx="70" ry="18" fill="#5b8cff"/></g>
+<path d="M120 120 A70 20 0 0 1 250 125" stroke="#8a97a3" stroke-width="2" fill="none" stroke-dasharray="4 5"/>
+<circle cx="460" cy="235" r="55" fill="#5fc9d3"/><path d="M405 235 H515 M460 180 V290" stroke="#1f6b78" stroke-width="4"/>
+<path d="M540 200 A60 60 0 0 1 540 270" stroke="#8a97a3" stroke-width="3" fill="none"/><path d="M532 262 L540 272 L548 262" fill="none" stroke="#8a97a3" stroke-width="3"/>
+<g stroke="#8a97a3" stroke-width="3" stroke-linecap="round"><path d="M380 250 H340"/><path d="M385 225 H355"/></g></svg>`}
+function mathFind(m){return `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">${defs('mf')}${SPACE(70,61)}
+<g transform="rotate(-6 170 190)"><rect x="70" y="80" width="200" height="230" rx="8" fill="#fdf8ec"/>
+<g stroke="#8a97a3" stroke-width="2"><path d="M95 120 H245 M95 150 H215 M95 180 H235 M95 210 H200 M95 240 H230"/></g>
+<text x="170" y="285" font-family="serif" font-size="26" fill="#1d3fbb" text-anchor="middle">F = G·m₁m₂/r²</text></g>
+<path d="M290 190 Q420 120 520 150" stroke="#ffd76a" stroke-width="3" stroke-dasharray="6 6" fill="none"/>${planet('neptune',545,155,32,'mf')}
+${TX(545,225,m[0],19,'#fff')}</svg>`}
+function windN(m){return `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">${defs('wn')}${SPACE(60,71)}${planet('neptune',320,170,130,'wn')}
+<g stroke="#e8f0ff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".75"><path d="M210 110 Q320 95 430 110"/><path d="M195 160 Q320 145 445 160"/><path d="M215 215 Q320 200 425 215"/></g>
+<g stroke="#fff" stroke-width="3" fill="none"><path d="M120 120 H180 M100 170 H170 M120 220 H180"/></g>
+<rect x="170" y="310" width="300" height="40" rx="12" fill="#fff" opacity=".92"/>${TX(320,337,m[1],18)}</svg>`}
+function threeKinds(m){let a=5;const rnd=()=>(a=(a*9301+49297)%233280)/233280;
+ return `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">${SPACE(90,81)}<defs><linearGradient id="ct" x1="1" x2="0"><stop offset="0" stop-color="#bfe8ff"/><stop offset="1" stop-color="#bfe8ff" stop-opacity="0"/></linearGradient><linearGradient id="mt" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#ffe9a8"/></linearGradient></defs>
+<path d="M85 150 Q100 110 140 118 Q175 104 182 140 Q196 176 160 190 Q120 204 98 184 Q76 172 85 150Z" fill="#8f857b"/><circle cx="120" cy="150" r="8" fill="#6f665e"/><circle cx="155" cy="168" r="6" fill="#6f665e"/>
+<path d="M330 150 L460 90 L465 120 Z" fill="url(#ct)"/><circle cx="330" cy="150" r="13" fill="#eaf8ff"/>
+<path d="M480 220 L580 120" stroke="url(#mt)" stroke-width="5" stroke-linecap="round"/><path d="M0 300 Q160 270 320 296 T640 286 V360 H0Z" fill="#14203f"/>
+${TX(135,260,m[0],20,'#fff')}${TX(360,260,m[1],20,'#fff')}${TX(560,260,m[2],20,'#fff')}</svg>`}
+function perseids(){let a=13;const rnd=()=>(a=(a*9301+49297)%233280)/233280;let st='';
+ for(let i=0;i<12;i++){const x=rnd()*560+40,y=rnd()*150+20,l=40+rnd()*60;st+=`<path d="M${x.toFixed(0)} ${y.toFixed(0)} l${l.toFixed(0)} ${(l*.55).toFixed(0)}" stroke="url(#pm)" stroke-width="2.5" stroke-linecap="round"/>`}
+ let tr='';for(let i=0;i<16;i++){const x=i*42+(rnd()*14),h=60+rnd()*60;tr+=`<path d="M${x.toFixed(0)} 360 L${(x+18).toFixed(0)} ${(360-h).toFixed(0)} L${(x+36).toFixed(0)} 360Z" fill="#071022"/>`}
+ return `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="pm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient></defs><rect width="640" height="360" fill="#0d1838"/>${stars(640,300,120,91)}${st}<rect y="320" width="640" height="40" fill="#071022"/>${tr}</svg>`}
+function cometWind(){return `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">${defs('cw')}${SPACE(70,95)}<defs><linearGradient id="cwt" x1="0" x2="1"><stop offset="0" stop-color="#bfe8ff"/><stop offset="1" stop-color="#bfe8ff" stop-opacity="0"/></linearGradient></defs>
+<circle cx="-20" cy="180" r="170" fill="url(#cwglow)"/><circle cx="-40" cy="180" r="100" fill="url(#cwsun)"/>
+<g stroke="#ffe27a" stroke-width="2" opacity=".55" stroke-dasharray="4 10"><path d="M110 120 H600"/><path d="M110 180 H600"/><path d="M110 240 H600"/></g>
+<path d="M330 180 L600 150 L600 210Z" fill="url(#cwt)"/><circle cx="330" cy="180" r="15" fill="#eaf8ff"/>
+<path d="M300 120 Q330 100 360 120" stroke="#fff" stroke-width="2" fill="none" stroke-dasharray="3 4"/></svg>`}
+Object.assign(ART,{
+sun:z=>[sunCore(z.m),lightTrip(z.m),sunModel(z.m)],
+mercury:z=>[tirOrbit(),bars(z.m,'#ffb400','#9a8f86'),dayNight(z.m)],
+venus:z=>[greenhouse(),westSun(z.m),hotCar()],
+earth:z=>[zones(z.m),speedEarth(z.m),apple()],
+jupiter:z=>[jupiterEarth(z.m),redSpot(),modelSVG('jupiter',11,z.m[1],z.m[2])],
+uranus:z=>[tilt(z.m),poles(z.m),topBall()],
+neptune:z=>[mathFind(z.m),windN(z.m),modelSVG('neptune',5,z.m[2],z.m[3])],
+small:z=>[threeKinds(z.m),perseids(),cometWind()]});
+
+
+let si=0,sn=0;
+function slideGo(i){sn=document.querySelectorAll('#trk .sd').length;si=Math.max(0,Math.min(sn-1,i));
+ $('trk').style.transform=`translateX(${(L==='fa'?1:-1)*si*100}%)`;
+ $('spv').disabled=si===0;$('snx').disabled=si===sn-1;
+ document.querySelectorAll('#dots button').forEach((b,k)=>b.classList.toggle('on',k===si))}
+let gmode='w',gW=70,gA=40;
+function game(){const u=UI[L],id=P[cur].id;$('gh').textContent=u.gh;
+ $('tabs').innerHTML=`<button class="chip${gmode==='w'?' on':''}" data-m="w">${u.tw}</button><button class="chip${gmode==='a'?' on':''}" data-m="a">${u.ta}</button>`;
+ document.querySelectorAll('#tabs .chip').forEach(b=>b.onclick=()=>{gmode=b.dataset.m;game()});
+ $('gin').textContent=gmode==='w'?u.inW:u.inA;const inp=$('gval');inp.value=gmode==='w'?gW:gA;
+ inp.oninput=()=>{const v=parseFloat(inp.value);if(v>0){if(gmode==='w')gW=v;else gA=v;rows()}};
+ $('gnote').textContent=gmode==='w'?u.noteW:u.noteA;rows()}
+function rows(){const u=UI[L],id=P[cur].id;
+ $('rows').innerHTML=Object.keys(GRAV).map(k=>{const v=gmode==='w'?gW*GRAV[k]:gA/YEAR[k];
+  return `<div class="row${k===id?' me':''}" style="--c:${P.find(p=>p.id===k).c}"><svg viewBox="0 0 60 60">${defs('r'+k)}${planet(k,30,30,k==='saturn'?14:22,'r'+k)}</svg><span>${T[k][L].n}</span><b>${fmt(v,v<10?1:0)} ${gmode==='w'?u.kg:u.yr}</b></div>`}).join('')}
+const PLAY='<svg viewBox="0 0 20 20"><path d="M6 3 L17 10 L6 17Z"/></svg>',PAUSE='<svg viewBox="0 0 20 20"><rect x="4" y="3" width="4.5" height="14" rx="1"/><rect x="11.5" y="3" width="4.5" height="14" rx="1"/></svg>';
+const AUF={sun:'00-sun.mp3',mercury:'01-tir.mp3',venus:'02-nahid.mp3',earth:'03-zamin.mp3',mars:'04-bahram.mp3',jupiter:'05-hormozd.mp3',saturn:'06-keyvan.mp3',uranus:'07-uranus.mp3',neptune:'08-neptune.mp3',small:'09-sayarak.mp3'};
+function audioSetup(){const u=UI[L],id=P[cur].id,a=$('audio'),pb=$('play');
+ a.pause();a.removeAttribute('src');$('abar').style.width='0';pb.innerHTML=PLAY;pb.disabled=false;
+ $('aut').textContent=u.au+' '+T[id][L].n;$('atm').textContent='';
+ const src=`seda/${L}/${AUF[id]||''}`;
+ $('asoon').hidden=true;$('bar').hidden=false;
+ const soon=()=>{pb.disabled=true;$('atm').textContent='';$('bar').hidden=true;$('asoon').hidden=false;$('asoon').textContent=u.auSoon};
+ if(!AUF[id]){soon();return}
+ fetch(src,{method:'HEAD'}).then(r=>{if(!r.ok)soon()}).catch(soon);
+ pb.onclick=()=>{if(!a.getAttribute('src'))a.src=src;if(a.paused){a.play().then(()=>pb.innerHTML=PAUSE).catch(soon)}else{a.pause();pb.innerHTML=PLAY}};
+ a.onended=()=>{pb.innerHTML=PLAY};a.onerror=soon;
+ a.ontimeupdate=()=>{if(a.duration){$('abar').style.width=(a.currentTime/a.duration*100)+'%';const r=Math.max(0,a.duration-a.currentTime);$('atm').textContent=fmt(Math.floor(r/60),0)+':'+fmt(Math.floor(r%60),0).padStart(2,L==='fa'?'۰':'0')}};
+ $('bar').onclick=e=>{if(a.duration){const r=$('bar').getBoundingClientRect();let f=(e.clientX-r.left)/r.width;if(L==='fa')f=1-f;a.currentTime=f*a.duration}}}
+function quiz(){const u=UI[L],z=T[P[cur].id][L].sl.qz;
+ $('qzh').textContent=u.qzh;$('qq').textContent=z.q;$('qe').hidden=true;
+ $('opts').innerHTML=z.o.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join('');
+ document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;
+  document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.k===z.a)x.classList.add('ok')});
+  if(k!==z.a)b.classList.add('no');$('qe').hidden=false;$('qe').textContent=(k===z.a?u.ok:u.no)+z.e})}
+function showNew(){const p=P[cur],d=T[p.id][L],u=UI[L],z=d.sl;
+ const sd=(art,lab,txt,big)=>`<div class="sd"><div class="art">${art}</div><div class="tx"><i>${lab}</i>${big?`<h3>${esc(txt)}</h3>`:`<p>${esc(txt)}</p>`}</div></div>`;
+ const ic=z.ic||['dist','cal','clock','moon'];
+ const nums=`<div class="sd"><div class="nh">${u.sl[2]}</div><div class="nums">${d.f.map(([k,v],j)=>`<div class="num"><svg viewBox="0 0 34 34">${ICON[ic[j]]}</svg><i>${rich(k)}</i><b>${esc(v)}</b></div>`).join('')}</div></div>`;
+ $('trk').innerHTML=(ar=>sd(frameSVG(p.id),`<span class="lvl" style="--lc:${p.lv==='a'?'#2ebd59':'#8e3ccb'};margin:0">${u.lv[p.lv]}</span>`,d.q,1)+sd(ar[0],u.sl[1],z.a)+nums+sd(ar[1],u.sl[3],z.k)+sd(ar[2],u.sl[4],z.x))(ART[p.id](z));
+ $('dots').innerHTML=Array.from({length:5},(_,k)=>`<button aria-label="${k+1}"></button>`).join('');
+ document.querySelectorAll('#dots button').forEach((b,k)=>b.onclick=()=>slideGo(k));
+ $('warn2').hidden=!d.w;if(d.w){$('warn2h').textContent=u.warnh;$('warn2p').textContent=d.w}
+ slideGo(0);audioSetup();game();quiz();
+ $('moreh').textContent=u.more;$('more').open=false;
+ $('morebd').innerHTML=d.bd.map(x=>`<p>${rich(x)}</p>`).join('')+`<div class="box know"><b>${u.knowh}</b><p>${esc(d.k)}</p></div><div class="box ex"><b>${u.exh}</b><p>${esc(d.x)}</p></div>`}
+
+/* ---------- برپایی ---------- */
+let L='fa';try{L=localStorage.getItem('keyhan-lang')||'fa'}catch(e){}
+let cur=0;
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const rich=s=>esc(s).replace(/\[\[(\w+)\|([^\]]+)\]\]/g,'<span class="gl" tabindex="0" role="button" data-k="$1">$2</span>');
+
+/* نمودار مدارها */
+const CX=260,CY=150,FL=.38;
+const ang=P.map((p,i)=>i*1.7+.4);
+function buildOrbit(){
+ let s=defs('o')+stars(520,300,90,5);
+ P.forEach(p=>{if(p.o)s+=`<ellipse cx="${CX}" cy="${CY}" rx="${p.o}" ry="${p.o*FL}" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1"/>`});
+ // کمربند سیارک‌ها
+ let a=3;const rnd=()=>(a=(a*9301+49297)%233280)/233280;let belt='';
+ for(let i=0;i<80;i++){const t=rnd()*Math.PI*2,rr=126+rnd()*10;belt+=`<circle cx="${(CX+rr*Math.cos(t)).toFixed(1)}" cy="${(CY+rr*FL*Math.sin(t)).toFixed(1)}" r=".9" fill="#b9aea3" opacity=".7"/>`}
+ s+=`<g class="pl" data-i="9" tabindex="0" role="button" id="belt">${belt}<ellipse cx="${CX}" cy="${CY}" rx="131" ry="${131*FL}" fill="none" stroke="transparent" stroke-width="12"/></g>`;
+ P.forEach((p,i)=>{if(p.id==='small')return;s+=`<g class="pl" data-i="${i}" id="pl${i}" tabindex="0" role="button"></g>`});
+ $('orb').innerHTML=s;
+ document.querySelectorAll('#orb .pl').forEach(g=>{g.onclick=()=>show(+g.dataset.i);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(+g.dataset.i)}}});
+ drawPlanets()}
+function drawPlanets(){
+ P.forEach((p,i)=>{const g=$('pl'+i);if(!g)return;
+  const x=CX+p.o*Math.cos(ang[i]),y=CY+p.o*FL*Math.sin(ang[i]);
+  g.innerHTML=planet(p.id,x,y,p.r,'o')+(i===cur?`<circle class="sel" cx="${x}" cy="${y}" r="${(p.id==='saturn'?p.r*2.2:p.r)+5}"/>`:'')+`<circle class="hit" cx="${x}" cy="${y}" r="${Math.max(p.r+4,13)}" fill="transparent"/>`;
+  g.setAttribute('aria-label',T[p.id][L].n)});
+ const b=$('belt');b.setAttribute('aria-label',T.small[L].n);
+ b.querySelector('ellipse').setAttribute('stroke',cur===9?'rgba(255,215,106,.35)':'transparent')}
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let last=0;
+function tick(t){if(last){const dt=Math.min(t-last,100)/1000;P.forEach((p,i)=>{ang[i]+=p.sp*dt*.35});drawPlanets()}last=t;requestAnimationFrame(tick)}
+
+function render(){
+ const u=UI[L];document.documentElement.lang=L;document.documentElement.dir=u.dir;
+ $('h1').textContent=u.h1;$('sub').textContent=u.sub;$('lang').textContent=u.lang;$('jrh').textContent=u.jr;
+ $('sech').textContent=u.sech;$('secin').textContent=u.secin;$('note').textContent=u.note;
+ $('oneh').textContent=u.oneh;$('knowh').textContent=u.knowh;$('exh').textContent=u.exh;$('warnh').textContent=u.warnh;
+ $('pv').textContent=u.prev;$('nx').textContent=u.next;$('foot').innerHTML=u.foot;
+ $('stops').innerHTML=u.stops.map((n,i)=>`<button class="st${i===2?' on':''}" data-i="${i}" style="--c:${STOPC[i]}"><span class="dot">${L==='fa'?'۱۲۳۴۵۶۷'[i]:i+1}</span><span class="nm">${n}</span>${i===2?'':`<span class="soon">${u.soon}</span>`}</button>`).join('');
+ document.querySelectorAll('.st').forEach(b=>b.onclick=()=>{if(+b.dataset.i!==2)toast(u.soonMsg)});
+ $('pick').innerHTML=P.map((p,i)=>`<button class="tc${i===cur?' on':''}" data-i="${i}" style="--c:${p.c}"><span class="sq">${tileSVG(p.id)}</span><span class="cap">${T[p.id][L].n}</span></button>`).join('');
+ document.querySelectorAll('.tc').forEach(b=>b.onclick=()=>show(+b.dataset.i));
+ showCard();drawPlanets();hideTip()}
+function showCard(){
+ const p=P[cur],d=T[p.id][L],u=UI[L];
+ $('card').style.setProperty('--c',p.c);
+ const nw=!!d.sl;$('neu').hidden=!nw;$('old').hidden=nw;if(!nw)$('audio').pause();
+ if(nw){showNew();bindGl();return}
+ $('frame').innerHTML=IMGS[p.id]?`<img src="negare/${IMGS[p.id]}" alt="${esc(d.n)}">`:frameSVG(p.id);
+ const lv=$('lvl');lv.textContent=u.lv[p.lv];lv.style.setProperty('--lc',p.lv==='a'?'#2ebd59':'#8e3ccb');
+ $('q').textContent=d.q;$('one').textContent=d.one;
+ $('bd').innerHTML=d.bd.map(x=>`<p>${rich(x)}</p>`).join('');
+ $('facts').innerHTML=d.f.map(([k,v])=>`<div class="fc"><i>${rich(k)}</i><span>${esc(v)}</span></div>`).join('');
+ $('warnb').hidden=!d.w;if(d.w)$('warn').textContent=d.w;
+ $('know').textContent=d.k;$('ex').textContent=d.x;
+ bindGl()}
+function bindGl(){document.querySelectorAll('.gl').forEach(g=>{g.onclick=()=>tip(g.dataset.k);g.onkeydown=e=>{if(e.key==='Enter'){tip(g.dataset.k)}}})}
+function show(i){cur=(i+P.length)%P.length;document.querySelectorAll('.tc').forEach(b=>b.classList.toggle('on',+b.dataset.i===cur));showCard();drawPlanets();hideTip()}
+function tip(k){const g=GL[k][L];$('tipt').textContent=g[0];$('tipd').textContent=g[1];$('tip').classList.add('show')}
+function hideTip(){$('tip').classList.remove('show')}
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1800)}
+$('tipx').onclick=hideTip;
+$('pv').onclick=()=>{show(L==='fa'?cur-1:cur-1);$('card').scrollIntoView({behavior:'smooth',block:'start'})};
+$('nx').onclick=()=>{show(cur+1);$('card').scrollIntoView({behavior:'smooth',block:'start'})};
+$('lang').onclick=()=>{L=L==='fa'?'sv':'fa';try{localStorage.setItem('keyhan-lang',L)}catch(e){}render()};
+$('spv').onclick=()=>slideGo(si-1);$('snx').onclick=()=>slideGo(si+1);
+(()=>{let x0=null;const el=$('sl');el.addEventListener('pointerdown',e=>{x0=e.clientX});el.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)<40)return;const fwd=L==='fa'?dx>0:dx<0;slideGo(si+(fwd?1:-1))})})();
+buildOrbit();render();
+if(!still)requestAnimationFrame(tick);
+</script>
+</body>
+</html>
