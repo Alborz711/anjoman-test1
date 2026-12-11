@@ -43,7 +43,7 @@ function lookup_(raw) {
 
   if (!takeQuota_()) return { err: 'busy' };
 
-  var gk = PropertiesService.getScriptProperties().getProperty('GEMINI_KEY');
+  var gk = String(PropertiesService.getScriptProperties().getProperty('GEMINI_KEY') || '').replace(/[\s"']/g, '');
   if (!gk) return { err: 'busy' };
 
   var t = translate_(w, gk);
@@ -95,8 +95,8 @@ function translate_(w, gk) {
                generationConfig: { responseMimeType: 'application/json', temperature: 0.2 } };
   for (var i = 0; i < TEXT_MODELS.length; i++) {
     var r = call_(TEXT_MODELS[i], body, gk);
-    if (r.code === 404) continue;
-    if (r.code !== 200) throw new Error('text ' + r.code);
+    if (r.code === 404 || r.code === 400) { console.warn('text', TEXT_MODELS[i], r.code, JSON.stringify(r.json).slice(0, 400)); continue; }
+    if (r.code !== 200) throw new Error('text ' + r.code + ' ' + JSON.stringify(r.json).slice(0, 400));
     var parts = (((r.json.candidates || [])[0] || {}).content || {}).parts || [];
     var txt = parts.map(function (p) { return p.text || ''; }).join('');
     return JSON.parse(txt.replace(/^```(json)?|```$/g, '').trim());
@@ -131,3 +131,9 @@ function tts_(sv, gk) {
 
 /** برای آزمایش در ویرایشگر Apps Script: Run ← test */
 function test() { console.log(JSON.stringify(lookup_('hammare')).slice(0, 300)); }
+
+
+function testLookup() {
+  var r = lookup_('kylskåp');
+  console.log(JSON.stringify({ sv: r.sv, fa: r.fa, err: r.err, audio: r.audio ? r.audio.length : 0 }));
+}
