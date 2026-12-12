@@ -52,6 +52,28 @@ button,input{font:inherit}
 .wx-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:4px;font-size:10.5px;opacity:.85}
 .wx-foot a{color:#fff}
 .wx-msg{margin-top:8px;font-size:13px}
+
+/* آسمان متحرک */
+.wx-box>*:not(.wx-fx){position:relative;z-index:1}
+.wx-fx{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.fx-cl{position:absolute;left:-30%;width:28%;max-width:220px;opacity:.38;animation:fxDrift linear infinite}
+.fx-cl svg{width:100%;height:auto;display:block}
+@keyframes fxDrift{to{transform:translateX(480%)}}
+.fx-sun{position:absolute;top:-70px;right:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,236,150,.75),rgba(255,214,90,.25) 45%,transparent 70%);animation:fxPulse 6s ease-in-out infinite}
+.fx-rays{position:absolute;top:-160px;right:-160px;width:400px;height:400px;background:repeating-conic-gradient(rgba(255,240,180,.16) 0 6deg,transparent 6deg 20deg);border-radius:50%;-webkit-mask:radial-gradient(circle,#000 20%,transparent 68%);mask:radial-gradient(circle,#000 20%,transparent 68%);animation:fxSpin 60s linear infinite}
+@keyframes fxPulse{50%{transform:scale(1.08);opacity:.85}}
+@keyframes fxSpin{to{transform:rotate(360deg)}}
+.fx-moon{position:absolute;top:8px;left:44%;width:34px;height:34px;border-radius:50%;box-shadow:-9px 4px 0 0 #f4e7a1;transform:rotate(-15deg);filter:drop-shadow(0 0 10px rgba(244,231,161,.6))}
+.fx-st{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:fxTw ease-in-out infinite}
+@keyframes fxTw{50%{opacity:.15}}
+.fx-dr{position:absolute;top:-20px;width:1.5px;height:16px;background:linear-gradient(transparent,rgba(210,235,255,.85));animation:fxFall linear infinite}
+@keyframes fxFall{to{transform:translate(-30px,340px)}}
+.fx-sn{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.9;animation:fxSnow linear infinite}
+@keyframes fxSnow{0%{transform:translate(0,0)}25%{transform:translate(8px,85px)}50%{transform:translate(-6px,170px)}75%{transform:translate(7px,255px)}100%{transform:translate(0,340px)}}
+.fx-fog{position:absolute;left:-50%;width:200%;height:40px;border-radius:50%;background:rgba(255,255,255,.22);filter:blur(10px);animation:fxFog ease-in-out infinite alternate}
+@keyframes fxFog{to{transform:translateX(18%)}}
+.fx-fl{position:absolute;inset:0;background:#fff;opacity:0;animation:fxFlash 7s infinite}
+@keyframes fxFlash{0%,90%,94%,100%{opacity:0}91%{opacity:.55}93%{opacity:.15}}
 @media(max-width:560px){.wx-main{grid-template-columns:auto minmax(0,1fr) auto}.wx-temp{text-align:end}.wx-ico{width:46px;height:46px}}
 </style>
 </head>
@@ -61,6 +83,7 @@ button,input{font:inherit}
 
 <section class="wx" id="wx" aria-live="polite">
  <div class="wx-box" id="wxBox">
+  <div class="wx-fx" id="wxFx" aria-hidden="true"></div>
   <div class="wx-top">
    <h2 id="wxTitle">ایستگاه هواشناسی</h2>
    <div class="wx-tools">
@@ -125,11 +148,31 @@ function ui(){
  $('wxTitle').textContent=u.t;$('wxQ').placeholder=u.ph;$('wxQ').setAttribute('aria-label',u.ph);$('wxLang').textContent=u.lang;$('wxHome').textContent=u.home;$('wxSrc').textContent=u.src;$('note').textContent=u.note;
  render();
 }
+
+const CLS='<svg viewBox="0 0 100 50"><path d="M18 46h62a16 16 0 0 0 0-32 22 22 0 0 0-42-2 15 15 0 0 0-20 34z" fill="#fff"/></svg>';
+const rnd=(a,b)=>a+Math.random()*(b-a);
+let fxKey='';
+function fx(type,day){
+ const k=type+day;if(k===fxKey)return;fxKey=k;
+ const o=[],n=(c,f)=>{for(let i=0;i<c;i++)o.push(f(i))};
+ const clouds=(c,op)=>n(c,i=>`<div class="fx-cl" style="top:${rnd(-5,55)}%;opacity:${op};animation-duration:${rnd(45,90)}s;animation-delay:-${rnd(0,90)}s;width:${rnd(18,34)}%">${CLS}</div>`);
+ const stars=c=>n(c,()=>`<i class="fx-st" style="top:${rnd(2,70)}%;left:${rnd(1,99)}%;animation-duration:${rnd(2,5)}s;animation-delay:-${rnd(0,5)}s"></i>`);
+ const rain=(c,sp)=>n(c,()=>`<i class="fx-dr" style="left:${rnd(0,105)}%;animation-duration:${rnd(sp,sp+.4)}s;animation-delay:-${rnd(0,2)}s"></i>`);
+ if(type==='sun'){if(day)o.push('<div class="fx-rays"></div><div class="fx-sun"></div>');else{o.push('<div class="fx-moon"></div>');stars(45)}clouds(2,.25)}
+ else if(type==='part'){if(day)o.push('<div class="fx-sun"></div>');else{o.push('<div class="fx-moon"></div>');stars(25)}clouds(4,.4)}
+ else if(type==='cloud'){clouds(7,.35)}
+ else if(type==='fog'){clouds(3,.25);n(4,i=>`<div class="fx-fog" style="top:${15+i*22}%;animation-duration:${rnd(10,18)}s;animation-delay:-${rnd(0,10)}s"></div>`)}
+ else if(type==='drizzle'){clouds(5,.3);rain(30,1.3)}
+ else if(type==='rain'){clouds(5,.3);rain(60,.7)}
+ else if(type==='snow'){clouds(4,.3);n(50,()=>{const z=rnd(2,5);return `<i class="fx-sn" style="left:${rnd(0,100)}%;width:${z}px;height:${z}px;animation-duration:${rnd(6,12)}s;animation-delay:-${rnd(0,12)}s"></i>`})}
+ else if(type==='storm'){clouds(6,.3);rain(70,.55);o.push('<div class="fx-fl"></div>')}
+ $('wxFx').innerHTML=o.join('');
+}
 function render(){
  if(!data)return;
  const u=U[L],c=data.current,w=W[c.weather_code]||W[3],day=!!c.is_day;
  $('wxBox').style.setProperty('--sky',SKY[w[2]][day?0:1]);
- $('wxIco').innerHTML=ICO[w[2]](day);
+ $('wxIco').innerHTML=ICO[w[2]](day);fx(w[2],day);
  $('wxPlace').textContent=nm(place)+(ct(place)?(L==='fa'?'، ':', ')+ct(place):'');
  $('wxDesc').textContent=w[L==='fa'?0:1];
  $('wxTime').textContent=num(hhmm(c.time),L)+' '+u.local;
