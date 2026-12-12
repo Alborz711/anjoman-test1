@@ -2014,7 +2014,7 @@ function publish(){var title=ptit.value.trim().replace(/\s+/g," "),html=clean(ed
  ppub.disabled=true;stat("در حال انتشار…","Publicerar…","var(--muted)");
  api({kind:"post",pass:ADM&&ADM.pass,page:id,pid:pid||"",lang:l,title:title,html:html}).then(function(r){ppub.disabled=false;
   if(r&&r.ok&&r.post){var k=-1;POSTS.forEach(function(x,i){if(x.id===r.post.id)k=i});if(k>=0)POSTS[k]=r.post;else POSTS.push(r.post);cachePosts();dropDraft();
-   if(curId===id){setEdit(false);loadContent()}stat("نوشتار «"+title+"» منتشر شد ✓ همه می‌توانند آن را ببینند.","Inlägget «"+title+"» är publicerat ✓ Alla kan nu se det.")}
+   if(curId===id){setEdit(false);loadContent()}stat("نوشتار منتشر شد.","Inlägget är publicerat.")}
   else apiErr(r,"انتشار نشد. نوشتهٔ شما در همین مرورگر نگه داشته شد؛ دوباره امتحان کنید","Kunde inte publicera. Texten är sparad i webbläsaren; försök igen")},
  function(){ppub.disabled=false;stat("اتصال برقرار نشد. نوشتهٔ شما در همین مرورگر نگه داشته شد؛ دوباره امتحان کنید.","Ingen anslutning. Texten är sparad i webbläsaren; försök igen.","#c62828")})}
 function delPost(pid){var id=curId,p=pagePosts(id).filter(function(x){return x.id===pid})[0];if(!p)return;
