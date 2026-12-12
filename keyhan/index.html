@@ -684,7 +684,7 @@ function game(){const u=UI[L],id=P[cur].id;$('gh').textContent=u.gh;
 function rows(){const u=UI[L],id=P[cur].id;
  $('rows').innerHTML=Object.keys(GRAV).map(k=>{const v=gmode==='w'?gW*GRAV[k]:gA/YEAR[k];
   return `<div class="row${k===id?' me':''}" style="--c:${P.find(p=>p.id===k).c}"><svg viewBox="0 0 60 60">${defs('r'+k)}${planet(k,30,30,k==='saturn'?14:22,'r'+k)}</svg><span>${T[k][L].n}</span><b>${fmt(v,v<10?1:0)} ${gmode==='w'?u.kg:u.yr}</b></div>`}).join('')}
-const HAS_AUDIO=new Set(['00-sun.mp3','01-tir.mp3','1-1-keyhan.mp3','1-3-gozashte.mp3','1-4-tarikhche.mp3','2-1-roozshab.mp3','2-2-fasl.mp3','2-3-hellal.mp3','2-4-jazr.mp3','2-5-gereftegi.mp3']); /* فایل‌های صوتی موجود در seda/fa */
+const HAS_AUDIO=new Set(['00-sun.mp3','01-tir.mp3','02-nahid.mp3','03-zamin.mp3','04-bahram.mp3','05-hormozd.mp3','06-keyvan.mp3','07-uranus.mp3','08-neptune.mp3','09-sayarak.mp3','1-1-keyhan.mp3','1-2-salenoori.mp3','1-3-gozashte.mp3','1-4-tarikhche.mp3','2-1-roozshab.mp3','2-2-fasl.mp3','2-3-hellal.mp3','2-4-jazr.mp3','2-5-gereftegi.mp3','4-1-setare.mp3','4-2-rang.mp3','4-3-omrsetare.mp3']); /* فایل‌های صوتی موجود در seda/fa */
 const PLAY='<svg viewBox="0 0 20 20"><path d="M6 3 L17 10 L6 17Z"/></svg>',PAUSE='<svg viewBox="0 0 20 20"><rect x="4" y="3" width="4.5" height="14" rx="1"/><rect x="11.5" y="3" width="4.5" height="14" rx="1"/></svg>';
 const AUF={sun:'00-sun.mp3',mercury:'01-tir.mp3',venus:'02-nahid.mp3',earth:'03-zamin.mp3',mars:'04-bahram.mp3',jupiter:'05-hormozd.mp3',saturn:'06-keyvan.mp3',uranus:'07-uranus.mp3',neptune:'08-neptune.mp3',small:'09-sayarak.mp3'};
 function audioSetup(){const u=UI[L],id=P[cur].id,a=$('audio'),pb=$('play');
