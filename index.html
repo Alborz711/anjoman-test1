@@ -991,15 +991,18 @@ html[dir="ltr"] .ft-news input{border-radius:12px 0 0 12px}html[dir="ltr"] .ft-n
 <!-- ===== نوار هواشناسی: start ===== -->
 <style>
 #wxs{max-width:720px;margin:12px auto 4px;padding:0 4px;color:#fff}
-#wxs .s-box{position:relative;border-radius:16px;overflow:hidden;background:var(--sky,linear-gradient(135deg,#1d4f8f,#3b8bd4 55%,#7cc4f0));border:1px solid rgba(255,255,255,.8);box-shadow:0 6px 18px rgba(20,40,90,.22);transition:background .6s}
+#wxs .s-rim{border-radius:18px;padding:2px;background:linear-gradient(120deg,#3ccf8e,#5aa8ff,#c77dff,#ff8a5c,#ffd98a,#3ccf8e);background-size:300% 100%;animation:wxRim 12s linear infinite;box-shadow:0 8px 22px rgba(20,40,90,.28)}
+@keyframes wxRim{to{background-position:300% 0}}
+#wxs .s-box{position:relative;border-radius:16px;overflow:hidden;background:var(--sky,linear-gradient(135deg,#1d4f8f,#3b8bd4 55%,#7cc4f0));transition:background .6s}
 #wxs .s-box>*:not(.wx-fx){position:relative;z-index:1}
 #wxs .s-bar{display:flex;align-items:center;gap:8px;width:100%;min-height:46px;padding:5px 10px;border:0;background:none;color:inherit;font:inherit;cursor:pointer;text-align:start}
 #wxs .s-ico{width:30px;height:30px;flex:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))}
-#wxs .s-pl{font:400 16px/1.2 "Lalezar",Vazirmatn,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#wxs .s-t{font-weight:700;font-size:20px;line-height:1;text-shadow:0 2px 6px rgba(0,0,0,.25);white-space:nowrap}
-#wxs .s-d,#wxs .s-x{font-size:13px;opacity:.95;white-space:nowrap}
+#wxs .s-pl{font:400 17px/1.2 "Lalezar",Vazirmatn,sans-serif;color:#ffe27a;text-shadow:0 1px 4px rgba(0,0,0,.35);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#wxs .s-t{font-weight:700;font-size:18px;line-height:1;white-space:nowrap;padding:4px 10px;border-radius:999px;background:var(--tc,#ff8a3c);box-shadow:0 0 0 1px rgba(255,255,255,.6),0 2px 8px rgba(0,0,0,.25);text-shadow:0 1px 3px rgba(0,0,0,.35)}
+#wxs .s-d,#wxs .s-x{font-size:13px;white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+#wxs .s-x b.hi{color:#ffb38a}#wxs .s-x b.lo{color:#9fe0ff}
 #wxs .s-sp{flex:1}
-#wxs .s-ch{flex:none;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.5);display:grid;place-items:center;transition:transform .3s}
+#wxs .s-ch{flex:none;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#c77dff,#5aa8ff);border:1px solid rgba(255,255,255,.5);display:grid;place-items:center;transition:transform .3s}
 #wxs .s-ch svg{width:12px;height:12px}
 #wxs.open .s-ch{transform:rotate(180deg)}
 #wxs .s-pan{display:none;padding:0 10px 8px}
@@ -1008,19 +1011,19 @@ html[dir="ltr"] .ft-news input{border-radius:12px 0 0 12px}html[dir="ltr"] .ft-n
 #wxs form{position:relative;margin:0}
 #wxs input{width:min(52vw,190px);min-height:34px;padding:4px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.22);color:#fff;font:inherit;font-size:16px}
 #wxs input::placeholder{color:rgba(255,255,255,.85)}
-#wxs .s-btn{min-height:34px;padding:4px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.22);color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+#wxs .s-btn{min-height:34px;padding:4px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:linear-gradient(135deg,#ff8a5c,#ffb347);color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 #wxs .s-list{position:absolute;inset-inline:0;top:38px;z-index:5;margin:0;padding:6px;list-style:none;border-radius:14px;background:#fff;color:#14213d;box-shadow:0 10px 26px rgba(0,0,0,.25);display:none;min-width:220px}
 #wxs .s-list.on{display:block}
 #wxs .s-list button{display:block;width:100%;text-align:start;min-height:40px;padding:6px 10px;border:0;border-radius:10px;background:none;color:inherit;font:inherit;cursor:pointer}
 #wxs .s-list button:hover,#wxs .s-list button:focus-visible{background:#e6f0ff}
 #wxs .s-list small{color:#4a5672}
 #wxs .s-facts{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
-#wxs .s-facts span{padding:2px 9px;border-radius:999px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);font-size:12px;line-height:1.6}
+#wxs .s-facts span{padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--pc) 62%,transparent);border:1px solid rgba(255,255,255,.55);font-size:12px;line-height:1.6;text-shadow:0 1px 2px rgba(0,0,0,.3)}
 #wxs .s-hours{display:flex;gap:5px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:7px;padding-bottom:4px;scrollbar-width:thin}
-#wxs .s-h{flex:none;scroll-snap-align:start;width:48px;text-align:center;padding:4px 2px;border-radius:12px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);font-size:11px;line-height:1.35}
+#wxs .s-h{flex:none;scroll-snap-align:start;width:48px;text-align:center;padding:4px 2px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,.18),color-mix(in srgb,var(--tc) 55%,transparent));border:1px solid rgba(255,255,255,.4);font-size:11px;line-height:1.35}
 #wxs .s-h svg{width:22px;height:22px;display:block;margin:2px auto}
 #wxs .s-h b{font-size:12.5px}
-#wxs .s-h.now{background:rgba(255,255,255,.38)}
+#wxs .s-h.now{outline:2px solid #ffe27a;outline-offset:-2px}
 #wxs .s-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:4px;font-size:10.5px;opacity:.85}
 #wxs .s-foot a{color:#fff}
 #wxs .s-msg{font-size:12.5px;margin-top:6px}
@@ -1048,7 +1051,7 @@ html[dir="ltr"] .ft-news input{border-radius:12px 0 0 12px}html[dir="ltr"] .ft-n
 @media (prefers-reduced-motion:reduce){#wxs *{animation:none!important;transition:none!important}}
 </style>
 <section id="wxs" aria-label="هواشناسی / Väder">
- <div class="s-box" id="wxsBox">
+ <div class="s-rim"><div class="s-box" id="wxsBox">
   <div class="wx-fx" id="wxsFx" aria-hidden="true"></div>
   <button type="button" class="s-bar" id="wxsBar" aria-expanded="false" aria-controls="wxsPan">
    <svg class="s-ico" id="wxsIco" viewBox="0 0 64 64" aria-hidden="true"></svg>
@@ -1069,7 +1072,7 @@ html[dir="ltr"] .ft-news input{border-radius:12px 0 0 12px}html[dir="ltr"] .ft-n
    <div class="s-msg" id="wxsMsg" hidden></div>
    <div class="s-foot"><span id="wxsUpd"></span><span><span id="wxsSrc"></span> <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></span></div>
   </div>
- </div>
+ </div></div>
 </section>
 <script>
 (function(){
@@ -1094,6 +1097,7 @@ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&am
 function lg(){return document.documentElement.lang==="sv"?"sv":"fa"}
 function hm(s){return s.slice(11,16)}
 function rnd(a,b){return a+Math.random()*(b-a)}
+function tcol(t){return t<=-10?"#5b6cff":t<=-3?"#3d8bff":t<=2?"#20b8d8":t<=8?"#1fbf8f":t<=15?"#8cc63f":t<=22?"#f4b400":t<=28?"#ff8a3c":"#ff4d4d"}
 var place=HOME,data=null,timer=null,fxKey="";
 try{var p=JSON.parse(localStorage.getItem("hava-place")||"null");if(p&&p.lat)place=p}catch(e){}
 function nm(p,l){return typeof p.name==="object"?p.name[l]:p.name}
@@ -1121,11 +1125,11 @@ function render(){
  $("wxsBox").style.setProperty("--sky",SKY[w[2]][day?0:1]);
  $("wxsIco").innerHTML=ICO[w[2]](day);fx(w[2],day);
  $("wxsPl").textContent=nm(place,l);$("wxsPl").title=nm(place,l)+(ct(place,l)?(l==="fa"?"، ":", ")+ct(place,l):"");
- $("wxsT").textContent=num(Math.round(c.temperature_2m),l,"°");
+ $("wxsT").textContent=num(Math.round(c.temperature_2m),l,"°");$("wxsT").style.setProperty("--tc",tcol(c.temperature_2m));
  $("wxsD").textContent=w[l==="fa"?0:1];
- $("wxsX").textContent=num(Math.round(d.temperature_2m_max[0]),l,"°")+" / "+num(Math.round(d.temperature_2m_min[0]),l,"°");
- $("wxsFacts").innerHTML=[[u.feel,num(Math.round(c.apparent_temperature),l,"°")],[u.hi,num(Math.round(d.temperature_2m_max[0]),l,"°")],[u.lo,num(Math.round(d.temperature_2m_min[0]),l,"°")],[u.hum,num(c.relative_humidity_2m,l,l==="fa"?"٪":"%")],[u.wind,num(Math.round(c.wind_speed_10m),l)+" "+u.kmh],[u.rise,num(hm(d.sunrise[0]),l)],[u.set,num(hm(d.sunset[0]),l)]].map(function(a){return "<span>"+esc(a[0])+": <b>"+esc(a[1])+"</b></span>"}).join("");
- $("wxsHours").innerHTML=h.time.map(function(t,i){var hw=W[h.weather_code[i]]||W[3];return '<div class="s-h'+(i===0?" now":"")+'"><div>'+(i===0?esc(u.now):esc(num(hm(t),l)))+'</div><svg viewBox="0 0 64 64" aria-hidden="true">'+ICO[hw[2]](!!h.is_day[i])+"</svg><b>"+esc(num(Math.round(h.temperature_2m[i]),l,"°"))+"</b></div>"}).join("");
+ $("wxsX").innerHTML='<b class="hi">'+esc(num(Math.round(d.temperature_2m_max[0]),l,"°"))+'</b> / <b class="lo">'+esc(num(Math.round(d.temperature_2m_min[0]),l,"°"))+"</b>";
+ $("wxsFacts").innerHTML=[[u.feel,num(Math.round(c.apparent_temperature),l,"°")],[u.hi,num(Math.round(d.temperature_2m_max[0]),l,"°")],[u.lo,num(Math.round(d.temperature_2m_min[0]),l,"°")],[u.hum,num(c.relative_humidity_2m,l,l==="fa"?"٪":"%")],[u.wind,num(Math.round(c.wind_speed_10m),l)+" "+u.kmh],[u.rise,num(hm(d.sunrise[0]),l)],[u.set,num(hm(d.sunset[0]),l)]].map(function(a,i){return '<span style="--pc:'+["#c77dff","#ff6b4a","#3d8bff","#20b8d8","#1fbf8f","#f4b400","#ff8a3c"][i]+'">'+esc(a[0])+": <b>"+esc(a[1])+"</b></span>"}).join("");
+ $("wxsHours").innerHTML=h.time.map(function(t,i){var hw=W[h.weather_code[i]]||W[3];return '<div class="s-h'+(i===0?" now":"")+'" style="--tc:'+tcol(h.temperature_2m[i])+'"><div>'+(i===0?esc(u.now):esc(num(hm(t),l)))+'</div><svg viewBox="0 0 64 64" aria-hidden="true">'+ICO[hw[2]](!!h.is_day[i])+"</svg><b>"+esc(num(Math.round(h.temperature_2m[i]),l,"°"))+"</b></div>"}).join("");
  var n=new Date();$("wxsUpd").textContent=u.upd+": "+num(("0"+n.getHours()).slice(-2)+":"+("0"+n.getMinutes()).slice(-2),l);
 }
 function load(){
