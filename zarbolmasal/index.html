@@ -46,6 +46,10 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--c);outline-offs
 .pband{position:relative;margin:4px auto 16px;max-width:900px;border-radius:24px;overflow:hidden;background:#f1e4c6;
  border:1px solid var(--wb);box-shadow:0 10px 28px #0f273440}
 .pband img{display:block;width:100%;height:auto;aspect-ratio:1983/793}
+header.top #lng{margin-inline-start:auto}
+.pband .ptitle{position:absolute;top:5.5%;left:0;right:0;margin:0;text-align:center;font-family:"Lalezar","Vazirmatn",sans-serif;font-weight:400;font-size:clamp(24px,4.6vw,44px);line-height:1.15;color:#fff8e6;text-shadow:0 2px 3px #3a1d05cc,0 0 14px #5a2e0aaa,0 0 2px #000;pointer-events:none}
+html[dir="ltr"] .pband .ptitle{font-family:"Vazirmatn",sans-serif;font-weight:900;font-size:clamp(20px,3.8vw,38px)}
+.pband .ptitle small{display:block;font-family:"Vazirmatn",sans-serif;font-weight:700;font-size:.38em;margin-top:2px;letter-spacing:.02em}
 .pband .lead{position:relative;margin:0;padding:4px 22px 16px;text-align:center;font-size:clamp(14px,1.9vw,17px);font-weight:600;line-height:1.9;color:#1d3557}
 .tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0 14px}
 .tab,.btn,.opt{border:1px solid var(--wb);background:linear-gradient(180deg,color-mix(in srgb,var(--surface) 90%,transparent),color-mix(in srgb,var(--surface) 62%,transparent));
@@ -97,12 +101,12 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--c);outline-offs
 <body>
 <header class="top">
  <a class="bzg" href="../index.html" id="back">→ بازگشت به تارنمای انجمن</a>
- <h1 id="h1"></h1>
  <button class="lng" id="lng" type="button">Svenska</button>
 </header>
 <main class="wrap">
  <figure class="pband" style="margin-inline:auto">
   <img src="pand-banner-2.webp" srcset="pand-banner-2-1000.webp 1000w, pand-banner-2.webp 1983w" sizes="(max-width:900px) 100vw, 900px" alt="" width="1983" height="793">
+  <h1 class="ptitle" id="h1"></h1>
   <p class="lead" id="lead"></p>
  </figure>
  <section class="day glass" id="day"></section>
