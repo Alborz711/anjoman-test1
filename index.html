@@ -1046,8 +1046,12 @@ html[dir="ltr"] .ft-news input{border-radius:12px 0 0 12px}html[dir="ltr"] .ft-n
 @keyframes wxFog{to{transform:translateX(18%)}}
 #wxs .fx-fl{position:absolute;inset:0;background:#fff;opacity:0;animation:wxFlash 7s infinite}
 @keyframes wxFlash{0%,90%,94%,100%{opacity:0}91%{opacity:.55}93%{opacity:.15}}
+#wxs .s-clk{flex:none;display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:10px;background:rgba(10,20,45,.55);border:1px solid rgba(255,255,255,.45);font:700 15px/1 Vazirmatn,sans-serif;color:#ffe27a;text-shadow:0 0 6px rgba(255,226,122,.6);white-space:nowrap}
+#wxs .s-clk svg{width:13px;height:13px}
+#wxs .s-clk i{font-style:normal;animation:wxBlink 1s steps(1) infinite}
+@keyframes wxBlink{50%{opacity:.2}}
 @media(max-width:560px){#wxs .s-x{display:none}}
-@media(max-width:380px){#wxs .s-d{display:none}}
+@media(max-width:430px){#wxs .s-d{display:none}#wxs .s-clk{padding:3px 6px;font-size:14px}}
 @media (prefers-reduced-motion:reduce){#wxs *{animation:none!important;transition:none!important}}
 </style>
 <section id="wxs" aria-label="هواشناسی / Väder">
@@ -1060,6 +1064,7 @@ html[dir="ltr"] .ft-news input{border-radius:12px 0 0 12px}html[dir="ltr"] .ft-n
    <span class="s-d" id="wxsD"></span>
    <span class="s-sp"></span>
    <span class="s-x" id="wxsX"></span>
+   <span class="s-clk" id="wxsClk" aria-label=""><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="#ffe27a" stroke-width="1.6"/><path d="M8 4.5V8l2.5 1.5" fill="none" stroke="#ffe27a" stroke-width="1.6" stroke-linecap="round"/></svg><span id="wxsClkT"></span></span>
    <span class="s-ch" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>
   </button>
   <div class="s-pan" id="wxsPan">
@@ -1127,7 +1132,7 @@ function fx(t,day){
 function ui(){var l=lg(),u=U[l];$("wxsQ").placeholder=u.ph;$("wxsQ").setAttribute("aria-label",u.ph);$("wxsHome").textContent=u.home;$("wxsSrc").textContent=u.src;$("wxsHours").setAttribute("aria-label",u.h24);render()}
 function render(){
  if(!data)return;var l=lg(),u=U[l],c=data.current,w=W[c.weather_code]||W[3],day=!!c.is_day,d=data.daily,h=data.hourly;
- $("wxsBox").style.setProperty("--sky",SKY[w[2]][day?0:1]);
+ $("wxsBox").style.setProperty("--sky",SKY[w[2]][day?0:1]);tick();
  $("wxsIco").innerHTML=ICO[w[2]](day);fx(w[2],day);
  $("wxsPl").textContent=nm(place,l);$("wxsPl").title=nm(place,l)+(ct(place,l)?(l==="fa"?"، ":", ")+ct(place,l):"");
  $("wxsT").textContent=num(Math.round(c.temperature_2m),l,"°");$("wxsT").style.setProperty("--tc",tcol(c.temperature_2m));
@@ -1137,6 +1142,14 @@ function render(){
  $("wxsHours").innerHTML=h.time.map(function(t,i){var hw=W[h.weather_code[i]]||W[3];return '<div class="s-h'+(i===0?" now":"")+'" style="--tc:'+tcol(h.temperature_2m[i])+'"><div>'+(i===0?esc(u.now):esc(num(hm(t),l)))+'</div><svg viewBox="0 0 64 64" aria-hidden="true">'+ICO[hw[2]](!!h.is_day[i])+"</svg><b>"+esc(num(Math.round(h.temperature_2m[i]),l,"°"))+"</b></div>"}).join("");
  var n=new Date();$("wxsUpd").textContent=u.upd+": "+num(("0"+n.getHours()).slice(-2)+":"+("0"+n.getMinutes()).slice(-2),l);
 }
+function tick(){
+ if(!data||data.utc_offset_seconds==null)return;
+ var l=lg(),d=new Date(Date.now()+data.utc_offset_seconds*1000),hh=("0"+d.getUTCHours()).slice(-2),mm=("0"+d.getUTCMinutes()).slice(-2);
+ var f=function(x){return l==="fa"?faD(x):x};
+ $("wxsClkT").innerHTML="\u2066"+f(hh)+"<i>:</i>"+f(mm)+"\u2069";
+ $("wxsClk").setAttribute("aria-label",(l==="fa"?"ساعت محلی ":"Lokal tid ")+f(hh)+":"+f(mm));
+}
+setInterval(tick,1000);
 function load(){
  clearTimeout(timer);
  fetch("https://api.open-meteo.com/v1/forecast?latitude="+place.lat+"&longitude="+place.lon+"&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,is_day&hourly=temperature_2m,weather_code,is_day&forecast_hours=24&daily=temperature_2m_max,temperature_2m_min,sunrise,sunset&forecast_days=1&timezone=auto")
