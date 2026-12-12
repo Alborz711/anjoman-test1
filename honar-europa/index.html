@@ -180,8 +180,9 @@ ${tile(U.k.w,works(d,x),g[1])}${tile(U.k.pn,pr+U.arr+'<span style="font-weight:7
 $('bd').onclick=e=>{const b=e.target.closest('[data-img]');if(!b)return;const lb=$('lb');lb.querySelector('img').src=b.dataset.img;lb.querySelector('img').alt=b.textContent;lb.hidden=false};
 $('lb').onclick=()=>{$('lb').hidden=true};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('lb').hidden=true});
-$('pv').onclick=()=>show(cur-1);
-$('nx').onclick=()=>show(cur+1);
+function toCard(){const f=$('frame');if(!f)return;const y=f.getBoundingClientRect().top+window.scrollY-10;window.scrollTo({top:Math.max(0,y),behavior:'smooth'})}
+$('pv').onclick=()=>{show(cur-1);toCard()};
+$('nx').onclick=()=>{show(cur+1);toCard()};
 $('lang').onclick=()=>{L=L==='fa'?'sv':'fa';try{localStorage.setItem('honar-lang',L);}catch(e){}build();};
 build();
 </script>
