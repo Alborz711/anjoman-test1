@@ -66,7 +66,9 @@ button{font:inherit;cursor:pointer}
 .card{position:relative;border-radius:22px;padding:20px 20px 18px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 30%,transparent),var(--glass));border:1px solid var(--line);backdrop-filter:blur(12px);box-shadow:0 6px 22px color-mix(in srgb,var(--c) 22%,transparent);display:flex;flex-direction:column;gap:10px}
 .card .city{align-self:flex-start;display:inline-flex;gap:7px;align-items:center;padding:4px 12px;border-radius:999px;background:#0d1b33;color:#39ff14;font-size:14px;font-weight:700;text-shadow:0 0 6px rgba(57,255,20,.75);box-shadow:0 0 0 1px rgba(57,255,20,.35),0 0 10px rgba(57,255,20,.25)}
 .card .city i{width:9px;height:9px;border-radius:50%;background:#39ff14;box-shadow:0 0 8px #39ff14;display:inline-block}
-.card h3{font-size:24px;color:var(--ink)}
+.card h3{font-size:24px;color:var(--ink);display:flex;align-items:center;gap:12px;margin:0}
+.card h3 .lg{flex:0 0 auto;width:96px;height:64px;border-radius:12px;overflow:hidden;background:#fff;border:1px solid rgba(255,255,255,.9);box-shadow:0 3px 10px rgba(0,0,0,.18)}
+.card h3 .lg img{width:100%;height:100%;object-fit:cover;display:block}
 .card p{margin:0;font-size:15.5px}
 .card .k{font-size:14px;color:var(--soft)}
 .card .k b{color:var(--ink);font-weight:700}
@@ -90,31 +92,31 @@ const R={
  me:{fa:'خاورمیانه',sv:'Mellanöstern',c:'#c08a1e'}
 };
 const M=[
- {r:'iran',fa:['موزهٔ ملی ایران','تهران، ایران'],sv:['Irans nationalmuseum','Teheran, Iran'],
+ {r:'iran',lg:'nmi',fa:['موزهٔ ملی ایران','تهران، ایران'],sv:['Irans nationalmuseum','Teheran, Iran'],
   d:['مهم‌ترین مرجع تاریخ ایران، با دو بخش ایران باستان و دوران اسلامی.','Den viktigaste källan till Irans historia, med en fornsektion och en islamisk sektion.'],
   k:['آثار پیش از تاریخ، هخامنشی و ساسانی','Förhistoriska, akemenidiska och sasanidiska föremål'],u:'https://irannationalmuseum.ir'},
- {r:'iran',fa:['کاخ گلستان','تهران، ایران'],sv:['Golestanpalatset','Teheran, Iran'],
+ {r:'iran',lg:'golestan',fa:['کاخ گلستان','تهران، ایران'],sv:['Golestanpalatset','Teheran, Iran'],
   d:['کاخ و موزهٔ دورهٔ قاجار و یکی از آثار ثبت‌شدهٔ جهانی یونسکو.','Palats och museum från Qajartiden, på Unescos världsarvslista.'],
   k:['تالار آینه، نسخه‌های خطی، عکس‌های تاریخی','Spegelsalen, handskrifter, historiska fotografier'],u:'https://golestanpalace.ir'},
  {r:'iran',fa:['موزهٔ رضا عباسی','تهران، ایران'],sv:['Reza Abbasi-museet','Teheran, Iran'],
   d:['نگارگری، خوشنویسی و هنرهای دوران اسلامی ایران.','Miniatyrmåleri, kalligrafi och konst från Irans islamiska period.'],
   k:['نگاره‌ها و نسخه‌های مصور','Miniatyrer och illustrerade handskrifter'],u:'https://artsandculture.google.com/search?q=Reza%20Abbasi%20Museum'},
- {r:'iran',fa:['موزهٔ فرش ایران','تهران، ایران'],sv:['Irans mattmuseum','Teheran, Iran'],
+ {r:'iran',lg:'carpet',fa:['موزهٔ فرش ایران','تهران، ایران'],sv:['Irans mattmuseum','Teheran, Iran'],
   d:['فرش‌ها و گلیم‌های تاریخی از سراسر ایران.','Historiska mattor och kelimer från hela Iran.'],
   k:['فرش‌های دورهٔ صفوی و قاجار','Mattor från safavid- och qajartiden'],u:'https://artsandculture.google.com/search?q=Carpet%20Museum%20of%20Iran'},
- {r:'iran',fa:['موزهٔ هنرهای معاصر تهران','تهران، ایران'],sv:['Teherans museum för samtidskonst','Teheran, Iran'],
+ {r:'iran',lg:'tmoca',fa:['موزهٔ هنرهای معاصر تهران','تهران، ایران'],sv:['Teherans museum för samtidskonst','Teheran, Iran'],
   d:['از بزرگ‌ترین گنجینه‌های هنر مدرن و معاصر ایران.','En av de största samlingarna av modern och samtida iransk konst.'],
   k:['آثار نقاشان نوگرای ایرانی','Verk av iranska modernister'],u:'https://www.tmoca.com'},
- {r:'eu',fa:['بریتیش میوزیوم','لندن، بریتانیا'],sv:['British Museum','London, Storbritannien'],
+ {r:'eu',lg:'british',fa:['بریتیش میوزیوم','لندن، بریتانیا'],sv:['British Museum','London, Storbritannien'],
   d:['یکی از برترین مجموعه‌های هنر ایرانی و اسلامی جهان.','En av världens främsta samlingar av iransk och islamisk konst.'],
   k:['منشور کوروش، گنجینهٔ جیحون','Kyroscylindern, Oxusskatten'],u:'https://www.britishmuseum.org/collection'},
- {r:'eu',fa:['موزهٔ لوور','پاریس، فرانسه'],sv:['Louvren','Paris, Frankrike'],
+ {r:'eu',lg:'louvre',fa:['موزهٔ لوور','پاریس، فرانسه'],sv:['Louvren','Paris, Frankrike'],
   d:['آثار کاوش‌های شوش و بخش بزرگ هنرهای اسلامی.','Fynd från utgrävningarna i Susa och en stor islamisk avdelning.'],
   k:['کاشی‌های سربازان جاویدان، سرستون کاخ داریوش','Bågskyttefrisen, kapitälet från Dareios palats'],u:'https://collections.louvre.fr/en/'},
- {r:'eu',fa:['موزهٔ ویکتوریا و آلبرت','لندن، بریتانیا'],sv:['Victoria and Albert Museum','London, Storbritannien'],
+ {r:'eu',lg:'va',fa:['موزهٔ ویکتوریا و آلبرت','لندن، بریتانیا'],sv:['Victoria and Albert Museum','London, Storbritannien'],
   d:['گنجینهٔ بزرگ سرامیک، فلزکاری و فرش ایرانی.','Stor samling iransk keramik, metallkonst och mattor.'],
   k:['فرش اردبیل','Ardabilmattan'],u:'https://collections.vam.ac.uk/'},
- {r:'eu',fa:['ارمیتاژ','سن‌پترزبورگ، روسیه'],sv:['Eremitaget','Sankt Petersburg, Ryssland'],
+ {r:'eu',lg:'hermitage',fa:['ارمیتاژ','سن‌پترزبورگ، روسیه'],sv:['Eremitaget','Sankt Petersburg, Ryssland'],
   d:['از غنی‌ترین مجموعه‌های هنر ساسانی در جهان.','En av världens rikaste samlingar av sasanidisk konst.'],
   k:['ظروف نقرهٔ ساسانی، فرش پازیریک','Sasanidiskt silver, Pazyrykmattan'],u:'https://www.hermitagemuseum.org/'},
  {r:'eu',fa:['موزه‌های دولتی برلین','برلین، آلمان'],sv:['Staatliche Museen zu Berlin','Berlin, Tyskland'],
@@ -129,19 +131,19 @@ const M=[
  {r:'eu',fa:['مجموعهٔ داوید','کپنهاگ، دانمارک'],sv:['Davids Samling','Köpenhamn, Danmark'],
   d:['از برجسته‌ترین مجموعه‌های هنر اسلامی و ایرانی در اروپا، نزدیک به سوئد.','En av Europas främsta samlingar av islamisk och iransk konst, nära Sverige.'],
   k:['سفال، نگاره و فرش ایرانی','Iransk keramik, miniatyrer och mattor'],u:'https://www.davidmus.dk/'},
- {r:'am',fa:['موزهٔ متروپولیتن','نیویورک، آمریکا'],sv:['Metropolitan Museum of Art','New York, USA'],
+ {r:'am',lg:'met',fa:['موزهٔ متروپولیتن','نیویورک، آمریکا'],sv:['Metropolitan Museum of Art','New York, USA'],
   d:['تالارهای هنر اسلامی و خاور نزدیک باستان.','Salar för islamisk konst och forntida Främre Orienten.'],
   k:['یافته‌های کاوش‌های نیشابور','Fynd från utgrävningarna i Nishapur'],u:'https://www.metmuseum.org/art/collection/search?q=Iran'},
- {r:'am',fa:['موزهٔ ملی هنر آسیایی اسمیت‌سونین','واشنگتن، آمریکا'],sv:['Smithsonians museum för asiatisk konst','Washington, USA'],
+ {r:'am',lg:'nmaa',fa:['موزهٔ ملی هنر آسیایی اسمیت‌سونین','واشنگتن، آمریکا'],sv:['Smithsonians museum för asiatisk konst','Washington, USA'],
   d:['گالری‌های فریر و سکلر با یکی از بهترین مجموعه‌های هنر اسلامی آمریکا.','Freer- och Sacklergallerierna, en av USA:s finaste samlingar av islamisk konst.'],
   k:['نمایشگاه آنلاین «باغ در هنر ایرانی»','Onlineutställningen om trädgården i iransk konst'],u:'https://asia.si.edu/'},
- {r:'am',fa:['لاکما','لس‌آنجلس، آمریکا'],sv:['LACMA','Los Angeles, USA'],
+ {r:'am',lg:'lacma',fa:['لاکما','لس‌آنجلس، آمریکا'],sv:['LACMA','Los Angeles, USA'],
   d:['هنر ایران را از هزارهٔ چهارم پیش از میلاد تا امروز به نمایش می‌گذارد.','Visar iransk konst från 4000-talet f.Kr. till idag.'],
   k:['سفال، فلزکاری و هنر معاصر ایران','Keramik, metallkonst och samtida iransk konst'],u:'https://collections.lacma.org/'},
- {r:'am',fa:['موزهٔ هنرهای زیبای هیوستون','هیوستون، آمریکا'],sv:['Museum of Fine Arts, Houston','Houston, USA'],
+ {r:'am',lg:'mfah',fa:['موزهٔ هنرهای زیبای هیوستون','هیوستون، آمریکا'],sv:['Museum of Fine Arts, Houston','Houston, USA'],
   d:['تالارهای هنر جهان اسلام با آثاری از مجموعهٔ حسین افشار.','Salar för den islamiska världens konst, med verk ur Hossein Afshars samling.'],
   k:['هنر آغازین و متأخر ایران','Tidig och senare iransk konst'],u:'https://www.mfah.org/'},
- {r:'am',fa:['مؤسسهٔ مطالعهٔ فرهنگ‌های باستانی','شیکاگو، آمریکا'],sv:['Institute for the Study of Ancient Cultures','Chicago, USA'],
+ {r:'am',lg:'isac',fa:['مؤسسهٔ مطالعهٔ فرهنگ‌های باستانی','شیکاگو، آمریکا'],sv:['Institute for the Study of Ancient Cultures','Chicago, USA'],
   d:['مؤسسهٔ شرق‌شناسی سابق، با یافته‌های کاوش‌های تخت جمشید.','Tidigare Oriental Institute, med fynd från utgrävningarna i Persepolis.'],
   k:['سر گاو سنگی تخت جمشید','Stentjurhuvudet från Persepolis'],u:'https://isac.uchicago.edu/'},
  {r:'am',fa:['موزهٔ آقاخان','تورنتو، کانادا'],sv:['Aga Khan Museum','Toronto, Kanada'],
@@ -150,7 +152,7 @@ const M=[
  {r:'me',fa:['موزهٔ هنر اسلامی','دوحه، قطر'],sv:['Museet för islamisk konst','Doha, Qatar'],
   d:['آثار ایرانی شاخص در سفال، فلزکاری و فرش.','Framstående iranska verk i keramik, metall och mattor.'],
   k:['سفال زرین‌فام کاشان','Lysterkeramik från Kashan'],u:'https://mia.org.qa/'},
- {r:'me',fa:['مجموعهٔ فرجام','دبی، امارات'],sv:['Farjamsamlingen','Dubai, Förenade Arabemiraten'],
+ {r:'me',lg:'farjam',fa:['مجموعهٔ فرجام','دبی، امارات'],sv:['Farjamsamlingen','Dubai, Förenade Arabemiraten'],
   d:['از بهترین مجموعه‌های خصوصی هنر اسلامی جهان.','En av världens främsta privata samlingar av islamisk konst.'],
   k:['نسخه‌های خطی و نگاره‌های ایرانی','Persiska handskrifter och miniatyrer'],u:'https://artsandculture.google.com/search?q=Farjam%20Collection'}
 ];
@@ -173,7 +175,7 @@ function draw(){
  $('count').textContent=t.n(list.length);
  $('grid').innerHTML=list.map(m=>{const n=m[L];return `<article class="card" style="--c:${R[m.r].c}">
   <div class="city"><i></i>${esc(n[1])}</div>
-  <h3>${esc(n[0])}</h3>
+  <h3>${m.lg?`<span class="lg"><img src="logo/${m.lg}.webp" alt="" width="96" height="64" loading="lazy"></span>`:''}<span>${esc(n[0])}</span></h3>
   <p>${esc(m.d[li])}</p>
   <div class="k"><b>${t.kk}</b> ${esc(m.k[li])}</div>
   <a class="go" href="${esc(m.u)}" target="_blank" rel="noopener">${t.go}</a></article>`}).join('');
