@@ -1097,6 +1097,11 @@ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&am
 function lg(){return document.documentElement.lang==="sv"?"sv":"fa"}
 function hm(s){return s.slice(11,16)}
 function rnd(a,b){return a+Math.random()*(b-a)}
+var FA2EN=(function(){var m={},IR="تهران:Tehran|مشهد:Mashhad|اصفهان:Isfahan|کرج:Karaj|شیراز:Shiraz|تبریز:Tabriz|قم:Qom|اهواز:Ahvaz|کرمانشاه:Kermanshah|ارومیه:Urmia|رشت:Rasht|زاهدان:Zahedan|همدان:Hamadan|کرمان:Kerman|یزد:Yazd|اردبیل:Ardabil|بندرعباس:Bandar Abbas|اراک:Arak|اسلامشهر:Eslamshahr|زنجان:Zanjan|سنندج:Sanandaj|قزوین:Qazvin|خرم‌آباد:Khorramabad|گرگان:Gorgan|ساری:Sari|بوشهر:Bushehr|بیرجند:Birjand|ایلام:Ilam|یاسوج:Yasuj|شهرکرد:Shahr-e Kord|سمنان:Semnan|بجنورد:Bojnurd|کاشان:Kashan|آمل:Amol|بابل:Babol|بابلسر:Babolsar|دزفول:Dezful|آبادان:Abadan|خرمشهر:Khorramshahr|نیشابور:Neyshabur|سبزوار:Sabzevar|مریوان:Marivan|سقز:Saqqez|بانه:Baneh|مهاباد:Mahabad|بوکان:Bukan|سنقر:Sonqor|کنگاور:Kangavar|اسلام‌آباد غرب:Eslamabad-e Gharb|پاوه:Paveh|قصر شیرین:Qasr-e Shirin|جوانرود:Javanrud|چالوس:Chalus|رامسر:Ramsar|نوشهر:Nowshahr|انزلی:Bandar-e Anzali|بندر انزلی:Bandar-e Anzali|لاهیجان:Lahijan|کیش:Kish|قشم:Qeshm|چابهار:Chabahar|بم:Bam|رفسنجان:Rafsanjan|سیرجان:Sirjan|جیرفت:Jiroft|کازرون:Kazerun|مرودشت:Marvdasht|مراغه:Maragheh|مرند:Marand|خوی:Khvoy|ماکو:Maku|سلماس:Salmas|میاندوآب:Miandoab|بروجرد:Borujerd|ملایر:Malayer|نهاوند:Nahavand|تویسرکان:Tuyserkan|دماوند:Damavand|شوشتر:Shushtar|شوش:Shush|نجف‌آباد:Najafabad|خمینی‌شهر:Khomeyni Shahr|ساوه:Saveh|قائم‌شهر:Qaem Shahr|گنبد کاووس:Gonbad-e Kavus|بندر ترکمن:Bandar-e Torkaman|تربت حیدریه:Torbat-e Heydarieh|طبس:Tabas|زابل:Zabol|ایرانشهر:Iranshahr|بندر لنگه:Bandar Lengeh|لار:Lar|فسا:Fasa|داراب:Darab|اردکان:Ardakan|میبد:Meybod|نطنز:Natanz|ابیانه:Abyaneh|ماسوله:Masuleh",O="کابل:Kabul:AF|هرات:Herat:AF|مزار شریف:Mazar-i-Sharif:AF|قندهار:Kandahar:AF|دوشنبه:Dushanbe:TJ|خجند:Khujand:TJ|سمرقند:Samarkand:UZ|بخارا:Bukhara:UZ|استکهلم:Stockholm:SE|استکهولم:Stockholm:SE|سوندبی‌بری:Sundbyberg:SE|سولنا:Solna:SE|یوتبوری:Gothenburg:SE|گوتنبرگ:Gothenburg:SE|مالمو:Malmo:SE|اوپسالا:Uppsala:SE|سودرتلیه:Sodertalje:SE|وستروس:Vasteras:SE|اوربرو:Orebro:SE|لینشوپینگ:Linkoping:SE|اومئو:Umea:SE|لوند:Lund:SE|هلسینگبوری:Helsingborg:SE|یونشوپینگ:Jonkoping:SE|نورشوپینگ:Norrkoping:SE";
+ IR.split("|").forEach(function(x){var a=x.split(":");m[nk(a[0])]=[a[1],"IR",a[0]]});
+ O.split("|").forEach(function(x){var a=x.split(":");m[nk(a[0])]=[a[1],a[2],a[0]]});return m})();
+function nk(s){return String(s).replace(/ي/g,"ی").replace(/ك/g,"ک").replace(/[\u200c\s\-]/g,"")}
+
 function tcol(t){return t<=-10?"#5b6cff":t<=-3?"#3d8bff":t<=2?"#20b8d8":t<=8?"#1fbf8f":t<=15?"#8cc63f":t<=22?"#f4b400":t<=28?"#ff8a3c":"#ff4d4d"}
 var place=HOME,data=null,timer=null,fxKey="";
 try{var p=JSON.parse(localStorage.getItem("hava-place")||"null");if(p&&p.lat)place=p}catch(e){}
@@ -1146,8 +1151,10 @@ $("wxsForm").addEventListener("submit",function(e){e.preventDefault();search(tru
 function search(pick){
  var q=$("wxsQ").value.trim(),list=$("wxsList"),l=lg();
  if(q.length<2){list.classList.remove("on");return}
- fetch("https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(q)+"&count=6&language="+l+"&format=json").then(function(r){return r.json()}).then(function(j){
+ var al=FA2EN[nk(q)];
+ fetch("https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(al?al[0]:q)+"&count="+(al?10:6)+"&language="+l+"&format=json").then(function(r){return r.json()}).then(function(j){
   var res=j.results||[];
+  if(al){var f=res.filter(function(p){return p.country_code===al[1]});if(f.length)res=f.slice(0,6);if(l==="fa"&&res[0])res[0]=Object.assign({},res[0],{name:al[2]})}
   if(!res.length){list.innerHTML="<li><small>"+esc(U[l].none)+"</small></li>";list.classList.add("on");return}
   if(pick===true){choose(res[0]);return}
   list._r=res;list.innerHTML=res.map(function(p,i){return '<li><button type="button" data-i="'+i+'">'+esc(p.name)+" <small>"+esc([p.admin1,p.country].filter(Boolean).join(l==="fa"?"، ":", "))+"</small></button></li>"}).join("");list.classList.add("on");
