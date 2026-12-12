@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ایستگاه هواشناسی انجمن</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Vazirmatn;src:url(fonts/Vazirmatn-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url(fonts/Vazirmatn-Bold.woff2) format("woff2");font-weight:600 700;font-display:swap}
+@font-face{font-family:Lalezar;src:url(fonts/Lalezar-arabic.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--ink:#14213d;--soft:#4a5672;--glass:rgba(255,255,255,.5);--line:rgba(255,255,255,.85)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:16px/1.6 Vazirmatn,Tahoma,sans-serif;color:var(--ink);background:linear-gradient(160deg,#dff1ff,#f6efe2 60%,#ffe9d6);min-height:100vh;overflow-x:clip}
+button,input{font:inherit}
+:focus-visible{outline:3px solid #d4a23a;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.note{max-width:1100px;margin:14px auto 0;padding:0 16px;font-size:13px;color:var(--soft);text-align:center}
+
+/* ایستگاه هواشناسی — بخش قابل جاگذاری در پیشانی سایت */
+.wx{max-width:1100px;margin:14px auto;padding:0 16px}
+.wx-box{position:relative;border-radius:24px;overflow:hidden;color:#fff;background:var(--sky,linear-gradient(135deg,#1d4f8f,#3b8bd4 55%,#7cc4f0));border:1px solid var(--line);box-shadow:0 10px 30px rgba(20,40,90,.25);padding:16px 18px 14px;transition:background .6s}
+.wx-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.wx-top h2{margin:0;font:400 22px/1.2 Lalezar,Vazirmatn,sans-serif;text-shadow:0 2px 6px rgba(0,0,0,.3)}
+.wx-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.wx-search{position:relative}
+.wx-search input{width:min(62vw,240px);min-height:42px;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.22);backdrop-filter:blur(10px);color:#fff;font-size:16px}
+.wx-search input::placeholder{color:rgba(255,255,255,.85)}
+.wx-list{position:absolute;inset-inline:0;top:46px;z-index:5;margin:0;padding:6px;list-style:none;border-radius:16px;background:#fff;color:var(--ink);box-shadow:0 10px 26px rgba(0,0,0,.25);display:none}
+.wx-list.on{display:block}
+.wx-list button{display:block;width:100%;text-align:start;min-height:42px;padding:6px 10px;border:0;border-radius:10px;background:none;color:inherit;cursor:pointer}
+.wx-list button:hover,.wx-list button:focus-visible{background:#e6f0ff}
+.wx-list small{color:var(--soft)}
+.wx-btn{min-height:42px;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.22);backdrop-filter:blur(10px);color:#fff;font-weight:700;cursor:pointer}
+
+.wx-main{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;margin-top:12px}
+.wx-ico{width:92px;height:92px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))}
+.wx-place{font:400 26px/1.2 Lalezar,Vazirmatn,sans-serif}
+.wx-desc{font-size:15px;opacity:.95}
+.wx-time{font-size:13px;opacity:.85}
+.wx-temp{font:700 54px/1 Vazirmatn,sans-serif;text-shadow:0 3px 10px rgba(0,0,0,.25);text-align:center}
+.wx-temp small{display:block;font-size:13px;font-weight:400;margin-top:6px;opacity:.9}
+.wx-facts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.wx-facts span{padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);font-size:14px}
+
+.wx-hours{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:14px;padding-bottom:6px;scrollbar-width:thin}
+.wx-h{flex:none;scroll-snap-align:start;width:66px;text-align:center;padding:8px 4px;border-radius:16px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);font-size:13px}
+.wx-h svg{width:32px;height:32px;display:block;margin:4px auto}
+.wx-h b{font-size:15px}
+.wx-h.now{background:rgba(255,255,255,.38)}
+.wx-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:12px;opacity:.85}
+.wx-foot a{color:#fff}
+.wx-msg{margin-top:12px;font-size:15px}
+@media(max-width:560px){.wx-main{grid-template-columns:auto minmax(0,1fr)}.wx-temp{grid-column:1/-1;text-align:start}.wx-ico{width:72px;height:72px}}
+</style>
+</head>
+<body>
+
+<p class="note" id="note">پیش‌نمایش ایستگاه هواشناسی برای پیشانی سایت — هنوز به صفحهٔ اصلی وصل نشده است.</p>
+
+<section class="wx" id="wx" aria-live="polite">
+ <div class="wx-box" id="wxBox">
+  <div class="wx-top">
+   <h2 id="wxTitle">ایستگاه هواشناسی</h2>
+   <div class="wx-tools">
+    <form class="wx-search" id="wxForm" role="search" autocomplete="off">
+     <input id="wxQ" type="search" placeholder="جست‌وجوی شهر…" aria-label="جست‌وجوی شهر">
+     <ul class="wx-list" id="wxList"></ul>
+    </form>
+    <button class="wx-btn" id="wxHome" type="button">سوندبی‌بری</button>
+    <button class="wx-btn" id="wxLang" type="button">Svenska</button>
+   </div>
+  </div>
+  <div class="wx-main">
+   <svg class="wx-ico" id="wxIco" viewBox="0 0 64 64" aria-hidden="true"></svg>
+   <div>
+    <div class="wx-place" id="wxPlace">…</div>
+    <div class="wx-desc" id="wxDesc"></div>
+    <div class="wx-time" id="wxTime"></div>
+   </div>
+   <div class="wx-temp" id="wxTemp">–</div>
+  </div>
+  <div class="wx-facts" id="wxFacts"></div>
+  <div class="wx-hours" id="wxHours" tabindex="0" aria-label="۲۴ ساعت آینده"></div>
+  <div class="wx-msg" id="wxMsg" hidden></div>
+  <div class="wx-foot"><span id="wxUpd"></span><span><span id="wxSrc">داده‌ها:</span> <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></span></div>
+ </div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const HOME={name:{fa:'سوندبی‌بری',sv:'Sundbyberg'},country:{fa:'سوئد',sv:'Sverige'},lat:59.3617,lon:17.9719};
+const U={
+ fa:{dir:'rtl',t:'ایستگاه هواشناسی',ph:'جست‌وجوی شهر…',lang:'Svenska',home:'سوندبی‌بری',feel:'احساس',hum:'رطوبت',wind:'باد',kmh:'کیلومتر بر ساعت',hi:'بیشینه',lo:'کمینه',rise:'طلوع',set:'غروب',now:'اکنون',upd:'به‌روزرسانی',src:'داده‌ها:',local:'ساعت محلی',none:'شهری با این نام پیدا نشد.',err:'اتصال به سرویس هواشناسی برقرار نشد؛ چند لحظهٔ دیگر دوباره تلاش می‌شود.',note:'پیش‌نمایش ایستگاه هواشناسی برای پیشانی سایت — هنوز به صفحهٔ اصلی وصل نشده است.'},
+ sv:{dir:'ltr',t:'Väderstation',ph:'Sök stad…',lang:'فارسی',home:'Sundbyberg',feel:'Känns som',hum:'Luftfuktighet',wind:'Vind',kmh:'km/h',hi:'Max',lo:'Min',rise:'Soluppgång',set:'Solnedgång',now:'Nu',upd:'Uppdaterad',src:'Data:',local:'lokal tid',none:'Ingen stad med det namnet hittades.',err:'Kunde inte nå vädertjänsten; nytt försök om en stund.',note:'Förhandsvisning av väderstationen för sidhuvudet — ännu inte kopplad till startsidan.'}
+};
+/* کدهای WMO → [فارسی، سوئدی، نوع نماد] */
+const W={0:['آسمان صاف','Klart','sun'],1:['بیشتر صاف','Mestadels klart','sun'],2:['نیمه‌ابری','Halvklart','part'],3:['ابری','Mulet','cloud'],45:['مه','Dimma','fog'],48:['مه یخ‌زده','Rimfrostdimma','fog'],51:['نم‌نم باران','Lätt duggregn','drizzle'],53:['نم‌نم باران','Duggregn','drizzle'],55:['نم‌نم باران تند','Kraftigt duggregn','drizzle'],56:['نم‌نم باران یخ‌زده','Underkylt duggregn','drizzle'],57:['نم‌نم باران یخ‌زده','Underkylt duggregn','drizzle'],61:['باران سبک','Lätt regn','rain'],63:['باران','Regn','rain'],65:['باران شدید','Kraftigt regn','rain'],66:['باران یخ‌زده','Underkylt regn','rain'],67:['باران یخ‌زدهٔ شدید','Kraftigt underkylt regn','rain'],71:['برف سبک','Lätt snöfall','snow'],73:['برف','Snöfall','snow'],75:['برف سنگین','Kraftigt snöfall','snow'],77:['دانه‌های برف','Snökorn','snow'],80:['رگبار سبک','Lätta regnskurar','rain'],81:['رگبار','Regnskurar','rain'],82:['رگبار شدید','Kraftiga regnskurar','rain'],85:['رگبار برف','Snöbyar','snow'],86:['رگبار برف شدید','Kraftiga snöbyar','snow'],95:['توفان تندری','Åska','storm'],96:['توفان تندری با تگرگ','Åska med hagel','storm'],99:['توفان تندری با تگرگ','Åska med hagel','storm']};
+const CL='<path d="M20 46h26a10 10 0 0 0 0-20 14 14 0 0 0-27 3 9 9 0 0 0 1 17z" fill="#fff"/>';
+const ICO={
+ sun:d=>d?'<circle cx="32" cy="32" r="12" fill="#ffd23f"/><g stroke="#ffd23f" stroke-width="4" stroke-linecap="round"><path d="M32 6v7M32 51v7M6 32h7M51 32h7M13.6 13.6l5 5M45.4 45.4l5 5M13.6 50.4l5-5M45.4 18.6l5-5"/></g>':'<path d="M40 12a20 20 0 1 0 12 34A17 17 0 0 1 40 12z" fill="#f4e7a1"/>',
+ part:d=>(d?'<circle cx="24" cy="22" r="10" fill="#ffd23f"/><g stroke="#ffd23f" stroke-width="3.5" stroke-linecap="round"><path d="M24 4v5M8 22H3M11 9l3.5 3.5M37 9l-3.5 3.5"/></g>':'<path d="M30 8a14 14 0 1 0 9 24A12 12 0 0 1 30 8z" fill="#f4e7a1"/>')+CL,
+ cloud:()=>'<path d="M14 50h32a12 12 0 0 0 0-24 16 16 0 0 0-31 3 10.5 10.5 0 0 0-1 21z" fill="#eef3fa"/>',
+ fog:()=>CL.replace('#fff','#e6ecf3')+'<g stroke="#fff" stroke-width="3.5" stroke-linecap="round"><path d="M12 52h40M18 58h28"/></g>',
+ drizzle:()=>CL+'<g stroke="#9fd3ff" stroke-width="3" stroke-linecap="round"><path d="M24 52v3M34 52v3M44 52v3"/></g>',
+ rain:()=>CL+'<g stroke="#6cc0ff" stroke-width="3.5" stroke-linecap="round"><path d="M22 51l-3 8M32 51l-3 8M42 51l-3 8"/></g>',
+ snow:()=>CL+'<g fill="#fff"><circle cx="22" cy="55" r="3"/><circle cx="33" cy="58" r="3"/><circle cx="44" cy="55" r="3"/></g>',
+ storm:()=>CL.replace('#fff','#d7deea')+'<path d="M34 46l-8 10h7l-4 8 11-12h-7l4-6z" fill="#ffd23f"/>'
+};
+const SKY={sun:['linear-gradient(135deg,#1f6fc4,#3d9be0 55%,#8fd0f5)','linear-gradient(135deg,#0b1736,#1d2f63 60%,#3a4a85)'],part:['linear-gradient(135deg,#2a63a8,#5a9bd6 55%,#a9cfe9)','linear-gradient(135deg,#121d3c,#28396b 60%,#4a5a8a)'],cloud:['linear-gradient(135deg,#5b6f8c,#8296b1 55%,#b6c3d3)','linear-gradient(135deg,#1e2636,#36425a 60%,#55607a)'],fog:['linear-gradient(135deg,#7b8797,#a3adba 55%,#cdd3db)','linear-gradient(135deg,#252b35,#434b58 60%,#646c78)'],drizzle:['linear-gradient(135deg,#3f5c80,#6584a8 55%,#9db3cc)','linear-gradient(135deg,#17213a,#2d3c5c 60%,#4b5876)'],rain:['linear-gradient(135deg,#2e4766,#4f6d92 55%,#7f9abb)','linear-gradient(135deg,#111a2e,#26344f 60%,#3f4c69)'],snow:['linear-gradient(135deg,#6f8fb5,#9bb7d6 55%,#d4e3f2)','linear-gradient(135deg,#1c2a44,#344a6e 60%,#5a7096)'],storm:['linear-gradient(135deg,#2b2f4a,#474b6e 55%,#6c6f8f)','linear-gradient(135deg,#0f1020,#24264a 60%,#3b3d63)']};
+const faD=s=>String(s).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const num=(n,L,x='')=>'\u2066'+(L==='fa'?faD(n):String(n)).replace('-','−')+x+'\u2069';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let L='fa',place=null,data=null,timer=null;
+try{const q=new URLSearchParams(location.search).get('lang');L=(q||localStorage.getItem('hava-lang'))==='sv'?'sv':'fa';const p=JSON.parse(localStorage.getItem('hava-place')||'null');if(p&&p.lat)place=p}catch(e){}
+if(!place)place=HOME;
+const nm=p=>typeof p.name==='object'?p.name[L]:p.name;
+const ct=p=>typeof p.country==='object'?p.country[L]:(p.country||'');
+const hhmm=s=>s.slice(11,16);
+
+function ui(){
+ const u=U[L];document.documentElement.lang=L;document.documentElement.dir=u.dir;
+ $('wxTitle').textContent=u.t;$('wxQ').placeholder=u.ph;$('wxQ').setAttribute('aria-label',u.ph);$('wxLang').textContent=u.lang;$('wxHome').textContent=u.home;$('wxSrc').textContent=u.src;$('note').textContent=u.note;
+ render();
+}
+function render(){
+ if(!data)return;
+ const u=U[L],c=data.current,w=W[c.weather_code]||W[3],day=!!c.is_day;
+ $('wxBox').style.setProperty('--sky',SKY[w[2]][day?0:1]);
+ $('wxIco').innerHTML=ICO[w[2]](day);
+ $('wxPlace').textContent=nm(place)+(ct(place)?(L==='fa'?'، ':', ')+ct(place):'');
+ $('wxDesc').textContent=w[L==='fa'?0:1];
+ $('wxTime').textContent=num(hhmm(c.time),L)+' '+u.local;
+ $('wxTemp').innerHTML=esc(num(Math.round(c.temperature_2m),L,'°'))+'<small>'+esc(u.feel)+' '+esc(num(Math.round(c.apparent_temperature),L,'°'))+'</small>';
+ const d=data.daily;
+ $('wxFacts').innerHTML=[
+  [u.hi,num(Math.round(d.temperature_2m_max[0]),L,'°')],[u.lo,num(Math.round(d.temperature_2m_min[0]),L,'°')],
+  [u.hum,num(c.relative_humidity_2m,L)+'٪'.replace('٪',L==='fa'?'٪':'%')],[u.wind,num(Math.round(c.wind_speed_10m),L)+' '+u.kmh],
+  [u.rise,num(hhmm(d.sunrise[0]),L)],[u.set,num(hhmm(d.sunset[0]),L)]
+ ].map(([a,b])=>`<span>${esc(a)}: <b>${esc(b)}</b></span>`).join('');
+ const h=data.hourly;
+ $('wxHours').innerHTML=h.time.map((t,i)=>{const hw=W[h.weather_code[i]]||W[3];return `<div class="wx-h${i===0?' now':''}"><div>${i===0?esc(u.now):esc(num(hhmm(t),L))}</div><svg viewBox="0 0 64 64" aria-hidden="true">${ICO[hw[2]](!!h.is_day[i])}</svg><b>${esc(num(Math.round(h.temperature_2m[i]),L,"°"))}</b></div>`}).join('');
+ const n=new Date();$('wxUpd').textContent=u.upd+': '+num(String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0'),L);
+}
+async function load(){
+ clearTimeout(timer);
+ try{
+  const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${place.lat}&longitude=${place.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,is_day&hourly=temperature_2m,weather_code,is_day&forecast_hours=24&daily=temperature_2m_max,temperature_2m_min,sunrise,sunset&forecast_days=1&timezone=auto`);
+  if(!r.ok)throw 0;data=await r.json();$('wxMsg').hidden=true;render();
+  timer=setTimeout(load,15*60*1000);
+ }catch(e){$('wxMsg').hidden=false;$('wxMsg').textContent=U[L].err;timer=setTimeout(load,60*1000)}
+}
+let st;
+$('wxQ').addEventListener('input',()=>{clearTimeout(st);st=setTimeout(search,350)});
+$('wxForm').addEventListener('submit',e=>{e.preventDefault();search(true)});
+async function search(pick){
+ const q=$('wxQ').value.trim(),list=$('wxList');
+ if(q.length<2){list.classList.remove('on');return}
+ try{
+  const r=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=${L}&format=json`);
+  const j=await r.json(),res=j.results||[];
+  if(!res.length){list.innerHTML=`<li><small>${esc(U[L].none)}</small></li>`;list.classList.add('on');return}
+  if(pick===true){choose(res[0]);return}
+  list.innerHTML=res.map((p,i)=>`<li><button type="button" data-i="${i}">${esc(p.name)} <small>${esc([p.admin1,p.country].filter(Boolean).join(L==='fa'?'، ':', '))}</small></button></li>`).join('');
+  list.classList.add('on');list._r=res;
+ }catch(e){list.innerHTML=`<li><small>${esc(U[L].err)}</small></li>`;list.classList.add('on')}
+}
+function choose(p){
+ place={name:p.name,country:p.country||'',lat:p.latitude,lon:p.longitude};
+ try{localStorage.setItem('hava-place',JSON.stringify(place))}catch(e){}
+ $('wxList').classList.remove('on');$('wxQ').value='';load();
+}
+$('wxList').addEventListener('click',e=>{const b=e.target.closest('button');if(b)choose($('wxList')._r[+b.dataset.i])});
+document.addEventListener('click',e=>{if(!e.target.closest('.wx-search'))$('wxList').classList.remove('on')});
+$('wxHome').addEventListener('click',()=>{place=HOME;try{localStorage.removeItem('hava-place')}catch(e){}load()});
+$('wxLang').addEventListener('click',()=>{L=L==='fa'?'sv':'fa';try{localStorage.setItem('hava-lang',L)}catch(e){}ui()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+ui();load();
+}
+</script>
+</body>
+</html>
