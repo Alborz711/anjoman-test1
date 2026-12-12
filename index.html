@@ -1330,9 +1330,9 @@ ui();load();
 #cal .k-o1{left:2px}#cal .k-o2{right:2px;transform:scaleX(-1)}
 #cal .k-side{position:absolute;top:52%;width:20px;height:auto;margin-top:-19px;pointer-events:none;z-index:2}
 #cal .k-s1{right:0}#cal .k-s2{left:0}
-#cal .k-band{height:auto;padding:0;background:none;display:block;margin:0 -12px;border-radius:0}
+#cal .k-band{position:relative;z-index:1;height:auto;padding:0;background:none;display:block;margin:-14px -22px 0;border-radius:6px 6px 0 0}
 #cal .k-ban{display:block;width:100%;height:auto}
-#cal .k-logo3{top:-6px;width:74px;height:74px;margin-left:-37px;z-index:4}
+#cal .k-logo3{top:8px;width:74px;height:74px;margin-left:-37px;z-index:4}
 #cal .k-logo3 img{box-shadow:0 0 0 3px #f1e9d9,0 0 0 4px #c9a25a,0 6px 14px #0006}
 #cal .k-title{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:12px 4px 10px;border-bottom:1px solid var(--line);margin-bottom:12px}
 #cal .k-mo{font-size:26px;font-weight:900;line-height:1.15;color:var(--ink)}
@@ -1363,13 +1363,13 @@ ui();load();
 #cal .k-leg{color:var(--muted)}
 #cal .k-todayb{background:#fbf6ea;color:var(--ink);border-color:#c9a25a}
 #cal .k-c .k-j.k-j1{display:inline-block;margin-top:4px;padding:1px 5px 2px;border-radius:6px;background:#9a5a2e;color:#fff;font-size:10px;font-weight:800;line-height:1.25;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-@media (max-width:520px){#cal .k-c .k-j.k-j1{font-size:8.5px;padding:1px 3px}#cal .k-pad{padding:10px 14px 54px}#cal .k-band{margin:0 -8px}#cal .k-c,#cal .k-x{min-height:52px;padding:4px 5px 12px}#cal .k-c b{font-size:15px}#cal .k-wd{font-size:10.5px;padding:8px 0 7px}#cal .k-logo3{width:56px;height:56px;margin-left:-28px}#cal .k-mo{font-size:21px}#cal .k-yr{font-size:26px}#cal .k-orn{width:46px}#cal .k-side{width:14px}#cal .k-pad::before{right:6px}#cal .k-pad::after{left:6px}#cal .k-s1{right:-1px}#cal .k-s2{left:-1px}}
+@media (max-width:520px){#cal .k-c .k-j.k-j1{font-size:8.5px;padding:1px 3px}#cal .k-pad{padding:10px 14px 54px}#cal .k-band{margin:-10px -14px 0}#cal .k-c,#cal .k-x{min-height:52px;padding:4px 5px 12px}#cal .k-c b{font-size:15px}#cal .k-wd{font-size:10.5px;padding:8px 0 7px}#cal .k-logo3{width:56px;height:56px;margin-left:-28px}#cal .k-mo{font-size:21px}#cal .k-yr{font-size:26px}#cal .k-orn{width:46px}#cal .k-side{width:14px}#cal .k-pad::before{right:6px}#cal .k-pad::after{left:6px}#cal .k-s1{right:-1px}#cal .k-s2{left:-1px}}
 </style>
 <div class="calwrap">
  <div class="k-pad">
   <img class="k-orn k-o1" src="tasvir/cal-corner.webp" alt="" aria-hidden="true"><img class="k-orn k-o2" src="tasvir/cal-corner.webp" alt="" aria-hidden="true">
   <img class="k-side k-s1" src="tasvir/cal-side.webp" alt="" aria-hidden="true"><img class="k-side k-s2" src="tasvir/cal-side.webp" alt="" aria-hidden="true">
-  <div class="k-band"><img class="k-ban" src="tasvir/cal-banner-2.webp" width="1536" height="633" alt="" loading="lazy" decoding="async"><canvas class="k-shard" id="calshard" aria-hidden="true"></canvas><div class="k-logo3"><img id="callogo" alt=""></div></div>
+  <div class="k-band"><img class="k-ban" src="tasvir/cal-banner-3.webp" width="1952" height="806" alt="" loading="lazy" decoding="async"><canvas class="k-shard" id="calshard" aria-hidden="true"></canvas><div class="k-logo3"><img id="callogo" alt=""></div></div>
   <div class="k-title"><div class="k-mo" id="calmo"></div><div class="k-yr" id="calyr"></div></div>
   <div class="k-stage" id="calstage"><div class="k-sheet" id="calsheet"></div></div>
   <div class="k-notes"><div class="k-nh" data-fa="مناسبت‌های این ماه" data-sv="Högtider denna månad">مناسبت‌های این ماه</div><ul class="k-evs" id="calev"></ul></div>
