@@ -1328,6 +1328,7 @@ ui();load();
 #cal .k-pad::before{right:9px}#cal .k-pad::after{left:9px}
 #cal .k-orn{position:absolute;bottom:2px;width:64px;height:auto;pointer-events:none;z-index:2}
 #cal .k-o1{left:2px}#cal .k-o2{right:2px;transform:scaleX(-1)}
+#cal .k-o3{left:2px;top:2px;bottom:auto;transform:scaleY(-1);z-index:3}#cal .k-o4{right:2px;top:2px;bottom:auto;transform:scale(-1,-1);z-index:3}
 #cal .k-side{position:absolute;top:52%;width:20px;height:auto;margin-top:-19px;pointer-events:none;z-index:2}
 #cal .k-s1{right:0}#cal .k-s2{left:0}
 #cal .k-band{height:auto;padding:0;background:none;display:block;margin:0 -12px;border-radius:0}
@@ -1367,7 +1368,7 @@ ui();load();
 </style>
 <div class="calwrap">
  <div class="k-pad">
-  <img class="k-orn k-o1" src="tasvir/cal-corner.webp" alt="" aria-hidden="true"><img class="k-orn k-o2" src="tasvir/cal-corner.webp" alt="" aria-hidden="true">
+  <img class="k-orn k-o1" src="tasvir/cal-corner.webp" alt="" aria-hidden="true"><img class="k-orn k-o2" src="tasvir/cal-corner.webp" alt="" aria-hidden="true"><img class="k-orn k-o3" src="tasvir/cal-corner.webp" alt="" aria-hidden="true"><img class="k-orn k-o4" src="tasvir/cal-corner.webp" alt="" aria-hidden="true">
   <img class="k-side k-s1" src="tasvir/cal-side.webp" alt="" aria-hidden="true"><img class="k-side k-s2" src="tasvir/cal-side.webp" alt="" aria-hidden="true">
   <div class="k-band"><img class="k-ban" src="tasvir/cal-banner-2.webp" width="1536" height="633" alt="" loading="lazy" decoding="async"><canvas class="k-shard" id="calshard" aria-hidden="true"></canvas><div class="k-logo3"><img id="callogo" alt=""></div></div>
   <div class="k-title"><div class="k-mo" id="calmo"></div><div class="k-yr" id="calyr"></div></div>
