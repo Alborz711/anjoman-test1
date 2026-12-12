@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- seo:start -->
-<meta name="description" content="کمی تاریخ: سلسله‌های پادشاهی ایران به ترتیب زمان، از ایلامیان تا پهلوی، هر کدام با یک برگهٔ تصویری.">
+<meta name="description" content="کمی تاریخ ایران: سلسله‌های پادشاهی ایران به ترتیب زمان، از ایلامیان تا پهلوی، هر کدام با یک برگهٔ تصویری.">
 <link rel="canonical" href="https://alborz711.github.io/anjoman-test1/tarikh/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="انجمن ایرانیان سوندبی‌بری">
 <meta property="og:locale" content="fa_IR"><meta property="og:locale:alternate" content="sv_SE">
-<meta property="og:title" content="کمی تاریخ · انجمن ایرانیان سوندبی‌بری">
+<meta property="og:title" content="کمی تاریخ ایران · انجمن ایرانیان سوندبی‌بری">
 <meta property="og:description" content="سلسله‌های پادشاهی ایران به ترتیب زمان، از ایلامیان تا پهلوی.">
 <meta property="og:url" content="https://alborz711.github.io/anjoman-test1/tarikh/">
 <meta property="og:image" content="https://alborz711.github.io/anjoman-test1/tarikh/img/25-qajariye-s.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="https://alborz711.github.io/anjoman-test1/tasvir/banner-logo.png">
 <!-- seo:end -->
-<title>کمی تاریخ · انجمن ایرانیان سوندبی‌بری</title>
+<title>کمی تاریخ ایران · انجمن ایرانیان سوندبی‌بری</title>
 <meta name="theme-color" content="#0f2a4a">
 <style>
 @font-face{font-family:"Vazirmatn";src:url("../takhte-shatranj/fonts/Vazirmatn-wght.woff2") format("woff2");font-weight:100 900;font-display:swap}
@@ -69,7 +69,7 @@ background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04));b
 <body>
 <header class="top">
   <a class="bzg" href="../index.html" id="back">→ بازگشت</a>
-  <h1 id="ttl">کمی تاریخ</h1>
+  <h1 id="ttl">کمی تاریخ ایران</h1>
   <div class="lang"><button type="button" id="bFa" aria-pressed="true">فا</button><button type="button" id="bSv" aria-pressed="false">SV</button></div>
 </header>
 <main>
@@ -128,10 +128,10 @@ const CALT={fa:{B:"«پ.م» یعنی پیش از میلاد.",H:"«هجری» �
  sv:{B:"«پ.م» betyder f.Kr.",H:"«هجری» avser den islamiska månkalendern (hijri).",G:"År utan beteckning följer vår tideräkning.",A:"Alla årtal på bladet följer vår tideräkning.",P:"Årtal utanför parentes är iranska solår, årtal inom parentes följer vår tideräkning."}};
 function calNote(d){const f=CAL[d.f];if(!f)return"";return (lang==="fa"?"در این برگه: ":"På bladet: ")+f.split("").map(k=>CALT[lang][k]).join(" ")}
 const T={
- fa:{back:"→ بازگشت",ttl:"کمی تاریخ",intro:"سلسله‌ها و حکومت‌هایی که بر ایران فرمان راندند، به ترتیب زمانِ برآمدنشان. روی هر برگه بزنید تا بزرگ و خوانا شود.",
+ fa:{back:"→ بازگشت",ttl:"کمی تاریخ ایران",intro:"سلسله‌ها و حکومت‌هایی که بر ایران فرمان راندند، به ترتیب زمانِ برآمدنشان. روی هر برگه بزنید تا بزرگ و خوانا شود.",
   note:"کنار هر سال نوشته شده که میلادی، خورشیدی یا هجری قمری است. سال‌های دوره‌های کهن تقریبی‌اند؛ برخی سلسله‌ها هم‌زمان در بخش‌های مختلف ایران حکومت می‌کردند.",
   hint:"برای بزرگ‌نمایی روی تصویر بزنید.",close:"بستن",prev:"قبلی",next:"بعدی"},
- sv:{back:"← Tillbaka",ttl:"Lite historia",intro:"Dynastier och riken som styrt Iran, i den ordning de framträdde. Tryck på ett blad för att se det stort.",
+ sv:{back:"← Tillbaka",ttl:"Lite iransk historia",intro:"Dynastier och riken som styrt Iran, i den ordning de framträdde. Tryck på ett blad för att se det stort.",
   note:"Årtalen anges enligt vår tideräkning (f.Kr./e.Kr.) och är ungefärliga för de äldsta perioderna; vissa dynastier styrde samtidigt i olika delar av Iran.",
   hint:"Tryck på bilden för att zooma.",close:"Stäng",prev:"Föregående",next:"Nästa"}
 };
