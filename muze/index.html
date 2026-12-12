@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>موزه‌های جهان و میراث ایران</title>
+<meta name="claude:search" content="پیش‌نمایش بخشی از سایت انجمن که موزه‌های مهم جهان دارای آثار تاریخ و هنر ایران را معرفی می‌کند. هر موزه یک کارت شیشه‌ای رنگی با شهر، توضیح کوتاه، آثار شاخص و دکمهٔ بازدید آنلاین دارد. کارت‌ها را می‌توان بر اساس منطقه پالایش کرد و صفحه به فارسی و سوئدی است. Museum guide, virtual museum directory.">
+<link rel="stylesheet" href="../bazgasht/bazgasht.css">
+<style>
+@font-face{font-family:Vazirmatn;src:url(fonts/Vazirmatn-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url(fonts/Vazirmatn-Bold.woff2) format("woff2");font-weight:600 700;font-display:swap}
+@font-face{font-family:Lalezar;src:url(fonts/Lalezar-arabic.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#f4efe4,#0f1a2e);--ink:light-dark(#1c2233,#eef1f7);--soft:light-dark(#4a5268,#b9c1d4);--navy:#13254a;--gold:#d4a23a;--glass:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.08));--line:light-dark(rgba(255,255,255,.8),rgba(255,255,255,.18))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Vazirmatn,Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lalezar,Vazirmatn,sans-serif;font-weight:400;line-height:1.15;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;flex-wrap:wrap}
+.lang{display:flex;gap:6px}
+.lang button{min-height:44px;padding:6px 16px;border-radius:999px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(8px);color:var(--ink);font-weight:600}
+.lang button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.hero{position:relative;border-radius:26px;overflow:hidden;background:linear-gradient(135deg,#13254a,#1f4f7a 50%,#2a8a8f);color:#fff;padding:36px 28px 0;min-height:300px;display:grid;align-content:space-between}
+.hero h1{font-size:clamp(34px,6vw,52px);color:#fff}
+.hero p{max-width:60ch;color:#dfe7f3;margin:10px 0 0}
+.hero svg{display:block;width:100%;height:auto;margin-top:18px}
+</style>
+<div class="wrap">
+  <div class="top">
+    <a class="bzg" href="../index.html" id="backBtn"></a>
+    <div class="lang" role="group" aria-label="زبان">
+      <button id="lfa" aria-pressed="true">فارسی</button>
+      <button id="lsv" aria-pressed="false">Svenska</button>
+    </div>
+  </div>
+  <header class="hero">
+    <div>
+      <h1 id="title">موزه‌های جهان و میراث ایران</h1>
+      <p id="lead">گنجینه‌های تاریخ و هنر ایران در موزه‌های بزرگ جهان پراکنده‌اند. اینجا مهم‌ترینِ آن‌ها را می‌بینید و می‌توانید از راه سایت هر موزه، آثار ایرانی‌اش را آنلاین تماشا کنید.</p>
+    </div>
+    <svg viewBox="0 0 1200 170" aria-hidden="true">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d98a"/><stop offset="1" stop-color="#d4a23a"/></linearGradient></defs>
+      <g fill="url(#g)" opacity=".9">
+        <rect x="0" y="150" width="1200" height="20"/>
+        <rect x="40" y="18" width="1120" height="16" rx="3"/>
+      </g>
+      <g id="cols" fill="url(#g)" opacity=".85"></g>
+    </svg>
+  </header>
+</div>
+
+<style>
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 8px}
+.bar button{min-height:44px;padding:6px 18px;border-radius:999px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(10px);color:var(--ink);font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.bar button[aria-pressed=true]{color:#fff;border-color:transparent;background:var(--c,#13254a)}
+.count{color:var(--soft);font-size:14px;margin:6px 0 0}
+</style>
+<div class="wrap">
+  <div class="bar" id="bar" role="group"></div>
+  <p class="count" id="count"></p>
+</div>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:18px;margin:18px auto 40px}
+.card{position:relative;border-radius:22px;padding:20px 20px 18px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 30%,transparent),var(--glass));border:1px solid var(--line);backdrop-filter:blur(12px);box-shadow:0 6px 22px color-mix(in srgb,var(--c) 22%,transparent);display:flex;flex-direction:column;gap:10px}
+.card .city{font-size:14px;color:var(--soft);display:flex;gap:6px;align-items:center}
+.card .city i{width:10px;height:10px;border-radius:50%;background:var(--c);display:inline-block}
+.card h3{font-size:24px;color:var(--ink)}
+.card p{margin:0;font-size:15.5px}
+.card .k{font-size:14px;color:var(--soft)}
+.card .k b{color:var(--ink);font-weight:700}
+.card a.go{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:6px 18px;border-radius:999px;background:var(--c);color:#fff;text-decoration:none;font-weight:700}
+</style>
+<main class="wrap"><div class="grid" id="grid"></div></main>
+
+<style>
+footer{background:var(--navy);color:#dfe5f2;padding:26px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<footer><div class="wrap"><span id="foot">انجمن ایرانیان سوندبی‌بری</span><span>۲۰۲۶</span></div></footer>
+
+<script>
+{
+const R={
+ all:{fa:'همه',sv:'Alla',c:'#13254a'},
+ iran:{fa:'ایران',sv:'Iran',c:'#2a8a8f'},
+ eu:{fa:'اروپا',sv:'Europa',c:'#3d5fb8'},
+ am:{fa:'آمریکای شمالی',sv:'Nordamerika',c:'#b8453d'},
+ me:{fa:'خاورمیانه',sv:'Mellanöstern',c:'#c08a1e'}
+};
+const M=[
+ {r:'iran',fa:['موزهٔ ملی ایران','تهران'],sv:['Irans nationalmuseum','Teheran'],
+  d:['مهم‌ترین مرجع تاریخ ایران، با دو بخش ایران باستان و دوران اسلامی.','Den viktigaste källan till Irans historia, med en fornsektion och en islamisk sektion.'],
+  k:['آثار پیش از تاریخ، هخامنشی و ساسانی','Förhistoriska, akemenidiska och sasanidiska föremål'],u:'https://irannationalmuseum.ir'},
+ {r:'iran',fa:['کاخ گلستان','تهران'],sv:['Golestanpalatset','Teheran'],
+  d:['کاخ و موزهٔ دورهٔ قاجار و یکی از آثار ثبت‌شدهٔ جهانی یونسکو.','Palats och museum från Qajartiden, på Unescos världsarvslista.'],
+  k:['تالار آینه، نسخه‌های خطی، عکس‌های تاریخی','Spegelsalen, handskrifter, historiska fotografier'],u:'https://golestanpalace.ir'},
+ {r:'iran',fa:['موزهٔ رضا عباسی','تهران'],sv:['Reza Abbasi-museet','Teheran'],
+  d:['نگارگری، خوشنویسی و هنرهای دوران اسلامی ایران.','Miniatyrmåleri, kalligrafi och konst från Irans islamiska period.'],
+  k:['نگاره‌ها و نسخه‌های مصور','Miniatyrer och illustrerade handskrifter'],u:'https://artsandculture.google.com/search?q=Reza%20Abbasi%20Museum'},
+ {r:'iran',fa:['موزهٔ فرش ایران','تهران'],sv:['Irans mattmuseum','Teheran'],
+  d:['فرش‌ها و گلیم‌های تاریخی از سراسر ایران.','Historiska mattor och kelimer från hela Iran.'],
+  k:['فرش‌های دورهٔ صفوی و قاجار','Mattor från safavid- och qajartiden'],u:'https://artsandculture.google.com/search?q=Carpet%20Museum%20of%20Iran'},
+ {r:'iran',fa:['موزهٔ هنرهای معاصر تهران','تهران'],sv:['Teherans museum för samtidskonst','Teheran'],
+  d:['از بزرگ‌ترین گنجینه‌های هنر مدرن و معاصر ایران.','En av de största samlingarna av modern och samtida iransk konst.'],
+  k:['آثار نقاشان نوگرای ایرانی','Verk av iranska modernister'],u:'https://www.tmoca.com'},
+ {r:'eu',fa:['بریتیش میوزیوم','لندن'],sv:['British Museum','London'],
+  d:['یکی از برترین مجموعه‌های هنر ایرانی و اسلامی جهان.','En av världens främsta samlingar av iransk och islamisk konst.'],
+  k:['منشور کوروش، گنجینهٔ جیحون','Kyroscylindern, Oxusskatten'],u:'https://www.britishmuseum.org/collection'},
+ {r:'eu',fa:['موزهٔ لوور','پاریس'],sv:['Louvren','Paris'],
+  d:['آثار کاوش‌های شوش و بخش بزرگ هنرهای اسلامی.','Fynd från utgrävningarna i Susa och en stor islamisk avdelning.'],
+  k:['کاشی‌های سربازان جاویدان، سرستون کاخ داریوش','Bågskyttefrisen, kapitälet från Dareios palats'],u:'https://collections.louvre.fr/en/'},
+ {r:'eu',fa:['موزهٔ ویکتوریا و آلبرت','لندن'],sv:['Victoria and Albert Museum','London'],
+  d:['گنجینهٔ بزرگ سرامیک، فلزکاری و فرش ایرانی.','Stor samling iransk keramik, metallkonst och mattor.'],
+  k:['فرش اردبیل','Ardabilmattan'],u:'https://collections.vam.ac.uk/'},
+ {r:'eu',fa:['ارمیتاژ','سن‌پترزبورگ'],sv:['Eremitaget','Sankt Petersburg'],
+  d:['از غنی‌ترین مجموعه‌های هنر ساسانی در جهان.','En av världens rikaste samlingar av sasanidisk konst.'],
+  k:['ظروف نقرهٔ ساسانی، فرش پازیریک','Sasanidiskt silver, Pazyrykmattan'],u:'https://www.hermitagemuseum.org/'},
+ {r:'eu',fa:['موزه‌های دولتی برلین','برلین'],sv:['Staatliche Museen zu Berlin','Berlin'],
+  d:['موزهٔ هنر اسلامی و موزهٔ خاور نزدیک در جزیرهٔ موزه‌ها؛ ساختمان پرگامون در حال بازسازی است.','Museet för islamisk konst och Främre Asien-museet; Pergamonbyggnaden renoveras.'],
+  k:['نمایشگاه آنلاین «Capturing Iran’s Past»','Onlineutställningen ”Capturing Iran’s Past”'],u:'https://recherche.smb.museum/'},
+ {r:'eu',fa:['کاخ توپکاپی','استانبول'],sv:['Topkapıpalatset','Istanbul'],
+  d:['نسخه‌های خطی نفیس ایرانی در کتابخانهٔ کاخ عثمانی.','Praktfulla persiska handskrifter i det osmanska palatsets bibliotek.'],
+  k:['شاهنامه‌های مصور','Illustrerade Shahnameh-handskrifter'],u:'https://artsandculture.google.com/search?q=Topkapi%20Palace'},
+ {r:'eu',fa:['کتابخانهٔ چستر بیتی','دوبلین'],sv:['Chester Beatty','Dublin'],
+  d:['گنجینهٔ مهم نسخه‌های خطی و نگارگری ایرانی.','Viktig samling persiska handskrifter och miniatyrer.'],
+  k:['نسخه‌های مصور صفوی','Illustrerade safavidiska handskrifter'],u:'https://chesterbeatty.ie/'},
+ {r:'eu',fa:['مجموعهٔ داوید','کپنهاگ'],sv:['Davids Samling','Köpenhamn'],
+  d:['از برجسته‌ترین مجموعه‌های هنر اسلامی و ایرانی در اروپا، نزدیک به سوئد.','En av Europas främsta samlingar av islamisk och iransk konst, nära Sverige.'],
+  k:['سفال، نگاره و فرش ایرانی','Iransk keramik, miniatyrer och mattor'],u:'https://www.davidmus.dk/'},
+ {r:'am',fa:['موزهٔ متروپولیتن','نیویورک'],sv:['Metropolitan Museum of Art','New York'],
+  d:['تالارهای هنر اسلامی و خاور نزدیک باستان.','Salar för islamisk konst och forntida Främre Orienten.'],
+  k:['یافته‌های کاوش‌های نیشابور','Fynd från utgrävningarna i Nishapur'],u:'https://www.metmuseum.org/art/collection/search?q=Iran'},
+ {r:'am',fa:['موزهٔ ملی هنر آسیایی اسمیت‌سونین','واشنگتن'],sv:['Smithsonians museum för asiatisk konst','Washington'],
+  d:['گالری‌های فریر و سکلر با یکی از بهترین مجموعه‌های هنر اسلامی آمریکا.','Freer- och Sacklergallerierna, en av USA:s finaste samlingar av islamisk konst.'],
+  k:['نمایشگاه آنلاین «باغ در هنر ایرانی»','Onlineutställningen om trädgården i iransk konst'],u:'https://asia.si.edu/'},
+ {r:'am',fa:['لاکما','لس‌آنجلس'],sv:['LACMA','Los Angeles'],
+  d:['هنر ایران را از هزارهٔ چهارم پیش از میلاد تا امروز به نمایش می‌گذارد.','Visar iransk konst från 4000-talet f.Kr. till idag.'],
+  k:['سفال، فلزکاری و هنر معاصر ایران','Keramik, metallkonst och samtida iransk konst'],u:'https://collections.lacma.org/'},
+ {r:'am',fa:['موزهٔ هنرهای زیبای هیوستون','هیوستون'],sv:['Museum of Fine Arts, Houston','Houston'],
+  d:['تالارهای هنر جهان اسلام با آثاری از مجموعهٔ حسین افشار.','Salar för den islamiska världens konst, med verk ur Hossein Afshars samling.'],
+  k:['هنر آغازین و متأخر ایران','Tidig och senare iransk konst'],u:'https://www.mfah.org/'},
+ {r:'am',fa:['مؤسسهٔ مطالعهٔ فرهنگ‌های باستانی','شیکاگو'],sv:['Institute for the Study of Ancient Cultures','Chicago'],
+  d:['مؤسسهٔ شرق‌شناسی سابق، با یافته‌های کاوش‌های تخت جمشید.','Tidigare Oriental Institute, med fynd från utgrävningarna i Persepolis.'],
+  k:['سر گاو سنگی تخت جمشید','Stentjurhuvudet från Persepolis'],u:'https://isac.uchicago.edu/'},
+ {r:'am',fa:['موزهٔ آقاخان','تورنتو'],sv:['Aga Khan Museum','Toronto'],
+  d:['نسخه‌های خطی و نگارگری ایرانی در کنار هنر جهان اسلام.','Persiska handskrifter och miniatyrer bland den islamiska världens konst.'],
+  k:['برگ‌هایی از شاهنامهٔ تهماسبی','Blad ur Shah Tahmasps Shahnameh'],u:'https://agakhanmuseum.org/'},
+ {r:'me',fa:['موزهٔ هنر اسلامی','دوحه'],sv:['Museet för islamisk konst','Doha'],
+  d:['آثار ایرانی شاخص در سفال، فلزکاری و فرش.','Framstående iranska verk i keramik, metall och mattor.'],
+  k:['سفال زرین‌فام کاشان','Lysterkeramik från Kashan'],u:'https://mia.org.qa/'},
+ {r:'me',fa:['مجموعهٔ فرجام','دبی'],sv:['Farjamsamlingen','Dubai'],
+  d:['از بهترین مجموعه‌های خصوصی هنر اسلامی جهان.','En av världens främsta privata samlingar av islamisk konst.'],
+  k:['نسخه‌های خطی و نگاره‌های ایرانی','Persiska handskrifter och miniatyrer'],u:'https://artsandculture.google.com/search?q=Farjam%20Collection'}
+];
+const T={
+ fa:{t:'موزه‌های جهان و میراث ایران',l:'گنجینه‌های تاریخ و هنر ایران در موزه‌های بزرگ جهان پراکنده‌اند. اینجا مهم‌ترینِ آن‌ها را می‌بینید و می‌توانید از راه سایت هر موزه، آثار ایرانی‌اش را آنلاین تماشا کنید.',b:'بازگشت به صفحهٔ اصلی',go:'بازدید آنلاین',kk:'آثار شاخص:',n:x=>fa(x)+' موزه',f:'انجمن ایرانیان سوندبی‌بری'},
+ sv:{t:'Världens museer och Irans kulturarv',l:'Skatter ur Irans historia och konst finns spridda på världens stora museer. Här ser du de viktigaste, och via varje museums webbplats kan du se dess iranska verk online.',b:'Tillbaka till startsidan',go:'Besök online',kk:'Kända verk:',n:x=>x+' museer',f:'Iranska föreningen i Sundbyberg'}
+};
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let L='fa',F='all';
+try{const q=new URLSearchParams(location.search).get('lang');const v=localStorage.getItem('muze-lang');L=(q||v)==='sv'?'sv':'fa'}catch(e){}
+const $=id=>document.getElementById(id);
+$('cols').innerHTML=Array.from({length:12},(_,i)=>{const x=70+i*96;return `<rect x="${x}" y="34" width="22" height="116" rx="4"/><path d="M${x-14} 34h50l-6 -10h-38z"/><rect x="${x-6}" y="140" width="34" height="10" rx="2"/>`}).join('');
+function draw(){
+ const t=T[L],li=L==='fa'?0:1;
+ document.documentElement.lang=L;document.documentElement.dir=L==='fa'?'rtl':'ltr';
+ document.title=t.t;$('title').textContent=t.t;$('lead').textContent=t.l;$('foot').textContent=t.f;
+ $('lfa').setAttribute('aria-pressed',L==='fa');$('lsv').setAttribute('aria-pressed',L==='sv');
+ $('bar').innerHTML=Object.entries(R).map(([k,v])=>`<button data-r="${k}" style="--c:${v.c}" aria-pressed="${k===F}">${esc(v[L])}</button>`).join('');
+ const list=M.filter(m=>F==='all'||m.r===F);
+ $('count').textContent=t.n(list.length);
+ $('grid').innerHTML=list.map(m=>{const n=m[L];return `<article class="card" style="--c:${R[m.r].c}">
+  <div class="city"><i></i>${esc(n[1])}</div>
+  <h3>${esc(n[0])}</h3>
+  <p>${esc(m.d[li])}</p>
+  <div class="k"><b>${t.kk}</b> ${esc(m.k[li])}</div>
+  <a class="go" href="${esc(m.u)}" target="_blank" rel="noopener">${t.go}</a></article>`}).join('');
+}
+$('bar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;F=b.dataset.r;draw()});
+$('lfa').addEventListener('click',()=>{L='fa';try{localStorage.setItem('muze-lang',L)}catch(e){}draw()});
+$('lsv').addEventListener('click',()=>{L='sv';try{localStorage.setItem('muze-lang',L)}catch(e){}draw()});
+draw();
+}
+</script>
+</body>
+</html>
