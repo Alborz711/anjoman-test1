@@ -46,7 +46,7 @@ main{max-width:620px;margin:0 auto;padding:14px 12px 40px}
 .hero img,.hero .phw{height:96px;filter:drop-shadow(0 6px 8px rgba(29,63,187,.25))}
 .ph{height:100%;width:100%;object-fit:contain;display:block;pointer-events:none}
 .phw{position:relative;display:inline-block;height:100%}
-.hero .phw img{height:96px;width:auto}
+.hero .phw{width:62px;flex:0 0 62px}.hero .phw img{height:96px;width:62px}
 .phf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .field{display:block;margin:10px 0}
 .field>span{display:block;font-size:13.5px;margin-bottom:5px;color:var(--mute);font-weight:600}
@@ -119,14 +119,22 @@ background:linear-gradient(180deg,rgba(196,242,234,.75),rgba(255,211,226,.6) 70%
 .av{width:62px;height:62px}
 .pn{font-size:13px;font-weight:700;margin:1px 0 4px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hands{display:flex;gap:4px}
-.hand{position:relative;width:56px;height:66px;border:0;padding:0;background:none;border-radius:14px;transition:transform .15s}
+.hand{position:relative;width:clamp(58px,17vw,76px);height:clamp(80px,23vw,104px);border:0;padding:0;background:none;border-radius:14px;transition:transform .15s}
 .hand svg{width:100%;height:100%;filter:drop-shadow(0 4px 4px rgba(29,63,187,.25))}
 .hand:not(:disabled):hover{transform:translateY(-3px)}
 .hand.sel{transform:translateY(-5px)}
 .hand.sel::after{content:"";position:absolute;inset:-4px;border-radius:16px;border:3px solid var(--saffron);box-shadow:0 0 14px rgba(255,180,0,.7)}
 .hand.mine::before{content:"";position:absolute;inset:6px 4px;border-radius:50%;background:radial-gradient(circle,rgba(255,61,110,.4),transparent 70%)}
 .hand:disabled{cursor:default}
-.hand.gone svg{opacity:.45}
+.hand.gone img{opacity:.55}
+.pl .pn{font-size:14px;margin:2px 0 6px;color:var(--lapis)}
+.hand .phw{width:100%;height:100%;display:block}.hand .phw img{width:100%;height:100%}
+.hand.trem>*{animation:trem .09s linear infinite}
+.hand.squeeze>*{animation:squeeze .5s ease-in-out 2}
+.hand.nudge>*{animation:nudge .55s ease-in-out}
+@keyframes trem{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(-1.5px,.5px) rotate(-2deg)}50%{transform:translate(1px,-.5px) rotate(1.5deg)}75%{transform:translate(1.5px,.5px) rotate(-1deg)}}
+@keyframes squeeze{50%{transform:scale(.9,.94)}}
+@keyframes nudge{30%{transform:translateY(-5px) rotate(-3deg)}60%{transform:translateY(1px) rotate(2deg)}}
 .bub{position:absolute;top:-6px;left:50%;transform:translate(-50%,-100%);background:#fff;color:var(--ink);font-weight:900;font-size:15px;padding:3px 10px;border-radius:12px;white-space:nowrap;box-shadow:0 4px 10px rgba(29,63,187,.3);z-index:3;animation:pop .25s ease;pointer-events:none}
 .bub::after{content:"";position:absolute;bottom:-6px;left:50%;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:#fff}
 @keyframes pop{from{transform:translate(-50%,-80%) scale(.6);opacity:0}}
@@ -156,8 +164,6 @@ background:linear-gradient(180deg,rgba(196,242,234,.75),rgba(255,211,226,.6) 70%
 </style>
 <link rel="stylesheet" href="../bazgasht/bazgasht.css">
 <script src="lib/peerjs.min.js"></script>
-<script type="importmap">{"imports":{"three":"../volleyball/lib/three.module.js"}}</script>
-<script type="module" src="stage.js"></script>
 </head>
 <body>
 <header class="top">
@@ -184,7 +190,7 @@ function rnd(n){return Math.floor(Math.random()*n)}
 /* ---------- صحنهٔ سه‌بعدی (آدمک‌های Mixamo) ---------- */
 var TCOL=[0x00b3a4,0xff3d6e],PROG=0,LOADP=null;
 function webgl(){try{var c=document.createElement("canvas");return !!(window.WebGLRenderingContext&&(c.getContext("webgl2")||c.getContext("webgl")))}catch(e){return false}}
-var CAN3D=webgl();
+var CAN3D=false; /* آدمک‌های سه‌بعدی برداشته شدند؛ فقط عکس دست‌ها */
 function G3(){return CAN3D&&window.GP3D&&window.GP3D.ready?window.GP3D:null}
 function load3D(){
   if(!CAN3D)return Promise.resolve(false);
@@ -205,7 +211,7 @@ var HAIR=["#2b1b14","#4a2c1a","#111","#6b4a2e","#8a8a8a","#3b2416"];
 function flower(cx,cy,r){var p="";for(var i=0;i<5;i++){var a=i*72*Math.PI/180-Math.PI/2;p+='<ellipse cx="'+(cx+Math.cos(a)*r*.62).toFixed(1)+'" cy="'+(cy+Math.sin(a)*r*.62).toFixed(1)+'" rx="'+(r*.48).toFixed(1)+'" ry="'+(r*.36).toFixed(1)+'" transform="rotate('+(i*72)+' '+(cx+Math.cos(a)*r*.62).toFixed(1)+' '+(cy+Math.sin(a)*r*.62).toFixed(1)+')" fill="#e0566f" stroke="#9b2a40" stroke-width=".8"/>'}
   return '<g class="flower">'+p+'<circle cx="'+cx+'" cy="'+cy+'" r="'+(r*.32).toFixed(1)+'" fill="#ffd36b" stroke="#c48a14" stroke-width=".8"/></g>'}
 function fistSVG(si,flip){return '<img class="ph" src="dast/fist-'+(flip?1:0)+'.webp" alt="" draggable="false">'}
-function palmSVG(si,flip,withFlower){return '<span class="phw"><img class="ph" src="dast/open-'+(flip?1:0)+'.webp" alt="" draggable="false">'+(withFlower?'<svg class="phf" viewBox="0 0 60 70" aria-hidden="true">'+flower(30,40,13)+'</svg>':'')+'</span>'}
+function palmSVG(si,flip,withFlower){return '<span class="phw"><img class="ph" src="dast/open-'+(flip?1:0)+'.webp" alt="" draggable="false">'+(withFlower?'<svg class="phf" viewBox="0 0 64 100" aria-hidden="true">'+flower(flip?30:34,60,17)+'</svg>':'')+'</span>'}
 function faceSVG(si,hi,style){var s=SKIN[si],d=SKIN_D[si],h=HAIR[hi],hair;
   if(style===0)hair='<path d="M12 33Q11 11 32 11Q53 11 52 33Q47 21 32 21Q17 21 12 33Z" fill="'+h+'"/>';
   else if(style===1)hair='<path d="M10 52Q7 12 32 10Q57 12 54 52L49 52Q51 26 32 21Q13 26 15 52Z" fill="'+h+'"/>';
@@ -336,7 +342,7 @@ function lobby(){
   '<div class="field"><span>'+T("شمار بازیکنان هر تیم","Spelare per lag")+'</span><div class="opts" id="oN">'+[2,3,4].map(function(x){return'<button type="button" data-v="'+x+'" aria-pressed="'+(x===n)+'">'+N(x)+"</button>"}).join("")+"</div></div>"+
   '<div class="field"><span>'+T("امتیاز برد","Poäng för vinst")+'</span><div class="opts" id="oT">'+[3,5,7].map(function(x){return'<button type="button" data-v="'+x+'" aria-pressed="'+(x===t)+'">'+N(x)+"</button>"}).join("")+"</div></div>"+
   '<button class="btn" id="go"'+(L.guest?"":" disabled")+">"+T("شروع بازی","Starta spelet")+'</button><button class="btn ghost" id="cancel">'+T("لغو","Avbryt")+"</button>"+
-  '<p class="tip">'+T("بهتر است دو تیم هم‌زمان در «دورهمی مجازی» سایت باشند تا چهرهٔ هم را ببینند؛ چهره‌خوانی نیمی از این بازی است.","Det är roligast om båda lagen samtidigt är med i webbplatsens ”virtuella träff” så att ni ser varandras ansikten – att läsa ansikten är halva spelet.")+"</p></div>";
+  '<p class="tip">'+T("بهتر است دو تیم هم‌زمان در «دورهمی مجازی» سایت باشند تا چهرهٔ هم را ببینند؛ خواندن چهره‌ها نیمی از لذت این بازی است.","Det är roligast om båda lagen samtidigt är med i webbplatsens ”virtuella träff” så att ni ser varandras ansikten – att läsa ansikten är halva spelet.")+"</p></div>";
   wireOpts("oN","n");wireOpts("oT","target");
   document.getElementById("cancel").onclick=leave;
   document.getElementById("go").onclick=function(){
@@ -436,13 +442,13 @@ function render(v){
     h+="</div></div>";
   }else{
   hidT.players.forEach(function(pl,p){
-    h+='<div class="pl" data-pl="'+p+'">'+faceSVG(pl.skin,pl.hair,pl.style)+'<div class="pn">'+esc(pl.name)+'</div><div class="hands">'+handBtn(v,p,0,pl)+handBtn(v,p,1,pl)+"</div></div>";
+    h+='<div class="pl" data-pl="'+p+'"><div class="pn">'+esc(pl.name)+'</div><div class="hands">'+handBtn(v,p,0,pl)+handBtn(v,p,1,pl)+"</div></div>";
   });
   h+="</div></div>";
   }
   if(v.phase==="hide"&&iHide)h+='<div class="acts"><button class="btn" id="hideB"'+(SEL?"":" disabled")+">"+T("پنهان کن","Göm")+"</button></div>";
   if(v.phase==="guess"&&!iHide&&!v.ai[me])h+='<div class="acts"><button class="btn act-p" id="pB"'+(SEL?"":" disabled")+">"+T("پوچ!","Tomt!")+'</button><button class="btn act-g" id="gB"'+(SEL?"":" disabled")+">"+T("گل!","Gol!")+"</button></div>";
-  if(MODE==="solo"&&v.phase==="guess"&&!iHide)h+='<p class="hint">'+T("به چهره‌ها نگاه کنید؛ گاهی کسی که گل در دست دارد خودش را لو می‌دهد.","Titta på ansiktena – den som håller blomman kan avslöja sig.")+"</p>";
+  if(MODE==="solo"&&v.phase==="guess"&&!iHide)h+='<p class="hint">'+T("به دست‌ها نگاه کنید؛ گاهی دستی که گل در آن است کمی می‌لرزد یا فشرده می‌شود.","Titta på händerna – handen med blomman kan darra eller knipa ihop sig.")+"</p>";
   h+='<button class="btn ghost" id="quit" style="margin-top:16px">'+T("پایان بازی","Avsluta spelet")+"</button>";
   $app.innerHTML=h;
   if(g3){var ov=g3.mount(document.getElementById("slot"));g3.setTeam(v.hider,v.n,TCOL[v.hider],"play");g3.setHands(hstate);ov.innerHTML=ovh}
@@ -458,19 +464,22 @@ function render(v){
 function confirmQuit(){if(confirmQuit._t&&Date.now()-confirmQuit._t<2500)return true;confirmQuit._t=Date.now();toast(T("برای پایان بازی دوباره بزنید.","Tryck igen för att avsluta."));return false}
 function sc(v,i){return'<div class="sc t'+i+(v.hider===i?" hid":"")+'">'+(v.hider===i?'<span class="tag">'+T("گل دست این تیم","Har blomman")+"</span>":"")+'<div class="n">'+esc(v.teams[i].name)+(i===v.me?T(" (شما)"," (ni)"):"")+'</div><div class="v">'+N(v.score[i])+"</div></div>"}
 
-/* ---------- چهره‌خوانی: فقط وقتی تیم رایانه گل را پنهان کرده ---------- */
-function faceEl(p){var e=$app.querySelector('.pl[data-pl="'+p+'"] .av');return e}
-function flash(p,cls,ms){var g3=G3();if(g3){var k={smile:"proud",glance:"glance",glance2:"glance",nerv:"nerv",oh:"look"}[cls];if(!k)return;var hh=(G&&G.gol&&G.gol.p===p)?G.gol.h:rnd(2);g3.tell(p,k,ms,hh);if(k==="nerv")g3.tremble(p,hh,ms*.8);return}var e=faceEl(p);if(!e)return;e.classList.add(cls);setTimeout(function(){e.classList.remove(cls)},ms)}
+/* ---------- لو رفتن با دست: فقط وقتی تیم رایانه گل را پنهان کرده ---------- */
+function handEl(p,h){return $app.querySelector('.hand[data-p="'+p+'"][data-h="'+h+'"]')}
+function flash(p,cls,ms){
+  var k={nerv:"trem",oh:"squeeze",smile:"nudge",glance:"nudge"}[cls];if(!k)return;
+  var h=(G&&G.gol&&G.gol.p===p)?G.gol.h:rnd(2),e=handEl(p,h);if(!e)return;
+  e.classList.remove("trem","squeeze","nudge");void e.offsetWidth;e.classList.add(k);
+  setTimeout(function(){e.classList.remove(k)},ms);
+}
 function startFaces(){
   clearInterval(faceLoop);
-  if(!V||V.phase!=="guess"&&V.phase!=="hide")return;
+  if(!V||V.phase!=="guess")return;
   faceLoop=setInterval(function(){
-    if(!V)return;
-    for(var p=0;p<V.n;p++){if(Math.random()<.18)flash(p,"blink",160);if(Math.random()<.07)flash(p,Math.random()<.5?"glance":"glance2",900);if(Math.random()<.05)flash(p,"brow",700)}
     if(MODE!=="solo"||!G||!G.ai[G.hider]||V.phase!=="guess"||!G.gol)return;
     var L=LV[G.level];
-    if(Math.random()<L.idleTell*.35)flash(G.gol.p,["smile","glance","oh"][rnd(3)],1100);
-    if(Math.random()<L.fake*.35)flash(rnd(G.n),["smile","glance","oh"][rnd(3)],1100);
+    if(Math.random()<L.idleTell*.35)flash(G.gol.p,["smile","oh","nerv"][rnd(3)],1100);
+    if(Math.random()<L.fake*.35)flash(rnd(G.n),["smile","oh","nerv"][rnd(3)],1100);
   },700);
 }
 function react(p){
@@ -495,14 +504,14 @@ function menu(){
   '<div class="sep">'+T("بازی با رایانه","Mot datorn")+"</div>"+
   '<div class="grid2"><div class="field"><span>'+T("شمار بازیکنان هر تیم","Spelare per lag")+'</span><div class="opts" id="oN">'+[2,3,4].map(function(x){return'<button type="button" data-v="'+x+'" aria-pressed="'+(x===n)+'">'+N(x)+"</button>"}).join("")+"</div></div>"+
   '<div class="field"><span>'+T("امتیاز برد","Poäng för vinst")+'</span><div class="opts" id="oT">'+[3,5,7].map(function(x){return'<button type="button" data-v="'+x+'" aria-pressed="'+(x===t)+'">'+N(x)+"</button>"}).join("")+"</div></div></div>"+
-  '<div class="field"><span>'+T("سختی چهره‌خوانی","Svårighet att läsa ansikten")+'</span><div class="opts" id="oL">'+[["easy",T("آسان","Lätt")],["mid",T("متوسط","Medel")],["hard",T("دشوار","Svår")]].map(function(x){return'<button type="button" data-v="'+x[0]+'" aria-pressed="'+(x[0]===lv)+'">'+x[1]+"</button>"}).join("")+"</div></div>"+
+  '<div class="field"><span>'+T("سختی بازی","Svårighetsgrad")+'</span><div class="opts" id="oL">'+[["easy",T("آسان","Lätt")],["mid",T("متوسط","Medel")],["hard",T("دشوار","Svår")]].map(function(x){return'<button type="button" data-v="'+x[0]+'" aria-pressed="'+(x[0]===lv)+'">'+x[1]+"</button>"}).join("")+"</div></div>"+
   '<button class="btn" id="solo">'+T("بازی با رایانه","Spela mot datorn")+"</button>"+
   '<div class="sep">'+T("بازی آنلاین با تیم دیگر","Online mot ett annat lag")+"</div>"+
   '<div class="row"><button class="btn alt" id="mk">'+T("ساختن اتاق","Skapa rum")+'</button><button class="btn alt" id="jn">'+T("پیوستن به اتاق","Gå med i rum")+"</button></div>"+
   '<div id="jbox"'+(q?"":" hidden")+'><label class="field"><span>'+T("کد چهار رقمی اتاق","Rummets fyrsiffriga kod")+'</span><input id="code" inputmode="numeric" maxlength="4" dir="ltr" value="'+esc(q.replace(/\D/g,"").slice(0,4))+'"></label><button class="btn" id="jgo">'+T("پیوستن","Gå med")+"</button></div>"+
   '<details class="rules"><summary>'+T("قانون‌های بازی","Spelregler")+"</summary><ul>"+
-  (SV?"<li>Två lag med lika många spelare. Varje spelare håller fram två knutna händer.</li><li>Det gömmande laget lägger blomman i en av alla händer, i hemlighet.</li><li>Det gissande laget väljer en hand i taget. Säg ”Tomt” om du tror att handen är tom – då öppnas den. Säg ”Gol” om du tror att blomman ligger där.</li><li>Säger ni ”Tomt” om handen med blomman, eller ”Gol” om en tom hand, får det gömmande laget en poäng och gömmer blomman igen.</li><li>Hittar ni blomman (med ”Gol”, eller för att bara den handen är kvar) går blomman över till ert lag, och nu är det ni som gömmer.</li><li>Det första laget som når målpoängen vinner.</li><li>Mot datorn: titta på ansiktena. Den som håller blomman kan avslöja sig – oftare på lätt nivå, nästan aldrig på svår. Ibland blir även andra nervösa för att lura er.</li>"
-  :"<li>دو تیم با شمار بازیکنان برابر. هر بازیکن دو دست بسته‌اش را جلو می‌آورد.</li><li>تیم پنهان‌کننده گل را پنهانی در یکی از همهٔ دست‌ها می‌گذارد.</li><li>تیم حدس‌زننده هر بار یک دست را انتخاب می‌کند. اگر فکر می‌کنید آن دست خالی است «پوچ» بگویید تا باز شود؛ اگر فکر می‌کنید گل در آن است «گل» بگویید.</li><li>اگر روی دستِ گل‌دار «پوچ» بگویید، یا روی دستِ خالی «گل»، تیم پنهان‌کننده یک امتیاز می‌گیرد و دوباره گل را پنهان می‌کند.</li><li>اگر گل را پیدا کنید (با «گل» گفتن، یا چون فقط همان دست مانده)، گل به تیم شما می‌رسد و حالا نوبت شماست که پنهان کنید.</li><li>تیمی که زودتر به امتیاز برد برسد، برنده است.</li><li>در بازی با رایانه به چهره‌ها نگاه کنید: کسی که گل در دست دارد گاهی خودش را لو می‌دهد؛ در سطح آسان بیشتر و در سطح دشوار تقریباً هرگز. گاهی دیگران هم برای فریب دادن شما دستپاچه می‌شوند.</li>")+
+  (SV?"<li>Två lag med lika många spelare. Varje spelare håller fram två knutna händer.</li><li>Det gömmande laget lägger blomman i en av alla händer, i hemlighet.</li><li>Det gissande laget väljer en hand i taget. Säg ”Tomt” om du tror att handen är tom – då öppnas den. Säg ”Gol” om du tror att blomman ligger där.</li><li>Säger ni ”Tomt” om handen med blomman, eller ”Gol” om en tom hand, får det gömmande laget en poäng och gömmer blomman igen.</li><li>Hittar ni blomman (med ”Gol”, eller för att bara den handen är kvar) går blomman över till ert lag, och nu är det ni som gömmer.</li><li>Det första laget som når målpoängen vinner.</li><li>Mot datorn: titta på händerna. Handen med blomman kan darra eller knipa ihop sig – oftare på lätt nivå, nästan aldrig på svår. Ibland darrar även tomma händer för att lura er.</li>"
+  :"<li>دو تیم با شمار بازیکنان برابر. هر بازیکن دو دست بسته‌اش را جلو می‌آورد.</li><li>تیم پنهان‌کننده گل را پنهانی در یکی از همهٔ دست‌ها می‌گذارد.</li><li>تیم حدس‌زننده هر بار یک دست را انتخاب می‌کند. اگر فکر می‌کنید آن دست خالی است «پوچ» بگویید تا باز شود؛ اگر فکر می‌کنید گل در آن است «گل» بگویید.</li><li>اگر روی دستِ گل‌دار «پوچ» بگویید، یا روی دستِ خالی «گل»، تیم پنهان‌کننده یک امتیاز می‌گیرد و دوباره گل را پنهان می‌کند.</li><li>اگر گل را پیدا کنید (با «گل» گفتن، یا چون فقط همان دست مانده)، گل به تیم شما می‌رسد و حالا نوبت شماست که پنهان کنید.</li><li>تیمی که زودتر به امتیاز برد برسد، برنده است.</li><li>در بازی با رایانه به دست‌ها نگاه کنید: دستی که گل در آن است گاهی می‌لرزد یا فشرده می‌شود؛ در سطح آسان بیشتر و در سطح دشوار تقریباً هرگز. گاهی دست‌های خالی هم برای فریب دادن شما می‌لرزند.</li>")+
   "</ul></details></div>";
   wireOpts("oN","n");wireOpts("oT","target");wireOpts("oL","level");
   load3D().then(function(ok){
