@@ -11,6 +11,10 @@ const V3 = THREE.Vector3, Q = THREE.Quaternion;
 const _v1 = new V3(), _v2 = new V3(), _v3 = new V3(), _v4 = new V3(), _v5 = new V3();
 const _q1 = new Q(), _q2 = new Q(), _q3 = new Q(), _q4 = new Q(), _e = new THREE.Euler();
 const FING = ["Index", "Middle", "Ring", "Pinky"];
+/* عکس واقعی دست‌ها: اندازه (متر) و جای مچ از پایین تصویر */
+const HK = 1.4;
+const PH = { open: { h: 0.222, wr: 0.146, up: 0.056 }, fist: { h: 0.168, wr: 0.193, up: 0.043 } };
+const TEX = {};
 
 let R, S, C, clock, wrap, canvas, overlay;
 let chars = [], clips = {}, ready = false, loading = null, failed = false;
@@ -47,6 +51,22 @@ class Char {
     this.ring = new THREE.Mesh(new THREE.RingGeometry(0.28, 0.36, 40), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85, depthWrite: false }));
     this.ring.rotation.x = -Math.PI / 2; this.ring.position.y = 0.012;
     this.root.add(this.ring);
+    this.spr = [0, 1].map((h) => { const m = new THREE.SpriteMaterial({ map: TEX["fist-" + h], transparent: true, depthTest: false }); const sp = new THREE.Sprite(m); sp.renderOrder = 10; sp.visible = false; return sp; });
+  }
+  /* دست Mixamo پنهان می‌شود و عکس واقعی دست جایش می‌نشیند */
+  photos(show) {
+    for (let h = 0; h < 2; h++) {
+      const s = h === 0 ? "Right" : "Left", hb = this.b[s + "Hand"], sp = this.spr[h];
+      hb.scale.setScalar(show ? 0.001 : 1);
+      sp.visible = show && this.root.visible;
+      if (!sp.visible) continue;
+      const o = this.openT[h], kind = o > 0.5 ? "open" : "fist", P = PH[kind], tex = TEX[kind + "-" + h];
+      if (sp.material.map !== tex) { sp.material.map = tex; sp.material.needsUpdate = true; }
+      const pop = 1 - 0.22 * (1 - Math.abs(2 * o - 1));
+      const hh = P.h * HK * pop, ww = hh * tex.image.width / tex.image.height;
+      sp.center.set(0.5, P.wr); sp.scale.set(ww, hh, 1);
+      hb.getWorldPosition(sp.position); sp.position.z += 0.06;
+    }
   }
   aim(bn, cn, dir, w) {
     const b = this.b[bn], c = this.b[cn]; if (!b || !c) return;
@@ -67,8 +87,8 @@ class Char {
       const o = this.openT[h];
       let tx = 0, ty = 0;
       if (this.trem && this.trem.h === h && this.trem.t < this.trem.d) { tx = Math.sin(t * 61 + h) * 0.035; ty = Math.cos(t * 47) * 0.03; }
-      this.aim(s + "Arm", s + "ForeArm", _v5.set(sx * 0.22, -0.38, 0.9), w);
-      this.aim(s + "ForeArm", s + "Hand", _v5.set(-sx * 0.06 + tx, 0.42 - o * 0.12 + ty, 1), w);
+      this.aim(s + "Arm", s + "ForeArm", _v5.set(sx * 0.3, -0.55, 0.75), w);
+      this.aim(s + "ForeArm", s + "Hand", _v5.set(-sx * 0.05 + tx, 1 + ty, 0.5), w);
       const hb = this.b[s + "Hand"];
       if (hb) {
         _q1.copy(this.rest[s + "Hand"]);
@@ -116,13 +136,14 @@ class Char {
   }
   palm(h, out) {
     const s = h === 0 ? "Right" : "Left";
-    const a = this.b[s + "Hand"].getWorldPosition(_v1), m = this.b[s + "HandMiddle1"].getWorldPosition(_v2);
-    return out.copy(a).lerp(m, 0.7);
+    const P = this.openT[h] > 0.5 ? PH.open : PH.fist;
+    this.b[s + "Hand"].getWorldPosition(out); out.y += P.up * HK; out.z += 0.08;
+    return out;
   }
 }
 
 function makeFlower() {
-  const outer = new THREE.Group(), g = new THREE.Group(); g.rotation.x = 1.05; outer.add(g);
+  const outer = new THREE.Group(), g = new THREE.Group(); g.rotation.x = 1.45; outer.add(g);
   const pm = new THREE.MeshStandardMaterial({ color: 0xe01a3c, roughness: 0.55, emissive: 0x2a0008, emissiveIntensity: 0.25 });
   for (let i = 0; i < 6; i++) {
     const p = new THREE.Mesh(new THREE.SphereGeometry(0.028, 16, 10), pm);
@@ -133,6 +154,7 @@ function makeFlower() {
   c.position.y = 0.012; c.scale.y = 0.7; g.add(c);
   const lm = new THREE.MeshStandardMaterial({ color: 0x1f9e5a, roughness: 0.6 });
   [-0.6, 2.4].forEach((a) => { const l = new THREE.Mesh(new THREE.SphereGeometry(0.022, 10, 6), lm); l.scale.set(1.8, 0.25, 0.7); l.position.set(Math.cos(a) * 0.06, -0.004, Math.sin(a) * 0.06); l.rotation.y = -a; g.add(l); });
+  outer.traverse((o) => { o.renderOrder = 11; if (o.material) { o.material.depthTest = false; o.material.transparent = true; } });
   outer.visible = false; outer.scale.setScalar(0.001);
   return outer;
 }
@@ -153,13 +175,16 @@ function load(onProg) {
   if (loading) return loading;
   const L = new GLTFLoader(), got = {}, total = 2.7e6 * 4 + 5e5;
   const pr = (k) => (e) => { got[k] = e.loaded || 0; onProg && onProg(Math.min(0.99, Object.values(got).reduce((a, b) => a + b, 0) / total)); };
-  loading = Promise.all([...MODELS.map((m) => L.loadAsync(ASSET + m + ".glb", pr(m))), L.loadAsync(ASSET + "idle.glb", pr("idle")), L.loadAsync(ASSET + "victory.glb", pr("v")), L.loadAsync(ASSET + "defeated.glb", pr("d"))])
+  const TL = new THREE.TextureLoader();
+  const texP = Promise.all(["open-0", "open-1", "fist-0", "fist-1"].map((k) => TL.loadAsync("dast/" + k + ".webp").then((t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; TEX[k] = t; })));
+  loading = Promise.all([texP, ...MODELS.map((m) => L.loadAsync(ASSET + m + ".glb", pr(m))), L.loadAsync(ASSET + "idle.glb", pr("idle")), L.loadAsync(ASSET + "victory.glb", pr("v")), L.loadAsync(ASSET + "defeated.glb", pr("d"))])
     .then((res) => {
+      res.shift();
       clips.idle = prepClip(res[4].animations[0], restOf(res[4]));
       clips.win = prepClip(res[5].animations[0], restOf(res[5]));
       clips.lose = prepClip(res[6].animations[0], restOf(res[6]));
       setup();
-      chars = res.slice(0, 4).map((g, i) => { const c = new Char(g, i); S.add(c.root); c.root.visible = false; return c; });
+      chars = res.slice(0, 4).map((g, i) => { const c = new Char(g, i); S.add(c.root); c.root.visible = false; c.spr.forEach((sp) => S.add(sp)); return c; });
       for (let i = 0; i < 8; i++) { const f = makeFlower(); S.add(f); flowers.push(f); }
       ready = true; onProg && onProg(1);
     }).catch((e) => { console.error(e); failed = true; onProg && onProg(-1); throw e; });
@@ -186,7 +211,7 @@ function setup() {
 
 function layout() {
   vis = [];
-  chars.forEach((c) => { c.root.visible = false; });
+  chars.forEach((c) => { c.root.visible = false; c.spr.forEach((sp) => { sp.visible = false; }); });
   const order = TEAM_ORDER[team];
   const sp = 0.66;
   for (let p = 0; p < N; p++) {
@@ -231,12 +256,13 @@ function frame() {
     c.open[0] = !!hs[0].open; c.open[1] = !!hs[1].open;
     c.pose(dt, t + p);
     c.root.updateMatrixWorld(true);
+    c.photos(mode === "play");
     for (let h = 0; h < 2; h++) {
       const f = flowers[fi++]; const show = !!hs[h].flower && mode === "play";
       if (show) {
-        c.palm(h, f.position); f.position.y += 0.07; f.visible = true;
-        f.userData.s = Math.min(1, (f.userData.s || 0) + dt * 3); f.scale.setScalar(Math.max(0.001, 2.3 * f.userData.s * c.openT[h])); f.position.z += 0.04; f.rotation.y = Math.sin(t * 1.3 + h) * 0.35;
-      } else { f.userData.s = Math.max(0, (f.userData.s || 0) - dt * 5); f.scale.setScalar(Math.max(0.001, 2.3 * f.userData.s)); if (f.userData.s <= 0) f.visible = false; }
+        c.palm(h, f.position); f.position.z += 0.03; f.visible = true;
+        f.userData.s = Math.min(1, (f.userData.s || 0) + dt * 3); f.scale.setScalar(Math.max(0.001, 1.5 * f.userData.s * c.openT[h])); f.rotation.y = Math.sin(t * 1.3 + h) * 0.35;
+      } else { f.userData.s = Math.max(0, (f.userData.s || 0) - dt * 5); f.scale.setScalar(Math.max(0.001, 1.5 * f.userData.s)); if (f.userData.s <= 0) f.visible = false; }
     }
   });
   for (; fi < flowers.length; fi++) flowers[fi].visible = false;
