@@ -105,12 +105,12 @@ body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;color:#2b2a28;background:#
 .toast.show{transform:translate(-50%,0);visibility:visible}
 
 /* قالب تازه: اسلاید + صدا + بازی + پرسش */
-.sl{position:relative;overflow:hidden;border-radius:18px;touch-action:pan-y}
-.trk{display:flex;transition:transform .35s ease}
+.sl{position:relative;overflow:hidden;border-radius:18px;touch-action:pan-y;transition:height .3s ease}
+.trk{display:flex;align-items:flex-start;transition:transform .35s ease}
 .sd{flex:0 0 100%;min-width:0;display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.95)}
 .sd .art{aspect-ratio:16/9;background:#0b1532}
 .sd .art svg{width:100%;height:100%;display:block}
-.sd .tx{padding:12px 16px 16px;min-height:132px;display:flex;flex-direction:column;justify-content:center}
+.sd .tx{padding:12px 16px 14px;min-height:96px;display:flex;flex-direction:column;justify-content:center}
 .sd .tx i{font-style:normal;font-family:Estedad,Vazirmatn,sans-serif;font-weight:600;font-size:12px;color:color-mix(in srgb,var(--c) 60%,#000)}
 .sd .tx p{margin:4px 0 0;font-size:17px;font-weight:700;line-height:1.85;color:#1b2430}
 .sd .tx h3{margin:2px 0 0;font-size:25px}
@@ -673,7 +673,9 @@ let si=0,sn=0;
 function slideGo(i){sn=document.querySelectorAll('#trk .sd').length;si=Math.max(0,Math.min(sn-1,i));
  $('trk').style.transform=`translateX(${(L==='fa'?1:-1)*si*100}%)`;
  $('spv').disabled=si===0;$('snx').disabled=si===sn-1;
- document.querySelectorAll('#dots button').forEach((b,k)=>b.classList.toggle('on',k===si))}
+ document.querySelectorAll('#dots button').forEach((b,k)=>b.classList.toggle('on',k===si));slFit()}
+function slFit(){const d=document.querySelectorAll('#trk .sd')[si];if(d)$('sl').style.height=d.offsetHeight+'px'}
+window.addEventListener('resize',slFit);document.addEventListener('load',e=>{if(e.target.tagName==='IMG'&&e.target.closest('#trk'))slFit()},true);
 let gmode='w',gW=70,gA=40;
 function game(){const u=UI[L],id=P[cur].id;$('gh').textContent=u.gh;
  $('tabs').innerHTML=`<button class="chip${gmode==='w'?' on':''}" data-m="w">${u.tw}</button><button class="chip${gmode==='a'?' on':''}" data-m="a">${u.ta}</button>`;
@@ -696,7 +698,7 @@ function audioSetup(){const u=UI[L],id=P[cur].id,a=$('audio'),pb=$('play');
  const soon=()=>{pb.disabled=true;$('atm').textContent='';$('bar').hidden=true;$('asoon').hidden=false;$('asoon').textContent=u.auSoon};
  if(!AUF[id]){soon();return}
  if(!(L==='fa'&&HAS_AUDIO.has(AUF[id]))){soon();return}
- pb.onclick=()=>{if(!a.getAttribute('src'))a.src=src;if(a.paused){a.play().then(()=>pb.innerHTML=PAUSE).catch(soon)}else{a.pause();pb.innerHTML=PLAY}};
+ pb.onclick=()=>{if(!a.getAttribute('src'))a.src=src;if(a.paused){a.play().then(()=>pb.innerHTML=PAUSE).catch(e=>{if(e&&e.name==='NotSupportedError')soon()})}else{a.pause();pb.innerHTML=PLAY}};
  a.onended=()=>{pb.innerHTML=PLAY};a.onerror=()=>{if(a.getAttribute('src'))soon()};
  a.ontimeupdate=()=>{if(a.duration){$('abar').style.width=(a.currentTime/a.duration*100)+'%';const r=Math.max(0,a.duration-a.currentTime);$('atm').textContent=fmt(Math.floor(r/60),0)+':'+fmt(Math.floor(r%60),0).padStart(2,L==='fa'?'۰':'0')}};
  $('bar').onclick=e=>{if(a.duration){const r=$('bar').getBoundingClientRect();let f=(e.clientX-r.left)/r.width;if(L==='fa')f=1-f;a.currentTime=f*a.duration}}}
