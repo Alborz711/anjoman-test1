@@ -1,0 +1,2 @@
+فهرست واژه‌های فارسی: an-array-of-persian-words و word-list-fa (پروانهٔ MIT)
+فهرست واژه‌های سوئدی: @arvidbt/swedish-words (پروانهٔ ISC)

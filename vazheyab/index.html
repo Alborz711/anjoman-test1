@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- seo:start -->
+<meta name="description" content="واژه‌یاب روزانه: هر روز یک واژهٔ پنج‌حرفی فارسی یا سوئدی را در شش حدس پیدا کنید. بازی واژه برای هموندان انجمن ایرانیان سوندبی‌بری.">
+<link rel="canonical" href="https://alborz711.github.io/anjoman-test1/vazheyab/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="انجمن ایرانیان سوندبی‌بری">
+<meta property="og:locale" content="fa_IR"><meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:title" content="واژه‌یاب روزانه · انجمن ایرانیان سوندبی‌بری">
+<meta property="og:description" content="هر روز یک واژهٔ پنج‌حرفی را در شش حدس پیدا کنید.">
+<meta property="og:url" content="https://alborz711.github.io/anjoman-test1/vazheyab/">
+<meta property="og:image" content="https://alborz711.github.io/anjoman-test1/tasvir/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://alborz711.github.io/anjoman-test1/tasvir/banner-logo.png">
+<!-- seo:end -->
+<title>واژه‌یاب روزانه · انجمن ایرانیان سوندبی‌بری</title>
+<meta name="theme-color" content="#f3f7ff">
+<style>
+@font-face{font-family:"Vazirmatn";src:url("../takhte-shatranj/fonts/Vazirmatn-wght.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Lalezar";src:url("../takhte-shatranj/fonts/Lalezar-arabic.woff2") format("woff2");font-display:swap}
+:root{--ink:#14202b;--mute:#4d5f6b;--lapis:#1d3fbb;--teal:#00b3a4;--saffron:#ffb400;--rose:#ff3d6e;
+--glass:rgba(255,255,255,.55);--glass2:rgba(255,255,255,.75);--edge:rgba(255,255,255,.9);--line:rgba(29,63,187,.16);
+--g1:#1fd1bd;--g2:#00988b;--y1:#ffcf4d;--y2:#f29d00;--b1:#97a3b6;--b2:#6f7c90;--sh:0 10px 28px rgba(29,63,187,.16)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{min-height:100vh;min-height:100dvh;font-family:"Vazirmatn",Tahoma,sans-serif;color:var(--ink);-webkit-tap-highlight-color:transparent;overflow-x:clip;
+background:radial-gradient(circle at 8% 12%,#ffd3e2 0,transparent 38%),radial-gradient(circle at 95% 8%,#c4f2ea 0,transparent 40%),radial-gradient(circle at 85% 70%,#ffe7b3 0,transparent 38%),radial-gradient(circle at 10% 85%,#d4dcff 0,transparent 42%),#f3f7ff fixed}
+button{font:inherit;color:inherit}
+button:focus-visible{outline:3px solid var(--lapis);outline-offset:2px}
+.top{display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(255,255,255,.6);backdrop-filter:blur(16px) saturate(170%);-webkit-backdrop-filter:blur(16px) saturate(170%);position:sticky;top:0;z-index:5;box-shadow:0 4px 18px rgba(29,63,187,.12)}
+.top::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:linear-gradient(90deg,var(--lapis),var(--teal),var(--saffron),var(--rose))}
+.top h1{flex:1;margin:0;text-align:center;font-family:"Lalezar","Vazirmatn",sans-serif;font-weight:400;font-size:clamp(24px,6vw,34px);line-height:1.2;
+background:linear-gradient(90deg,var(--lapis),var(--teal) 45%,var(--rose));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lang{display:flex;gap:2px;background:var(--glass);border:1px solid var(--edge);border-radius:999px;padding:3px;box-shadow:var(--sh)}
+.lang button{border:0;background:none;border-radius:999px;padding:4px 10px;font-size:12.5px;cursor:pointer;min-height:32px}
+.lang button[aria-pressed=true]{background:linear-gradient(160deg,#ffd45e,var(--saffron));color:#3a2600;font-weight:800}
+main{max-width:520px;margin:0 auto;padding:12px 12px 18px;display:flex;flex-direction:column;gap:10px}
+.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between}
+.seg{display:flex;gap:3px;border:1px solid var(--edge);background:var(--glass);border-radius:999px;padding:3px;box-shadow:var(--sh);backdrop-filter:blur(12px)}
+.seg button{border:0;background:none;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700;cursor:pointer;min-height:36px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:linear-gradient(135deg,var(--lapis),var(--teal));color:#fff;box-shadow:0 4px 10px rgba(0,179,164,.35)}
+.icons{display:flex;gap:6px}
+.ib{height:38px;border-radius:14px;border:1px solid var(--edge);cursor:pointer;font-weight:800;font-size:14.5px;padding:0 13px;box-shadow:var(--sh);color:#fff}
+#bHelp{background:linear-gradient(135deg,#ff7aa0,var(--rose))}
+#bStat{background:linear-gradient(135deg,#ffd45e,var(--saffron));color:#3a2600}
+.day{font-size:14px;color:var(--mute);text-align:center;margin:0}
+.day b{color:var(--lapis)}
+.mode-tag{display:inline-block;margin-inline-start:6px;padding:1px 10px;border-radius:999px;background:linear-gradient(135deg,#ff7aa0,var(--rose));color:#fff;font-size:12.5px;font-weight:700}
+.grid{display:grid;grid-template-rows:repeat(6,1fr);gap:6px;width:min(100%,330px);margin:2px auto 0;padding:10px;border-radius:22px;background:var(--glass);border:1px solid var(--edge);box-shadow:var(--sh);backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%)}
+.row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.tile{aspect-ratio:1;display:grid;place-items:center;border-radius:12px;border:2px solid var(--line);background:rgba(255,255,255,.7);
+font-weight:800;font-size:clamp(22px,7vw,30px);line-height:1;text-transform:uppercase;user-select:none;transition:border-color .12s,transform .12s;color:var(--ink)}
+.tile.f{border-color:var(--lapis);transform:scale(1.05);background:#fff}
+.tile.g,.tile.y,.tile.b{border-color:transparent;box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.15),0 3px 8px rgba(20,32,43,.2);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.tile.g{background:linear-gradient(160deg,var(--g1),var(--g2))}
+.tile.y{background:linear-gradient(160deg,var(--y1),var(--y2))}
+.tile.b{background:linear-gradient(160deg,var(--b1),var(--b2))}
+.tile.flip{animation:flip .5s ease both}
+@keyframes flip{0%{transform:rotateX(0)}45%{transform:rotateX(90deg)}55%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+.row.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.row.win .tile{animation:hop .5s ease both}
+@keyframes hop{40%{transform:translateY(-12px)}70%{transform:translateY(2px)}}
+.joined{min-height:30px;text-align:center;font-size:22px;font-weight:800;color:var(--lapis);margin:0}
+.kb{display:flex;flex-direction:column;gap:6px;margin-top:auto;user-select:none;padding:8px 6px;border-radius:20px;background:rgba(255,255,255,.35);border:1px solid var(--edge);backdrop-filter:blur(12px)}
+.kr{display:flex;gap:4px;justify-content:center}
+.k{flex:1 1 0;max-width:44px;height:50px;border:1px solid rgba(255,255,255,.95);border-radius:10px;cursor:pointer;font-weight:800;font-size:clamp(15px,4.6vw,19px);color:var(--ink);
+background:linear-gradient(170deg,#fff,rgba(255,255,255,.7));box-shadow:0 2px 0 rgba(29,63,187,.18),0 3px 6px rgba(20,32,43,.1);padding:0}
+.k.wide{max-width:none;flex:1.7 1 0;font-size:14px;color:#fff;background:linear-gradient(135deg,var(--lapis),#3f6bff);border-color:transparent}
+.k.g{background:linear-gradient(160deg,var(--g1),var(--g2));color:#fff;border-color:transparent}
+.k.y{background:linear-gradient(160deg,var(--y1),var(--y2));color:#fff;border-color:transparent}
+.k.b{background:linear-gradient(160deg,#c3cad6,#a6b0bf);color:#eef1f6;border-color:transparent}
+.k:active{transform:translateY(1px)}
+.toast{position:fixed;top:72px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-weight:700;padding:9px 18px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.25);z-index:30;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+.ov{position:fixed;inset:0;background:rgba(40,52,90,.28);backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px;z-index:20}
+.box{width:min(440px,100%);max-height:92vh;overflow:auto;background:rgba(255,255,255,.82);backdrop-filter:blur(18px) saturate(170%);border:1px solid #fff;border-radius:24px;padding:18px 18px 16px;box-shadow:0 24px 50px rgba(29,63,187,.25);position:relative}
+.box h2{font-family:"Lalezar","Vazirmatn",sans-serif;font-weight:400;font-size:30px;margin:0 0 6px;text-align:center;line-height:1.25;background:linear-gradient(90deg,var(--lapis),var(--teal),var(--rose));-webkit-background-clip:text;background-clip:text;color:transparent}
+.box p{margin:6px 0;font-size:15.5px;line-height:1.75}
+.x{position:absolute;top:10px;inset-inline-end:10px;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:18px;line-height:1}
+.ans{display:flex;flex-direction:column;align-items:center;gap:2px;margin:8px 0 10px;padding:10px;border-radius:18px;background:linear-gradient(135deg,rgba(0,179,164,.14),rgba(29,63,187,.12));border:1px solid #fff}
+.ans .w{font-size:34px;font-weight:900;color:var(--lapis);line-height:1.3}
+.ans .m{font-size:15px;color:var(--mute)}
+.ans .m b{color:var(--rose)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;margin:10px 0}
+.stats>div{padding:6px 2px;border-radius:14px;background:rgba(255,255,255,.7);border:1px solid #fff}
+.stats>div:nth-child(1) b{color:var(--lapis)}.stats>div:nth-child(2) b{color:var(--teal)}.stats>div:nth-child(3) b{color:#e09a00}.stats>div:nth-child(4) b{color:var(--rose)}
+.stats b{display:block;font-size:24px;font-weight:900;line-height:1.2}
+.stats span{font-size:12px;color:var(--mute);line-height:1.3;display:block}
+.dist{display:flex;flex-direction:column;gap:4px;margin:6px 0 12px}
+.dr{display:flex;align-items:center;gap:6px;font-size:14px}
+.dr i{font-style:normal;width:14px;text-align:center;font-weight:700}
+.dr span{display:block;min-width:24px;padding:2px 8px;border-radius:7px;background:linear-gradient(90deg,#aab8e8,#8aa0e0);color:#fff;font-weight:800;text-align:end}
+.dr span.me{background:linear-gradient(90deg,var(--g1),var(--g2))}
+.next{text-align:center;font-size:14px;color:var(--mute);margin:4px 0 10px}
+.next b{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums;direction:ltr}
+.btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.btn{min-height:42px;padding:0 18px;border-radius:999px;border:0;cursor:pointer;font-weight:800;font-size:15px;background:linear-gradient(135deg,#ffd45e,var(--saffron));color:#3a2600;box-shadow:0 4px 12px rgba(255,180,0,.4)}
+.btn.g{background:linear-gradient(135deg,var(--lapis),var(--teal));color:#fff;box-shadow:0 4px 12px rgba(0,179,164,.35)}
+.ex{display:flex;gap:5px;margin:6px 0 2px;width:200px}
+.ex .tile{font-size:20px;border-radius:9px;flex:1}
+.h3{font-weight:800;color:var(--rose);margin-top:12px}
+@media(prefers-reduced-motion:reduce){.tile.flip,.row.shake,.row.win .tile{animation:none}}
+@media(max-height:690px){.k{height:44px}.grid{width:min(100%,290px)}.joined{min-height:24px;font-size:18px}}
+</style>
+<link rel="stylesheet" href="../bazgasht/bazgasht.css">
+</head>
+<body>
+<header class="top">
+  <a class="bzg" href="../index.html" id="back">→ بازگشت</a>
+  <h1 id="ttl">واژه‌یاب روزانه</h1>
+  <div class="lang"><button type="button" id="bFa" aria-pressed="true">فا</button><button type="button" id="bSv" aria-pressed="false">SV</button></div>
+</header>
+
+<main>
+  <div class="bar">
+    <div class="seg" role="group" id="gsel">
+      <button type="button" data-g="fa" id="gFa">واژهٔ فارسی</button>
+      <button type="button" data-g="sv" id="gSv">Svenskt ord</button>
+    </div>
+    <div class="icons">
+      <button type="button" class="ib" id="bHelp">راهنما</button>
+      <button type="button" class="ib" id="bStat" aria-label="آمار">آمار</button>
+    </div>
+  </div>
+  <p class="day" id="day"></p>
+  <div class="grid" id="grid"></div>
+  <p class="joined" id="joined" aria-live="polite"></p>
+  <div class="kb" id="kb"></div>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<div class="ov" id="ovHelp" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="hT">
+  <button type="button" class="x" data-close aria-label="بستن">×</button>
+  <h2 id="hT"></h2><div id="hBody"></div>
+  <div class="btns" style="margin-top:12px"><button type="button" class="btn" data-close id="hGo"></button></div>
+</div></div>
+
+<div class="ov" id="ovEnd" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="eT">
+  <button type="button" class="x" data-close aria-label="بستن">×</button>
+  <h2 id="eT"></h2>
+  <div class="ans" id="eAns"></div>
+  <div class="stats" id="eStats"></div>
+  <div class="dist" id="eDist"></div>
+  <div class="next" id="eNext"></div>
+  <div class="btns" id="eBtns"></div>
+</div></div>
+
+<script src="words-fa.js"></script>
+<script src="words-sv.js"></script>
+<script>
+(function(){
+"use strict";
+/* ---------- واژه‌های پاسخ (با معنی برای تمرین زبان) ---------- */
+var ANS_FA=[["آسمان","himmel"],["ستاره","stjärna"],["دریچه","lucka, litet fönster"],["باران","regn"],["پاییز","höst"],["پرنده","fågel"],["مهتاب","månsken"],["شکوفه","blom (på fruktträd)"],["بنفشه","viol"],["آیینه","spegel"],
+["پنجره","fönster"],["نوروز","nouruz, persiskt nyår"],["قصیده","qasida, lång lovdikt"],["رباعی","rubai, fyrradig dikt"],["دیوان","diktsamling"],["آموزش","undervisning"],["آرامش","lugn, ro"],["دوستی","vänskap"],["ترانه","sång, visa"],["سنتور","santur, persiskt hackbräde"],
+["بازار","basar, marknad"],["میدان","torg"],["مسافر","resenär"],["چمدان","resväska"],["روستا","by"],["انگور","vindruva"],["خربزه","melon"],["گیلاس","körsbär"],["نارنج","pomerans"],["بادام","mandel"],
+["ادویه","krydda"],["نانوا","bagare"],["سماور","samovar"],["فنجان","kopp"],["گلدان","vas, blomkruka"],["نقاشی","målning"],["مناره","minaret"],["ایوان","veranda, iwan"],["باغچه","trädgårdsland"],["فواره","fontän"],
+["کبوتر","duva"],["گنجشک","sparv"],["طاووس","påfågel"],["خرگوش","kanin"],["سنجاب","ekorre"],["زنبور","bi"],["مورچه","myra"],["دلفین","delfin"],["جزیره","ö"],["آبشار","vattenfall"],
+["طوفان","storm"],["سپیده","gryning"],["سیاره","planet"],["کیوان","Saturnus"],["ناهید","Venus"],["تقویم","kalender"],["دقیقه","minut"],["تاریخ","historia; datum"],["شمشیر","svärd"],["آزادی","frihet"],
+["فرهنگ","kultur"],["شطرنج","schack"],["پیاده","till fots; bonde (i schack)"],["فانوس","lykta"],["صندلی","stol"],["مهمان","gäst"],["برادر","bror"],["خواهر","syster"],["عروسی","bröllop"],["لبخند","leende"],
+["دیدار","möte, besök"],["پیغام","meddelande"],["یاسمن","jasmin"],["جوانه","grodd, knopp"],["نمایش","föreställning"],["سینما","bio"],["شاگرد","elev"],["مدرسه","skola"],["تمرین","övning"],["ترازو","våg"],
+["آهنگر","smed"],["شلوار","byxor"],["دستکش","handske"],["جوراب","strumpa"],["شکلات","choklad"],["بستنی","glass"],["بشقاب","tallrik"],["چنگال","gaffel"],["لیوان","glas"],["یخچال","kylskåp"],
+["بخاری","kamin"],["پلکان","trappa"],["دیوار","vägg"],["سیمان","cement"],["پیامک","sms"],["نشانی","adress"],["پستچی","brevbärare"],["جایزه","pris"],["پایان","slut"],["آینده","framtid"],
+["گذشته","det förflutna"],["اکنون","nu"],["همیشه","alltid"],["نزدیک","nära"],["تاریک","mörk"],["طلایی","gyllene"],["یاقوت","rubin"],["الماس","diamant"],["دینار","dinar"],["ستایش","beröm, lovord"],
+["صابون","tvål"],["سوغات","souvenir"],["استاد","mästare, lärare"],["هیاهو","oväsen"],["توانا","kunnig, stark"],["سادگی","enkelhet"],["تسکین","lindring"],["تماشا","att titta på"],["قورمه","ghormeh, persisk gryta"]];
+var ANS_SV=[["fågel","پرنده"],["skola","مدرسه"],["kväll","شامگاه، سرِ شب"],["frukt","میوه"],["kaffe","قهوه"],["äpple","سیب"],["päron","گلابی"],["banan","موز"],["lampa","چراغ"],["matta","فرش"],
+["lycka","خوشبختی"],["hjälp","کمک"],["fråga","پرسش"],["musik","موسیقی"],["dansa","رقصیدن"],["spela","بازی کردن؛ نواختن"],["slott","کاخ"],["kalas","مهمانی، جشن"],["tårta","کیک"],["krans","تاج گل"],
+["segel","بادبان"],["björn","خرس"],["svans","دُم"],["stolt","سربلند"],["värld","جهان"],["fjäll","کوهستان"],["dimma","مه"],["storm","توفان"],["blixt","آذرخش"],["frost","یخ‌بندان"],
+["värme","گرما"],["svamp","قارچ"],["penna","قلم، خودکار"],["timme","ساعت (شصت دقیقه)"],["minut","دقیقه"],["vecka","هفته"],["datum","تاریخ (روز)"],["ålder","سن"],["gryta","دیگ؛ خورش"],["soppa","سوپ"],
+["smaka","چشیدن"],["tröja","پلیور"],["byxor","شلوار"],["mössa","کلاه پشمی"],["vante","دستکش یک‌انگشتی"],["jacka","کاپشن"],["kudde","بالش"],["täcke","لحاف"],["grind","دروازهٔ حیاط"],["sjöar","دریاچه‌ها"],
+["resor","سفرها"],["lekar","بازی‌ها"],["bilar","خودروها"],["glass","بستنی"],["piano","پیانو"],["flöjt","فلوت"],["roman","رمان"],["konst","هنر"],["kakor","کلوچه‌ها"]];
+
+var DICT={fa:new Set((window.VY_FA||"").split(" ")),sv:new Set((window.VY_SV||"").split(" "))};
+ANS_FA.forEach(function(a){DICT.fa.add(a[0])});ANS_SV.forEach(function(a){DICT.sv.add(a[0])});
+
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffled(a,seed){var r=rng(seed),b=a.slice();for(var i=b.length-1;i>0;i--){var j=Math.floor(r()*(i+1));var t=b[i];b[i]=b[j];b[j]=t}return b}
+var ORDER={fa:shuffled(ANS_FA,711),sv:shuffled(ANS_SV,1402)};
+var DAY0=Date.UTC(2026,11,13); // روز ۱ = ۱۳ دسامبر ۲۰۲۶
+function dayNo(){var d=new Date();return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-DAY0)/864e5)+1}
+
+/* ---------- متن‌ها ---------- */
+var FAD="۰۱۲۳۴۵۶۷۸۹";
+function fa(n){return String(n).replace(/\d/g,function(d){return FAD[d]})}
+var T={
+fa:{back:"→ بازگشت",ttl:"واژه‌یاب روزانه",help:"راهنما",stat:"آمار",day:function(n){return "واژهٔ روز <b>"+fa(n)+"</b>"},practice:"بازی آزاد",
+ short:"واژه پنج حرف دارد",notword:"این واژه در فهرست نیست",enter:"ثبت",del:"پاک",
+ win:["شگفت‌انگیز!","استادانه!","آفرین!","عالی!","خوب بود!","به‌موقع!"],lose:"این بار نشد",meaning:"به سوئدی: ",meaningSv:"به فارسی: ",
+ st:["بازی","٪ برد","پی‌درپی","بیشترین پی‌درپی"],next:"واژهٔ بعدی تا",share:"هم‌رسانی نتیجه",more:"بازی آزاد",again:"یک واژهٔ دیگر",close:"بستن",copied:"نتیجه رونوشت شد",
+ htitle:"چگونه بازی کنیم",hgo:"شروع کنیم",gFa:"واژهٔ فارسی",gSv:"واژهٔ سوئدی",
+ hbody:'<p>هر روز یک واژهٔ پنج‌حرفی تازه دارید و شش بار فرصت دارید آن را پیدا کنید. واژهٔ هر روز برای همهٔ هموندان یکی است.</p><p>یک واژهٔ پنج‌حرفی بنویسید و «ثبت» را بزنید. رنگ خانه‌ها نشان می‌دهد چقدر نزدیک شده‌اید:</p>'+
+ '<div class="ex" dir="rtl"><div class="tile g">ب</div><div class="tile">ا</div><div class="tile">ر</div><div class="tile">ا</div><div class="tile">ن</div></div><p><b>سبز:</b> «ب» در واژه هست و جایش هم درست است.</p>'+
+ '<div class="ex" dir="rtl"><div class="tile">س</div><div class="tile y">ت</div><div class="tile">ا</div><div class="tile">ر</div><div class="tile">ه</div></div><p><b>زرد:</b> «ت» در واژه هست، ولی جای دیگری.</p>'+
+ '<div class="ex" dir="rtl"><div class="tile">د</div><div class="tile">ی</div><div class="tile">و</div><div class="tile b">ا</div><div class="tile">ن</div></div><p><b>خاکستری:</b> «ا» در واژه نیست.</p>'+
+ '<p class="h3">چند نکته</p><p>«آ» و «ا» دو حرف جدا به شمار می‌آیند. واژه‌ها بی‌نیم‌فاصله و بی‌اعراب نوشته می‌شوند. هر حرف می‌تواند بیش از یک بار بیاید.</p><p>زیر جدول، واژه‌ای که می‌نویسید پیوسته نشان داده می‌شود تا خواندنش آسان‌تر باشد.</p><p>با دکمهٔ «واژهٔ سوئدی» همین بازی را با واژه‌های سوئدی انجام دهید؛ پس از هر بازی معنی واژه به زبان دیگر هم نشان داده می‌شود.</p><p>پس از بازی روزانه می‌توانید با «بازی آزاد» هر چند بار که بخواهید با واژه‌های دیگر تمرین کنید؛ بازی آزاد در آمار شمرده نمی‌شود.</p>',
+ sharetxt:function(g,n,r){return "واژه‌یاب روزانه · "+(g==="fa"?"فارسی":"سوئدی")+" · روز "+fa(n)+" · "+(r?fa(r)+" از ۶":"این بار نشد")+"\nانجمن ایرانیان سوندبی‌بری"}},
+sv:{back:"← Tillbaka",ttl:"Dagens ord",help:"Hjälp",stat:"Statistik",day:function(n){return "Dagens ord nr <b>"+n+"</b>"},practice:"Fri träning",
+ short:"Ordet ska ha fem bokstäver",notword:"Ordet finns inte i listan",enter:"Enter",del:"Radera",
+ win:["Fantastiskt!","Mästerligt!","Bravo!","Utmärkt!","Bra gjort!","Puh, i sista stund!"],lose:"Inte den här gången",meaning:"På svenska: ",meaningSv:"På persiska: ",
+ st:["Spelade","% vunna","I rad","Längst i rad"],next:"Nästa ord om",share:"Dela resultat",more:"Fri träning",again:"Ett ord till",close:"Stäng",copied:"Resultatet har kopierats",
+ htitle:"Så spelar du",hgo:"Nu kör vi",gFa:"Persiskt ord",gSv:"Svenskt ord",
+ hbody:'<p>Varje dag finns ett nytt ord med fem bokstäver, och du har sex försök att hitta det. Dagens ord är detsamma för alla medlemmar.</p><p>Skriv ett ord med fem bokstäver och tryck Enter. Färgerna visar hur nära du är:</p>'+
+ '<div class="ex" dir="ltr"><div class="tile g">F</div><div class="tile">R</div><div class="tile">U</div><div class="tile">K</div><div class="tile">T</div></div><p><b>Grön:</b> F finns i ordet och står på rätt plats.</p>'+
+ '<div class="ex" dir="ltr"><div class="tile">S</div><div class="tile y">K</div><div class="tile">O</div><div class="tile">L</div><div class="tile">A</div></div><p><b>Gul:</b> K finns i ordet men på en annan plats.</p>'+
+ '<div class="ex" dir="ltr"><div class="tile">D</div><div class="tile">I</div><div class="tile">M</div><div class="tile b">M</div><div class="tile">A</div></div><p><b>Grå:</b> ordet har inget andra M.</p>'+
+ '<p class="h3">Bra att veta</p><p>I det persiska ordet räknas «آ» och «ا» som två olika bokstäver.</p><p>Med knappen ”Persiskt ord” spelar du med persiska ord. Efter varje spel visas ordets betydelse på det andra språket.</p><p>När dagens ord är klart kan du träna med fler ord under ”Fri träning”. Träningen räknas inte i statistiken.</p>',
+ sharetxt:function(g,n,r){return "Dagens ord · "+(g==="fa"?"persiska":"svenska")+" · nr "+n+" · "+(r?r+"/6":"X/6")+"\nIranska föreningen i Sundbyberg"}}
+};
+
+/* ---------- صفحه‌کلیدها ---------- */
+var KB={fa:[["ض","ص","ث","ق","ف","غ","ع","ه","خ","ح","ج","چ"],["ش","س","ی","ب","ل","ا","ت","ن","م","ک","گ"],["ENTER","ظ","ط","ز","ر","ذ","د","پ","و","ژ","آ","DEL"]],
+        sv:[["q","w","e","r","t","y","u","i","o","p","å"],["a","s","d","f","g","h","j","k","l","ö","ä"],["ENTER","z","x","c","v","b","n","m","DEL"]]};
+
+var $=function(id){return document.getElementById(id)};
+var store={get:function(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+var lang=store.get("lang")==="sv"?"sv":"fa";
+var G=store.get("vy-g")||(lang==="sv"?"sv":"fa");
+var S=null; // وضعیت بازی جاری
+var busy=false;
+
+function U(){return T[lang]}
+function key(g,n){return "vy-"+g+"-"+n}
+function stats(g){return store.get("vy-stats-"+g)||{played:0,won:0,streak:0,max:0,dist:[0,0,0,0,0,0],last:0}}
+
+function load(g,practice){
+  var n=dayNo();
+  if(practice){
+    var list=ORDER[g],today=list[((n-1)%list.length+list.length)%list.length][0],pick;
+    do{pick=list[Math.floor(Math.random()*list.length)]}while(pick[0]===today&&list.length>1);
+    S={g:g,n:n,practice:true,ans:pick[0],mean:pick[1],rows:[],cur:"",done:false,won:false};
+  }else{
+    var L=ORDER[g],a=L[((n-1)%L.length+L.length)%L.length];
+    var saved=store.get(key(g,n));
+    S={g:g,n:n,practice:false,ans:a[0],mean:a[1],rows:saved?saved.rows:[],cur:"",done:saved?saved.done:false,won:saved?saved.won:false};
+  }
+  build();
+}
+function save(){if(!S.practice)store.set(key(S.g,S.n),{rows:S.rows,done:S.done,won:S.won})}
+
+function score(guess,ans){
+  var g=Array.from(guess),a=Array.from(ans),r=["b","b","b","b","b"],cnt={},i;
+  for(i=0;i<5;i++){if(g[i]===a[i])r[i]="g";else cnt[a[i]]=(cnt[a[i]]||0)+1}
+  for(i=0;i<5;i++){if(r[i]!=="g"&&cnt[g[i]]>0){r[i]="y";cnt[g[i]]--}}
+  return r;
+}
+
+function build(){
+  var u=U(),dir=S.g==="fa"?"rtl":"ltr";
+  $("day").innerHTML=u.day(S.n)+(S.practice?'<span class="mode-tag">'+u.practice+"</span>":"");
+  var gr=$("grid");gr.innerHTML="";gr.dir=dir;
+  for(var r=0;r<6;r++){var row=document.createElement("div");row.className="row";row.dir=dir;
+    for(var c=0;c<5;c++){var t=document.createElement("div");t.className="tile";row.appendChild(t)}gr.appendChild(row)}
+  var kb=$("kb");kb.innerHTML="";kb.dir=S.g==="fa"?"rtl":"ltr";
+  KB[S.g].forEach(function(line){var kr=document.createElement("div");kr.className="kr";
+    line.forEach(function(k){var b=document.createElement("button");b.type="button";b.className="k";b.dataset.k=k;
+      if(k==="ENTER"){b.textContent=u.enter;b.classList.add("wide")}else if(k==="DEL"){b.textContent=u.del;b.classList.add("wide");b.setAttribute("aria-label",u.del)}else b.textContent=S.g==="sv"?k.toUpperCase():k;
+      kr.appendChild(b)});kb.appendChild(kr)});
+  S.rows.forEach(function(w,i){paintRow(i,w,false)});
+  paintKeys();drawCur();
+  $("gFa").setAttribute("aria-pressed",S.g==="fa");$("gSv").setAttribute("aria-pressed",S.g==="sv");
+}
+function rowEl(i){return $("grid").children[i]}
+function paintRow(i,w,anim,cb){
+  var res=score(w,S.ans),tiles=rowEl(i).children,L=Array.from(w);
+  for(var c=0;c<5;c++){(function(c){var t=tiles[c];t.textContent=L[c];
+    if(anim){t.classList.add("f");setTimeout(function(){t.classList.add("flip");setTimeout(function(){t.classList.remove("f");t.classList.add(res[c])},250)},c*280)}
+    else{t.className="tile "+res[c]}})(c)}
+  if(anim)setTimeout(function(){cb&&cb()},5*280+300);
+}
+function paintKeys(){
+  var best={};
+  S.rows.forEach(function(w){var r=score(w,S.ans);Array.from(w).forEach(function(ch,i){var v=r[i],o=best[ch];if(o==="g")return;if(v==="g"||o!=="y"&&v==="y"||!o)best[ch]=v})});
+  document.querySelectorAll("#kb .k").forEach(function(b){var k=b.dataset.k;b.classList.remove("g","y","b");if(best[k])b.classList.add(best[k])});
+}
+function drawCur(){
+  var i=S.rows.length;if(i>5||S.done){$("joined").textContent="";return}
+  var tiles=rowEl(i).children,L=Array.from(S.cur);
+  for(var c=0;c<5;c++){tiles[c].textContent=L[c]||"";tiles[c].className="tile"+(L[c]?" f":"")}
+  $("joined").textContent=S.g==="fa"?S.cur:S.cur.toUpperCase();
+}
+function toast(m,ms){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove("on")},ms||1600)}
+
+function norm(ch){
+  if(S.g==="fa"){ch=ch.replace("ي","ی").replace("ك","ک").replace("ى","ی").replace("أ","ا").replace("إ","ا");return /^[آابپتثجچحخدذرزژسشصضطظعغفقکگلمنوهی]$/.test(ch)?ch:null}
+  ch=ch.toLowerCase();return /^[a-zåäö]$/.test(ch)?ch:null;
+}
+function press(k){
+  if(busy||S.done)return;
+  if(k==="DEL"){S.cur=Array.from(S.cur).slice(0,-1).join("");drawCur();return}
+  if(k==="ENTER"){submit();return}
+  var ch=norm(k);if(!ch)return;
+  if(Array.from(S.cur).length<5){S.cur+=ch;drawCur()}
+}
+function submit(){
+  var u=U(),i=S.rows.length;
+  if(Array.from(S.cur).length<5){shake(i);toast(u.short);return}
+  if(!DICT[S.g].has(S.cur)){shake(i);toast(u.notword);return}
+  var w=S.cur;S.rows.push(w);S.cur="";$("joined").textContent="";busy=true;
+  var won=w===S.ans;
+  if(won||S.rows.length===6){S.done=true;S.won=won;if(!S.practice)record(won,S.rows.length)}
+  save();
+  paintRow(i,w,true,function(){busy=false;paintKeys();
+    if(won){rowEl(i).classList.add("win");setTimeout(function(){end(true)},900)}
+    else if(S.done){setTimeout(function(){end(false)},400)}
+    else drawCur();
+  });
+}
+function shake(i){var r=rowEl(i);if(!r)return;r.classList.remove("shake");void r.offsetWidth;r.classList.add("shake")}
+function record(won,n){
+  var s=stats(S.g);if(s.last===S.n)return;
+  s.played++;if(won){s.won++;s.dist[n-1]++;s.streak=(s.last===S.n-1?s.streak:0)+1;s.max=Math.max(s.max,s.streak)}else s.streak=0;
+  s.last=S.n;store.set("vy-stats-"+S.g,s);
+}
+
+/* ---------- پنجره‌ها ---------- */
+function open(id){$(id).hidden=false;var f=$(id).querySelector(".btn,.x");f&&f.focus()}
+function closeAll(){document.querySelectorAll(".ov").forEach(function(o){o.hidden=true});clearInterval(end._t)}
+document.querySelectorAll(".ov").forEach(function(o){o.addEventListener("click",function(e){if(e.target===o||e.target.hasAttribute("data-close"))closeAll()})});
+
+function end(won,onlyStats){
+  var u=U(),s=stats(S.g);
+  $("eT").textContent=onlyStats?u.stat:(won?u.win[S.rows.length-1]:u.lose);
+  if(S.done){
+    $("eAns").hidden=!S.done;
+    $("eAns").innerHTML='<div class="w" dir="'+(S.g==="fa"?"rtl":"ltr")+'">'+(S.g==="fa"?S.ans:S.ans.toUpperCase())+'</div><div class="m">'+(S.g==="fa"?u.meaning:u.meaningSv)+"<b>"+S.mean+"</b></div>";
+  }else $("eAns").hidden=true;
+  var pct=s.played?Math.round(100*s.won/s.played):0,N=lang==="fa"?fa:String;
+  $("eStats").innerHTML=[s.played,pct,s.streak,s.max].map(function(v,i){return "<div><b>"+N(v)+"</b><span>"+u.st[i]+"</span></div>"}).join("");
+  var mx=Math.max.apply(null,s.dist.concat([1]));
+  $("eDist").innerHTML=s.dist.map(function(v,i){var me=!S.practice&&S.won&&S.rows.length===i+1;return '<div class="dr"><i>'+N(i+1)+'</i><span class="'+(me?"me":"")+'" style="width:'+Math.max(8,Math.round(100*v/mx))+'%">'+N(v)+"</span></div>"}).join("");
+  var b="";
+  if(S.done&&!S.practice)b+='<button type="button" class="btn" id="eShare">'+u.share+"</button>";
+  if(S.done||onlyStats)b+='<button type="button" class="btn g" id="eMore">'+(S.practice?u.again:u.more)+"</button>";
+  $("eBtns").innerHTML=b;
+  var sh=$("eShare");if(sh)sh.onclick=shareRes;
+  var mo=$("eMore");if(mo)mo.onclick=function(){closeAll();load(S.g,true)};
+  tick();clearInterval(end._t);end._t=setInterval(tick,1000);
+  open("ovEnd");
+}
+function tick(){
+  var u=U(),d=new Date(),m=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1),s=Math.max(0,Math.floor((m-d)/1000));
+  var t=[Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(function(x){return String(x).padStart(2,"0")}).join(":");
+  $("eNext").innerHTML=u.next+"<b>"+(lang==="fa"?fa(t):t)+"</b>";
+}
+function shareRes(){
+  var u=U(),txt=u.sharetxt(S.g,S.n,S.won?S.rows.length:0)+"\n"+location.href.split("#")[0];
+  if(navigator.share){navigator.share({text:txt}).catch(function(){});return}
+  (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){toast(u.copied)},function(){
+    var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast(u.copied)}catch(e){}ta.remove()});
+}
+
+/* ---------- زبان ---------- */
+function setLang(l){
+  lang=l;var u=U(),h=document.documentElement;h.lang=l;h.dir=l==="fa"?"rtl":"ltr";store.set("lang",l);try{localStorage.setItem("lang",l)}catch(e){}
+  $("bFa").setAttribute("aria-pressed",l==="fa");$("bSv").setAttribute("aria-pressed",l==="sv");
+  $("back").textContent=u.back;$("ttl").textContent=u.ttl;$("bHelp").setAttribute("aria-label",u.help);$("bHelp").textContent=u.help;$("bStat").textContent=u.stat;
+  $("gFa").textContent=u.gFa;$("gSv").textContent=u.gSv;
+  $("hT").textContent=u.htitle;$("hBody").innerHTML=u.hbody;$("hGo").textContent=u.hgo;
+  document.querySelectorAll(".x").forEach(function(x){x.setAttribute("aria-label",u.close)});
+  document.title=u.ttl+(l==="fa"?" · انجمن ایرانیان سوندبی‌بری":" · Iranska föreningen i Sundbyberg");
+  if(S){var keep=S;build();S=keep}
+}
+
+/* ---------- رویدادها ---------- */
+$("kb").addEventListener("click",function(e){var b=e.target.closest(".k");if(b){press(b.dataset.k);b.blur()}});
+document.addEventListener("keydown",function(e){
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(!$("ovHelp").hidden||!$("ovEnd").hidden){if(e.key==="Escape")closeAll();return}
+  if(e.key==="Enter"){e.preventDefault();press("ENTER")}else if(e.key==="Backspace"){e.preventDefault();press("DEL")}else if(e.key.length===1)press(e.key);
+});
+$("bFa").onclick=function(){setLang("fa")};$("bSv").onclick=function(){setLang("sv")};
+$("gsel").addEventListener("click",function(e){var b=e.target.closest("button");if(!b||b.dataset.g===S.g)return;G=b.dataset.g;store.set("vy-g",G);load(G,false);b.blur()});
+$("bHelp").onclick=function(){open("ovHelp")};
+$("bStat").onclick=function(){end(S.won,true)};
+
+setLang(lang);
+load(G,false);
+if(!store.get("vy-seen")){store.set("vy-seen",1);open("ovHelp")}
+else if(S.done&&!S.practice)setTimeout(function(){end(S.won)},300);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- seo:start -->
+<meta name="description" content="گل یا پوچ: بازی گروهی قدیمی ایرانی، با رایانه یا آنلاین میان دو تیم از هموندان انجمن ایرانیان سوندبی‌بری روی دو دستگاه جدا.">
+<link rel="canonical" href="https://alborz711.github.io/anjoman-test1/gol-pooch/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="انجمن ایرانیان سوندبی‌بری">
+<meta property="og:locale" content="fa_IR"><meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:title" content="گل یا پوچ · انجمن ایرانیان سوندبی‌بری">
+<meta property="og:description" content="بازی گروهی قدیمی ایرانی؛ با رایانه یا آنلاین میان دو تیم.">
+<meta property="og:url" content="https://alborz711.github.io/anjoman-test1/gol-pooch/">
+<meta property="og:image" content="https://alborz711.github.io/anjoman-test1/tasvir/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://alborz711.github.io/anjoman-test1/tasvir/banner-logo.png">
+<!-- seo:end -->
+<title>گل یا پوچ · انجمن ایرانیان سوندبی‌بری</title>
+<meta name="theme-color" content="#f3f7ff">
+<style>
+@font-face{font-family:"Vazirmatn";src:url("../takhte-shatranj/fonts/Vazirmatn-wght.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Lalezar";src:url("../takhte-shatranj/fonts/Lalezar-arabic.woff2") format("woff2");font-display:swap}
+:root{--ink:#14202b;--mute:#4d5f6b;--lapis:#1d3fbb;--teal:#00b3a4;--saffron:#ffb400;--rose:#ff3d6e;
+--glass:rgba(255,255,255,.55);--edge:rgba(255,255,255,.92);--line:rgba(29,63,187,.16);--sh:0 10px 28px rgba(29,63,187,.16)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{min-height:100vh;min-height:100dvh;font-family:"Vazirmatn",Tahoma,sans-serif;color:var(--ink);-webkit-tap-highlight-color:transparent;overflow-x:clip;
+background:radial-gradient(circle at 8% 10%,#ffd3e2 0,transparent 38%),radial-gradient(circle at 95% 6%,#c4f2ea 0,transparent 40%),radial-gradient(circle at 88% 72%,#ffe7b3 0,transparent 38%),radial-gradient(circle at 8% 88%,#d4dcff 0,transparent 42%),#f3f7ff fixed}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--lapis);outline-offset:2px}
+.top{display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(255,255,255,.6);backdrop-filter:blur(16px) saturate(170%);-webkit-backdrop-filter:blur(16px) saturate(170%);position:sticky;top:0;z-index:5;box-shadow:0 4px 18px rgba(29,63,187,.12)}
+.top::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:linear-gradient(90deg,var(--lapis),var(--teal),var(--saffron),var(--rose))}
+.top h1{flex:1;margin:0;text-align:center;font-family:"Lalezar","Vazirmatn",sans-serif;font-weight:400;font-size:clamp(24px,6vw,34px);line-height:1.2;
+background:linear-gradient(90deg,var(--rose),var(--saffron) 55%,var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lang{display:flex;gap:2px;background:var(--glass);border:1px solid var(--edge);border-radius:999px;padding:3px;box-shadow:var(--sh)}
+.lang button{border:0;background:none;border-radius:999px;padding:4px 10px;font-size:12.5px;min-height:32px}
+.lang button[aria-pressed=true]{background:linear-gradient(160deg,#ffd45e,var(--saffron));color:#3a2600;font-weight:800}
+main{max-width:620px;margin:0 auto;padding:14px 12px 40px}
+.panel{border:1px solid var(--edge);background:var(--glass);border-radius:24px;padding:18px 16px;backdrop-filter:blur(16px) saturate(170%);-webkit-backdrop-filter:blur(16px) saturate(170%);box-shadow:var(--sh)}
+.panel h2{font-family:"Lalezar","Vazirmatn",sans-serif;font-weight:400;font-size:30px;margin:0 0 4px;line-height:1.25;background:linear-gradient(90deg,var(--rose),var(--lapis));-webkit-background-clip:text;background-clip:text;color:transparent;width:max-content;max-width:100%}
+.panel p{margin:6px 0 10px;line-height:1.85;font-size:15px;color:var(--mute)}
+.hero{display:flex;justify-content:center;gap:4px;margin:4px 0 8px}
+.hero svg{width:72px;height:84px;filter:drop-shadow(0 6px 8px rgba(29,63,187,.25))}
+.field{display:block;margin:10px 0}
+.field>span{display:block;font-size:13.5px;margin-bottom:5px;color:var(--mute);font-weight:600}
+.field input{width:100%;padding:10px 12px;border-radius:14px;border:1px solid #fff;background:rgba(255,255,255,.85);color:var(--ink);font-size:16px;box-shadow:inset 0 1px 3px rgba(29,63,187,.12)}
+.opts{display:flex;gap:4px;flex-wrap:wrap;border:1px solid var(--edge);background:rgba(255,255,255,.6);border-radius:999px;padding:3px;width:max-content;max-width:100%}
+.opts button{border:0;background:none;border-radius:999px;padding:5px 14px;font-size:14px;font-weight:700;min-height:36px;color:var(--mute)}
+.opts button[aria-pressed=true]{background:linear-gradient(135deg,var(--lapis),var(--teal));color:#fff;box-shadow:0 3px 8px rgba(0,179,164,.35)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+@media(max-width:430px){.grid2{grid-template-columns:1fr}}
+.btn{display:block;width:100%;margin:10px 0 0;min-height:48px;padding:10px 16px;border:0;border-radius:16px;font-weight:800;font-size:16.5px;
+background:linear-gradient(135deg,#ffd45e,var(--saffron));color:#3a2600;box-shadow:0 4px 0 #d18f00,0 8px 16px rgba(255,180,0,.3)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #d18f00}
+.btn.alt{background:linear-gradient(135deg,var(--lapis),var(--teal));color:#fff;box-shadow:0 4px 0 #13307f,0 8px 16px rgba(0,179,164,.3)}
+.btn.ghost{background:rgba(255,255,255,.6);border:1px solid #fff;box-shadow:none;color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px}.row .btn{flex:1}
+.sep{display:flex;align-items:center;gap:10px;color:var(--lapis);font-size:13px;font-weight:700;margin:16px 0 4px}
+.sep::before,.sep::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+.code{font-size:44px;font-weight:900;letter-spacing:10px;text-align:center;color:var(--rose);direction:ltr;margin:4px 0}
+.share{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0}
+.share a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;color:#fff;text-decoration:none;font-weight:800;font-size:14px}
+.share a:first-child{background:linear-gradient(135deg,#25d366,#128c7e)}.share a:last-child{background:linear-gradient(135deg,#37aee2,#1e96c8)}
+.teams{list-style:none;padding:0;margin:10px 0}
+.teams li{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;margin:6px 0;border-radius:14px;background:rgba(255,255,255,.65);border:1px solid #fff}
+.teams li b{color:var(--lapis)}
+.rules{margin-top:14px;font-size:14.5px;line-height:1.9;color:var(--mute)}
+.rules summary{cursor:pointer;color:var(--rose);font-weight:800}
+.rules ul{padding-inline-start:20px;margin:6px 0}
+.load{text-align:center;padding:30px 10px}
+.pbar{height:10px;border-radius:999px;background:rgba(255,255,255,.7);overflow:hidden;margin:12px auto 0;max-width:280px;border:1px solid #fff}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lapis),var(--teal),var(--saffron),var(--rose));transition:width .2s}
+
+/* ---------- میز بازی ---------- */
+.score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin-bottom:10px}
+.sc{border:1px solid #fff;border-radius:18px;padding:13px 10px 7px;text-align:center;backdrop-filter:blur(12px);position:relative;box-shadow:var(--sh)}
+.sc.t0{background:linear-gradient(150deg,rgba(0,179,164,.28),rgba(255,255,255,.6))}
+.sc.t1{background:linear-gradient(150deg,rgba(255,61,110,.24),rgba(255,255,255,.6))}
+.sc.hid{outline:3px solid var(--saffron);outline-offset:-1px}
+.sc .n{font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc .v{font-size:30px;font-weight:900;line-height:1.15}
+.sc.t0 .v{color:#008a7e}.sc.t1 .v{color:#d81e50}
+.sc .tag{position:absolute;top:-11px;inset-inline-start:50%;transform:translateX(50%);background:linear-gradient(135deg,#ffd45e,var(--saffron));color:#3a2600;font-size:11.5px;font-weight:800;padding:1px 9px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 6px rgba(255,180,0,.4)}
+html[dir=ltr] .sc .tag{transform:translateX(-50%)}
+.tgt{font-size:12.5px;color:var(--mute);text-align:center;line-height:1.4}
+.tgt b{display:block;font-size:18px;color:var(--lapis)}
+.status{min-height:52px;text-align:center;font-size:16.5px;font-weight:800;margin:2px 0 10px;line-height:1.6;display:grid;place-items:center}
+.status small{display:block;font-weight:500;color:var(--mute);font-size:14px}
+.status.good{color:#008a7e}.status.bad{color:#d81e50}
+.carpet{position:relative;border-radius:26px;padding:12px 8px 10px;border:1px solid #fff;
+background:linear-gradient(180deg,rgba(196,242,234,.75),rgba(255,211,226,.6) 70%,rgba(255,231,179,.7));box-shadow:var(--sh),inset 0 0 0 6px rgba(255,255,255,.35);backdrop-filter:blur(12px)}
+.who{text-align:center;font-size:13.5px;color:var(--lapis);margin:0 0 4px;font-weight:800}
+.slot{position:relative;width:100%;aspect-ratio:4/3;border-radius:18px;overflow:hidden}
+.slot.n2{aspect-ratio:1/1}
+.slot.hero3d{aspect-ratio:16/10;margin:-4px 0 6px}
+.stage3d{position:absolute;inset:0}
+.stage3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ovl{position:absolute;inset:0;pointer-events:none}
+.ovl>*{position:absolute;left:0;top:0;pointer-events:auto;will-change:transform}
+.ntag{padding:1px 10px;border-radius:999px;font-size:12.5px;font-weight:800;white-space:nowrap;background:rgba(255,255,255,.85);border:1px solid #fff;box-shadow:0 2px 6px rgba(29,63,187,.2);pointer-events:none!important}
+.ntag.t0{color:#008a7e}.ntag.t1{color:#d81e50}
+.hs{width:46px;height:46px;border-radius:50%;padding:0;border:2.5px solid rgba(255,255,255,.85);background:rgba(255,255,255,.12);box-shadow:0 0 0 1px rgba(29,63,187,.15),0 2px 8px rgba(29,63,187,.2)}
+.hs:disabled{border-color:transparent;background:none;box-shadow:none;cursor:default}
+.hs.sel{border:3.5px solid var(--saffron);background:rgba(255,212,94,.25);box-shadow:0 0 16px rgba(255,180,0,.8)}
+.hs.mine{border:3px dashed var(--rose)}
+.hs.gone{opacity:0}
+.hs .bub{opacity:1}
+.players{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 6px}
+.pl{flex:0 1 calc(33.3% - 6px);min-width:124px;display:flex;flex-direction:column;align-items:center;padding:6px 4px 8px;border-radius:18px;background:rgba(255,255,255,.45);border:1px solid #fff}
+.players.n4 .pl,.players.n2 .pl{flex-basis:calc(50% - 6px)}
+.av{width:62px;height:62px}
+.pn{font-size:13px;font-weight:700;margin:1px 0 4px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hands{display:flex;gap:4px}
+.hand{position:relative;width:56px;height:66px;border:0;padding:0;background:none;border-radius:14px;transition:transform .15s}
+.hand svg{width:100%;height:100%;filter:drop-shadow(0 4px 4px rgba(29,63,187,.25))}
+.hand:not(:disabled):hover{transform:translateY(-3px)}
+.hand.sel{transform:translateY(-5px)}
+.hand.sel::after{content:"";position:absolute;inset:-4px;border-radius:16px;border:3px solid var(--saffron);box-shadow:0 0 14px rgba(255,180,0,.7)}
+.hand.mine::before{content:"";position:absolute;inset:6px 4px;border-radius:50%;background:radial-gradient(circle,rgba(255,61,110,.4),transparent 70%)}
+.hand:disabled{cursor:default}
+.hand.gone svg{opacity:.45}
+.bub{position:absolute;top:-6px;left:50%;transform:translate(-50%,-100%);background:#fff;color:var(--ink);font-weight:900;font-size:15px;padding:3px 10px;border-radius:12px;white-space:nowrap;box-shadow:0 4px 10px rgba(29,63,187,.3);z-index:3;animation:pop .25s ease;pointer-events:none}
+.bub::after{content:"";position:absolute;bottom:-6px;left:50%;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:#fff}
+@keyframes pop{from{transform:translate(-50%,-80%) scale(.6);opacity:0}}
+.acts{display:flex;gap:10px;margin-top:12px}
+.acts .btn{margin:0}
+.act-p{background:linear-gradient(135deg,#3f6bff,var(--lapis));color:#fff;box-shadow:0 4px 0 #13307f,0 8px 16px rgba(29,63,187,.3)}
+.act-g{background:linear-gradient(135deg,#ff7aa0,var(--rose));color:#fff;box-shadow:0 4px 0 #b3123f,0 8px 16px rgba(255,61,110,.3)}
+.hint{text-align:center;color:var(--mute);font-size:14px;margin:10px 0 0;line-height:1.7}
+.over{text-align:center}
+.over h2{font-size:34px;margin-inline:auto}
+.over .slot{margin:6px 0 4px}
+.tip{margin-top:12px;font-size:13.5px;color:var(--mute);text-align:center;line-height:1.7}
+.av .m-s,.av .m-t,.av .m-o,.av .sweat{opacity:0;transition:opacity .15s}
+.av .m-n{transition:opacity .15s}
+.av.smile .m-n,.av.nerv .m-n,.av.oh .m-n{opacity:0}
+.av.smile .m-s,.av.nerv .m-t,.av.nerv .sweat,.av.oh .m-o{opacity:1}
+.av .eye,.av .pupil,.av .brows{transform-box:fill-box;transform-origin:center;transition:transform .12s}
+.av.blink .eye{transform:scaleY(.12)}
+.av.glance .pupil{transform:translate(1.6px,1.4px)}
+.av.glance2 .pupil{transform:translate(-1.6px,0)}
+.av.brow .brows{transform:translateY(-2.2px)}
+.av.nerv .brows{transform:translateY(-1.5px) scaleX(.9)}
+.av.nerv .pupil{transform:translate(0,1.5px)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-weight:700;padding:10px 18px;border-radius:14px;box-shadow:0 8px 20px rgba(0,0,0,.25);z-index:30;opacity:0;pointer-events:none;transition:opacity .2s;max-width:92vw;text-align:center}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.hand,.bub{transition:none;animation:none}}
+</style>
+<link rel="stylesheet" href="../bazgasht/bazgasht.css">
+<script src="lib/peerjs.min.js"></script>
+<script type="importmap">{"imports":{"three":"../volleyball/lib/three.module.js"}}</script>
+<script type="module" src="stage.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="bzg" href="../index.html" id="back">→ بازگشت</a>
+  <h1 id="ttl">گل یا پوچ</h1>
+  <div class="lang"><button type="button" id="bFa" aria-pressed="true">فا</button><button type="button" id="bSv" aria-pressed="false">SV</button></div>
+</header>
+<main id="app"></main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+var $app=document.getElementById("app");
+function S(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem("gp-"+k));localStorage.setItem("gp-"+k,JSON.stringify(v))}catch(e){return null}}
+var SV=(function(){try{return localStorage.getItem("lang")==="sv"}catch(e){return false}})();
+function T(f,s){return SV?s:f}
+var FAD="۰۱۲۳۴۵۶۷۸۹";
+function N(n){return SV?String(n):String(n).replace(/\d/g,function(d){return FAD[d]})}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function toast(m){var t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove("on")},2600)}
+function rnd(n){return Math.floor(Math.random()*n)}
+
+/* ---------- صحنهٔ سه‌بعدی (آدمک‌های Mixamo) ---------- */
+var TCOL=[0x00b3a4,0xff3d6e],PROG=0,LOADP=null;
+function webgl(){try{var c=document.createElement("canvas");return !!(window.WebGLRenderingContext&&(c.getContext("webgl2")||c.getContext("webgl")))}catch(e){return false}}
+var CAN3D=webgl();
+function G3(){return CAN3D&&window.GP3D&&window.GP3D.ready?window.GP3D:null}
+function load3D(){
+  if(!CAN3D)return Promise.resolve(false);
+  if(LOADP)return LOADP;
+  LOADP=new Promise(function(res){
+    var tries=0;(function wait(){
+      if(window.GP3D){window.GP3D.load(function(p){PROG=p;var b=document.querySelector(".pbar i");if(b&&p>=0)b.style.width=Math.round(p*100)+"%"}).then(function(){res(true)},function(){CAN3D=false;res(false)});return}
+      if(++tries>100){CAN3D=false;return res(false)}setTimeout(wait,100)})();
+  });
+  return LOADP;
+}
+function loader(){$app.innerHTML='<div class="panel load"><h2 style="margin-inline:auto">'+T("آماده کردن بازیکنان…","Spelarna förbereds …")+'</h2><p>'+T("بار نخست چند ثانیه طول می‌کشد.","Första gången tar det några sekunder.")+'</p><div class="pbar"><i style="width:'+Math.round(Math.max(0,PROG)*100)+'%"></i></div></div>'}
+function ready3D(cb){if(!CAN3D||G3())return cb();loader();load3D().then(function(){cb()})}
+
+/* ---------- تصویرها: دست، گل، چهره ---------- */
+var SKIN=["#f1c7a5","#e3ad86","#c98e66","#a8704d","#f5d3b8","#d49b74"],SKIN_D=["#d9a983","#c88f68","#ad7350","#8a5838","#ddb698","#b88058"];
+var HAIR=["#2b1b14","#4a2c1a","#111","#6b4a2e","#8a8a8a","#3b2416"];
+function flower(cx,cy,r){var p="";for(var i=0;i<5;i++){var a=i*72*Math.PI/180-Math.PI/2;p+='<ellipse cx="'+(cx+Math.cos(a)*r*.62).toFixed(1)+'" cy="'+(cy+Math.sin(a)*r*.62).toFixed(1)+'" rx="'+(r*.48).toFixed(1)+'" ry="'+(r*.36).toFixed(1)+'" transform="rotate('+(i*72)+' '+(cx+Math.cos(a)*r*.62).toFixed(1)+' '+(cy+Math.sin(a)*r*.62).toFixed(1)+')" fill="#e0566f" stroke="#9b2a40" stroke-width=".8"/>'}
+  return '<g class="flower">'+p+'<circle cx="'+cx+'" cy="'+cy+'" r="'+(r*.32).toFixed(1)+'" fill="#ffd36b" stroke="#c48a14" stroke-width=".8"/></g>'}
+function fistSVG(si,flip){var s=SKIN[si],d=SKIN_D[si];
+  return '<svg viewBox="0 0 60 70" aria-hidden="true"><g'+(flip?' transform="translate(60 0) scale(-1 1)"':'')+'>'+
+  '<rect x="19" y="54" width="22" height="16" rx="4" fill="'+d+'"/>'+
+  '<rect x="8" y="12" width="44" height="46" rx="15" fill="'+s+'" stroke="'+d+'" stroke-width="2"/>'+
+  '<path d="M19 15v22M30 13v24M41 15v22" stroke="'+d+'" stroke-width="2" stroke-linecap="round"/>'+
+  '<path d="M14 14.5q5 -3 10 0M25 12.5q5 -3 10 0M36 14.5q5 -3 10 0" stroke="#fff" stroke-opacity=".35" stroke-width="1.6" fill="none" stroke-linecap="round"/>'+
+  '<rect x="9" y="38" width="34" height="12" rx="6" fill="'+d+'"/><rect x="9" y="38" width="34" height="5" rx="2.5" fill="#fff" fill-opacity=".18"/>'+
+  '</g></svg>'}
+function palmSVG(si,flip,withFlower){var s=SKIN[si],d=SKIN_D[si];
+  return '<svg viewBox="0 0 60 70" aria-hidden="true"><g'+(flip?' transform="translate(60 0) scale(-1 1)"':'')+'>'+
+  '<rect x="20" y="56" width="20" height="14" rx="4" fill="'+d+'"/>'+
+  '<rect x="16" y="6" width="7" height="30" rx="3.5" fill="'+s+'" stroke="'+d+'" stroke-width="1.5"/>'+
+  '<rect x="24" y="2" width="7" height="34" rx="3.5" fill="'+s+'" stroke="'+d+'" stroke-width="1.5"/>'+
+  '<rect x="32" y="4" width="7" height="32" rx="3.5" fill="'+s+'" stroke="'+d+'" stroke-width="1.5"/>'+
+  '<rect x="40" y="10" width="6.5" height="26" rx="3.2" fill="'+s+'" stroke="'+d+'" stroke-width="1.5"/>'+
+  '<rect x="3" y="30" width="7" height="22" rx="3.5" transform="rotate(-38 6.5 41)" fill="'+s+'" stroke="'+d+'" stroke-width="1.5"/>'+
+  '<rect x="14" y="26" width="34" height="34" rx="12" fill="'+s+'" stroke="'+d+'" stroke-width="1.5"/>'+
+  '<path d="M20 44q10 6 22 -2" stroke="'+d+'" stroke-width="1.3" fill="none"/>'+
+  '</g>'+(withFlower?flower(31,42,11):'')+'</svg>'}
+function faceSVG(si,hi,style){var s=SKIN[si],d=SKIN_D[si],h=HAIR[hi],hair;
+  if(style===0)hair='<path d="M12 33Q11 11 32 11Q53 11 52 33Q47 21 32 21Q17 21 12 33Z" fill="'+h+'"/>';
+  else if(style===1)hair='<path d="M10 52Q7 12 32 10Q57 12 54 52L49 52Q51 26 32 21Q13 26 15 52Z" fill="'+h+'"/>';
+  else if(style===2)hair='<path d="M12 36Q12 26 16 22L19 34ZM52 36Q52 26 48 22L45 34Z" fill="'+h+'"/>';
+  else hair='<g fill="'+h+'"><circle cx="18" cy="22" r="7"/><circle cx="27" cy="15" r="8"/><circle cx="38" cy="15" r="8"/><circle cx="47" cy="22" r="7"/></g>';
+  var beard=style===2?'<path d="M15 38Q18 56 32 56Q46 56 49 38Q44 48 32 48Q20 48 15 38Z" fill="'+h+'" fill-opacity=".85"/>':"";
+  return '<svg class="av" viewBox="0 0 64 64" aria-hidden="true">'+
+  (style===1?hair:"")+
+  '<circle cx="32" cy="35" r="19" fill="'+s+'" stroke="'+d+'" stroke-width="1.5"/>'+
+  '<circle cx="13.5" cy="36" r="3.5" fill="'+s+'" stroke="'+d+'"/><circle cx="50.5" cy="36" r="3.5" fill="'+s+'" stroke="'+d+'"/>'+
+  (style!==1?hair:'<path d="M14 30Q16 17 32 17Q48 17 50 30Q44 22 32 22Q20 22 14 30Z" fill="'+h+'"/>')+beard+
+  '<g class="brows" stroke="'+h+'" stroke-width="2" stroke-linecap="round"><path d="M21 28l7-1.2"/><path d="M36 26.8l7 1.2"/></g>'+
+  '<g class="eye"><ellipse cx="25" cy="34" rx="3.1" ry="3.4" fill="#fff"/><circle class="pupil" cx="25" cy="34.3" r="1.8" fill="#2a1a14"/></g>'+
+  '<g class="eye"><ellipse cx="39" cy="34" rx="3.1" ry="3.4" fill="#fff"/><circle class="pupil" cx="39" cy="34.3" r="1.8" fill="#2a1a14"/></g>'+
+  '<path d="M30.5 38.5q1.5 2 3 0" stroke="'+d+'" stroke-width="1.4" fill="none"/>'+
+  '<path class="m-n" d="M27 44h10" stroke="#8a3b2e" stroke-width="2" stroke-linecap="round"/>'+
+  '<path class="m-s" d="M26 43q6 5 12 0" stroke="#8a3b2e" stroke-width="2" fill="none" stroke-linecap="round"/>'+
+  '<path class="m-t" d="M26 44.5q2-1.5 3 0t3 0t3 0t3 0" stroke="#8a3b2e" stroke-width="1.8" fill="none" stroke-linecap="round"/>'+
+  '<ellipse class="m-o" cx="32" cy="44.5" rx="2.3" ry="2.8" fill="#8a3b2e"/>'+
+  '<path class="sweat" d="M49 22q3 5 0 7q-3-2 0-7z" fill="#8fd3ff" stroke="#4aa3d8" stroke-width=".8"/>'+
+  '</svg>'}
+
+/* ---------- وضعیت بازی (رایانه یا میزبان آنلاین) ---------- */
+var AI_NAMES_FA=["فرهاد","شیرین","بهرام","گلناز","کاوه","رودابه"],AI_NAMES_SV=["Farhad","Shirin","Bahram","Golnaz","Kaveh","Rudabeh"];
+var MODE=null; // "solo" | "host" | "guest"
+var G=null,V=null,ME=0,SEL=null,busy=false,timers=[];
+var LV={easy:{tell:.75,fake:.08,idleTell:.45},mid:{tell:.4,fake:.18,idleTell:.2},hard:{tell:.08,fake:.25,idleTell:0}};
+function later(f,ms){var t=setTimeout(f,ms);timers.push(t);return t}
+function clearT(){timers.forEach(clearTimeout);timers=[];clearInterval(faceLoop)}
+
+function mkTeam(name,players,n,seed,styles){
+  var list=players.slice(0,n);
+  for(var i=list.length;i<n;i++)list.push(T("بازیکن ","Spelare ")+N(i+1));
+  return{name:name,players:list.map(function(p,i){return{name:p,skin:(seed*3+i*5)%6,hair:(seed+i*2)%6,style:styles?styles[i]:[0,1,3][(seed+i)%3]}})};
+}
+function newMatch(cfg){
+  G={teams:cfg.teams,n:cfg.n,target:cfg.target,level:cfg.level||"mid",score:[0,0],hider:rnd(2),phase:"hide",gol:null,open:[],last:null,round:0,winner:null,ai:cfg.ai||[false,false]};
+  startRound();
+}
+function startRound(){
+  G.round++;G.phase="hide";G.gol=null;G.open=[];SEL=null;
+  push();
+  if(G.ai[G.hider]){later(function(){doHide(G.hider,rnd(G.n),rnd(2))},900)}
+}
+function closedHands(){var a=[];for(var p=0;p<G.n;p++)for(var h=0;h<2;h++)if(G.open.indexOf(p+"-"+h)<0)a.push([p,h]);return a}
+function doHide(team,p,h){
+  if(!G||G.phase!=="hide"||team!==G.hider)return;
+  if(!(p>=0&&p<G.n&&(h===0||h===1)))return;
+  G.gol={p:p,h:h};G.phase="guess";G.last={t:"hidden"};push();
+  if(G.ai[1-G.hider])aiGuess();
+}
+function doGuess(team,p,h,c){
+  if(!G||G.phase!=="guess"||team!==1-G.hider)return;
+  var id=p+"-"+h;if(G.open.indexOf(id)>=0||!(p>=0&&p<G.n))return;
+  var has=G.gol.p===p&&G.gol.h===h,hid=G.hider;
+  if(c==="pooch"&&!has){
+    G.open.push(id);G.last={t:"pooch-ok",p:p,h:h};
+    if(closedHands().length===1){G.last={t:"found",p:G.gol.p,h:G.gol.h};return roundEnd(false)}
+    push();if(G.ai[team])aiGuess();return;
+  }
+  if(c==="gol"&&has){G.last={t:"gol-ok",p:p,h:h};return roundEnd(false)}
+  G.score[hid]++;G.last={t:c==="pooch"?"pooch-miss":"gol-miss",p:p,h:h};roundEnd(true);
+}
+function roundEnd(hiderScored){
+  G.phase="reveal";
+  if(G.score[G.hider]>=G.target){G.winner=G.hider;G.phase="over";push();return}
+  push();
+  later(function(){if(!G||G.phase!=="reveal")return;if(!hiderScored)G.hider=1-G.hider;startRound()},3200);
+}
+function aiGuess(){
+  later(function(){
+    if(!G||G.phase!=="guess")return;
+    var c=closedHands(),k=c.length,pick=c[rnd(k)];
+    var golP=k<=2?.5:k<=3?.3:k<=4?.18:.08;
+    G.aiSel={p:pick[0],h:pick[1]};push();
+    later(function(){if(!G||G.phase!=="guess")return;G.aiSel=null;doGuess(1-G.hider,pick[0],pick[1],Math.random()<golP?"gol":"pooch")},1000);
+  },1100);
+}
+function viewFor(team){
+  var v=JSON.parse(JSON.stringify(G));
+  if(!(team===G.hider||G.phase==="reveal"||G.phase==="over"))v.gol=null;
+  v.me=team;return v;
+}
+
+/* ---------- آنلاین (PeerJS) ---------- */
+var peer=null,conn=null,PFX="anjoman-golpooch-",LOBBY=null;
+function push(){
+  if(MODE==="host"&&conn&&conn.open){try{conn.send({t:"v",v:viewFor(1)})}catch(e){}}
+  if(MODE==="solo"||MODE==="host")render(viewFor(0));
+}
+function act(a){
+  if(MODE==="guest"){if(conn&&conn.open)conn.send({t:"act",a:a});return}
+  if(a.a==="hide")doHide(ME,a.p,a.h);else if(a.a==="guess")doGuess(ME,a.p,a.h,a.c);else if(a.a==="again")rematch();
+}
+function rematch(){if(!G)return;var cfg={teams:G.teams,n:G.n,target:G.target,level:G.level,ai:G.ai};newMatch(cfg)}
+function leave(){clearT();G=null;V=null;SEL=null;try{peer&&peer.destroy()}catch(e){}peer=null;conn=null;LOBBY=null;var m=MODE;MODE=null;menu()}
+function myCfg(){
+  var nm=(document.getElementById("tn")||{}).value,pl=(document.getElementById("pn")||{}).value;
+  nm=(nm||"").trim().slice(0,24);pl=(pl||"").split(/[،,]/).map(function(x){return x.trim().slice(0,14)}).filter(Boolean);
+  S("team",nm);S("players",pl.join("، "));
+  return{name:nm||T("تیم ما","Vårt lag"),players:pl};
+}
+function host(){
+  if(!window.Peer)return toast(T("بخش آنلاین بار نشد؛ اتصال اینترنت را بررسی کنید.","Onlinedelen kunde inte laddas – kontrollera internetanslutningen."));
+  var me=myCfg(),code=String(1000+rnd(9000));
+  MODE="host";ME=0;LOBBY={code:code,me:me,guest:null};
+  $app.innerHTML='<div class="panel"><h2>'+T("در حال ساختن اتاق…","Skapar rum …")+"</h2></div>";
+  peer=new Peer(PFX+code);
+  peer.on("open",function(){lobby()});
+  peer.on("error",function(e){if(e&&e.type==="unavailable-id"){try{peer.destroy()}catch(x){}return host()}toast(T("اتصال برقرار نشد (","Anslutningen misslyckades (")+(e&&e.type||"?")+").")});
+  peer.on("connection",function(c){
+    c.on("open",function(){if(conn&&conn.open){c.send({t:"full"});setTimeout(function(){c.close()},300);return}conn=c;
+      c.on("data",function(d){if(!d)return;
+        if(d.t==="hi"&&LOBBY){LOBBY.guest={name:String(d.name||T("تیم مهمان","Gästlaget")).slice(0,24),players:(d.players||[]).map(function(x){return String(x).slice(0,14)}).slice(0,4)};lobby()}
+        if(d.t==="act"&&G){var a=d.a||{};if(a.a==="hide")doHide(1,+a.p,+a.h);else if(a.a==="guess")doGuess(1,+a.p,+a.h,a.c==="gol"?"gol":"pooch");else if(a.a==="again"&&G.phase==="over")rematch()}
+      });
+      c.on("close",function(){if(MODE==="host"){toast(T("تیم دیگر از بازی بیرون رفت.","Det andra laget lämnade spelet."));leave()}});
+    });
+  });
+}
+function lobby(){
+  if(!LOBBY)return;var L=LOBBY,link=location.origin+location.pathname+"?join="+L.code;
+  var msg=T("بیا گل یا پوچ بازی کنیم! کد اتاق: ","Kom och spela Gol ya puch! Rumskod: ")+L.code+"\n"+link;
+  var n=S("n")||3,t=S("target")||5;
+  $app.innerHTML='<div class="panel"><h2>'+T("اتاق آنلاین","Onlinerum")+"</h2><p>"+T("این کد را برای تیم دیگر بفرستید تا با «پیوستن به اتاق» وارد شوند:","Skicka koden till det andra laget så att de kan gå med via ”Gå med i rum”:")+'</p><div class="code">'+N(L.code)+'</div>'+
+  '<div class="share"><a target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(msg)+'">WhatsApp</a><a target="_blank" rel="noopener" href="https://t.me/share/url?url='+encodeURIComponent(link)+"&text="+encodeURIComponent(T("بیا گل یا پوچ بازی کنیم! کد اتاق: ","Kom och spela Gol ya puch! Rumskod: ")+L.code)+'">Telegram</a></div>'+
+  '<ul class="teams"><li><span>'+T("تیم شما","Ert lag")+"</span><b>"+esc(L.me.name)+"</b></li><li><span>"+T("تیم مهمان","Gästlaget")+"</span><b>"+(L.guest?esc(L.guest.name):T("در انتظار…","Väntar …"))+"</b></li></ul>"+
+  '<div class="field"><span>'+T("شمار بازیکنان هر تیم","Spelare per lag")+'</span><div class="opts" id="oN">'+[2,3,4].map(function(x){return'<button type="button" data-v="'+x+'" aria-pressed="'+(x===n)+'">'+N(x)+"</button>"}).join("")+"</div></div>"+
+  '<div class="field"><span>'+T("امتیاز برد","Poäng för vinst")+'</span><div class="opts" id="oT">'+[3,5,7].map(function(x){return'<button type="button" data-v="'+x+'" aria-pressed="'+(x===t)+'">'+N(x)+"</button>"}).join("")+"</div></div>"+
+  '<button class="btn" id="go"'+(L.guest?"":" disabled")+">"+T("شروع بازی","Starta spelet")+'</button><button class="btn ghost" id="cancel">'+T("لغو","Avbryt")+"</button>"+
+  '<p class="tip">'+T("بهتر است دو تیم هم‌زمان در «دورهمی مجازی» سایت باشند تا چهرهٔ هم را ببینند؛ چهره‌خوانی نیمی از این بازی است.","Det är roligast om båda lagen samtidigt är med i webbplatsens ”virtuella träff” så att ni ser varandras ansikten – att läsa ansikten är halva spelet.")+"</p></div>";
+  wireOpts("oN","n");wireOpts("oT","target");
+  document.getElementById("cancel").onclick=leave;
+  document.getElementById("go").onclick=function(){
+    if(!L.guest)return;var n=S("n")||3;
+    ready3D(function(){newMatch({teams:[mkTeam(L.me.name,L.me.players,n,1),mkTeam(L.guest.name,L.guest.players,n,4)],n:n,target:S("target")||5,ai:[false,false]})});
+  };
+}
+function join(code){
+  if(!window.Peer)return toast(T("بخش آنلاین بار نشد؛ اتصال اینترنت را بررسی کنید.","Onlinedelen kunde inte laddas – kontrollera internetanslutningen."));
+  code=String(code||"").replace(/[۰-۹]/g,function(d){return FAD.indexOf(d)}).replace(/\D/g,"");
+  if(code.length!==4)return toast(T("کد چهار رقمی اتاق را بنویسید.","Skriv rummets fyrsiffriga kod."));
+  var me=myCfg();MODE="guest";ME=1;
+  $app.innerHTML='<div class="panel"><h2>'+T("در حال پیوستن…","Ansluter …")+"</h2><p>"+T("کد اتاق: ","Rumskod: ")+"<b>"+N(code)+"</b></p></div>";
+  peer=new Peer();
+  peer.on("open",function(){
+    conn=peer.connect(PFX+code,{reliable:true});var opened=false;
+    var to=setTimeout(function(){if(!opened){toast(T("اتاقی با این کد پیدا نشد.","Inget rum med den koden hittades."));leave()}},12000);
+    conn.on("open",function(){opened=true;clearTimeout(to);conn.send({t:"hi",name:me.name,players:me.players});
+      $app.innerHTML='<div class="panel"><h2>'+T("به اتاق پیوستید","Ni är med i rummet")+"</h2><p>"+T("منتظر بمانید تا تیم میزبان بازی را شروع کند…","Vänta tills värdlaget startar spelet …")+'</p><button class="btn ghost" id="cancel">'+T("بیرون رفتن","Lämna")+"</button></div>";
+      document.getElementById("cancel").onclick=leave});
+    conn.on("data",function(d){if(!d)return;if(d.t==="full"){toast(T("این اتاق پر است.","Rummet är fullt."));leave()}if(d.t==="v")render(d.v)});
+    conn.on("close",function(){if(MODE==="guest"){toast(T("ارتباط با تیم میزبان قطع شد.","Anslutningen till värdlaget bröts."));leave()}});
+  });
+  peer.on("error",function(e){if(MODE==="guest"){toast(e&&e.type==="peer-unavailable"?T("اتاقی با این کد پیدا نشد.","Inget rum med den koden hittades."):T("اتصال برقرار نشد.","Anslutningen misslyckades."));leave()}});
+}
+
+/* ---------- نمایش میز ---------- */
+var faceLoop=null;
+function handBtn(v,p,h,pl){
+  var id=p+"-"+h,isOpen=v.open.indexOf(id)>=0,golHere=v.gol&&v.gol.p===p&&v.gol.h===h;
+  var revealed=v.phase==="reveal"||v.phase==="over",showPalm=isOpen||(revealed&&golHere);
+  var sel=SEL&&SEL[0]===p&&SEL[1]===h||!!(v.aiSel&&v.aiSel.p===p&&v.aiSel.h===h),iHide=v.me===v.hider;
+  var clickable=(v.phase==="guess"&&!iHide&&!isOpen&&!busy&&!v.ai[v.me])||(v.phase==="hide"&&iHide);
+  var cls="hand"+(sel?" sel":"")+(isOpen?" gone":"")+(iHide&&golHere&&!revealed?" mine":"");
+  var label=pl.name+" — "+(h===0?T("دست راست","höger hand"):T("دست چپ","vänster hand"));
+  var bub="";
+  if(v.aiSel&&v.aiSel.p===p&&v.aiSel.h===h)bub='<span class="bub">…</span>';
+  else if(v.last&&v.last.p===p&&v.last.h===h&&(v.phase!=="hide")){var t=v.last.t;bub='<span class="bub">'+(t==="pooch-ok"||t==="pooch-miss"?T("پوچ!","Tomt!"):t==="gol-ok"||t==="gol-miss"?T("گل!","Gol!"):"")+"</span>";if(t==="found"||t==="hidden")bub=""}
+  var inner=showPalm?palmSVG(pl.skin,h===1,golHere):fistSVG(pl.skin,h===1);
+  if(v.phase==="hide"&&iHide&&sel)inner=palmSVG(pl.skin,h===1,true);
+  return'<button type="button" class="'+cls+'" data-p="'+p+'" data-h="'+h+'" aria-label="'+esc(label)+'"'+(clickable?"":" disabled")+">"+inner+bub+"</button>";
+}
+function handInfo(v,p,h){
+  var id=p+"-"+h,isOpen=v.open.indexOf(id)>=0,golHere=v.gol&&v.gol.p===p&&v.gol.h===h;
+  var revealed=v.phase==="reveal"||v.phase==="over",iHide=v.me===v.hider;
+  var sel=SEL&&SEL[0]===p&&SEL[1]===h||!!(v.aiSel&&v.aiSel.p===p&&v.aiSel.h===h);
+  var clickable=(v.phase==="guess"&&!iHide&&!isOpen&&!v.ai[v.me])||(v.phase==="hide"&&iHide);
+  var showHide=v.phase==="hide"&&iHide&&sel;
+  var open=isOpen||(revealed&&golHere)||showHide,flower=(revealed&&golHere)||showHide;
+  var cls="hs"+(sel?" sel":"")+(isOpen?" gone":"")+(iHide&&golHere&&!revealed?" mine":"");
+  var pl=v.teams[v.hider].players[p],label=pl.name+" — "+(h===0?T("دست راست","höger hand"):T("دست چپ","vänster hand"));
+  var bub="";
+  if(v.aiSel&&v.aiSel.p===p&&v.aiSel.h===h)bub='<span class="bub">…</span>';
+  else if(v.last&&v.last.p===p&&v.last.h===h&&v.phase!=="hide"){var t=v.last.t;if(t!=="found"&&t!=="hidden")bub='<span class="bub">'+(t==="pooch-ok"||t==="pooch-miss"?T("پوچ!","Tomt!"):T("گل!","Gol!"))+"</span>"}
+  return{open:open,flower:flower,btn:'<button type="button" class="'+cls+'" data-p="'+p+'" data-h="'+h+'" aria-label="'+esc(label)+'"'+(clickable?"":" disabled")+">"+bub+"</button>"};
+}
+function render(v){
+  if(!v)return;
+  if(CAN3D&&!G3()){V=v;loader();load3D().then(function(){render(V)});return}
+  if(!V||V.phase!==v.phase||V.round!==v.round||V.open.length!==v.open.length)SEL=null;
+  V=v;
+  var me=v.me,op=1-me,hidT=v.teams[v.hider],gsT=v.teams[1-v.hider],iHide=me===v.hider;
+  var aiGuesser=v.ai[1-v.hider];
+  var st="",cls="";
+  var L=v.last,pn=function(p){return esc(hidT.players[p].name)};
+  if(v.phase==="over"){
+    var iw=v.winner===me;
+    $app.innerHTML='<div class="panel over">'+(G3()?'<div class="slot n'+v.n+'" id="slot"></div>':'<div class="hero">'+fistSVG(0,false)+palmSVG(2,true,true)+"</div>")+"<h2>"+(iw?T("شما بردید!","Ni vann!"):T("این بار حریف برد","Motståndarna vann den här gången"))+"</h2><p>"+
+     esc(v.teams[0].name)+" "+N(v.score[0])+" — "+N(v.score[1])+" "+esc(v.teams[1].name)+"</p>"+
+     (MODE==="guest"?'<p>'+T("برای بازی دوباره، تیم میزبان باید «بازی دوباره» را بزند.","Värdlaget startar en ny match.")+"</p>":'<button class="btn" id="again">'+T("بازی دوباره","Spela igen")+"</button>")+
+     '<button class="btn ghost" id="quit">'+T("بازگشت به منوی بازی","Tillbaka till spelmenyn")+"</button></div>";
+    if(G3()){var g3=G3(),ov=g3.mount(document.getElementById("slot"));g3.setTeam(me,v.n,TCOL[me],iw?"win":"lose");g3.setHands([]);var tg="";v.teams[me].players.forEach(function(pl,p){tg+='<div class="ntag t'+me+'" data-tag="'+p+'">'+esc(pl.name)+"</div>"});ov.innerHTML=tg}
+    var ag=document.getElementById("again");if(ag)ag.onclick=function(){act({a:"again"})};
+    document.getElementById("quit").onclick=leave;return;
+  }
+  if(v.phase==="hide"){
+    if(iHide){st=T("نوبت پنهان کردن گل با تیم شماست.","Ert lag gömmer blomman.")+"<small>"+T("روی دستی بزنید که گل در آن باشد، سپس «پنهان کن» را بزنید.","Tryck på handen som ska hålla blomman och sedan på ”Göm”.")+"</small>"}
+    else st=esc(hidT.name)+T(" دارد گل را پنهان می‌کند…"," gömmer blomman …")+"<small>"+T("چشم‌ها را ببندید!","Blunda!")+"</small>";
+  }else if(v.phase==="guess"){
+    if(L&&L.t==="pooch-ok")st=T("درست بود؛ این دست پوچ بود.","Rätt – handen var tom.")+"<small>"+(iHide?T("حریف هنوز دنبال گل می‌گردد.","Motståndarna letar fortfarande."):T("دست دیگری را انتخاب کنید.","Välj en annan hand."))+"</small>",cls="good";
+    else if(iHide)st=T("گل پنهان شد.","Blomman är gömd.")+"<small>"+(aiGuesser?T("رایانه دارد دست‌ها را می‌گردد…","Datorn letar …"):esc(gsT.name)+T(" دارد حدس می‌زند…"," gissar …"))+"</small>";
+    else st=T("گل در کدام دست است؟","I vilken hand är blomman?")+"<small>"+T("دستی را انتخاب کنید و «پوچ» یا «گل» بگویید.","Välj en hand och säg ”Tomt” eller ”Gol”.")+"</small>";
+  }else if(v.phase==="reveal"){
+    if(L.t==="gol-ok"||L.t==="found"){st=(L.t==="found"?T("فقط یک دست ماند و گل همان‌جا بود!","Bara en hand var kvar – och där var blomman!"):T("گل پیدا شد!","Blomman hittades!"))+"<small>"+T("گل به ","Blomman går till ")+esc(gsT.name)+T(" رسید.",".")+"</small>";cls=(1-v.hider===me)?"good":"bad"}
+    else{st=(L.t==="pooch-miss"?T("گل همین‌جا بود!","Blomman var just där!"):T("این دست پوچ بود!","Den handen var tom!"))+"<small>"+T("یک امتیاز برای ","En poäng till ")+esc(hidT.name)+"</small>";cls=v.hider===me?"good":"bad"}
+  }
+  var h='<div class="score">'+sc(v,0)+'<div class="tgt">'+T("برد با","Först till")+"<b>"+N(v.target)+"</b></div>"+sc(v,1)+"</div>"+
+   '<div class="status '+cls+'" aria-live="polite"><div>'+st+"</div></div>"+
+   '<div class="carpet"><p class="who">'+T("دست‌های ","Händerna hos ")+esc(hidT.name)+'</p><div class="players n'+v.n+'">';
+  var g3=G3(),hstate=[],ovh="";
+  if(g3){
+    h=h.replace('<div class="players n'+v.n+'">','<div class="slot n'+v.n+'" id="slot">');
+    hidT.players.forEach(function(pl,p){
+      ovh+='<div class="ntag t'+v.hider+'" data-tag="'+p+'">'+esc(pl.name)+"</div>";
+      hstate.push([0,1].map(function(hh){var x=handInfo(v,p,hh);ovh+=x.btn;return{open:x.open,flower:x.flower}}));
+    });
+    h+="</div></div>";
+  }else{
+  hidT.players.forEach(function(pl,p){
+    h+='<div class="pl" data-pl="'+p+'">'+faceSVG(pl.skin,pl.hair,pl.style)+'<div class="pn">'+esc(pl.name)+'</div><div class="hands">'+handBtn(v,p,0,pl)+handBtn(v,p,1,pl)+"</div></div>";
+  });
+  h+="</div></div>";
+  }
+  if(v.phase==="hide"&&iHide)h+='<div class="acts"><button class="btn" id="hideB"'+(SEL?"":" disabled")+">"+T("پنهان کن","Göm")+"</button></div>";
+  if(v.phase==="guess"&&!iHide&&!v.ai[me])h+='<div class="acts"><button class="btn act-p" id="pB"'+(SEL?"":" disabled")+">"+T("پوچ!","Tomt!")+'</button><button class="btn act-g" id="gB"'+(SEL?"":" disabled")+">"+T("گل!","Gol!")+"</button></div>";
+  if(MODE==="solo"&&v.phase==="guess"&&!iHide)h+='<p class="hint">'+T("به چهره‌ها نگاه کنید؛ گاهی کسی که گل در دست دارد خودش را لو می‌دهد.","Titta på ansiktena – den som håller blomman kan avslöja sig.")+"</p>";
+  h+='<button class="btn ghost" id="quit" style="margin-top:16px">'+T("پایان بازی","Avsluta spelet")+"</button>";
+  $app.innerHTML=h;
+  if(g3){var ov=g3.mount(document.getElementById("slot"));g3.setTeam(v.hider,v.n,TCOL[v.hider],"play");g3.setHands(hstate);ov.innerHTML=ovh}
+  $app.querySelectorAll(".hand:not(:disabled),.hs:not(:disabled)").forEach(function(b){b.onclick=function(){
+    SEL=[+b.dataset.p,+b.dataset.h];render(V);if(V.phase==="guess")react(SEL[0]);
+  }});
+  var hb=document.getElementById("hideB");if(hb)hb.onclick=function(){if(!SEL)return;var s=SEL;SEL=null;act({a:"hide",p:s[0],h:s[1]})};
+  var pb=document.getElementById("pB");if(pb)pb.onclick=function(){if(!SEL)return;var s=SEL;SEL=null;act({a:"guess",p:s[0],h:s[1],c:"pooch"})};
+  var gb=document.getElementById("gB");if(gb)gb.onclick=function(){if(!SEL)return;var s=SEL;SEL=null;act({a:"guess",p:s[0],h:s[1],c:"gol"})};
+  document.getElementById("quit").onclick=function(){if(confirmQuit())leave()};
+  startFaces();
+}
+function confirmQuit(){if(confirmQuit._t&&Date.now()-confirmQuit._t<2500)return true;confirmQuit._t=Date.now();toast(T("برای پایان بازی دوباره بزنید.","Tryck igen för att avsluta."));return false}
+function sc(v,i){return'<div class="sc t'+i+(v.hider===i?" hid":"")+'">'+(v.hider===i?'<span class="tag">'+T("گل دست این تیم","Har blomman")+"</span>":"")+'<div class="n">'+esc(v.teams[i].name)+(i===v.me?T(" (شما)"," (ni)"):"")+'</div><div class="v">'+N(v.score[i])+"</div></div>"}
+
+/* ---------- چهره‌خوانی: فقط وقتی تیم رایانه گل را پنهان کرده ---------- */
+function faceEl(p){var e=$app.querySelector('.pl[data-pl="'+p+'"] .av');return e}
+function flash(p,cls,ms){var g3=G3();if(g3){var k={smile:"proud",glance:"glance",glance2:"glance",nerv:"nerv",oh:"look"}[cls];if(!k)return;var hh=(G&&G.gol&&G.gol.p===p)?G.gol.h:rnd(2);g3.tell(p,k,ms,hh);if(k==="nerv")g3.tremble(p,hh,ms*.8);return}var e=faceEl(p);if(!e)return;e.classList.add(cls);setTimeout(function(){e.classList.remove(cls)},ms)}
+function startFaces(){
+  clearInterval(faceLoop);
+  if(!V||V.phase!=="guess"&&V.phase!=="hide")return;
+  faceLoop=setInterval(function(){
+    if(!V)return;
+    for(var p=0;p<V.n;p++){if(Math.random()<.18)flash(p,"blink",160);if(Math.random()<.07)flash(p,Math.random()<.5?"glance":"glance2",900);if(Math.random()<.05)flash(p,"brow",700)}
+    if(MODE!=="solo"||!G||!G.ai[G.hider]||V.phase!=="guess"||!G.gol)return;
+    var L=LV[G.level];
+    if(Math.random()<L.idleTell*.35)flash(G.gol.p,["smile","glance","oh"][rnd(3)],1100);
+    if(Math.random()<L.fake*.35)flash(rnd(G.n),["smile","glance","oh"][rnd(3)],1100);
+  },700);
+}
+function react(p){
+  if(MODE!=="solo"||!G||!G.ai[G.hider]||G.phase!=="guess"||!G.gol)return;
+  var L=LV[G.level],holder=G.gol.p===p;
+  setTimeout(function(){
+    if(holder&&Math.random()<L.tell)flash(p,Math.random()<.6?"nerv":"oh",1500);
+    else if(!holder&&Math.random()<L.fake)flash(p,Math.random()<.5?"nerv":"smile",1500);
+  },250+rnd(250));
+}
+
+/* ---------- منو ---------- */
+function wireOpts(id,key){var g=document.getElementById(id);if(!g)return;g.onclick=function(e){var b=e.target.closest("button");if(!b)return;g.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});S(key,b.dataset.v.match(/^\d+$/)?+b.dataset.v:b.dataset.v)}}
+function menu(){
+  clearT();
+  var tn=S("team")||"",pl=S("players")||"",n=S("n")||3,t=S("target")||5,lv=S("level")||"mid";
+  var q=new URLSearchParams(location.search).get("join")||"";
+  $app.innerHTML='<div class="panel"><div class="hero">'+fistSVG(1,false)+palmSVG(3,true,true)+fistSVG(0,true)+"</div>"+
+  "<h2>"+T("گل یا پوچ","Gol ya puch")+"</h2><p>"+T("بازی گروهی قدیمی شب‌نشینی‌های ایرانی. یک تیم گلی را در یکی از دست‌هایش پنهان می‌کند و تیم دیگر باید با «پوچ» گفتن دست‌های خالی را کنار بگذارد تا به گل برسد. اگر اشتباه کند، تیم پنهان‌کننده امتیاز می‌گیرد.","En gammal iransk sällskapslek. Ett lag gömmer en blomma (gol) i en av händerna, och det andra laget ska peka ut de tomma händerna (puch) tills bara blomman är kvar. Gissar de fel får det gömmande laget en poäng.")+"</p>"+
+  '<label class="field"><span>'+T("نام تیم شما","Ert lags namn")+'</span><input id="tn" maxlength="24" value="'+esc(tn)+'" placeholder="'+T("مثلاً: یاران سوندبی‌بری","t.ex. Sundbybergsgänget")+'"></label>'+
+  '<label class="field"><span>'+T("نام بازیکنان (اختیاری؛ با ویرگول جدا کنید)","Spelarnas namn (valfritt, separera med kommatecken)")+'</span><input id="pn" maxlength="70" value="'+esc(pl)+'" placeholder="'+T("مثلاً: البرز، مینا، کاوه","t.ex. Alborz, Mina, Kaveh")+'"></label>'+
+  '<div class="sep">'+T("بازی با رایانه","Mot datorn")+"</div>"+
+  '<div class="grid2"><div class="field"><span>'+T("شمار بازیکنان هر تیم","Spelare per lag")+'</span><div class="opts" id="oN">'+[2,3,4].map(function(x){return'<button type="button" data-v="'+x+'" aria-pressed="'+(x===n)+'">'+N(x)+"</button>"}).join("")+"</div></div>"+
+  '<div class="field"><span>'+T("امتیاز برد","Poäng för vinst")+'</span><div class="opts" id="oT">'+[3,5,7].map(function(x){return'<button type="button" data-v="'+x+'" aria-pressed="'+(x===t)+'">'+N(x)+"</button>"}).join("")+"</div></div></div>"+
+  '<div class="field"><span>'+T("سختی چهره‌خوانی","Svårighet att läsa ansikten")+'</span><div class="opts" id="oL">'+[["easy",T("آسان","Lätt")],["mid",T("متوسط","Medel")],["hard",T("دشوار","Svår")]].map(function(x){return'<button type="button" data-v="'+x[0]+'" aria-pressed="'+(x[0]===lv)+'">'+x[1]+"</button>"}).join("")+"</div></div>"+
+  '<button class="btn" id="solo">'+T("بازی با رایانه","Spela mot datorn")+"</button>"+
+  '<div class="sep">'+T("بازی آنلاین با تیم دیگر","Online mot ett annat lag")+"</div>"+
+  '<div class="row"><button class="btn alt" id="mk">'+T("ساختن اتاق","Skapa rum")+'</button><button class="btn alt" id="jn">'+T("پیوستن به اتاق","Gå med i rum")+"</button></div>"+
+  '<div id="jbox"'+(q?"":" hidden")+'><label class="field"><span>'+T("کد چهار رقمی اتاق","Rummets fyrsiffriga kod")+'</span><input id="code" inputmode="numeric" maxlength="4" dir="ltr" value="'+esc(q.replace(/\D/g,"").slice(0,4))+'"></label><button class="btn" id="jgo">'+T("پیوستن","Gå med")+"</button></div>"+
+  '<details class="rules"><summary>'+T("قانون‌های بازی","Spelregler")+"</summary><ul>"+
+  (SV?"<li>Två lag med lika många spelare. Varje spelare håller fram två knutna händer.</li><li>Det gömmande laget lägger blomman i en av alla händer, i hemlighet.</li><li>Det gissande laget väljer en hand i taget. Säg ”Tomt” om du tror att handen är tom – då öppnas den. Säg ”Gol” om du tror att blomman ligger där.</li><li>Säger ni ”Tomt” om handen med blomman, eller ”Gol” om en tom hand, får det gömmande laget en poäng och gömmer blomman igen.</li><li>Hittar ni blomman (med ”Gol”, eller för att bara den handen är kvar) går blomman över till ert lag, och nu är det ni som gömmer.</li><li>Det första laget som når målpoängen vinner.</li><li>Mot datorn: titta på ansiktena. Den som håller blomman kan avslöja sig – oftare på lätt nivå, nästan aldrig på svår. Ibland blir även andra nervösa för att lura er.</li>"
+  :"<li>دو تیم با شمار بازیکنان برابر. هر بازیکن دو دست بسته‌اش را جلو می‌آورد.</li><li>تیم پنهان‌کننده گل را پنهانی در یکی از همهٔ دست‌ها می‌گذارد.</li><li>تیم حدس‌زننده هر بار یک دست را انتخاب می‌کند. اگر فکر می‌کنید آن دست خالی است «پوچ» بگویید تا باز شود؛ اگر فکر می‌کنید گل در آن است «گل» بگویید.</li><li>اگر روی دستِ گل‌دار «پوچ» بگویید، یا روی دستِ خالی «گل»، تیم پنهان‌کننده یک امتیاز می‌گیرد و دوباره گل را پنهان می‌کند.</li><li>اگر گل را پیدا کنید (با «گل» گفتن، یا چون فقط همان دست مانده)، گل به تیم شما می‌رسد و حالا نوبت شماست که پنهان کنید.</li><li>تیمی که زودتر به امتیاز برد برسد، برنده است.</li><li>در بازی با رایانه به چهره‌ها نگاه کنید: کسی که گل در دست دارد گاهی خودش را لو می‌دهد؛ در سطح آسان بیشتر و در سطح دشوار تقریباً هرگز. گاهی دیگران هم برای فریب دادن شما دستپاچه می‌شوند.</li>")+
+  "</ul></details></div>";
+  wireOpts("oN","n");wireOpts("oT","target");wireOpts("oL","level");
+  load3D().then(function(ok){
+    var hero=$app.querySelector(".hero");if(!ok||MODE||!hero)return;
+    var sl=document.createElement("div");sl.className="slot hero3d";hero.replaceWith(sl);
+    var g3=G3();g3.mount(sl).innerHTML="";g3.setTeam(0,3,TCOL[0],"play");g3.setHands([[{},{}],[{open:1,flower:1},{}],[{},{}]]);
+  });
+  document.getElementById("solo").onclick=function(){
+    var me=myCfg(),n=S("n")||3;
+    ready3D(function(){MODE="solo";ME=0;
+    /* آدمک‌های تیم رایانه به ترتیب: مرد، زن، مرد، زن — نام‌ها هم همین‌طور */
+    var M=[0,2,4].sort(function(){return Math.random()-.5}),F=[1,3,5].sort(function(){return Math.random()-.5});
+    var idx=[M[0],F[0],M[1],F[1]].slice(0,n),FEM=[false,true,false,true,false,true];
+    var aiT=mkTeam(T("تیم رایانه","Datorns lag"),idx.map(function(i){return(SV?AI_NAMES_SV:AI_NAMES_FA)[i]}),n,4,idx.map(function(i,k){return FEM[i]?(k%2?3:1):(k%2?2:0)}));
+    newMatch({teams:[mkTeam(me.name,me.players,n,1),aiT],n:n,target:S("target")||5,level:S("level")||"mid",ai:[false,true]});
+    });
+  };
+  document.getElementById("mk").onclick=host;
+  document.getElementById("jn").onclick=function(){var b=document.getElementById("jbox");b.hidden=false;document.getElementById("code").focus()};
+  document.getElementById("jgo").onclick=function(){join(document.getElementById("code").value)};
+  document.getElementById("code").onkeydown=function(e){if(e.key==="Enter")join(this.value)};
+}
+
+/* ---------- زبان ---------- */
+function setLang(l){
+  SV=l==="sv";try{localStorage.setItem("lang",l)}catch(e){}
+  var h=document.documentElement;h.lang=l;h.dir=SV?"ltr":"rtl";
+  document.getElementById("bFa").setAttribute("aria-pressed",!SV);document.getElementById("bSv").setAttribute("aria-pressed",SV);
+  document.getElementById("ttl").textContent=T("گل یا پوچ","Gol ya puch");
+  document.getElementById("back").textContent=T("→ بازگشت","← Tillbaka");
+  document.title=T("گل یا پوچ · انجمن ایرانیان سوندبی‌بری","Gol ya puch · Iranska föreningen i Sundbyberg");
+  if(MODE==="host"&&!G)lobby();else if(V&&MODE)render(V);else if(!MODE)menu();
+}
+document.getElementById("bFa").onclick=function(){setLang("fa")};
+document.getElementById("bSv").onclick=function(){setLang("sv")};
+setLang(SV?"sv":"fa");
+load3D();
+window.__gp={get G(){return G},get V(){return V}}; // برای آزمایش
+})();
+</script>
+</body>
+</html>
