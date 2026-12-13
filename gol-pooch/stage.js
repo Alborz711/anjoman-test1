@@ -74,6 +74,8 @@ class Char {
         _q1.copy(this.rest[s + "Hand"]);
         _q2.setFromAxisAngle(_v1.set(0, 1, 0), -sx * Math.PI * o * 0.95); _q1.multiply(_q2);
         _q2.setFromAxisAngle(_v1.set(1, 0, 0), 0.15 * (1 - o) + 0.35 * o); _q1.multiply(_q2);
+        /* مشت بسته: دست به اندازهٔ یک‌چهارم دور می‌چرخد تا انگشت‌های جمع‌شده رو به بیننده باشد */
+        _q2.setFromAxisAngle(_v1.set(0, 1, 0), -sx * 1.57 * (1 - o)); _q1.multiply(_q2);
         hb.quaternion.slerp(_q1, w);
       }
       const curl = (1 - o);
@@ -81,15 +83,16 @@ class Char {
         for (let j = 1; j <= 3; j++) {
           const bn = s + "Hand" + f + j, b = this.b[bn]; if (!b) continue;
           _q1.copy(this.rest[bn]);
-          _q2.setFromAxisAngle(_v1.set(1, 0, 0), curl * (j === 1 ? 1.55 : j === 2 ? 1.85 : 1.25)); _q1.multiply(_q2);
+          _q2.setFromAxisAngle(_v1.set(1, 0, 0), curl * (j === 1 ? 1.65 : j === 2 ? 1.95 : 1.35)); _q1.multiply(_q2);
           b.quaternion.slerp(_q1, w);
         }
       });
       for (let j = 1; j <= 3; j++) {
         const bn = s + "HandThumb" + j, b = this.b[bn]; if (!b) continue;
         _q1.copy(this.rest[bn]);
-        _q2.setFromAxisAngle(_v1.set(0, 0, 1), sx * curl * (j === 1 ? 0.35 : 0.75)); _q1.multiply(_q2);
-        _q2.setFromAxisAngle(_v1.set(1, 0, 0), curl * (j === 1 ? 0.5 : 0.3)); _q1.multiply(_q2);
+        const TH = [-0.6, 0.5, -0.9, 0.3];
+        _q2.setFromAxisAngle(_v1.set(0, 0, 1), sx * curl * (j === 1 ? TH[0] : TH[2])); _q1.multiply(_q2);
+        _q2.setFromAxisAngle(_v1.set(1, 0, 0), curl * (j === 1 ? TH[1] : TH[3])); _q1.multiply(_q2);
         b.quaternion.slerp(_q1, w);
       }
     }
