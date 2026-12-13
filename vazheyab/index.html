@@ -151,8 +151,6 @@ background:linear-gradient(170deg,#fff,rgba(255,255,255,.7));box-shadow:0 2px 0 
   <div class="btns" id="eBtns"></div>
 </div></div>
 
-<script src="words-fa.js"></script>
-<script src="words-sv.js"></script>
 <script>
 (function(){
 "use strict";
@@ -176,8 +174,6 @@ var ANS_SV=[["fågel","پرنده"],["skola","مدرسه"],["kväll","شامگا
 ["smaka","چشیدن"],["tröja","پلیور"],["byxor","شلوار"],["mössa","کلاه پشمی"],["vante","دستکش یک‌انگشتی"],["jacka","کاپشن"],["kudde","بالش"],["täcke","لحاف"],["grind","دروازهٔ حیاط"],["sjöar","دریاچه‌ها"],
 ["resor","سفرها"],["lekar","بازی‌ها"],["bilar","خودروها"],["glass","بستنی"],["piano","پیانو"],["flöjt","فلوت"],["roman","رمان"],["konst","هنر"],["kakor","کلوچه‌ها"]];
 
-var DICT={fa:new Set((window.VY_FA||"").split(" ")),sv:new Set((window.VY_SV||"").split(" "))};
-ANS_FA.forEach(function(a){DICT.fa.add(a[0])});ANS_SV.forEach(function(a){DICT.sv.add(a[0])});
 
 function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function shuffled(a,seed){var r=rng(seed),b=a.slice();for(var i=b.length-1;i>0;i--){var j=Math.floor(r()*(i+1));var t=b[i];b[i]=b[j];b[j]=t}return b}
@@ -198,7 +194,7 @@ fa:{back:"→ بازگشت",ttl:"واژه‌یاب روزانه",help:"راهن�
  '<div class="ex" dir="rtl"><div class="tile g">ب</div><div class="tile">ا</div><div class="tile">ر</div><div class="tile">ا</div><div class="tile">ن</div></div><p><b>سبز:</b> «ب» در واژه هست و جایش هم درست است.</p>'+
  '<div class="ex" dir="rtl"><div class="tile">س</div><div class="tile y">ت</div><div class="tile">ا</div><div class="tile">ر</div><div class="tile">ه</div></div><p><b>زرد:</b> «ت» در واژه هست، ولی جای دیگری.</p>'+
  '<div class="ex" dir="rtl"><div class="tile">د</div><div class="tile">ی</div><div class="tile">و</div><div class="tile b">ا</div><div class="tile">ن</div></div><p><b>خاکستری:</b> «ا» در واژه نیست.</p>'+
- '<p class="h3">چند نکته</p><p>«آ» و «ا» دو حرف جدا به شمار می‌آیند. واژه‌ها بی‌نیم‌فاصله و بی‌اعراب نوشته می‌شوند. هر حرف می‌تواند بیش از یک بار بیاید.</p><p>زیر جدول، واژه‌ای که می‌نویسید پیوسته نشان داده می‌شود تا خواندنش آسان‌تر باشد.</p><p>با دکمهٔ «واژهٔ سوئدی» همین بازی را با واژه‌های سوئدی انجام دهید؛ پس از هر بازی معنی واژه به زبان دیگر هم نشان داده می‌شود.</p><p>پس از بازی روزانه می‌توانید با «بازی آزاد» هر چند بار که بخواهید با واژه‌های دیگر تمرین کنید؛ بازی آزاد در آمار شمرده نمی‌شود.</p>',
+ '<p class="h3">چند نکته</p><p>«آ» و «ا» دو حرف جدا به شمار می‌آیند. واژه‌ها بی‌نیم‌فاصله و بی‌اعراب نوشته می‌شوند. هر حرف می‌تواند بیش از یک بار بیاید. لازم نیست واژه‌ای که می‌نویسید معنی داشته باشد؛ هر ترکیب پنج‌حرفی پذیرفته می‌شود.</p><p>زیر جدول، واژه‌ای که می‌نویسید پیوسته نشان داده می‌شود تا خواندنش آسان‌تر باشد.</p><p>با دکمهٔ «واژهٔ سوئدی» همین بازی را با واژه‌های سوئدی انجام دهید؛ پس از هر بازی معنی واژه به زبان دیگر هم نشان داده می‌شود.</p><p>پس از بازی روزانه می‌توانید با «بازی آزاد» هر چند بار که بخواهید با واژه‌های دیگر تمرین کنید؛ بازی آزاد در آمار شمرده نمی‌شود.</p>',
  sharetxt:function(g,n,r){return "واژه‌یاب روزانه · "+(g==="fa"?"فارسی":"سوئدی")+" · روز "+fa(n)+" · "+(r?fa(r)+" از ۶":"این بار نشد")+"\nانجمن ایرانیان سوندبی‌بری"}},
 sv:{back:"← Tillbaka",ttl:"Dagens ord",help:"Hjälp",stat:"Statistik",day:function(n){return "Dagens ord nr <b>"+n+"</b>"},practice:"Fri träning",
  short:"Ordet ska ha fem bokstäver",notword:"Ordet finns inte i listan",enter:"Enter",del:"Radera",
@@ -209,7 +205,7 @@ sv:{back:"← Tillbaka",ttl:"Dagens ord",help:"Hjälp",stat:"Statistik",day:func
  '<div class="ex" dir="ltr"><div class="tile g">F</div><div class="tile">R</div><div class="tile">U</div><div class="tile">K</div><div class="tile">T</div></div><p><b>Grön:</b> F finns i ordet och står på rätt plats.</p>'+
  '<div class="ex" dir="ltr"><div class="tile">S</div><div class="tile y">K</div><div class="tile">O</div><div class="tile">L</div><div class="tile">A</div></div><p><b>Gul:</b> K finns i ordet men på en annan plats.</p>'+
  '<div class="ex" dir="ltr"><div class="tile">D</div><div class="tile">I</div><div class="tile">M</div><div class="tile b">M</div><div class="tile">A</div></div><p><b>Grå:</b> ordet har inget andra M.</p>'+
- '<p class="h3">Bra att veta</p><p>I det persiska ordet räknas «آ» och «ا» som två olika bokstäver.</p><p>Med knappen ”Persiskt ord” spelar du med persiska ord. Efter varje spel visas ordets betydelse på det andra språket.</p><p>När dagens ord är klart kan du träna med fler ord under ”Fri träning”. Träningen räknas inte i statistiken.</p>',
+ '<p class="h3">Bra att veta</p><p>I det persiska ordet räknas «آ» och «ا» som två olika bokstäver. Det du skriver behöver inte vara ett riktigt ord – alla kombinationer med fem bokstäver godtas.</p><p>Med knappen ”Persiskt ord” spelar du med persiska ord. Efter varje spel visas ordets betydelse på det andra språket.</p><p>När dagens ord är klart kan du träna med fler ord under ”Fri träning”. Träningen räknas inte i statistiken.</p>',
  sharetxt:function(g,n,r){return "Dagens ord · "+(g==="fa"?"persiska":"svenska")+" · nr "+n+" · "+(r?r+"/6":"X/6")+"\nIranska föreningen i Sundbyberg"}}
 };
 
@@ -300,7 +296,6 @@ function press(k){
 function submit(){
   var u=U(),i=S.rows.length;
   if(Array.from(S.cur).length<5){shake(i);toast(u.short);return}
-  if(!DICT[S.g].has(S.cur)){shake(i);toast(u.notword);return}
   var w=S.cur;S.rows.push(w);S.cur="";$("joined").textContent="";busy=true;
   var won=w===S.ans;
   if(won||S.rows.length===6){S.done=true;S.won=won;if(!S.practice)record(won,S.rows.length)}
