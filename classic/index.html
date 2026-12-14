@@ -100,6 +100,7 @@ ul.why li::before{content:"";position:absolute;inset-inline-start:4px;top:.62em;
 .play svg{width:22px;height:22px;fill:#fff}
 .clip b{font-size:15px;line-height:1.6}
 .clip small{display:block;color:var(--muted);font-size:12.5px;line-height:1.6}
+.clip.yt{display:block}.clip.yt iframe{display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:0;border-radius:12px;margin:8px 0}.clip.yt p{margin:6px 0 0;font-size:12.5px;line-height:1.8;color:var(--muted)}
 .bar{grid-column:2;height:6px;border-radius:99px;background:color-mix(in srgb,var(--c) 18%,transparent);overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--c);border-radius:99px}
 .note{font-size:12.5px;color:var(--muted);text-align:center;margin-top:12px}
@@ -225,7 +226,12 @@ var C=[
  intro:["افسر نیروی دریایی که آهنگساز شد؛ عضو گروه «پنج نفر» آهنگسازان روس و از استادان بزرگ ارکستراسیون.","Marinofficer som blev kompositör, medlem av ”De fem” och en mästare på orkestrering."],
  works:[["شهرزاد","Scheherazade"],["پرواز زنبور","Humlans flykt"],["کاپریچیو اسپانیول","Capriccio espagnol"]],
  clips:[{f:"rimsky-bumblebee",t:["پرواز زنبور","Humlans flykt"],by:"US Army Band · Public domain"},
-        {f:"rimsky-scheherazade-3b",t:["شهرزاد – شاهزادهٔ جوان و شاهدخت، موومان ۳","Scheherazade – Den unge prinsen och prinsessan, sats 3"],by:"San Francisco Symphony, Pierre Monteux · Public domain (EU)"}]}
+        {f:"rimsky-scheherazade-3b",t:["شهرزاد – شاهزادهٔ جوان و شاهدخت، موومان ۳","Scheherazade – Den unge prinsen och prinsessan, sats 3"],by:"San Francisco Symphony, Pierre Monteux · Public domain (EU)"}]},
+{id:"orff",c:"#4b5563",ini:"O",name:["کارل اورف","Carl Orff"],y:[1895,1982],place:["مونیخ – مونیخ","München – München"],land:["آلمان","Tyskland"],era:["قرن بیستم","1900-talet"],
+ intro:["آهنگساز و آموزگار موسیقی. روش آموزشی او، «اورف شولورک»، هنوز در آموزش موسیقی به کودکان در سراسر جهان به کار می‌رود. «کارمینا بورانا» را در ۱۹۳۷ بر پایهٔ شعرهای قرون وسطایی دست‌نوشته‌ای از صومعهٔ بِنِدیکت‌بویرن ساخت.","Tonsättare och musikpedagog. Hans undervisningsmetod, Orff-Schulwerk, används fortfarande i musikundervisning för barn över hela världen. Carmina Burana (1937) bygger på medeltida dikter ur en handskrift från klostret Benediktbeuern."],
+ works:[["کارمینا بورانا","Carmina Burana"],["کاتولی کارمینا","Catulli Carmina"],["اورف شولورک","Orff-Schulwerk"]],
+ clips:[{yt:"bnr7teAg5DU",s:1,e:41,t:["کارمینا بورانا – «ای فورتونا»","Carmina Burana – O Fortuna"],by:"Berliner Philharmoniker, Rundfunkchor Berlin, Simon Rattle · YouTube (EuroArts)",
+  note:["چرا این قطعه از یوتیوب پخش می‌شود؟ «کارمینا بورانا» هنوز حق نشر دارد: کارل اورف در ۱۹۸۲ درگذشته و آثارش تا پایان سال ۲۰۵۲ آزاد نمی‌شوند. برای همین، برخلاف دیگر قطعه‌های این صفحه، فایل آن را روی سایت نگذاشته‌ایم و ۴۰ ثانیه از اجرای رسمی آن را مستقیم از کانال ناشرش در یوتیوب پخش می‌کنیم.","Varför spelas det här klippet från YouTube? Carmina Burana är fortfarande upphovsrättsskyddad: Carl Orff dog 1982 och hans verk blir fria först efter 2052. Därför ligger, till skillnad från övriga klipp, ingen ljudfil på sidan – i stället spelas 40 sekunder ur en officiell inspelning direkt från utgivarens YouTube-kanal."]}]},
 ];
 var LS={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 var LANG=LS.get("lang")==="sv"?"sv":"fa";
@@ -254,7 +260,7 @@ function render(){var r=document.documentElement;r.lang=LANG==="sv"?"sv":"fa";r.
  $("lead").textContent=T("شناسنامهٔ آهنگسازان بزرگ موسیقی کلاسیک، همراه با تکه‌ای چهل‌ثانیه‌ای از نامدارترین آثارشان. روی هر آهنگساز بزنید تا شناسنامه و قطعه‌هایش باز شود.","Porträtt av de stora klassiska tonsättarna, med 40-sekundersklipp ur deras mest kända verk. Tryck på en tonsättare för att öppna porträttet och lyssna.");
  $("hArch").textContent=T("آهنگسازان","Tonsättarna");
  $("arch").innerHTML=C.map(function(a){return '<button type="button" class="ac glass" data-id="'+a.id+'" style="--c:'+a.c+'"><div class="disc'+(a.img?' hole':'')+'">'+face(a)+'</div><b>'+esc(L(a.name))+'</b>'+(LANG==="fa"?'<i>'+esc(a.name[1])+'</i>':'')+'<small>'+esc(L(a.land))+(LANG==='sv'?', ':'، ')+yrs(a)+'</small><span class="more">'+T("شناسنامه و "+num(a.clips.length)+" قطعه","Porträtt och "+a.clips.length+(a.clips.length>1?" klipp":" klipp"))+'</span></button>'}).join("");
- $("note").textContent=T("همهٔ اجراها با مجوز آزاد (مالکیت عمومی یا کریتیو کامنز) از ویکی‌مدیا کامنز و Musopen برداشته شده‌اند؛ نام اجراکننده زیر هر قطعه آمده است.","Alla inspelningar har fri licens (public domain eller Creative Commons) och kommer från Wikimedia Commons och Musopen; den medverkande anges under varje klipp.");
+ $("note").textContent=T("همهٔ اجراها با مجوز آزاد (مالکیت عمومی یا کریتیو کامنز) از ویکی‌مدیا کامنز و Musopen برداشته شده‌اند؛ نام اجراکننده زیر هر قطعه آمده است. تنها استثنا «کارمینا بورانا»ی کارل اورف است که هنوز حق نشر دارد و از کانال رسمی یوتیوب پخش می‌شود.","Alla inspelningar har fri licens (public domain eller Creative Commons) och kommer från Wikimedia Commons och Musopen; den medverkande anges under varje klipp. Enda undantaget är Carl Orffs Carmina Burana, som fortfarande är upphovsrättsskyddad och spelas från en officiell YouTube-kanal.");
  $("foot").innerHTML=T("انجمن ایرانیان سوندبی‌بری","Iranska föreningen i Sundbyberg")+' · <a href="../index.html">'+T("صفحهٔ نخست","Startsidan")+'</a>';
  $("mClose").textContent=T("بستن","Stäng");$("mPrev").textContent=T("→ آهنگساز قبلی","← Föregående");$("mNext").textContent=T("آهنگساز بعدی ←","Nästa →");
  if(OPEN)detail()}
@@ -266,7 +272,7 @@ function detail(){var a=CUR;$("cdlg").style.setProperty("--c",a.c);
   .map(function(c){return '<span class="chip"><i>'+c[0]+':</i> '+esc(c[1])+'</span>'}).join("");
  $("intro").textContent=L(a.intro);
  $("hClips").textContent=T("گوش کنید","Lyssna");
- $("clips").innerHTML=a.clips.map(function(c){return '<div class="clip"><button type="button" class="play" data-f="'+c.f+'" aria-label="'+T("پخش","Spela")+'">'+(PLAYING===c.f?ICON_PAUSE:ICON_PLAY)+'</button><div><b>'+esc(L(c.t))+'</b><small dir="ltr" style="text-align:start">'+esc(c.by)+'</small></div><div class="bar"><i data-bar="'+c.f+'"></i></div></div>'}).join("");
+ $("clips").innerHTML=a.clips.map(function(c){if(c.yt)return '<div class="clip yt"><b>'+esc(L(c.t))+'</b><small dir="ltr" style="text-align:start">'+esc(c.by)+'</small><iframe src="https://www.youtube-nocookie.com/embed/'+c.yt+'?start='+c.s+'&end='+c.e+'&rel=0" title="'+esc(L(c.t))+'" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe><p>'+esc(L(c.note))+'</p></div>';return '<div class="clip"><button type="button" class="play" data-f="'+c.f+'" aria-label="'+T("پخش","Spela")+'">'+(PLAYING===c.f?ICON_PAUSE:ICON_PLAY)+'</button><div><b>'+esc(L(c.t))+'</b><small dir="ltr" style="text-align:start">'+esc(c.by)+'</small></div><div class="bar"><i data-bar="'+c.f+'"></i></div></div>'}).join("");
  $("hWorks").textContent=T("آثار نامدار","Kända verk");
  $("works").innerHTML=a.works.map(function(w){return "<li>"+esc(L(w))+"</li>"}).join("")}
 function setUrl(){var u=new URL(location.href);if(OPEN)u.searchParams.set("c",CUR.id);else u.searchParams.delete("c");history.replaceState(null,"",u)}
