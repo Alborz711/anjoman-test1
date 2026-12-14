@@ -1331,6 +1331,7 @@ ui();load();
 #cal .k-side{position:absolute;top:52%;width:20px;height:auto;margin-top:-19px;pointer-events:none;z-index:2}
 #cal .k-s1{right:0}#cal .k-s2{left:0}
 #cal .k-band{position:relative;z-index:1;height:auto;padding:0;background:none;display:block;margin:-14px -22px 0;border-radius:6px 6px 0 0}
+#cal .k-title{position:relative}#cal .k-title .k-shard{inset:-40px -10px;width:calc(100% + 20px);height:calc(100% + 80px)}#cal .k-mt{display:flex;align-items:center;gap:12px}#cal .k-title .k-logo3{position:relative;top:auto;left:auto;margin:0;width:64px;height:64px;flex:none}@media (max-width:520px){#cal .k-title .k-logo3{width:54px;height:54px;margin:0}}
 #cal .k-ban{display:block;width:100%;height:auto;aspect-ratio:1952/806;object-fit:cover;border-radius:6px 6px 0 0}
 #cal .k-logo3{top:8px;width:74px;height:74px;margin-left:-37px;z-index:4}
 #cal .k-logo3 img{box-shadow:0 0 0 3px #f1e9d9,0 0 0 4px #c9a25a,0 6px 14px #0006}
@@ -1369,8 +1370,8 @@ ui();load();
  <div class="k-pad">
   <img class="k-orn k-o1" src="tasvir/cal-corner.webp" alt="" aria-hidden="true"><img class="k-orn k-o2" src="tasvir/cal-corner.webp" alt="" aria-hidden="true">
   <img class="k-side k-s1" src="tasvir/cal-side.webp" alt="" aria-hidden="true"><img class="k-side k-s2" src="tasvir/cal-side.webp" alt="" aria-hidden="true">
-  <div class="k-band"><img class="k-ban" id="calban" src="tasvir/cal-banner-4.webp?v=4" width="1952" height="806" alt="" loading="lazy" decoding="async"><canvas class="k-shard" id="calshard" aria-hidden="true"></canvas><div class="k-logo3"><img id="callogo" alt=""></div></div>
-  <div class="k-title"><div class="k-mo" id="calmo"></div><div class="k-yr" id="calyr"></div></div>
+  <div class="k-band"><img class="k-ban" id="calban" src="tasvir/cal-banner-4.webp?v=4" width="1952" height="806" alt="" loading="lazy" decoding="async"></div>
+  <div class="k-title"><canvas class="k-shard" id="calshard" aria-hidden="true"></canvas><div class="k-mt"><div class="k-logo3"><img id="callogo" alt=""></div><div class="k-mo" id="calmo"></div></div><div class="k-yr" id="calyr"></div></div>
   <div class="k-stage" id="calstage"><div class="k-sheet" id="calsheet"></div></div>
   <div class="k-notes"><div class="k-nh" data-fa="مناسبت‌های این ماه" data-sv="Högtider denna månad">مناسبت‌های این ماه</div><ul class="k-evs" id="calev"></ul></div>
   <div class="k-foot">
@@ -1469,10 +1470,10 @@ function clip(P,p,q){var mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,nx=q[0]-p[0],ny=q[1]-
   var cx=0,cy=0;P.forEach(function(v){cx+=v[0];cy+=v[1]});cx/=P.length;cy/=P.length;
   var an=Math.atan2(cy,cx)+(rnd()-.5)*1.4;
   sh.push({p:P.map(function(v){return[v[0]-cx,v[1]-cy]}),cx:cx,cy:cy,an:an,d:.6+rnd()*.5,rot:(rnd()-.5)*5,sc:.4+rnd()*.4,dl:rnd()*.35+Math.hypot(cx,cy)*.25,du:.55+rnd()*.25})}})();
-function size(){dpr=Math.min(window.devicePixelRatio||1,2);W=band.clientWidth;H=band.clientHeight;cv.width=W*dpr;cv.height=H*dpr}
+function size(){dpr=Math.min(window.devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr}
 function ease(t){return 1-Math.pow(1-t,4)}
 function frame(now){var t=(now-t0)/1000/dur;ctx.clearRect(0,0,cv.width,cv.height);
- var b=box.getBoundingClientRect(),c=band.getBoundingClientRect(),R=b.width/2*dpr,ox=(b.left-c.left)*dpr+R,oy=(b.top-c.top)*dpr+R,far=Math.max(W,H)*dpr;
+ var b=box.getBoundingClientRect(),c=cv.getBoundingClientRect(),R=b.width/2*dpr,ox=(b.left-c.left)*dpr+R,oy=(b.top-c.top)*dpr+R,far=Math.max(W,H)*dpr;
  if(t>=1){box.classList.remove("k-anim");raf=0;return}
  for(var i=0;i<sh.length;i++){var s=sh[i],p=Math.min(1,Math.max(0,(t-s.dl)/s.du));if(p<=0)continue;var e=ease(p),
   sx=Math.cos(s.an)*far*s.d,sy=Math.sin(s.an)*far*s.d*.5,x=ox+s.cx*R+sx*(1-e),y=oy+s.cy*R+sy*(1-e),k=s.sc+(1-s.sc)*e;
