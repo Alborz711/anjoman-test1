@@ -1331,7 +1331,7 @@ ui();load();
 #cal .k-side{position:absolute;top:52%;width:20px;height:auto;margin-top:-19px;pointer-events:none;z-index:2}
 #cal .k-s1{right:0}#cal .k-s2{left:0}
 #cal .k-band{position:relative;z-index:1;height:auto;padding:0;background:none;display:block;margin:-14px -22px 0;border-radius:6px 6px 0 0}
-#cal .k-ban{display:block;width:100%;height:auto}
+#cal .k-ban{display:block;width:100%;height:auto;aspect-ratio:1952/806;object-fit:cover;border-radius:6px 6px 0 0}
 #cal .k-logo3{top:8px;width:74px;height:74px;margin-left:-37px;z-index:4}
 #cal .k-logo3 img{box-shadow:0 0 0 3px #f1e9d9,0 0 0 4px #c9a25a,0 6px 14px #0006}
 #cal .k-title{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:12px 4px 10px;border-bottom:1px solid var(--line);margin-bottom:12px}
@@ -1369,7 +1369,7 @@ ui();load();
  <div class="k-pad">
   <img class="k-orn k-o1" src="tasvir/cal-corner.webp" alt="" aria-hidden="true"><img class="k-orn k-o2" src="tasvir/cal-corner.webp" alt="" aria-hidden="true">
   <img class="k-side k-s1" src="tasvir/cal-side.webp" alt="" aria-hidden="true"><img class="k-side k-s2" src="tasvir/cal-side.webp" alt="" aria-hidden="true">
-  <div class="k-band"><img class="k-ban" src="tasvir/cal-banner-4.webp" width="1952" height="806" alt="" loading="lazy" decoding="async"><canvas class="k-shard" id="calshard" aria-hidden="true"></canvas><div class="k-logo3"><img id="callogo" alt=""></div></div>
+  <div class="k-band"><img class="k-ban" id="calban" src="tasvir/cal-banner-4.webp" width="1952" height="806" alt="" loading="lazy" decoding="async"><canvas class="k-shard" id="calshard" aria-hidden="true"></canvas><div class="k-logo3"><img id="callogo" alt=""></div></div>
   <div class="k-title"><div class="k-mo" id="calmo"></div><div class="k-yr" id="calyr"></div></div>
   <div class="k-stage" id="calstage"><div class="k-sheet" id="calsheet"></div></div>
   <div class="k-notes"><div class="k-nh" data-fa="مناسبت‌های این ماه" data-sv="Högtider denna månad">مناسبت‌های این ماه</div><ul class="k-evs" id="calev"></ul></div>
@@ -1423,7 +1423,8 @@ function sheetHTML(){var fa=L()==="fa",E=events(Y),first=U(Y,M,1),last=U(Y,M+1,0
   h+='<div class="'+c+'" data-k="'+k+'"'+(ev.length?' title="'+ev.map(function(e){return fa?e.fa:e.sv}).join(" · ")+'" tabindex="0" role="button"':"")+'><b>'+nf.format(d)+'</b>'+(jal(dt).day===1?'<span class="k-j k-j1">'+(fa?jn.format(1):1)+' '+jmn.format(dt)+'</span>':'<span class="k-j">'+(fa?jn.format(jal(dt).day):jal(dt).day)+'</span>')+''+(ev.length?'<span class="k-dt">'+ev.map(function(e){return '<i class="k-i-'+e.t+'"></i>'}).join("")+'</span>':"")+'</div>'}
  for(var t=(off+last.getUTCDate())%7;t&&t<7;t++)h+='<div class="k-x"></div>';
  return h+'</div>'}
-function head(){var fa=L()==="fa",loc=fa?"fa-IR-u-ca-gregory":"sv-SE",first=U(Y,M,1),last=U(Y,M+1,0),pc=fa?"fa-IR-u-ca-persian":"sv-SE-u-ca-persian";
+var CALBAN={0:"tasvir/cal-m01.webp"};
+function head(){var cb=document.getElementById("calban"),cs=CALBAN[M]||"tasvir/cal-banner-4.webp";if(cb&&cb.getAttribute("src")!==cs)cb.setAttribute("src",cs);var fa=L()==="fa",loc=fa?"fa-IR-u-ca-gregory":"sv-SE",first=U(Y,M,1),last=U(Y,M+1,0),pc=fa?"fa-IR-u-ca-persian":"sv-SE-u-ca-persian";
  var jm=new Intl.DateTimeFormat(pc,{month:"long",timeZone:"UTC"}),j1=jm.format(first),j2=jm.format(last),jy=new Intl.DateTimeFormat(pc,{year:"numeric",timeZone:"UTC"}).format(last).replace(/\s*AP$/,"").replace(/\s*ه‍?\.?\s*ش\.?$/,"");
  document.getElementById("calmo").innerHTML=new Intl.DateTimeFormat(loc,{month:"long",timeZone:"UTC"}).format(first)+"<small>"+(j1===j2?j1:j1+" – "+j2)+" "+jy+"</small>";
  document.getElementById("calyr").textContent=new Intl.NumberFormat(fa?"fa-IR":"sv-SE",{useGrouping:false}).format(Y);
