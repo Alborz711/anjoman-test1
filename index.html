@@ -1369,7 +1369,7 @@ ui();load();
  <div class="k-pad">
   <img class="k-orn k-o1" src="tasvir/cal-corner.webp" alt="" aria-hidden="true"><img class="k-orn k-o2" src="tasvir/cal-corner.webp" alt="" aria-hidden="true">
   <img class="k-side k-s1" src="tasvir/cal-side.webp" alt="" aria-hidden="true"><img class="k-side k-s2" src="tasvir/cal-side.webp" alt="" aria-hidden="true">
-  <div class="k-band"><img class="k-ban" id="calban" src="tasvir/cal-banner-4.webp" width="1952" height="806" alt="" loading="lazy" decoding="async"><canvas class="k-shard" id="calshard" aria-hidden="true"></canvas><div class="k-logo3"><img id="callogo" alt=""></div></div>
+  <div class="k-band"><img class="k-ban" id="calban" src="tasvir/cal-banner-4.webp?v=2" width="1952" height="806" alt="" loading="lazy" decoding="async"><canvas class="k-shard" id="calshard" aria-hidden="true"></canvas><div class="k-logo3"><img id="callogo" alt=""></div></div>
   <div class="k-title"><div class="k-mo" id="calmo"></div><div class="k-yr" id="calyr"></div></div>
   <div class="k-stage" id="calstage"><div class="k-sheet" id="calsheet"></div></div>
   <div class="k-notes"><div class="k-nh" data-fa="مناسبت‌های این ماه" data-sv="Högtider denna månad">مناسبت‌های این ماه</div><ul class="k-evs" id="calev"></ul></div>
@@ -1424,7 +1424,7 @@ function sheetHTML(){var fa=L()==="fa",E=events(Y),first=U(Y,M,1),last=U(Y,M+1,0
  for(var t=(off+last.getUTCDate())%7;t&&t<7;t++)h+='<div class="k-x"></div>';
  return h+'</div>'}
 var CALBAN={0:"tasvir/cal-m01.webp"};
-function head(){var cb=document.getElementById("calban"),cs=CALBAN[M]||"tasvir/cal-banner-4.webp";if(cb&&cb.getAttribute("src")!==cs)cb.setAttribute("src",cs);var fa=L()==="fa",loc=fa?"fa-IR-u-ca-gregory":"sv-SE",first=U(Y,M,1),last=U(Y,M+1,0),pc=fa?"fa-IR-u-ca-persian":"sv-SE-u-ca-persian";
+function head(){var cb=document.getElementById("calban"),cs=CALBAN[M]||"tasvir/cal-banner-4.webp?v=2";if(cb&&cb.getAttribute("src")!==cs)cb.setAttribute("src",cs);var fa=L()==="fa",loc=fa?"fa-IR-u-ca-gregory":"sv-SE",first=U(Y,M,1),last=U(Y,M+1,0),pc=fa?"fa-IR-u-ca-persian":"sv-SE-u-ca-persian";
  var jm=new Intl.DateTimeFormat(pc,{month:"long",timeZone:"UTC"}),j1=jm.format(first),j2=jm.format(last),jy=new Intl.DateTimeFormat(pc,{year:"numeric",timeZone:"UTC"}).format(last).replace(/\s*AP$/,"").replace(/\s*ه‍?\.?\s*ش\.?$/,"");
  document.getElementById("calmo").innerHTML=new Intl.DateTimeFormat(loc,{month:"long",timeZone:"UTC"}).format(first)+"<small>"+(j1===j2?j1:j1+" – "+j2)+" "+jy+"</small>";
  document.getElementById("calyr").textContent=new Intl.NumberFormat(fa?"fa-IR":"sv-SE",{useGrouping:false}).format(Y);
