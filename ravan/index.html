@@ -73,7 +73,7 @@ h2.sec small{display:block;line-height:1.4;font-family:"Vazirmatn";font-size:13p
 .fill{position:absolute;top:0;bottom:0;left:0;width:0;border-radius:3px;background:#6fb6ff}
 .crow{display:flex;align-items:center;gap:2px}
 .crow button{width:36px;height:34px;display:grid;place-items:center;background:none;border:0;border-radius:8px;cursor:pointer;padding:0}
-.crow button svg{width:22px;height:22px;fill:#fff;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
+.crow button svg{width:26px;height:26px;fill:#fff;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
 .crow button:hover{background:rgba(255,255,255,.12)}
 .crow button:focus-visible{outline:2px solid #f0b429}
 .time{color:#fff;font-size:12.5px;margin-left:6px;text-shadow:0 1px 4px rgba(0,0,0,.7);font-variant-numeric:tabular-nums}
@@ -189,7 +189,7 @@ const box=document.getElementById('eps');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+('0'+s%60).slice(-2)};
-const ICB='<svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg>', ICF='<svg viewBox="0 0 24 24"><path d="M12 5V2l5 4-5 4V7a6 6 0 1 0 6 6h2a8 8 0 1 1-8-8z"/></svg>', ICST='<svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>';
+const ICB='<svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/><text x="12" y="15.1" text-anchor="middle" font-size="5.4" letter-spacing="-.2" font-weight="700" font-family="Vazirmatn,Arial,sans-serif" fill="#fff">-10</text></svg>', ICF='<svg viewBox="0 0 24 24"><path d="M12 5V2l5 4-5 4V7a6 6 0 1 0 6 6h2a8 8 0 1 1-8-8z"/><text x="12" y="15.1" text-anchor="middle" font-size="5.4" letter-spacing="-.2" font-weight="700" font-family="Vazirmatn,Arial,sans-serif" fill="#fff">+10</text></svg>', ICST='<svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>';
 const ICP='<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>', ICS='<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
 box.innerHTML=E.map((e,i)=>`
 <article class="glass ep" data-i="${i}">
