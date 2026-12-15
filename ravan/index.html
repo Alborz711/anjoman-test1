@@ -56,8 +56,7 @@ h2.sec small{display:block;line-height:1.4;font-family:"Vazirmatn";font-size:13p
 /* episode card */
 .ep{padding:0;overflow:hidden}
 .player{
-  position:relative;height:auto;aspect-ratio:16/8;min-height:180px;cursor:pointer;background-size:cover;background-position:center;
-  background:linear-gradient(135deg,#1f5f6b,#35507e 55%,#5a4a8f);
+  position:relative;height:auto;aspect-ratio:16/9;cursor:pointer;background-color:#35507e;background-size:100% 100%;background-position:center;background-repeat:no-repeat;
 }
 .player canvas{position:absolute;inset:0;width:100%;height:100%}
 .player .meta{position:absolute;top:14px;right:18px;left:18px;color:#fff;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
@@ -188,7 +187,7 @@ const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+('0'+s%
 const ICP='<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>', ICS='<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
 box.innerHTML=E.map((e,i)=>`
 <article class="glass ep" data-i="${i}">
-  <div class="player" style="background-image:linear-gradient(180deg,rgba(15,25,45,.55) 0%,rgba(15,25,45,.15) 40%,rgba(15,25,45,.2) 65%,rgba(15,25,45,.65) 100%),url(tasvir/ghesmat-${('0'+(i+1)).slice(-2)}.webp)">
+  <div class="player" style="background-image:linear-gradient(180deg,rgba(15,25,45,.4) 0%,rgba(15,25,45,0) 28%,rgba(15,25,45,0) 80%,rgba(15,25,45,.45) 100%),url(tasvir/ghesmat-${('0'+(i+1)).slice(-2)}.webp)">
     <canvas></canvas>
     <div class="meta"><div><div class="num" data-fa="قسمت ${fa(e.n)}" data-sv="Avsnitt ${i+1}">قسمت ${fa(e.n)}</div>
       <div class="title" data-fa="${esc(e.fa)}" data-sv="${esc(e.sv)}">${esc(e.fa)}</div></div>
@@ -228,8 +227,8 @@ function drawOne(o){
   const c=o.ctx,w=o.cv.width,h=o.cv.height,n=48,gap=w/n,base=h-30*(window.devicePixelRatio||1);
   c.clearRect(0,0,w,h); const live=o.an&&!o.aud.paused; if(live) o.an.getByteFrequencyData(o.data);
   for(let i=0;i<n;i++){
-    const v=live?o.data[Math.floor(i*o.data.length*0.7/n)]/255:0.12+0.08*Math.sin(idle+i*0.45);
-    const bh=Math.max(4,v*h*0.5),x=i*gap+gap*0.25,bw=gap*0.5,r=bw/2;
+    const v=live?o.data[Math.floor(i*o.data.length*0.7/n)]/255:0.08+0.05*Math.sin(idle+i*0.45);
+    const bh=Math.max(4,v*h*0.32),x=i*gap+gap*0.25,bw=gap*0.5,r=bw/2;
     const g=c.createLinearGradient(0,base-bh,0,base); g.addColorStop(0,'rgba(159,227,214,.95)'); g.addColorStop(1,'rgba(196,182,240,.35)');
     c.fillStyle=g; c.beginPath(); c.moveTo(x,base); c.lineTo(x,base-bh+r); c.arc(x+r,base-bh+r,r,Math.PI,0); c.lineTo(x+bw,base); c.closePath(); c.fill();
   }
