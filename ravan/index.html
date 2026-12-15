@@ -196,8 +196,7 @@ box.innerHTML=E.map((e,i)=>`
   <div class="player" style="background-image:linear-gradient(180deg,rgba(15,25,45,.4) 0%,rgba(15,25,45,0) 28%,rgba(15,25,45,0) 80%,rgba(15,25,45,.45) 100%),url(tasvir/ghesmat-${('0'+(i+1)).slice(-2)}.webp)">
     <canvas></canvas>
     <div class="meta"><div><div class="num" data-fa="قسمت ${fa(e.n)}" data-sv="Avsnitt ${i+1}">قسمت ${fa(e.n)}</div>
-      <div class="title" data-fa="${esc(e.fa)}" data-sv="${esc(e.sv)}">${esc(e.fa)}</div></div>
-      <button class="play" aria-label="پخش">${ICP}</button></div>
+      <div class="title" data-fa="${esc(e.fa)}" data-sv="${esc(e.sv)}">${esc(e.fa)}</div></div></div>
     <audio src="${esc(e.src)}" preload="none"></audio>
     <div class="cbar">
       <div class="track"><div class="fill"></div></div>
@@ -225,7 +224,7 @@ box.innerHTML=E.map((e,i)=>`
 
 let ac=null, cur=null, idle=0;
 const eps=[...box.querySelectorAll('.ep')].map(el=>{
-  const o={el,aud:el.querySelector('audio'),cv:el.querySelector('canvas'),btn:el.querySelector('.play'),fill:el.querySelector('.fill'),time:el.querySelector('.time'),track:el.querySelector('.track'),an:null,data:null};
+  const o={el,aud:el.querySelector('audio'),cv:el.querySelector('canvas'),fill:el.querySelector('.fill'),time:el.querySelector('.time'),track:el.querySelector('.track'),an:null,data:null};
   o.ctx=o.cv.getContext('2d');return o;
 });
 function size(){eps.forEach(o=>{const r=o.cv.getBoundingClientRect(),d=window.devicePixelRatio||1;o.cv.width=r.width*d;o.cv.height=r.height*d})}
@@ -255,11 +254,10 @@ function toggle(o){
   if(o.aud.paused){ eps.forEach(x=>{if(x!==o&&!x.aud.paused)x.aud.pause()}); o.aud.play().catch(()=>{}); } else o.aud.pause();
 }
 eps.forEach(o=>{
-  o.btn.addEventListener('click',ev=>{ev.stopPropagation();toggle(o)});
   o.el.querySelector('.player').addEventListener('click',ev=>{if(!ev.target.closest('.cbar'))toggle(o)});
   const mainB=o.el.querySelector('.crow [data-a=play]');
-  o.aud.addEventListener('play',()=>{o.btn.innerHTML=ICS;mainB.innerHTML=ICS;mainB.setAttribute('aria-label','مکث');o.el.classList.add('playing')});
-  o.aud.addEventListener('pause',()=>{o.btn.innerHTML=ICP;mainB.innerHTML=ICP;mainB.setAttribute('aria-label','پخش');o.el.classList.remove('playing')});
+  o.aud.addEventListener('play',()=>{mainB.innerHTML=ICS;mainB.setAttribute('aria-label','مکث');o.el.classList.add('playing')});
+  o.aud.addEventListener('pause',()=>{mainB.innerHTML=ICP;mainB.setAttribute('aria-label','پخش');o.el.classList.remove('playing')});
   o.aud.addEventListener('ended',()=>{o.aud.currentTime=0});
   const ready=fn=>{if(o.aud.readyState<1){o.aud.addEventListener('loadedmetadata',fn,{once:true});o.aud.load()}else fn()};
   const seekBy=d=>ready(()=>{o.aud.currentTime=Math.max(0,Math.min((o.aud.duration||0)-0.2,o.aud.currentTime+d))});
