@@ -85,7 +85,16 @@ h2.sec small{display:block;line-height:1.4;font-family:"Vazirmatn";font-size:13p
 .blk{border-radius:14px;padding:10px 14px;margin-top:10px}
 .blk h3{margin:0 0 4px;font-size:15px}
 .blk ul{margin:0;padding-inline-start:20px}
-.sum{background:rgba(255,255,255,.6);border:1px solid rgba(42,140,140,.2)}
+.sum{position:relative;padding:14px 16px 12px;border:1.5px solid transparent;border-radius:18px;
+  background:linear-gradient(140deg,rgba(214,244,228,.78),rgba(222,240,250,.7) 55%,rgba(240,232,252,.72)) padding-box,
+  linear-gradient(135deg,#2fae6f,#2a8c8c 45%,#7d6bb3) border-box;
+  -webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);
+  box-shadow:0 8px 24px rgba(42,140,140,.18),inset 0 1px 0 rgba(255,255,255,.9)}
+.sum::after{content:"";position:absolute;inset:1px 1px auto 1px;height:45%;border-radius:17px 17px 40% 40%/17px 17px 18px 18px;background:linear-gradient(180deg,rgba(255,255,255,.55),transparent);pointer-events:none}
+.sum h3{display:inline-flex;align-items:center;gap:7px;color:#17624b;position:relative;z-index:1}
+.sum h3::before{content:"";width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,#2fae6f,#2a8c8c);box-shadow:0 0 0 4px rgba(47,174,111,.18)}
+.sum ul{position:relative;z-index:1}
+.sum li::marker{color:#2a8c8c}
 .task{background:linear-gradient(135deg,rgba(125,107,179,.14),rgba(42,140,140,.12));border:1px solid rgba(125,107,179,.28)}
 .more{
   margin-top:12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;border-radius:999px;
