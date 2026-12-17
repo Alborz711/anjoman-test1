@@ -739,6 +739,9 @@ html[dir=ltr] #ava details[open] summary::before{rotate:90deg}
 /* open submenus stay above the cards that follow the menu (the glass cards make their own layers) */
 #menu{position:relative;z-index:30}
 #home2{position:relative;z-index:1}
+/* ===== کلاه تومته روی لوگو (۱۷ دسامبر ۲۰۲۶ تا ۱ ژانویه ۲۰۲۷) ===== */
+.bn-hat{position:absolute;left:2.5cqw;top:-.55cqw;width:6cqw;height:auto;z-index:3;pointer-events:none;transform:rotate(-12deg);transform-origin:52% 75%;filter:drop-shadow(0 .15cqw .25cqw rgba(0,0,0,.35));line-height:0}
+.bn-hat[hidden]{display:none}
 /* ===== 3D spinning logo coin (banner logo + page-header logo) ===== */
 .coin{--t:6px;perspective:600px;background:none!important;box-shadow:none!important;border-radius:50%}
 .bn-lg.coin{width:5cqw;height:5cqw;left:3.2cqw;top:1.2cqw}
@@ -945,6 +948,7 @@ html[dir="ltr"] .ft-news input{border-radius:12px 0 0 12px}html[dir="ltr"] .ft-n
 <div id="home0" class="bn">
  <img class="bn-bg" src="tasvir/banner-background.webp?v=2" alt="" fetchpriority="high" width="1942" height="809">
  <img class="bn-lg" src="tasvir/banner-logo.webp" alt="لوگوی انجمن / Föreningens logotyp">
+ <svg class="bn-hat" id="bnhat" hidden viewBox="0 0 120 64" aria-hidden="true"><defs><linearGradient id="hatR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8343a"/><stop offset=".6" stop-color="#c41e2a"/><stop offset="1" stop-color="#8e1019"/></linearGradient><radialGradient id="hatW" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dfe6ee"/></radialGradient></defs><path d="M96 46C95 22 80 5 58 6 42 7 28 15 17 30l6 4c9-8 17-12 25-11-7 6-12 14-15 23Z" fill="url(#hatR)"/><path d="M58 6C74 6 86 16 92 32 84 20 70 13 52 15Z" fill="#fff" opacity=".18"/><rect x="26" y="40" width="74" height="16" rx="8" fill="url(#hatW)" stroke="#c9d3de" stroke-width="1"/><circle cx="17" cy="33" r="8" fill="url(#hatW)" stroke="#c9d3de" stroke-width="1"/></svg>
  <h1 class="bn-tt"><b>انجمن ایرانیان سوندبی‌بری</b><small>Iranska Föreningen i Sundbyberg</small></h1>
  <button type="button" class="bn-lang" id="lang2" aria-label="Språk / زبان">Svenska</button>
  <p class="bn-wl" data-fa="خوش آمدید" data-sv="Välkommen">خوش آمدید</p>
@@ -3423,5 +3427,6 @@ ruby.hm-gloss rt{font-size:6px;line-height:1;font-weight:400;opacity:.85;letter-
  render();box.hidden=false;
 })();
 </script>
+<script>(()=>{const d=new Date(),a=new Date(2026,11,17),z=new Date(2027,0,2);if(d>=a&&d<z){const h=document.getElementById('bnhat');if(h)h.removeAttribute('hidden')}})();</script>
 </body>
 </html>
