@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سوئد را بشناسیم | انجمن ایرانیان سوندبی‌بری</title>
+<meta name="description" content="سوئد را بشناسیم، انجمن ایرانیان سوندبی‌بری: پادکست خودمانی دربارهٔ اینکه سوئد چطور اداره می‌شود؛ مجلس، احزاب، دولت، قانون، بودجه، region و کمون. Lär känna Sverige – podd om hur Sverige styrs.">
+<link rel="stylesheet" href="../bazgasht/bazgasht.css">
+<style>
+@font-face{font-family:"Vazirmatn";src:url(fonts/vazirmatn-arabic-400-normal.woff2) format("woff2");font-weight:400;unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Vazirmatn";src:url(fonts/vazirmatn-latin-400-normal.woff2) format("woff2");font-weight:400;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Vazirmatn";src:url(fonts/vazirmatn-arabic-700-normal.woff2) format("woff2");font-weight:700;unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Vazirmatn";src:url(fonts/vazirmatn-latin-700-normal.woff2) format("woff2");font-weight:700;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Lalezar";src:url(fonts/lalezar-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Lalezar";src:url(fonts/lalezar-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+:root{
+  --ink:#1d3340; --soft:#4b6472; --teal:#2a8c8c; --lilac:#7d6bb3; --navy:#16304a;
+  --glass:rgba(255,255,255,.55); --glass-b:rgba(255,255,255,.75);
+}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
+body{
+  font-family:"Vazirmatn",system-ui,sans-serif; color:var(--ink); line-height:1.9;
+  background:
+    radial-gradient(1200px 600px at 85% -10%,#cfeee9 0%,transparent 60%),
+    radial-gradient(900px 600px at 0% 30%,#e4dcf6 0%,transparent 60%),
+    radial-gradient(900px 700px at 100% 100%,#d9ecf7 0%,transparent 60%),
+    #f4f7f8;
+  min-height:100vh;
+}
+.wrap{max-width:760px;margin:0 auto;padding:16px 16px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.lang{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(10px)}
+.lang button{font:inherit;font-size:13px;border:0;border-radius:999px;padding:4px 12px;cursor:pointer;background:transparent;color:var(--soft)}
+.lang button.on{background:var(--teal);color:#fff}
+
+.banner{
+  position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/9;width:100%;
+  background:#1f4f7a linear-gradient(135deg,#1f4f7a,#2a6f9e 55%,#c9a227) center/cover no-repeat;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;color:#fff;padding:5% 18px 0;
+  box-shadow:0 10px 30px rgba(29,51,64,.18);
+}
+
+.banner::before{content:"";position:absolute;inset:0 0 45% 0;background:linear-gradient(180deg,rgba(20,30,55,.45),transparent);pointer-events:none}
+.banner h1{position:relative;font-family:"Lalezar",sans-serif;font-weight:400;font-size:clamp(30px,8vw,58px);margin:0;line-height:1.25;text-shadow:0 2px 12px rgba(0,0,0,.45)}
+.banner p{position:relative;margin:0;font-size:clamp(12px,2.6vw,16px);opacity:.96;text-shadow:0 1px 8px rgba(0,0,0,.6);max-width:34em}
+
+.glass{
+  background:var(--glass);border:1px solid var(--glass-b);border-radius:20px;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 8px 24px rgba(29,51,64,.08);
+}
+h2.sec{font-family:"Lalezar",sans-serif;font-weight:400;font-size:26px;margin:28px 4px 10px;color:var(--navy)}
+h2.sec small{display:block;line-height:1.4;font-family:"Vazirmatn";font-size:13px;color:var(--soft);margin-inline-start:8px}
+
+/* episode card */
+.ep{padding:0;overflow:hidden}
+.player{
+  position:relative;height:auto;aspect-ratio:16/9;cursor:pointer;background-color:#35507e;background-size:100% 100%;background-position:center;background-repeat:no-repeat;
+}
+.player canvas{position:absolute;inset:0;width:100%;height:100%}
+.player .meta{position:absolute;top:14px;right:18px;left:18px;color:#fff;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.player .num{text-shadow:0 1px 6px rgba(0,0,0,.6);font-size:12px;letter-spacing:.5px;opacity:.85}
+.player .title{text-shadow:0 2px 10px rgba(0,0,0,.5);font-family:"Lalezar",sans-serif;font-size:26px;line-height:1.3;margin-top:2px}
+.play{
+  flex:none;width:56px;height:56px;border-radius:50%;border:1px solid rgba(255,255,255,.7);
+  background:rgba(255,255,255,.22);backdrop-filter:blur(6px);display:grid;place-items:center;cursor:pointer;
+}
+.play svg{width:22px;height:22px;fill:#fff}
+.cbar{position:absolute;left:0;right:0;bottom:0;direction:ltr;padding:0 10px 4px;background:linear-gradient(180deg,transparent,rgba(10,18,35,.55) 45%)}
+.track{position:relative;height:5px;border-radius:3px;background:rgba(255,255,255,.3);cursor:pointer;margin:6px 2px 4px}
+.track::before{content:"";position:absolute;inset:-8px 0}
+.fill{position:absolute;top:0;bottom:0;left:0;width:0;border-radius:3px;background:#6fb6ff}
+.crow{display:flex;align-items:center;gap:2px}
+.crow button{width:36px;height:34px;display:grid;place-items:center;background:none;border:0;border-radius:8px;cursor:pointer;padding:0}
+.crow button svg{width:26px;height:26px;fill:#fff;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
+.crow button:hover{background:rgba(255,255,255,.12)}
+.crow button:focus-visible{outline:2px solid #f0b429}
+.time{color:#fff;font-size:12.5px;margin-left:6px;text-shadow:0 1px 4px rgba(0,0,0,.7);font-variant-numeric:tabular-nums}
+.ep-body{padding:16px 18px 18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{font-size:12px;padding:2px 10px;border-radius:999px;background:rgba(42,140,140,.12);color:#1f6c6c;border:1px solid rgba(42,140,140,.25)}
+.blk{border-radius:14px;padding:10px 14px;margin-top:10px}
+.blk h3{margin:0 0 4px;font-size:15px}
+.blk ul{margin:0;padding-inline-start:20px}
+.sum{background:rgba(255,255,255,.6);border:1px solid rgba(42,140,140,.2)}
+.task{background:linear-gradient(135deg,rgba(125,107,179,.14),rgba(42,140,140,.12));border:1px solid rgba(125,107,179,.28)}
+.more{
+  margin-top:12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;border-radius:999px;
+  padding:6px 18px;border:1px solid rgba(29,51,64,.2);background:rgba(255,255,255,.7);color:var(--navy)
+}
+.script{display:none;margin-top:12px;max-height:420px;overflow:auto;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.7);border:1px solid rgba(29,51,64,.1);font-size:14.5px}
+.script.open{display:block}
+.script p{margin:0 0 8px}
+.script b{color:var(--teal)}
+.script b.k{color:var(--lilac)}
+.script .sv-note{font-size:13px;color:var(--soft)}
+
+/* coming soon */
+.soon{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.soon div{padding:10px 14px;font-size:14px;color:var(--soft)}
+.soon span{display:block;font-size:11px;color:var(--lilac);font-weight:700}
+
+/* help */
+.help{padding:18px;border:1px solid rgba(42,140,140,.35);background:linear-gradient(160deg,rgba(255,255,255,.72),rgba(214,240,236,.6))}
+.help .intro{margin:0 0 12px;color:var(--soft);font-size:14.5px}
+.urgent{
+  display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;margin-bottom:12px;
+  background:rgba(180,40,40,.08);border:1px solid rgba(180,40,40,.3)
+}
+.urgent .n{font-size:28px;font-weight:700;color:#a42828;direction:ltr;min-width:58px;text-align:center}
+.lines{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.line{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.75);border:1px solid rgba(29,51,64,.1)}
+.line .n{font-size:22px;font-weight:700;color:var(--teal);direction:ltr;display:inline-block}
+a.line,a.line:visited{color:inherit;text-decoration:none;display:block}
+.line h4{margin:0;font-size:15px}
+.line p{margin:2px 0 0;font-size:13.5px;color:var(--soft);line-height:1.7}
+.src{font-size:11.5px;color:var(--soft);margin:12px 2px 0}
+
+footer{margin-top:30px;text-align:center;font-size:12.5px;color:var(--soft)}
+[data-sv]{}
+html[lang=sv] .fa-only{display:none}
+html[lang=fa] .sv-only{display:none}
+@media (max-width:480px){
+  .player{height:auto}
+  .player .title{text-shadow:0 2px 10px rgba(0,0,0,.5);font-size:22px}
+}
+
+.ep+.ep{margin-top:14px}
+.ep.playing .player{box-shadow:inset 0 0 0 2px #9fe3d6}
+.ep .script{max-height:none}
+
+.sum{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 6px 18px rgba(29,51,64,.07)}
+.ep[data-i="0"] .sum{background:linear-gradient(135deg,rgba(120,205,170,.5),rgba(120,205,170,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(40,140,100,.5)}.ep[data-i="0"] .sum h3{color:#1d6b4a}
+.ep[data-i="1"] .sum{background:linear-gradient(135deg,rgba(130,190,240,.5),rgba(130,190,240,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(60,120,190,.5)}.ep[data-i="1"] .sum h3{color:#1f4f8a}
+.ep[data-i="2"] .sum{background:linear-gradient(135deg,rgba(250,190,150,.5),rgba(250,190,150,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(210,120,70,.5)}.ep[data-i="2"] .sum h3{color:#8a4a1c}
+.ep[data-i="3"] .sum{background:linear-gradient(135deg,rgba(190,165,235,.5),rgba(190,165,235,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(120,90,190,.5)}.ep[data-i="3"] .sum h3{color:#53389a}
+.ep[data-i="4"] .sum{background:linear-gradient(135deg,rgba(245,215,120,.5),rgba(245,215,120,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(190,150,30,.5)}.ep[data-i="4"] .sum h3{color:#7a5a00}
+.ep[data-i="5"] .sum{background:linear-gradient(135deg,rgba(245,165,190,.5),rgba(245,165,190,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(196,80,120,.5)}.ep[data-i="5"] .sum h3{color:#8f2a55}
+.ep[data-i="6"] .sum{background:linear-gradient(135deg,rgba(120,210,205,.5),rgba(120,210,205,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(30,130,130,.5)}.ep[data-i="6"] .sum h3{color:#176b6b}
+.ep[data-i="7"] .sum{background:linear-gradient(135deg,rgba(175,175,230,.5),rgba(175,175,230,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(95,95,170,.5)}.ep[data-i="7"] .sum h3{color:#3f3f8a}
+.ep[data-i="8"] .sum{background:linear-gradient(135deg,rgba(185,220,130,.5),rgba(185,220,130,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(110,150,40,.5)}.ep[data-i="8"] .sum h3{color:#4a6b12}
+.ep[data-i="9"] .sum{background:linear-gradient(135deg,rgba(140,215,235,.5),rgba(140,215,235,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(40,140,170,.5)}.ep[data-i="9"] .sum h3{color:#155f78}
+.ep[data-i="10"] .sum{background:linear-gradient(135deg,rgba(230,200,160,.5),rgba(230,200,160,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(170,120,60,.5)}.ep[data-i="10"] .sum h3{color:#6e4a1a}
+.ep[data-i="11"] .sum{background:linear-gradient(135deg,rgba(225,170,225,.5),rgba(225,170,225,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(160,80,160,.5)}.ep[data-i="11"] .sum h3{color:#7a2f7a}
+.ep[data-i="12"] .sum{background:linear-gradient(135deg,rgba(150,200,230,.5),rgba(150,200,230,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(60,120,170,.5)}.ep[data-i="12"] .sum h3{color:#1f5480}
+.ep[data-i="13"] .sum{background:linear-gradient(135deg,rgba(240,175,140,.5),rgba(240,175,140,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(200,110,70,.5)}.ep[data-i="13"] .sum h3{color:#8a3f1c}
+.ep[data-i="14"] .sum{background:linear-gradient(135deg,rgba(150,210,170,.5),rgba(150,210,170,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(50,140,90,.5)}.ep[data-i="14"] .sum h3{color:#1f6640}
+.task{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 6px 18px rgba(29,51,64,.08)}
+.ep[data-i="0"] .task{background:linear-gradient(135deg,rgba(255,196,120,.38),rgba(255,236,200,.5));border:1px solid rgba(214,140,40,.45)}
+.ep[data-i="1"] .task{background:linear-gradient(135deg,rgba(240,140,170,.32),rgba(255,220,230,.5));border:1px solid rgba(196,80,120,.4)}
+.ep[data-i="2"] .task{background:linear-gradient(135deg,rgba(110,170,240,.34),rgba(210,230,255,.5));border:1px solid rgba(60,110,190,.4)}
+.ep[data-i="3"] .task{background:linear-gradient(135deg,rgba(110,200,150,.34),rgba(215,245,225,.5));border:1px solid rgba(40,140,90,.4)}
+.ep[data-i="4"] .task{background:linear-gradient(135deg,rgba(170,140,230,.36),rgba(230,220,255,.5));border:1px solid rgba(120,90,190,.4)}
+.ep[data-i="5"] .task{background:linear-gradient(135deg,rgba(120,210,215,.36),rgba(215,245,245,.5));border:1px solid rgba(30,130,140,.42)}
+.ep[data-i="6"] .task{background:linear-gradient(135deg,rgba(240,150,110,.34),rgba(255,225,210,.5));border:1px solid rgba(200,90,50,.4)}
+.ep[data-i="6"] .task h3{color:#9a3f1c}
+.ep[data-i="7"] .task{background:linear-gradient(135deg,rgba(150,160,185,.34),rgba(225,230,242,.55));border:1px solid rgba(90,100,135,.4)}
+.ep[data-i="7"] .task h3{color:#3f4a6e}
+.ep[data-i="0"] .task h3{color:#8a4b00}.ep[data-i="1"] .task h3{color:#9a2c58}.ep[data-i="2"] .task h3{color:#1f4f9a}.ep[data-i="3"] .task h3{color:#1d6b43}.ep[data-i="4"] .task h3{color:#5a3b9e}.ep[data-i="5"] .task h3{color:#176e74}
+.srcbox{padding:16px 18px;font-size:13.5px;line-height:1.8}.srcbox ul{margin:0;padding-inline-start:1.2em}.srcbox li{margin:.35em 0}.srcbox a{color:#2a8c8c;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back bzg bzg-attr" href="../index.html" data-fa="بازگشت به صفحهٔ اصلی" data-sv="Tillbaka till startsidan">بازگشت به صفحهٔ اصلی</a>
+    <div class="lang" role="group" aria-label="زبان"><button class="on" data-l="fa">فارسی</button><button data-l="sv">Svenska</button></div>
+  </div>
+  <header class="banner">
+    <h1 data-fa="سوئد را بشناسیم" data-sv="Lär känna Sverige">سوئد را بشناسیم</h1>
+    <p data-fa="گپ‌های خودمانی دربارهٔ اینکه سوئد چطور اداره می‌شود" data-sv="Avslappnade samtal om hur Sverige styrs">گپ‌های خودمانی دربارهٔ اینکه سوئد چطور اداره می‌شود</p>
+  </header>
+  <h2 class="sec"><span data-fa="پادکست سوئد را بشناسیم" data-sv="Podden Lär känna Sverige">پادکست سوئد را بشناسیم</span><small data-fa="هر قسمت حدود چهار دقیقه" data-sv="Varje avsnitt cirka fyra minuter, på persiska">هر قسمت حدود چهار دقیقه</small></h2>
+  <div id="eps"></div>
+  <h2 class="sec"><span data-fa="منابع" data-sv="Källor">منابع</span></h2>
+<section class="glass srcbox" dir="rtl"><ul>
+<li>ریکسداگ: ۳۴۹ نماینده، انتخابات هر چهار سال، سه انتخابات در یک روز: <a href="https://www.riksdagen.se/sv/sa-fungerar-riksdagen/demokrati/val-till-riksdagen/">www.riksdagen.se</a></li>
+<li>چهار قانون اساسی، شرط تغییر آن‌ها و پادشاه بدون قدرت سیاسی از ۱۹۷۴: <a href="https://www.riksdagen.se/sv/sa-fungerar-riksdagen/demokrati/sveriges-grundlagar-och-riksdagsordningen/">www.riksdagen.se</a></li>
+<li>گشایش سال کاری مجلس به درخواست رئیس مجلس: <a href="https://www.riksdagen.se/sv/aktuellt/riksmotets-oppnande/">www.riksdagen.se</a></li>
+<li>۲۹۰ کمون، ۲۱ region، مثال مدرسه و پارلمانتاریسم: <a href="https://www.riksdagen.se/sv/sa-fungerar-riksdagen/demokrati/riksdagen-och-samhallet/">www.riksdagen.se</a></li>
+<li>حد نصاب ۴٪ و ۱۲٪، ۲۹ حوزه، استکهلم ۴۳ و گوتلند ۲: <a href="https://www.riksdagen.se/sv/teckensprak/sa-fungerar-riksdagen/val-till-riksdagen/">www.riksdagen.se</a></li>
+<li>۱۵ کمیسیون با ۱۷ عضو: <a href="https://riksdagen.se/sv/sa-funkar-riksdagen/arbetet-i-riksdagen/sa-arbetar-utskotten/">riksdagen.se</a></li>
+<li>نماینده، حزب و ماندن بدون حزب: <a href="https://www.riksdagen.se/sv/ledamoter-och-partier/sa-arbetar-ledamoterna/">www.riksdagen.se</a></li>
+<li>تاریخچهٔ حزب‌ها در مجلس، پنج حزب ۱۹۴۰ تا ۱۹۸۸، لیبرال‌ها در ۱۹۱۱: <a href="https://www.scb.se/hitta-statistik/redaktionellt/hundraarig-historia-for-partierna-i-riksdagen/">www.scb.se</a></li>
+<li>ورود Miljöpartiet، Kristdemokraterna و Sverigedemokraterna به مجلس: <a href="https://www.scb.se/hitta-statistik/artiklar/2021/hundra-ar-av-svensk-demokrati/">www.scb.se</a></li>
+<li>سال تأسیس حزب‌ها و نام‌های پیشین: <a href="https://lex.dk/Sveriges_politiske_partier">lex.dk</a></li>
+<li>Socialdemokraterna و جدا شدن Vänsterpartiet: <a href="https://snl.no/Socialdemokraterna">snl.no</a></li>
+<li>Moderaterna و نام‌های پیشین: <a href="https://snl.no/Moderaterna">snl.no</a></li>
+<li>هشت حزب در مجلس پس از انتخابات ۲۰۲۶: <a href="https://www.val.se/english/election-results/elections-to-the-riksdag-and-regional-and-municipal-councils/election-results-2026">www.val.se</a></li>
+<li>انتخاب نخست‌وزیر و حداکثر چهار پیشنهاد: <a href="https://www.riksdagen.se/sv/aktuellt/aktuelltnotiser/_cms6afacb7c-be00-432a-b75e-37e169872323sv">www.riksdagen.se</a></li>
+<li>مسیر ساخت قانون، SOU و remiss: <a href="https://www.riksdagen.se/sv/sa-fungerar-riksdagen/riksdagens-uppgifter/beslutar-om-lagar/">www.riksdagen.se</a></li>
+<li>حق همه برای نظر دادن در remiss: <a href="https://www.regeringen.se/link/44158aeb3ae54248967f813956ce211e.aspx">www.regeringen.se</a></li>
+<li>Lagrådet: <a href="https://regeringen.se/sa-styrs-sverige/lagstiftningsprocessen/lagradet-granskar-forslaget/">regeringen.se</a></li>
+<li>آزادی مطبوعات از ۱۷۶۶: <a href="https://laromedel-cdn.ne.se/assets/ne/file/2020-03-04_09-59-30273489.pdf">laromedel-cdn.ne.se</a></li>
+<li>تقویم بودجه، ۲۰ سپتامبر و ۱۵ نوامبر: <a href="https://regeringen.se/sveriges-regering/finansdepartementet/statens-budget/budgetprocessen/">regeringen.se</a></li>
+<li>۲۷ حوزهٔ هزینه و حدود ۵۰۰ ردیف: <a href="https://www.riksdagen.se/sv/sa-fungerar-riksdagen/riksdagens-uppgifter/beslutar-om-statens-budget/sa-arbetar-riksdagen-om-statens-budget/">www.riksdagen.se</a></li>
+<li>بودجهٔ ۲۰۲۶: <a href="https://www.riksdagen.se/sv/dokument-och-lagar/dokument/betankande/statens-budget-for-2026_hd01fiu10/html/">www.riksdagen.se</a></li>
+<li>روش دو مرحله‌ای بودجه از دههٔ ۱۹۹۰: <a href="https://regeringen.se/contentassets/2a7433c05a094152ae3155eace209b17/bakgrund-den-statliga-budgetprocessen">regeringen.se</a></li>
+</ul><p class="src" data-fa="عددها و قاعده‌ها با سایت‌های رسمی سوئد تا دسامبر ۲۰۲۶ بررسی شده است. قانون‌ها و عددها ممکن است تغییر کنند." data-sv="Siffror och regler är kontrollerade mot officiella svenska källor fram till december 2026. Lagar och siffror kan ändras.">عددها و قاعده‌ها با سایت‌های رسمی سوئد تا دسامبر ۲۰۲۶ بررسی شده است. قانون‌ها و عددها ممکن است تغییر کنند.</p></section>
+  <footer data-fa="انجمن ایرانیان سوندبی‌بری" data-sv="Iranska föreningen i Sundbyberg">انجمن ایرانیان سوندبی‌بری</footer>
+</div>
+<script id="data" type="application/json">[{"n": "۱", "fa": "سوئد چطور اداره می‌شود؟", "sv": "Hur styrs Sverige?", "src": "seda/01.mp3", "dur": 258, "chips": [["قانون اساسی", "Grundlagar"], ["پادشاه", "Kungen"], ["سه سطح", "Tre nivåer"]], "sumFa": ["سوئد پادشاهی مشروطه و دموکراسی پارلمانی است. پادشاه رئیس کشور است ولی از ۱۹۷۴ قدرت سیاسی ندارد.", "چهار قانون اساسی دارد و تغییر آن‌ها دو تصمیم یکسان مجلس با یک انتخابات در میانشان لازم دارد.", "سه سطح حکومت: کشور (مجلس و دولت)، ۲۱ region و ۲۹۰ کمون. هر سه در یک روز انتخاب می‌شوند."], "sumSv": ["Sverige är en konstitutionell monarki och en parlamentarisk demokrati. Kungen är statschef men har sedan 1974 ingen politisk makt.", "Sverige har fyra grundlagar. För att ändra dem krävs två likadana riksdagsbeslut med ett val emellan.", "Tre nivåer: staten (riksdag och regering), 21 regioner och 290 kommuner. Alla tre väljs samma dag."], "taskFa": "ببینید در کدام کمون و کدام region زندگی می‌کنید و سایت کمون‌تان را نگاه کنید.", "taskSv": "Ta reda på vilken kommun och region du bor i och titta på kommunens webbplats.", "lines": [["مجری", "قسمت اول: سوئد چطور اداره می‌شه؟ درود به همه‌ی شنوندگان. با یه مجموعه‌ی تازه اومدیم: «سوئد رو بشناسیم». خیلی از ما سال‌هاست اینجا زندگی می‌کنیم، مالیات می‌دیم، بچه‌هامون اینجا مدرسه می‌رن، ولی اگه یکی بپرسه «اصلاً کی تو این کشور تصمیم می‌گیره؟» شاید یه کم مکث کنیم. امروز از همین سؤال شروع می‌کنیم. کارشناس عزیز، خوش اومدین."], ["کارشناس", "ممنونم. سؤال خوبیه، و جوابش از اون چیزی که فکر می‌کنین ساده‌تره."], ["مجری", "بذارین از اولش شروع کنیم. سوئد پادشاه داره. پس پادشاه حکومت می‌کنه؟"], ["کارشناس", "(می‌خندد) نه، این اولین اشتباه رایجه. سوئد یه پادشاهی مشروطه‌ست و یه دموکراسی پارلمانی. پادشاه رئیس کشوره، ولی هیچ قدرت سیاسی نداره. از وقتی قانون اساسی فعلی، یعنی regeringsformen، سال هزار و نهصد و هفتاد و چهار تصویب شد، کار پادشاه فقط نمادینه."], ["مجری", "نمادین یعنی چی؟"], ["کارشناس", "یعنی نماینده‌ی کشوره. مهمونای رسمی کشورهای دیگه رو می‌پذیره، سفر رسمی می‌ره، و هر سال پاییز، سال کاری مجلس رو رسماً باز می‌کنه. ولی نه دولت رو انتخاب می‌کنه، نه تو تصمیم‌های سیاسی نقشی داره."], ["مجری", "پس قدرت دست کیه؟"], ["کارشناس", "جمله‌ی اول قانون اساسی همه‌چیزو می‌گه: همه‌ی قدرت عمومی تو سوئد از مردم میاد. مردم نماینده انتخاب می‌کنن، نماینده‌ها تو مجلس، یعنی ریکسداگ، قانون می‌سازن، و دولت کشور رو اداره می‌کنه و جوابگوی مجلسه."], ["مجری", "گفتین قانون اساسی. شنیدم سوئد یه دونه قانون اساسی نداره؟"], ["کارشناس", "درسته، چهار تا داره. یک: regeringsformen، که می‌گه کشور چطور اداره بشه و مردم چه حق‌هایی دارن. دو: successionsordningen، که می‌گه تاج و تخت چطور تو خاندان سلطنتی به ارث می‌رسه. سه: tryckfrihetsförordningen، یعنی قانون آزادی مطبوعات. و چهار: yttrandefrihetsgrundlagen، یعنی قانون آزادی بیان، برای رادیو، تلویزیون، فیلم و سایت‌ها."], ["مجری", "آزادی مطبوعات خودش یه قانون اساسیه؟"], ["کارشناس", "آره، و سوئدیا بهش افتخار می‌کنن. سوئد سال هزار و هفتصد و شصت و شش، اولین کشور دنیا بود که آزادی مطبوعات رو تو قانونش آورد."], ["مجری", "و این قانونای اساسی رو راحت می‌شه عوض کرد؟"], ["کارشناس", "نه، عمداً سختش کردن. مجلس باید دو بار یه تصمیم یکسان بگیره، و بین این دو تا تصمیم باید انتخابات مجلس برگزار بشه. یعنی مردم وسط کار نظرشونو می‌دن. اگه یه حزب امروز بخواد قانون اساسی رو عوض کنه، باید صبر کنه تا بعد از انتخابات."], ["مجری", "یه جور ترمز."], ["کارشناس", "دقیقاً. که هیچ‌کس نتونه یه‌شبه قواعد بازی رو عوض کنه."], ["مجری", "خب، حالا مجلس و دولت همه‌کاره‌ان؟"], ["کارشناس", "نه. سوئد سه تا طبقه‌ی حکومت داره. طبقه‌ی اول، کشوره: مجلس و دولت. طبقه‌ی دوم، regionها هستن؛ سوئد بیست و یک تا region داره و کار اصلیشون درمان و بیمارستانه. و طبقه‌ی سوم، کمون‌ها هستن، که دویست و نود تا هستن و از همه به زندگی روزمره‌ی ما نزدیک‌ترن: پیش‌دبستانی، مدرسه، جمع‌آوری زباله، خدمات اجتماعی و مراقبت از سالمندان."], ["مجری", "یعنی اگه مدرسه‌ی محله قرار باشه بسته بشه، کار مجلس نیست؟"], ["کارشناس", "نه، کار کمونه. خود سایت مجلس هم همین مثالو می‌زنه. مجلس قانون کلی مدرسه رو می‌نویسه، ولی اینکه کدوم مدرسه باز بمونه یا بسته بشه، دست کمونیه که مدرسه توشه."], ["مجری", "و هر سه تا طبقه رو مردم انتخاب می‌کنن؟"], ["کارشناس", "آره، و جالبش اینه که هر سه تا انتخابات تو یه روز برگزار می‌شه: هر چهار سال یه بار، دومین یکشنبه‌ی سپتامبر. درباره‌ی انتخابات و حق رأی یه قسمت جدا داریم."], ["مجری", "و تو این مجموعه دیگه درباره‌ی چی حرف می‌زنیم؟"], ["کارشناس", "از مجلس و دولت شروع می‌کنیم، بعد می‌ریم سراغ اینکه قانون و بودجه چطور ساخته می‌شن، اداره‌های دولتی، region و کمون، انتخابات، و آخرش اینکه خود ما چطور می‌تونیم صدامونو برسونیم."], ["مجری", "یه تمرین برای این هفته؟"], ["کارشناس", "ببینین تو کدوم کمون و کدوم region زندگی می‌کنین و یه نگاه به سایت کمونتون بندازین. ببینین چه خدماتی رو معرفی کرده. شاید چیزی پیدا کنین که خبر نداشتین."], ["مجری", "خیلی ممنون از شما. عزیزان، اگه سؤالی درباره‌ی سیستم سوئد دارین، برامون بنویسین. تا قسمت بعد، مواظب خودتون باشین. تا دیداری دیگر!"], ["کارشناس", "بله، تا دیداری دیگر!"]]}, {"n": "۲", "fa": "ریکسداگ؛ خانهٔ ۳۴۹ نماینده", "sv": "Riksdagen – 349 ledamöter", "src": "seda/02.mp3", "dur": 243, "chips": [["ریکسداگ", "Riksdagen"], ["کمیسیون‌ها", "Utskott"], ["حد نصاب", "Spärr"]], "sumFa": ["ریکسداگ ۳۴۹ نماینده دارد که هر چهار سال از ۲۹ حوزه‌ی انتخابیه انتخاب می‌شوند. حزب‌ها دست کم ۴٪ رأی کشور یا ۱۲٪ یک حوزه لازم دارند.", "کار اصلی در ۱۵ کمیسیون (utskott) انجام می‌شود. هر پیشنهاد اول به کمیسیون می‌رود و بعد همه‌ی نماینده‌ها رأی می‌دهند.", "مجلس بر دولت نظارت دارد. با رأی دست کم ۱۷۵ نماینده می‌شود به وزیر یا نخست‌وزیر رأی عدم اعتماد داد."], "sumSv": ["Riksdagen har 349 ledamöter som väljs vart fjärde år i 29 valkretsar. Ett parti behöver minst 4 % i hela landet eller 12 % i en valkrets.", "Arbetet görs i 15 utskott. Varje förslag går först till ett utskott och sedan röstar alla ledamöter.", "Riksdagen granskar regeringen. Minst 175 ledamöter kan rösta för misstroende mot en minister eller statsministern."], "taskFa": "در riksdagen.se ببینید نماینده‌های حوزه‌ی انتخابیه‌ی شما چه کسانی‌اند.", "taskSv": "Se på riksdagen.se vilka ledamöter som företräder din valkrets.", "lines": [["مجری", "قسمت دوم: ریکسداگ؛ خونه‌ی سیصد و چهل و نه نماینده. درود به همه‌ی شنوندگان. تو قسمت قبل گفتیم همه‌ی قدرت تو سوئد از مردم میاد و مردم نماینده انتخاب می‌کنن. امروز می‌ریم سراغ جایی که این نماینده‌ها می‌شینن: ریکسداگ، یعنی مجلس سوئد. کارشناس عزیز، خوش اومدین."], ["کارشناس", "ممنونم. ریکسداگ قلب سیستم سیاسی سوئده. قانون اساسی بهش می‌گه مهم‌ترین نماینده‌ی مردم."], ["مجری", "خب، ریکسداگ چند تا نماینده داره و چطور انتخاب می‌شن؟"], ["کارشناس", "سیصد و چهل و نه نماینده، که هر چهار سال یه بار انتخاب می‌شن. مردم به حزب رأی می‌دن، و هر حزب به اندازه‌ی رأیی که آورده صندلی می‌گیره. کشور به بیست و نه حوزه‌ی انتخابیه تقسیم شده. بزرگ‌ترینش استان استکهلمه با چهل و سه نماینده، و کوچیک‌ترینش گوتلنده با دو نماینده."], ["مجری", "هر حزبی می‌تونه وارد مجلس بشه؟"], ["کارشناس", "نه، یه حد نصاب هست. یه حزب باید دست کم چهار درصد رأی کل کشور رو بیاره، یا دوازده درصد رأی یه حوزه‌ی انتخابیه رو. این باعث می‌شه مجلس به ده‌ها حزب کوچیک تقسیم نشه."], ["مجری", "حالا این سیصد و چهل و نه نفر دقیقاً چی‌کار می‌کنن؟"], ["کارشناس", "چند تا کار اصلی دارن. قانون می‌سازن، و فقط مجلسه که حق قانون‌گذاری داره. بودجه‌ی کشور رو تصویب می‌کنن. نخست‌وزیر رو انتخاب می‌کنن. کار دولت رو زیر نظر دارن. و تو مسائل اتحادیه‌ی اروپا هم نظر می‌دن."], ["مجری", "من همیشه تو تلویزیون یه سالن بزرگ می‌بینم که نماینده‌ها توش سخنرانی می‌کنن. کار اصلی همون‌جاست؟"], ["کارشناس", "(می‌خندد) نه، اونجا ویترینه. کار اصلی تو کمیسیون‌ها انجام می‌شه که بهشون می‌گن utskott. مجلس پونزده تا کمیسیون داره، هر کدوم برای یه حوزه: مالیات، آموزش، درمان، دادگستری و بقیه. الان هر کمیسیون هفده عضو داره، از حزب‌های مختلف."], ["مجری", "کمیسیون چی‌کار می‌کنه؟"], ["کارشناس", "هر پیشنهادی که به مجلس میاد، چه از طرف دولت، چه از طرف خود نماینده‌ها، اول می‌ره به کمیسیون مربوطش. اونجا بررسی می‌شه، کارشناس‌ها حرف می‌زنن، و آخرش کمیسیون یه گزارش می‌نویسه که بهش می‌گن betänkande. اگه بعضی از اعضا مخالف باشن، نظرشونو تو همون گزارش می‌نویسن. بعد گزارش می‌ره به سالن اصلی و هر سیصد و چهل و نه نفر رأی می‌دن."], ["مجری", "یعنی کمیسیون یه جور مجلس کوچیکه."], ["کارشناس", "دقیقاً، خود مجلس هم بهش همینو می‌گه."], ["مجری", "یه سؤال. نماینده باید همیشه هر چی حزبش گفت رأی بده؟"], ["کارشناس", "تو عمل بیشتر وقتا با حزبش رأی می‌ده، چون مردم به برنامه‌ی حزب رأی دادن. ولی از نظر قانون، هر نماینده رأی شخصی مردمو داره و مجبور نیست. حتی اگه از حزبش بیرون بیاد، می‌تونه تو مجلس بمونه، فقط به عنوان نماینده‌ی مستقل."], ["مجری", "و این نظارت بر دولت که گفتین، چطوری انجام می‌شه؟"], ["کارشناس", "چند تا راه داره. نماینده‌ها می‌تونن از وزیرها سؤال کتبی بپرسن یا تو مجلس ازشون توضیح بخوان. یه کمیسیون مخصوص هم هست، کمیسیون قانون اساسی، که کار وزیرها رو بررسی می‌کنه و می‌بینه طبق قانون رفتار کردن یا نه. و آخرین ابزار، رأی عدم اعتماده."], ["مجری", "یعنی می‌شه وزیر رو برکنار کرد؟"], ["کارشناس", "آره. اگه دست کم صد و هفتاد و پنج نماینده، یعنی بیشتر از نصف مجلس، رأی بدن که به یه وزیر یا نخست‌وزیر اعتماد ندارن، باید کنار بره. این اتفاق نادره، ولی افتاده."], ["مجری", "و جلسه‌های مجلس برای مردم بازه؟"], ["کارشناس", "آره. هر کسی می‌تونه بره و از جایگاه تماشاچی‌ها جلسه رو ببینه، یا از سایت مجلس زنده تماشا کنه. همه‌ی گزارش‌ها و رأی‌ها هم تو سایت مجلس هست."], ["مجری", "یه تمرین برای این هفته؟"], ["کارشناس", "برین تو سایت riksdagen.se و ببینین از حوزه‌ی انتخابیه‌ی شما کیا تو مجلس هستن. حتی می‌تونین بهشون نامه یا ایمیل بنویسین؛ این حق شماست."], ["مجری", "خیلی ممنون از شما. عزیزان، قسمت بعد با حزب‌هایی آشنا می‌شیم که تو مجلس هستن. تا قسمت بعد، مواظب خودتون باشین. تا دیداری دیگر!"], ["کارشناس", "بله، تا دیداری دیگر!"]]}, {"n": "۳", "fa": "احزاب پارلمانی و داستانشان", "sv": "Riksdagspartierna och deras historia", "src": "seda/03.mp3", "dur": 268, "chips": [["احزاب", "Partier"], ["تاریخچه", "Historia"]], "sumFa": ["هشت حزب در مجلس‌اند، همان هشت حزبی که از ۲۰۱۰ در مجلس بوده‌اند.", "پنج حزب قدیمی: سوسیال‌دموکرات‌ها (۱۸۸۹)، Moderaterna (۱۹۰۴)، Centerpartiet (۱۹۱۳)، Liberalerna (ریشه در قرن نوزدهم، Folkpartiet از ۱۹۳۴) و Vänsterpartiet (۱۹۱۷). از ۱۹۴۰ تا ۱۹۸۸ فقط همین پنج حزب در مجلس بودند.", "سه حزب تازه‌تر: Kristdemokraterna (۱۹۶۴، در مجلس از ۱۹۹۱)، Miljöpartiet (۱۹۸۱، در مجلس از ۱۹۸۸ و پیوسته از ۱۹۹۴) و Sverigedemokraterna (۱۹۸۸، در مجلس از ۲۰۱۰)."], "sumSv": ["Åtta partier sitter i riksdagen, samma åtta som sedan 2010.", "Fem äldre partier: Socialdemokraterna (1889), Moderaterna (1904), Centerpartiet (1913), Liberalerna (rötter på 1800-talet, Folkpartiet från 1934) och Vänsterpartiet (1917). 1940–1988 satt bara dessa fem i riksdagen.", "Tre yngre partier: Kristdemokraterna (1964, i riksdagen sedan 1991), Miljöpartiet (1981, i riksdagen 1988 och sedan 1994) och Sverigedemokraterna (1988, i riksdagen sedan 2010)."], "taskFa": "یک موضوع مهم برای خودتان انتخاب کنید و ببینید دو سه حزب مختلف درباره‌اش چه نوشته‌اند.", "taskSv": "Välj en fråga som är viktig för dig och se vad två eller tre partier skriver om den.", "lines": [["مجری", "قسمت سوم: احزاب پارلمانی و داستانشون. درود به همه‌ی شنوندگان. تو قسمت قبل گفتیم مردم به حزب رأی می‌دن. امروز با حزب‌هایی آشنا می‌شیم که الان تو ریکسداگ هستن، از قدیمی‌ترین تا جوون‌ترین. فقط معرفیشون می‌کنیم؛ اینکه کدوم بهتره رو هر کس خودش تصمیم می‌گیره. کارشناس عزیز، خوش اومدین."], ["کارشناس", "ممنونم. یه نکته‌ی اول: بعد از انتخابات دو هزار و بیست و شش، باز هم هشت حزب تو مجلس هستن؛ همون هشت حزبی که از سال دو هزار و ده تو مجلس بودن."], ["مجری", "از قدیمی‌ترین شروع کنیم."], ["کارشناس", "قدیمی‌ترین، حزب سوسیال‌دموکرات‌هاست، Socialdemokraterna، که سال هزار و هشتصد و هشتاد و نه از دل جنبش کارگری و اتحادیه‌ها به وجود اومد. تو قرن بیستم بیشتر از هر حزب دیگه‌ای تو سوئد دولت تشکیل داده و نقش بزرگی تو ساختن دولت رفاه سوئد داشته."], ["مجری", "دومی؟"], ["کارشناس", "Moderaterna، یعنی حزب میانه‌روها، که سال هزار و نهصد و چهار با اسم دیگه‌ای تأسیس شد و حزب محافظه‌کارها بود. اسمش چند بار عوض شد و از هزار و نهصد و شصت و نه اسم فعلیشو داره. امروز خودشو حزبی لیبرال‌محافظه‌کار معرفی می‌کنه."], ["مجری", "و بعد؟"], ["کارشناس", "Centerpartiet، یعنی حزب مرکز، که سال هزار و نهصد و سیزده به اسم «اتحادیه‌ی کشاورزان» تأسیس شد و حزب روستاها و کشاورزها بود. بعدها اسمشو عوض کرد، و موضوع‌هایی مثل محیط زیست و تمرکززدایی، یعنی اینکه تصمیم‌ها تا جای ممکن نزدیک مردم گرفته بشه، براش مهم شد."], ["مجری", "لیبرال‌ها چی؟"], ["کارشناس", "ریشه‌ی Liberalerna به جنبش لیبرال قرن نوزدهم می‌رسه. جالبه بدونین تو انتخابات هزار و نهصد و یازده، که اولین انتخاباتی بود که حزب‌ها اسم رسمی داشتن، لیبرال‌ها بزرگ‌ترین حزب بودن. سال هزار و نهصد و سی و چهار با اسم Folkpartiet، یعنی حزب مردم، دوباره سازمان گرفتن و چند سال پیش اسمشونو به Liberalerna عوض کردن."], ["مجری", "و چپ‌ها؟"], ["کارشناس", "Vänsterpartiet، یعنی حزب چپ، سال هزار و نهصد و هفده از سوسیال‌دموکرات‌ها جدا شد. چند دهه حزب کمونیست سوئد بود و از هزار و نهصد و نود اسم فعلیشو داره. امروز خودشو حزبی سوسیالیست و فمینیست معرفی می‌کنه."], ["مجری", "تا اینجا پنج تا حزب شد."], ["کارشناس", "آره، و همین جالبه. از هزار و نهصد و چهل تا هزار و نهصد و هشتاد و هشت، یعنی چهل و هشت سال، فقط همین پنج حزب تو مجلس بودن. بعد سه حزب تازه اومدن."], ["مجری", "اولیش؟"], ["کارشناس", "Kristdemokraterna، یعنی دموکرات‌های مسیحی، که سال هزار و نهصد و شصت و چهار تأسیس شد. با ارزش‌های مسیحی و موضوع خونواده شروع کرد و سال هزار و نهصد و نود و یک برای اولین بار به‌تنهایی وارد مجلس شد."], ["مجری", "بعد؟"], ["کارشناس", "Miljöpartiet، یعنی حزب سبزها، که سال هزار و نهصد و هشتاد و یک از دل جنبش محیط زیست درست شد. سال هزار و نهصد و هشتاد و هشت وارد مجلس شد، تو انتخابات بعدی بیرون افتاد، و از هزار و نهصد و نود و چهار دوباره تو مجلسه. محیط زیست و آب و هوا موضوع اصلیشه."], ["مجری", "و جوون‌ترین؟"], ["کارشناس", "Sverigedemokraterna، یعنی دموکرات‌های سوئد، که سال هزار و نهصد و هشتاد و هشت تأسیس شد. ریشه‌هاش به گروه‌های ناسیونالیست راست افراطی برمی‌گرده، و خود حزب بعدها از اون گذشته فاصله گرفت. سال دو هزار و ده وارد مجلس شد. مهاجرت و امنیت از موضوع‌های اصلیشه، و امروز خودشو حزبی محافظه‌کار اجتماعی معرفی می‌کنه."], ["مجری", "با این‌همه حزب، دولت چطوری درست می‌شه؟"], ["کارشناس", "چون معمولاً هیچ حزبی به‌تنهایی اکثریت نداره، حزب‌ها باید با هم کنار بیان؛ یا با هم دولت ائتلافی می‌سازن، یا بعضی حزب‌ها از بیرون دولت ازش پشتیبانی می‌کنن. این همکاری‌ها از یه انتخابات به انتخابات بعدی عوض می‌شه، برای همین اینجا درباره‌ی ائتلاف‌های امروز حرف نمی‌زنیم."], ["مجری", "و از کجا بفهمیم هر حزب چی می‌گه؟"], ["کارشناس", "بهترین راه، خوندن برنامه‌ی خود حزب‌ها تو سایتشونه. قبل از انتخابات هم رسانه‌ها آزمون‌هایی به اسم valkompass درست می‌کنن که با چند سؤال نشون می‌ده نظر شما به کدوم حزب نزدیک‌تره."], ["مجری", "یه تمرین؟"], ["کارشناس", "یه موضوع که براتون مهمه انتخاب کنین، مثلاً مدرسه یا مسکن، و ببینین دو سه تا حزب مختلف درباره‌ش چی نوشتن. خودتون مقایسه کنین."], ["مجری", "خیلی ممنون از شما. عزیزان، قسمت بعد می‌ریم سراغ اینکه نخست‌وزیر و دولت چطور سر کار میان. تا قسمت بعد، مواظب خودتون باشین. تا دیداری دیگر!"], ["کارشناس", "بله، تا دیداری دیگر!"]]}, {"n": "۴", "fa": "نخست‌وزیر و دولت چطور سر کار می‌آیند؟", "sv": "Hur kommer statsministern och regeringen till?", "src": "seda/04.mp3", "dur": 200, "chips": [["نخست‌وزیر", "Statsminister"], ["talman", "Talman"], ["پارلمانتاریسم", "Parlamentarism"]], "sumFa": ["مردم به حزب رأی می‌دهند و نخست‌وزیر را مجلس انتخاب می‌کند. رئیس مجلس (talman) پس از گفت‌وگو با حزب‌ها نامزد را پیشنهاد می‌دهد.", "نامزد پذیرفته می‌شود مگر آنکه ۱۷۵ نماینده یا بیشتر به او «نه» بگویند. اگر چهار پیشنهاد رد شود، انتخابات فوق‌العاده برگزار می‌شود.", "نخست‌وزیر وزیرها را انتخاب می‌کند. دولت پیشنهاد می‌دهد و اجرا می‌کند؛ مجلس تصمیم می‌گیرد."], "sumSv": ["Väljarna röstar på partier och riksdagen väljer statsminister. Talmannen föreslår en kandidat efter samtal med partierna.", "Kandidaten godkänns om inte 175 eller fler röstar nej. Avslås fyra förslag blir det extra val.", "Statsministern utser ministrarna. Regeringen föreslår och verkställer, riksdagen beslutar."], "taskFa": "در اخبار دقت کنید کی از regeringen و کی از riksdagen حرف می‌زنند.", "taskSv": "Lägg märke till i nyheterna när det talas om regeringen och när det talas om riksdagen.", "lines": [["مجری", "قسمت چهارم: نخست‌وزیر و دولت چطور سر کار میان؟ درود به همه‌ی شنوندگان. خیلیا فکر می‌کنن تو سوئد مردم مستقیم نخست‌وزیر رو انتخاب می‌کنن. امروز می‌خوایم ببینیم واقعاً چطوریه. کارشناس عزیز، خوش اومدین."], ["کارشناس", "ممنونم. آره، این اشتباه رایجیه. تو سوئد مردم به نخست‌وزیر رأی نمی‌دن؛ به حزب‌ها رأی می‌دن. نخست‌وزیر رو مجلس انتخاب می‌کنه."], ["مجری", "خب، از روز بعد از انتخابات چی می‌شه؟"], ["کارشناس", "یه آدم کلیدی وارد کار می‌شه: رئیس مجلس، که بهش می‌گن talman. اون با رهبرای همه‌ی حزب‌های مجلس صحبت می‌کنه تا ببینه کی می‌تونه دولتی تشکیل بده که مجلس قبولش کنه. بعد یه نفرو به عنوان نامزد نخست‌وزیری به مجلس پیشنهاد می‌ده."], ["مجری", "و بعد مجلس رأی می‌ده. یعنی نامزد باید رأی بیشتر از نصف رو بیاره؟"], ["کارشناس", "نه، و اینجا قاعده‌ی سوئد خاصه. نامزد لازم نیست بیشتر نماینده‌ها بهش «آره» بگن. کافیه بیشتر از نصف مجلس، یعنی صد و هفتاد و پنج نفر یا بیشتر، بهش «نه» نگن. یعنی کسایی که رأی ممتنع می‌دن، در عمل راه رو براش باز می‌کنن."], ["مجری", "جالبه. چرا این‌جوری درستش کردن؟"], ["کارشناس", "چون تو سوئد خیلی وقتا هیچ حزبی به‌تنهایی اکثریت نداره، و دولت‌های اقلیت هم کم نبودن. این قاعده باعث می‌شه دولتی که اکثریت مجلس باهاش مخالف نیست بتونه سر کار بیاد، حتی اگه اکثریت هم پشتش نباشه."], ["مجری", "و اگه نامزد رد بشه؟"], ["کارشناس", "رئیس مجلس دوباره گفت‌وگو می‌کنه و یه نامزد دیگه، یا همون نامزدو دوباره، پیشنهاد می‌ده. ولی سقف داره: اگه چهار بار پیشنهادش رد بشه، باید انتخابات تازه‌ای برگزار بشه که بهش می‌گن انتخابات فوق‌العاده."], ["مجری", "و وقتی نخست‌وزیر قبول شد؟"], ["کارشناس", "نخست‌وزیر خودش وزیرها رو انتخاب می‌کنه. بعد دولت تو یه جلسه‌ی رسمی تو کاخ سلطنتی کارشو شروع می‌کنه که پادشاه ریاستشو داره و رئیس مجلس هم هست. اینم یکی از همون کارهای نمادین پادشاهه."], ["مجری", "یعنی اگه دولت سر کار بمونه، دیگه تا انتخابات بعد خیالش راحته؟"], ["کارشناس", "نه. اسم این سیستم پارلمانتاریسمه: دولت باید همیشه مورد قبول مجلس باشه. مجلس هر وقت بخواد می‌تونه با رأی عدم اعتماد بسنجه که دولت هنوز پشتیبانی داره یا نه. و بعد از هر انتخابات هم، اگه نخست‌وزیر خودش کنار نره، مجلس باید رأی بده که هنوز قبولش داره یا نه."], ["مجری", "حالا وزیرها هر کدوم مسئول یه وزارتخونه‌ان؟"], ["کارشناس", "آره، هر وزیر یه حوزه داره و کارمندای وزارتخونه‌ها کمکش می‌کنن. ولی یه نکته‌ی مهم: تصمیم‌های رسمی دولت رو دولت به صورت جمعی می‌گیره، تو جلسه‌های دولت. یه وزیر به‌تنهایی نمی‌تونه هر تصمیمی بگیره. درباره‌ی این تو قسمت اداره‌های دولتی بیشتر حرف می‌زنیم، چون یکی از ویژگی‌های جالب سوئده."], ["مجری", "و فرق «دولت» و «مجلس» برای آدم عادی چیه؟ آخه تو فارسی گاهی قاطی می‌شن."], ["کارشناس", "خیلی ساده: مجلس، یعنی ریکسداگ، قانون می‌سازه و بودجه رو تصویب می‌کنه. دولت، یعنی regeringen، پیشنهاد می‌ده، کشور رو اداره می‌کنه و تصمیم‌های مجلس رو اجرا می‌کنه. دولت پیشنهاد می‌ده، مجلس تصمیم می‌گیره."], ["مجری", "یه تمرین؟"], ["کارشناس", "دفعه‌ی بعد که تو اخبار شنیدین «regeringen» یا «riksdagen»، دقت کنین کدوم یکی گفته شده. خیلی زود فرقشونو تو خبرها حس می‌کنین."], ["مجری", "خیلی ممنون از شما. عزیزان، قسمت بعد می‌بینیم یه قانون از کجا شروع می‌شه و چطور به آخر می‌رسه. تا قسمت بعد، مواظب خودتون باشین. تا دیداری دیگر!"], ["کارشناس", "بله، تا دیداری دیگر!"]]}, {"n": "۵", "fa": "یک قانون چطور ساخته می‌شود؟", "sv": "Hur blir en lag till?", "src": "seda/05.mp3", "dur": 219, "chips": [["قانون", "Lag"], ["remiss", "Remiss"], ["Lagrådet", "Lagrådet"]], "sumFa": ["فقط مجلس قانون تصویب می‌کند. بیشتر پیشنهادها از دولت می‌آیند، ولی نماینده‌ها هم می‌توانند پیشنهاد بدهند.", "مسیر معمول: گروه بررسی (utredning) و گزارش SOU، نظرخواهی (remiss)، نظر Lagrådet، لایحه (proposition)، کمیسیون و رأی مجلس.", "در نظرخواهی هر کسی، حتی یک انجمن، می‌تواند نظرش را بفرستد."], "sumSv": ["Bara riksdagen stiftar lagar. De flesta förslag kommer från regeringen, men ledamöter kan också lägga förslag.", "Vanlig väg: utredning och SOU, remiss, Lagrådet, proposition, utskott och beslut i riksdagen.", "Vid en remiss får vem som helst, även en förening, lämna synpunkter."], "taskFa": "در regeringen.se بخش remisser را ببینید که دولت الان درباره‌ی چه پیشنهادهایی نظرخواهی می‌کند.", "taskSv": "Titta under remisser på regeringen.se och se vilka förslag regeringen just nu vill ha synpunkter på.", "lines": [["مجری", "قسمت پنجم: یه قانون چطور ساخته می‌شه؟ درود به همه‌ی شنوندگان. هر چند وقت یه بار تو اخبار می‌شنویم «قانون تازه از اول ژانویه». ولی این قانون از کجا اومده؟ امروز سفر یه قانونو از اول تا آخر دنبال می‌کنیم. کارشناس عزیز، خوش اومدین."], ["کارشناس", "ممنونم. و بذارین از همین اول یه چیزو بگم: تو سوئد فقط مجلس حق داره قانون تصویب کنه. ولی تا یه پیشنهاد به رأی مجلس برسه، راه درازی می‌ره."], ["مجری", "خب، ایده‌ی اولش از کجا میاد؟"], ["کارشناس", "از جاهای مختلف. خیلی وقتا از دولت، چون حزب‌ها تو انتخابات قول‌هایی دادن. ولی نماینده‌های مجلس هم می‌تونن پیشنهاد بدن، و ایده گاهی از یه سازمان، یه اتحادیه یا حتی یه بحث عمومی تو جامعه میاد."], ["مجری", "و بعد؟"], ["کارشناس", "معمولاً دولت اول یه گروه بررسی درست می‌کنه که بهش می‌گن utredning. این گروه موضوع رو با دقت بررسی می‌کنه، ببینه مشکل چیه، کشورهای دیگه چی‌کار کردن و قانون تازه چه اثری داره. آخر کار، یه گزارش منتشر می‌کنه. این گزارش‌ها تو یه مجموعه‌ی رسمی به اسم SOU چاپ می‌شن."], ["مجری", "یعنی قانون یه‌شبه نوشته نمی‌شه."], ["کارشناس", "نه، و مرحله‌ی بعد از همه جالب‌تره: نظرخواهی، که بهش می‌گن remiss. دولت گزارش رو برای اداره‌ها، سازمان‌ها، کمون‌ها و هر کسی که این قانون روش اثر داره می‌فرسته و می‌پرسه: «نظرتون چیه؟»"], ["مجری", "فقط اداره‌ها نظر می‌دن؟"], ["کارشناس", "نه. هر کسی، حتی یه آدم عادی یا یه انجمن مثل انجمن خودمون، می‌تونه نظرشو بفرسته، حتی اگه ازش نپرسیده باشن. این نظرخواهی یه بخش مهم از فرهنگ سیاسی سوئده: قبل از تصمیم، صدای کسایی که اثر می‌پذیرن شنیده بشه."], ["مجری", "بعد از نظرخواهی چی؟"], ["کارشناس", "دولت نظرها رو می‌خونه، پیشنهادشو اصلاح می‌کنه، و برای قانون‌های مهم از یه گروه از قاضی‌های عالی‌رتبه به اسم Lagrådet نظر می‌خواد. اونا بررسی می‌کنن که پیشنهاد با قانون اساسی یا قانون‌های دیگه تناقض نداشته باشه. بعد دولت لایحه‌ی نهایی رو به مجلس می‌فرسته که بهش می‌گن proposition."], ["مجری", "و تو مجلس؟"], ["کارشناس", "همون‌طور که تو قسمت دوم گفتیم، لایحه اول می‌ره به کمیسیون مربوطش. اینجا نماینده‌ها می‌تونن پیشنهادهای مخالف یا اصلاحی بدن که بهش می‌گن motion. کمیسیون همه رو بررسی می‌کنه و گزارششو می‌نویسه. بعد تو سالن اصلی بحث می‌شه و نماینده‌ها رأی می‌دن."], ["مجری", "و اگه تصویب شد، از فردا اجرا می‌شه؟"], ["کارشناس", "نه همیشه. مجلس یه نامه‌ی رسمی به دولت می‌ده که «این تصمیم ما بود». بعد قانون تو مجموعه‌ی رسمی قانون‌های سوئد، یعنی SFS، منتشر می‌شه، با تاریخ اجرا. و بعد اداره‌های دولتی باید عملاً اجراش کنن."], ["مجری", "کل این راه چقدر طول می‌کشه؟"], ["کارشناس", "بستگی داره. یه قانون معمولی معمولاً ماه‌ها و گاهی سال‌ها طول می‌کشه. ولی اگه یه اتفاق جدی بیفته، مجلس می‌تونه یه لایحه‌ی فوری رو تو چند روز تصویب کنه. برای قانون اساسی هم که تو قسمت اول گفتیم، دو تا تصمیم با یه انتخابات وسطش لازمه."], ["مجری", "این‌همه مرحله، کار رو کند نمی‌کنه؟"], ["کارشناس", "کند می‌کنه، و این عمدیه. قانون‌ها رو زندگی میلیون‌ها نفر اثر دارن. سوئدیا ترجیح می‌دن کندتر تصمیم بگیرن، ولی تصمیمی که خوب بررسی شده و کمتر اشتباه داره."], ["مجری", "یه تمرین؟"], ["کارشناس", "برین تو سایت regeringen.se و بخش remisser رو ببینین. اونجا می‌بینین الان دولت درباره‌ی چه پیشنهادهایی نظرخواهی می‌کنه. شاید یکیش به زندگی شما مربوط باشه."], ["مجری", "خیلی ممنون از شما. عزیزان، قسمت بعد می‌ریم سراغ بودجه‌ی کشور: پول مالیات ما کجا می‌ره؟ تا قسمت بعد، مواظب خودتون باشین. تا دیداری دیگر!"], ["کارشناس", "بله، تا دیداری دیگر!"]]}, {"n": "۶", "fa": "بودجهٔ کشور؛ پول مالیات ما کجا می‌رود؟", "sv": "Statens budget – vart går skatten?", "src": "seda/06.mp3", "dur": 207, "chips": [["بودجه", "Budget"], ["مالیات", "Skatt"], ["کمون", "Kommun"]], "sumFa": ["برای بیشتر مردم، مالیات بر درآمد به کمون و region می‌رسد. مالیات دولتی بر درآمد فقط برای درآمدهای بالاتر از یک حد است.", "تقویم بودجه: لایحه‌ی بهاری در آوریل و لایحه‌ی بودجه تا ۲۰ سپتامبر (در سال انتخابات تا ۱۵ نوامبر).", "مجلس اول سقف هزینه‌ی ۲۷ حوزه را تعیین می‌کند و بعد پول هر حوزه بین حدود ۵۰۰ ردیف تقسیم می‌شود."], "sumSv": ["För de flesta går inkomstskatten till kommunen och regionen. Statlig inkomstskatt betalas bara på inkomster över en viss gräns.", "Budgetåret: vårpropositionen i april och budgetpropositionen senast 20 september (valår senast 15 november).", "Riksdagen bestämmer först ramar för 27 utgiftsområden och fördelar sedan pengarna på omkring 500 anslag."], "taskFa": "در سایت کمون‌تان نرخ مالیات کمون را پیدا کنید و ببینید کمون پولش را بیشتر برای چه خرج می‌کند.", "taskSv": "Leta upp din kommuns skattesats på kommunens webbplats och se vad kommunen lägger mest pengar på.", "lines": [["مجری", "قسمت ششم: بودجه‌ی کشور؛ پول مالیات ما کجا می‌ره؟ درود به همه‌ی شنوندگان. هر ماه که فیش حقوقی رو نگاه می‌کنیم، یه تیکه‌ی بزرگش رفته برای مالیات. امروز می‌خوایم ببینیم این پول کجا می‌ره و کی درباره‌ش تصمیم می‌گیره. کارشناس عزیز، خوش اومدین."], ["کارشناس", "ممنونم. و یه نکته‌ی اول که خیلیا نمی‌دونن: برای بیشتر ما، مالیات بر درآمد اصلاً به دولت نمی‌ره."], ["مجری", "جدی؟ پس کجا می‌ره؟"], ["کارشناس", "به کمون و region محل زندگیمون. اونا خودشون نرخ مالیاتشونو تعیین می‌کنن و با همین پول مدرسه، پیش‌دبستانی، مراقبت از سالمندان و بیمارستان رو می‌گردونن. فقط کسایی که درآمدشون از یه حد بالاتره، روی بخش بالایی درآمدشون مالیات دولتی هم می‌دن. پول دولت بیشتر از جاهای دیگه میاد، مثل مالیات بر ارزش افزوده که روی خریدامون می‌دیم."], ["مجری", "خب، بودجه‌ی خود دولت چطور بسته می‌شه؟"], ["کارشناس", "یه تقویم ثابت داره. وسط آوریل، دولت یه لایحه به مجلس می‌ده به اسم vårpropositionen، یعنی لایحه‌ی بهاری. توش وضع اقتصاد رو بررسی می‌کنه و خط کلی بودجه‌ی سال بعدو می‌گه. مجلس تو ژوئن درباره‌ش تصمیم می‌گیره."], ["مجری", "و بودجه‌ی اصلی؟"], ["کارشناس", "پاییز میاد. دولت باید لایحه‌ی بودجه رو تا بیستم سپتامبر به مجلس بده. فقط تو سال انتخابات این مهلت دیرتره، تا پونزدهم نوامبر، چون ممکنه دولت عوض شده باشه."], ["مجری", "و این بودجه چقدره؟"], ["کارشناس", "خیلی بزرگه. برای سال دو هزار و بیست و شش، کل هزینه‌های دولت حدود هزار و پونصد میلیارد کرون بود. این پول بین بیست و هفت تا حوزه تقسیم می‌شه که بهشون می‌گن utgiftsområde؛ مثل دادگستری، دفاع، آموزش، بهداشت، کمک به کمون‌ها، و حتی حق عضویت سوئد تو اتحادیه‌ی اروپا. تو این حوزه‌ها هم حدود پونصد تا ردیف هزینه هست."], ["مجری", "مجلس روی هر ردیف جدا رأی می‌ده؟"], ["کارشناس", "روشش جالبه و دو مرحله‌ایه. مرحله‌ی اول، مجلس یه تصمیم کلی می‌گیره: درآمد کشور چقدر برآورد می‌شه، سقف کل هزینه‌ها چقدره، و هر کدوم از بیست و هفت حوزه حداکثر چقدر می‌تونه خرج کنه. بعد، تو مرحله‌ی دوم، کمیسیون‌ها پولو داخل هر حوزه بین ردیف‌ها تقسیم می‌کنن، ولی نمی‌تونن از اون سقف بالاتر برن."], ["مجری", "چرا این‌جوری؟"], ["کارشناس", "برای اینکه بودجه از کنترل خارج نشه. قبلاً هر کمیسیون می‌تونست جدا جدا هزینه اضافه کنه و جمعش از کنترل درمی‌اومد. این روش از دهه‌ی نود میلادی، بعد از یه بحران اقتصادی سخت، اومد تا حساب‌وکتاب منظم بمونه."], ["مجری", "و حزب‌های مخالف دولت چی؟ اونا هم بودجه می‌دن؟"], ["کارشناس", "آره، هر حزب مخالف می‌تونه بودجه‌ی جایگزین خودشو پیشنهاد بده. تو مرحله‌ی اول رأی‌گیری، این بودجه‌ها با هم مقایسه می‌شن. به همین خاطر، رأی‌گیری بودجه تو سوئد همیشه یکی از مهم‌ترین لحظه‌های سال سیاسیه."], ["مجری", "و اگه وسط سال لازم بشه پول بیشتری خرج بشه؟"], ["کارشناس", "دولت می‌تونه بودجه‌ی اصلاحی بده. این کارو معمولاً همراه لایحه‌ی بهاری تو آوریل یا همراه لایحه‌ی بودجه تو سپتامبر می‌کنه، و تو موقعیت‌های فوری هم ممکنه."], ["مجری", "یه تمرین برای این هفته؟"], ["کارشناس", "روی سایت کمونتون دنبال نرخ مالیات کمون بگردین؛ ببینین چند درصده و یه نگاه به اینکه کمون پولشو بیشتر برای چی خرج می‌کنه بندازین. خیلی از کمون‌ها این اطلاعاتو ساده منتشر می‌کنن."], ["مجری", "خیلی ممنون از شما. عزیزان، اگه سؤالی دارین، برامون بنویسین. تا قسمت بعد، مواظب خودتون باشین. تا دیداری دیگر!"], ["کارشناس", "بله، تا دیداری دیگر!"]]}]</script>
+<script>
+{
+const E=JSON.parse(document.getElementById('data').textContent);
+const box=document.getElementById('eps');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+('0'+s%60).slice(-2)};
+const ICB='<svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/><text x="12" y="15.1" text-anchor="middle" font-size="5.4" letter-spacing="-.2" font-weight="700" font-family="Vazirmatn,Arial,sans-serif" fill="#fff">-10</text></svg>', ICF='<svg viewBox="0 0 24 24"><path d="M12 5V2l5 4-5 4V7a6 6 0 1 0 6 6h2a8 8 0 1 1-8-8z"/><text x="12" y="15.1" text-anchor="middle" font-size="5.4" letter-spacing="-.2" font-weight="700" font-family="Vazirmatn,Arial,sans-serif" fill="#fff">+10</text></svg>', ICST='<svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>';
+const ICP='<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>', ICS='<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+box.innerHTML=E.map((e,i)=>`
+<article class="glass ep" data-i="${i}">
+  <div class="player" style="background-image:linear-gradient(180deg,rgba(15,25,45,.4) 0%,rgba(15,25,45,0) 28%,rgba(15,25,45,0) 80%,rgba(15,25,45,.45) 100%),url(tasvir/ghesmat-${('0'+(i+1)).slice(-2)}.webp)">
+    <canvas></canvas>
+    <div class="meta"><div><div class="num" data-fa="قسمت ${fa(e.n)}" data-sv="Avsnitt ${i+1}">قسمت ${fa(e.n)}</div>
+      <div class="title" data-fa="${esc(e.fa)}" data-sv="${esc(e.sv)}">${esc(e.fa)}</div></div></div>
+    <audio src="${esc(e.src)}" preload="none"></audio>
+    <div class="cbar">
+      <div class="track"><div class="fill"></div></div>
+      <div class="crow">
+        <button data-a="play" aria-label="پخش">${ICP}</button>
+        <button data-a="back" aria-label="۱۰ ثانیه عقب">${ICB}</button>
+        <button data-a="fwd" aria-label="۱۰ ثانیه جلو">${ICF}</button>
+        <span class="time">0:00 / ${fmt(e.dur)}</span>
+      </div>
+    </div>
+  </div>
+  <div class="ep-body">
+    <div class="chips">${e.chips.map(c=>`<span class="chip" data-fa="${esc(c[0])}" data-sv="${esc(c[1])}">${esc(c[0])}</span>`).join('')}</div>
+    <div class="blk sum"><h3 data-fa="در یک نگاه" data-sv="I korthet">در یک نگاه</h3>
+      <ul class="fa-only">${e.sumFa.map(s=>'<li>'+esc(s)+'</li>').join('')}</ul>
+      <ul class="sv-only">${e.sumSv.map(s=>'<li>'+esc(s)+'</li>').join('')}</ul></div>
+    <div class="blk task"><h3 data-fa="یک تمرین" data-sv="En övning">یک تمرین</h3>
+      <p class="fa-only" style="margin:0">${esc(e.taskFa)}</p><p class="sv-only" style="margin:0">${esc(e.taskSv)}</p></div>
+    <button class="more" data-fa="بیشتر بخوانید: متن کامل گفت‌وگو" data-sv="Läs mer: hela samtalet (på persiska)">بیشتر بخوانید: متن کامل گفت‌وگو</button>
+    <div class="script" dir="rtl" lang="fa"><p class="sv-note sv-only" dir="ltr" lang="sv">Samtalet är på persiska.</p>
+      ${e.lines.map(l=>`<p><b class="${l[0]==='کارشناس'?'k':''}">${esc(l[0])}:</b> ${esc(l[1])}</p>`).join('')}</div>
+  </div>
+</article>`).join('');
+
+let ac=null, cur=null, idle=0;
+const eps=[...box.querySelectorAll('.ep')].map(el=>{
+  const o={el,aud:el.querySelector('audio'),cv:el.querySelector('canvas'),fill:el.querySelector('.fill'),time:el.querySelector('.time'),track:el.querySelector('.track'),an:null,data:null};
+  o.ctx=o.cv.getContext('2d');return o;
+});
+function size(){eps.forEach(o=>{const r=o.cv.getBoundingClientRect(),d=window.devicePixelRatio||1;o.cv.width=r.width*d;o.cv.height=r.height*d})}
+window.addEventListener('resize',size);size();
+function hook(o){
+  if(o.an) return;
+  try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    const src=ac.createMediaElementSource(o.aud); o.an=ac.createAnalyser(); o.an.fftSize=256; o.an.smoothingTimeConstant=.8;
+    src.connect(o.an); o.an.connect(ac.destination); o.data=new Uint8Array(o.an.frequencyBinCount);
+  }catch(e){o.an=null}
+}
+function drawOne(o){
+  const c=o.ctx,w=o.cv.width,h=o.cv.height,n=48,gap=w/n,base=h-52*(window.devicePixelRatio||1);
+  c.clearRect(0,0,w,h); const live=o.an&&!o.aud.paused; if(live) o.an.getByteFrequencyData(o.data);
+  for(let i=0;i<n;i++){
+    const v=live?o.data[Math.floor(i*o.data.length*0.7/n)]/255:0.08+0.05*Math.sin(idle+i*0.45);
+    const bh=Math.max(4,v*h*0.32),x=i*gap+gap*0.25,bw=gap*0.5,r=bw/2;
+    const g=c.createLinearGradient(0,base-bh,0,base); g.addColorStop(0,'rgba(159,227,214,.95)'); g.addColorStop(1,'rgba(196,182,240,.35)');
+    c.fillStyle=g; c.beginPath(); c.moveTo(x,base); c.lineTo(x,base-bh+r); c.arc(x+r,base-bh+r,r,Math.PI,0); c.lineTo(x+bw,base); c.closePath(); c.fill();
+  }
+}
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function loop(){idle+=0.03;eps.forEach(o=>{if(!still||!o.aud.paused)drawOne(o)});requestAnimationFrame(loop)}
+eps.forEach(drawOne); loop();
+function toggle(o){
+  hook(o); if(ac&&ac.state==='suspended') ac.resume();
+  if(o.aud.paused){ eps.forEach(x=>{if(x!==o&&!x.aud.paused)x.aud.pause()}); o.aud.play().catch(()=>{}); } else o.aud.pause();
+}
+eps.forEach(o=>{
+  o.el.querySelector('.player').addEventListener('click',ev=>{if(!ev.target.closest('.cbar'))toggle(o)});
+  const mainB=o.el.querySelector('.crow [data-a=play]');
+  o.aud.addEventListener('play',()=>{mainB.innerHTML=ICS;mainB.setAttribute('aria-label','مکث');o.el.classList.add('playing')});
+  o.aud.addEventListener('pause',()=>{mainB.innerHTML=ICP;mainB.setAttribute('aria-label','پخش');o.el.classList.remove('playing')});
+  o.aud.addEventListener('ended',()=>{o.aud.currentTime=0});
+  const ready=fn=>{if(o.aud.readyState<1){o.aud.addEventListener('loadedmetadata',fn,{once:true});o.aud.load()}else fn()};
+  const seekBy=d=>ready(()=>{o.aud.currentTime=Math.max(0,Math.min((o.aud.duration||0)-0.2,o.aud.currentTime+d))});
+  o.el.querySelector('.crow').addEventListener('click',ev=>{
+    ev.stopPropagation();const b=ev.target.closest('button');if(!b)return;const a=b.dataset.a;
+    if(a==='play') toggle(o);
+    else if(a==='back') seekBy(-10);
+    else if(a==='fwd') seekBy(10);
+  });
+  o.aud.addEventListener('timeupdate',()=>{const d=o.aud.duration||E[+o.el.dataset.i].dur;o.fill.style.width=(o.aud.currentTime/d*100)+'%';o.time.textContent=fmt(o.aud.currentTime)+' / '+fmt(d)});
+  o.track.addEventListener('click',ev=>{
+    ev.stopPropagation(); const r=o.track.getBoundingClientRect(); const p=Math.max(0,Math.min(1,(ev.clientX-r.left)/r.width));
+    ready(()=>{o.aud.currentTime=p*o.aud.duration});
+  });
+  const more=o.el.querySelector('.more'), sc=o.el.querySelector('.script');
+  more.addEventListener('click',()=>{const open=sc.classList.toggle('open');
+    more.dataset.fa=open?'بستن متن':'بیشتر بخوانید: متن کامل گفت‌وگو'; more.dataset.sv=open?'Stäng texten':'Läs mer: hela samtalet (på persiska)';
+    more.textContent=document.documentElement.lang==='sv'?more.dataset.sv:more.dataset.fa});
+});
+function setLang(l){
+  const h=document.documentElement; h.lang=l; h.dir=l==='sv'?'ltr':'rtl';
+  document.querySelectorAll('[data-fa]').forEach(el=>{if(!el.classList.contains('bzg-attr'))el.textContent=el.dataset[l]});
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+  try{localStorage.setItem('lang',l)}catch(e){}
+}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+try{if(localStorage.getItem('lang')==='sv')setLang('sv')}catch(e){}
+}
+</script>
+</body>
+</html>
