@@ -36,11 +36,11 @@ body{
 
 .banner{
   position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/9;width:100%;
-  background:linear-gradient(135deg,#0d5c75 0%,#14797a 55%,#d2451f 140%);
+  background:#2d6b3f url(tasvir/banner-960.webp) center/cover no-repeat;
   display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;color:#fff;padding:5% 18px 0;
   box-shadow:0 10px 30px rgba(29,51,64,.18);
 }
-
+@media (min-width:700px){.banner{background-image:url(tasvir/banner.webp)}}
 .banner::before{content:"";position:absolute;inset:0 0 45% 0;background:linear-gradient(180deg,rgba(20,30,55,.45),transparent);pointer-events:none}
 .banner h1{position:relative;font-family:"Lalezar",sans-serif;font-weight:400;font-size:clamp(30px,8vw,58px);margin:0;line-height:1.25;text-shadow:0 2px 12px rgba(0,0,0,.45)}
 .banner p{position:relative;margin:0;font-size:clamp(12px,2.6vw,16px);opacity:.96;text-shadow:0 1px 8px rgba(0,0,0,.6);max-width:34em}
@@ -274,6 +274,9 @@ html[lang=fa] .sv-only{display:none}
 .sum li::before{content:"";position:absolute;top:0;bottom:0;right:0;width:4px;background:var(--g)}
 .sum li::after{content:"";position:absolute;inset:0 0 55% 0;background:linear-gradient(180deg,rgba(255,255,255,.45),transparent);pointer-events:none}
 .sum li:nth-child(4n+1){--g:#2a8c8c}.sum li:nth-child(4n+2){--g:#e0902a}.sum li:nth-child(4n+3){--g:#7d6bb3}.sum li:nth-child(4n+4){--g:#2f9e63}
+
+.banner::before{inset:0 0 38% 0!important;background:linear-gradient(180deg,rgba(8,30,22,.72),rgba(8,30,22,.4) 65%,transparent)!important}
+.banner p{text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 14px rgba(0,0,0,.6)!important}
 </style>
 </head>
 <body>
