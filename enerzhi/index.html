@@ -256,6 +256,24 @@ html[lang=fa] .sv-only{display:none}
  .ovn.nz{display:none}
  .ovlab{display:inline-block!important;font-size:11.5px;color:var(--soft);min-width:46px}
 }
+
+.sum{position:relative;padding:14px 14px 12px!important;border:1.5px solid transparent!important;border-radius:20px!important;
+ background:linear-gradient(140deg,rgba(255,243,214,.8),rgba(222,240,250,.72) 55%,rgba(234,228,252,.75)) padding-box,
+ linear-gradient(135deg,#f0a92a,#2a8c8c 50%,#7d6bb3) border-box!important;
+ -webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);
+ box-shadow:0 8px 24px rgba(42,140,140,.18),inset 0 1px 0 rgba(255,255,255,.9)}
+.sum h3{display:inline-flex;align-items:center;gap:7px;color:#1d4f5c;margin-bottom:10px!important}
+.sum h3::before{content:"";width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,#f0a92a,#2a8c8c);box-shadow:0 0 0 4px rgba(240,169,42,.2)}
+.sum ul{list-style:none;padding:0!important;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.sum ul:not(.fa-only):not(.sv-only),.sum ul.fa-only,.sum ul.sv-only{}
+.sum li{--g:#2a8c8c;position:relative;overflow:hidden;padding:11px 13px 11px 12px;border-radius:15px;font-size:14px;line-height:1.85;
+ background:linear-gradient(150deg,color-mix(in srgb,var(--g) 20%,rgba(255,255,255,.55)),rgba(255,255,255,.5));
+ border:1px solid color-mix(in srgb,var(--g) 35%,rgba(255,255,255,.6));
+ -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+ box-shadow:0 4px 12px color-mix(in srgb,var(--g) 16%,transparent),inset 0 1px 0 rgba(255,255,255,.85)}
+.sum li::before{content:"";position:absolute;top:0;bottom:0;right:0;width:4px;background:var(--g)}
+.sum li::after{content:"";position:absolute;inset:0 0 55% 0;background:linear-gradient(180deg,rgba(255,255,255,.45),transparent);pointer-events:none}
+.sum li:nth-child(4n+1){--g:#2a8c8c}.sum li:nth-child(4n+2){--g:#e0902a}.sum li:nth-child(4n+3){--g:#7d6bb3}.sum li:nth-child(4n+4){--g:#2f9e63}
 </style>
 </head>
 <body>
