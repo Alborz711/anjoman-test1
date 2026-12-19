@@ -36,11 +36,12 @@ body{
 
 .banner{
   position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/9;width:100%;
-  background:#1f4f7a linear-gradient(135deg,#1f4f7a,#2a6f9e 55%,#c9a227) center/cover no-repeat;
+  background:#1f4f7a url(tasvir/banner-960.webp) center/cover no-repeat;
   display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;color:#fff;padding:5% 18px 0;
   box-shadow:0 10px 30px rgba(29,51,64,.18);
 }
 
+@media (min-width:700px){.banner{background-image:url(tasvir/banner.webp)}}
 .banner::before{content:"";position:absolute;inset:0 0 45% 0;background:linear-gradient(180deg,rgba(20,30,55,.45),transparent);pointer-events:none}
 .banner h1{position:relative;font-family:"Lalezar",sans-serif;font-weight:400;font-size:clamp(30px,8vw,58px);margin:0;line-height:1.25;text-shadow:0 2px 12px rgba(0,0,0,.45)}
 .banner p{position:relative;margin:0;font-size:clamp(12px,2.6vw,16px);opacity:.96;text-shadow:0 1px 8px rgba(0,0,0,.6);max-width:34em}
