@@ -3,7 +3,20 @@
 <head>
 <meta charset="utf-8">
 <script>try{if(sessionStorage.getItem("homeRet")==="1"&&+sessionStorage.getItem("homeY")>0&&!location.hash.slice(1))document.documentElement.className+=" hret"}catch(e){}</script>
-<style>html.hret body{visibility:hidden}</style>
+<style>html.hret body{visibility:hidden}.rd-row{max-width:1100px;margin:10px auto 0;padding:0 16px;display:flex;justify-content:flex-start}
+html[lang=sv] .rd-row{direction:rtl}
+.rd-btn{display:block;width:170px;text-decoration:none;filter:drop-shadow(0 6px 12px #1d243340);transition:transform .2s}
+.rd-btn:hover{transform:translateY(-2px) rotate(-1deg)}
+.rd-btn svg{display:block;width:100%;height:auto}
+.rd-btn .rd-t{font-family:"Lalezar",Vazirmatn,sans-serif;font-size:22px;fill:#ffe39a}
+.rd-btn .rd-tip{fill:#ffd1d7}
+.rd-btn.live .rd-tip{fill:#ff3b52;animation:rdp 1.2s infinite}
+.rd-btn.live .rd-w{opacity:1;animation:rdw 1.6s infinite}
+.rd-w{opacity:0}
+@keyframes rdp{50%{fill:#ffd1d7}}
+@keyframes rdw{0%{opacity:0}40%{opacity:.9}100%{opacity:0}}
+@media(max-width:500px){.rd-btn{width:140px}}
+</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- seo:start -->
 <meta name="description" content="انجمن ایرانیان سوندبی‌بری (Iranska Föreningen i Sundbyberg): جشن‌های ایرانی، شب ادبی، ورزش، موسیقی، آوای کتاب، صدای شاعر و بازی برای هموندان.">
@@ -236,11 +249,6 @@ h1.bn-tt{margin:0;font-size:inherit;font-weight:inherit}
 .bn-tt small{display:block;font-size:max(8px,1.3cqw);opacity:.92;direction:ltr;margin-top:.2cqw;white-space:nowrap}
 .bn-lang{position:absolute;right:2.6cqw;top:1.9cqw;z-index:2;background:linear-gradient(#f9d77c,#e0a22a);color:#0f3b4f;border:0;border-radius:999px;padding:0 1.8cqw;font-size:max(11px,1.5cqw);line-height:1.8;font-weight:800;box-shadow:0 .2cqw .6cqw #0004}
 .bn-lang:hover{filter:brightness(1.07)}
-.bn-radio{position:absolute;right:2.6cqw;top:calc(1.9cqw + max(11px,1.5cqw)*1.8 + max(6px,.8cqw));z-index:2;display:inline-flex;align-items:center;gap:max(5px,.6cqw);background:linear-gradient(#ff5b6e,#c41e3a);color:#fff;border-radius:999px;padding:0 1.6cqw;font-size:max(11px,1.5cqw);line-height:1.8;font-weight:800;text-decoration:none;box-shadow:0 .2cqw .6cqw #0004}
-.bn-radio:hover{filter:brightness(1.08)}
-.bn-radio i{width:max(7px,.8cqw);height:max(7px,.8cqw);border-radius:50%;background:#ffd1d7;flex:0 0 auto}
-.bn-radio.live i{background:#fff;animation:bnrp 1.4s infinite}
-@keyframes bnrp{0%{box-shadow:0 0 0 0 #fffa}70%{box-shadow:0 0 0 max(6px,.8cqw) #fff0}100%{box-shadow:0 0 0 0 #fff0}}
 .bn-wl{position:absolute;left:50%;top:73%;transform:translate(-50%,-50%);margin:0;font-size:max(16px,4.4cqw);line-height:1.25;font-weight:800;color:#0f3b4f;white-space:nowrap;text-shadow:0 1px 0 #fff9}
 /* intro text + gallery */
 #htitle{position:relative;padding:0;background:#f5f5f5;border-radius:18px;overflow:hidden;box-shadow:0 10px 26px #0002}
@@ -958,10 +966,24 @@ html[dir="ltr"] .ft-news input{border-radius:12px 0 0 12px}html[dir="ltr"] .ft-n
  <svg class="bn-hat bn-hat2" id="bnhat2" hidden viewBox="0 0 120 64" aria-hidden="true"><defs><linearGradient id="hatR2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8343a"/><stop offset=".6" stop-color="#c41e2a"/><stop offset="1" stop-color="#8e1019"/></linearGradient><radialGradient id="hatW2" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dfe6ee"/></radialGradient></defs><path d="M96 46C95 22 80 5 58 6 42 7 28 15 17 30l6 4c9-8 17-12 25-11-7 6-12 14-15 23Z" fill="url(#hatR2)"/><path d="M58 6C74 6 86 16 92 32 84 20 70 13 52 15Z" fill="#fff" opacity=".18"/><rect x="26" y="40" width="74" height="16" rx="8" fill="url(#hatW2)" stroke="#c9d3de" stroke-width="1"/><circle cx="17" cy="33" r="8" fill="url(#hatW2)" stroke="#c9d3de" stroke-width="1"/></svg>
  <h1 class="bn-tt"><b>انجمن ایرانیان سوندبی‌بری</b><small>Iranska Föreningen i Sundbyberg</small></h1>
  <button type="button" class="bn-lang" id="lang2" aria-label="Språk / زبان">Svenska</button>
- <a class="bn-radio" id="bnradio" href="radio/index.html"><i></i><span data-fa="رادیو انجمن" data-sv="Föreningsradion">رادیو انجمن</span></a>
- <script>(function(){try{var p={};new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Stockholm",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});if(+p.hour===20||+p.hour===21||(p.year+p.month+p.day==="20261220"&&+p.hour===23))document.getElementById("bnradio").classList.add("live")}catch(e){}})();</script>
  <p class="bn-wl" data-fa="خوش آمدید" data-sv="Välkommen">خوش آمدید</p>
 </div>
+<div class="rd-row"><a class="rd-btn" id="bnradio" href="radio/index.html" aria-label="رادیو انجمن / Föreningsradion">
+<svg viewBox="0 0 200 150" aria-hidden="true">
+ <defs><linearGradient id="rdb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5b6e"/><stop offset="1" stop-color="#a8162f"/></linearGradient>
+ <linearGradient id="rdf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#26306a"/><stop offset="1" stop-color="#141c3a"/></linearGradient></defs>
+ <line x1="128" y1="44" x2="160" y2="6" stroke="#5b6478" stroke-width="4" stroke-linecap="round"/>
+ <circle class="rd-tip" cx="161" cy="6" r="5"/>
+ <g class="rd-w" fill="none" stroke="#ff3b52" stroke-width="2.5" stroke-linecap="round"><path d="M172 2a14 14 0 0 1 0 12"/><path d="M178 -2a22 22 0 0 1 0 20"/><path d="M150 2a14 14 0 0 0 0 12"/></g>
+ <rect x="8" y="42" width="184" height="100" rx="22" fill="url(#rdb)"/>
+ <rect x="8" y="42" width="184" height="50" rx="22" fill="#fff" opacity=".12"/>
+ <rect x="20" y="56" width="160" height="40" rx="12" fill="url(#rdf)"/>
+ <text class="rd-t" x="100" y="85" text-anchor="middle" data-fa="رادیو انجمن" data-sv="Föreningsradion">رادیو انجمن</text>
+ <g fill="#7d0f22"><circle cx="28" cy="108" r="2.6"/><circle cx="37" cy="108" r="2.6"/><circle cx="46" cy="108" r="2.6"/><circle cx="55" cy="108" r="2.6"/><circle cx="64" cy="108" r="2.6"/><circle cx="73" cy="108" r="2.6"/><circle cx="82" cy="108" r="2.6"/><circle cx="91" cy="108" r="2.6"/><circle cx="28" cy="117" r="2.6"/><circle cx="37" cy="117" r="2.6"/><circle cx="46" cy="117" r="2.6"/><circle cx="55" cy="117" r="2.6"/><circle cx="64" cy="117" r="2.6"/><circle cx="73" cy="117" r="2.6"/><circle cx="82" cy="117" r="2.6"/><circle cx="91" cy="117" r="2.6"/><circle cx="28" cy="126" r="2.6"/><circle cx="37" cy="126" r="2.6"/><circle cx="46" cy="126" r="2.6"/><circle cx="55" cy="126" r="2.6"/><circle cx="64" cy="126" r="2.6"/><circle cx="73" cy="126" r="2.6"/><circle cx="82" cy="126" r="2.6"/><circle cx="91" cy="126" r="2.6"/></g>
+ <circle cx="150" cy="118" r="15" fill="#ffe39a" stroke="#7a5410" stroke-width="2"/><line x1="150" y1="118" x2="158" y2="110" stroke="#7a5410" stroke-width="3" stroke-linecap="round"/>
+ <circle cx="122" cy="118" r="6" fill="#ffe39a" stroke="#7a5410" stroke-width="1.5"/>
+</svg></a></div>
+<script>(function(){try{var p={};new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Stockholm",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});if(+p.hour===20||+p.hour===21||(p.year+p.month+p.day==="20261220"&&+p.hour===23))document.getElementById("bnradio").classList.add("live")}catch(e){}})();</script>
 <!-- ===== festbar markup: start ===== -->
 <div id="festbar" hidden role="region" aria-label="شادباش">
  <div class="fb-frame">
