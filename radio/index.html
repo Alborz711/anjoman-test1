@@ -53,6 +53,7 @@ body{font-family:"Vazirmatn",system-ui,sans-serif;color:var(--ink);line-height:1
 .bar{height:6px;border-radius:9px;background:rgba(255,255,255,.55);margin-top:14px;overflow:hidden}
 .bar b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--red));border-radius:9px}
 .times{display:flex;justify-content:space-between;font-size:12px;color:var(--soft);margin-top:4px;direction:ltr}
+.tabnote{margin:12px 0 0;font-size:12.5px;line-height:1.7;color:#4b5470;text-align:center}
 .cd{margin-top:12px;text-align:center;font-size:15px}
 .cd b{font-family:"Lalezar",Vazirmatn,sans-serif;font-weight:400;font-size:30px;color:var(--navy);display:block;line-height:1.4;direction:ltr}
 .vol{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:var(--soft)}
@@ -79,7 +80,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;margin-top:28px}
 <body>
 <div class="wrap">
   <div class="top">
-    <a class="back bzg bzg-attr" href="../index.html" data-fa="بازگشت به صفحهٔ اصلی" data-sv="Tillbaka till startsidan">بازگشت به صفحهٔ اصلی</a>
+    <a class="back bzg bzg-attr" href="../index.html" target="anjoman-site" data-fa="بازگشت به صفحهٔ اصلی" data-sv="Tillbaka till startsidan">بازگشت به صفحهٔ اصلی</a>
     <div class="lang" role="group" aria-label="زبان"><button class="on" data-l="fa">فارسی</button><button data-l="sv">Svenska</button></div>
   </div>
   <header class="hero">
@@ -105,6 +106,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;margin-top:28px}
       <div class="times"><span id="tcur">0:00</span><span id="tdur">0:00</span></div>
       <label class="vol"><span data-fa="صدا" data-sv="Volym">صدا</span><input type="range" id="vol" min="0" max="1" step="0.05" value="1"></label>
     </div>
+    <p class="tabnote" data-fa="رادیو در همین زبانه پخش می‌شود. لینک‌های این صفحه سایت را در زبانهٔ دیگری باز می‌کنند، پس می‌توانید در سایت بگردید و رادیو قطع نمی‌شود." data-sv="Radion spelas i den här fliken. Länkarna här öppnar webbplatsen i en annan flik, så du kan surfa vidare utan att radion stannar.">رادیو در همین زبانه پخش می‌شود. لینک‌های این صفحه سایت را در زبانهٔ دیگری باز می‌کنند، پس می‌توانید در سایت بگردید و رادیو قطع نمی‌شود.</p>
     <div class="cd" id="cdbox" hidden><span id="cdlabel"></span><b id="cd"></b></div>
   </section>
 
@@ -126,6 +128,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;margin-top:28px}
 var LIVE_URL="";
 var GOATCOUNTER_CODE="anjoman-sundbyberg";
 (function(){
+try{window.name='anjoman-radio'}catch(e){}
 const D=JSON.parse(document.getElementById('data').textContent), IT=D.items, N=IT.length, SEC=D.sec;
 const START=20*3600, LEN=7200, MAXEND=LEN+480, EPOCH=Date.UTC(2026,11,21)/864e5;
 const $=id=>document.getElementById(id);
@@ -166,7 +169,7 @@ function show(st){
  $('badge').textContent=st.live?(L()?'Direkt nu':'در حال پخش'):(L()?'Ingen sändning just nu':'الان پخش نداریم');
  $('livebox').hidden=!st.live;$('cdbox').hidden=st.live;pbtn.disabled=!st.live;
  const x=st.live?st.list[st.k]:st.list[0], it=IT[x.i];
- $('nsec').innerHTML=(st.live?'':(L()?'Först nästa gång: ':'اولین برنامهٔ پخش بعدی: '))+'<a href="../'+esc(it[1].split('/')[0])+'/">'+esc(secName(it[0]))+'</a>';
+ $('nsec').innerHTML=(st.live?'':(L()?'Först nästa gång: ':'اولین برنامهٔ پخش بعدی: '))+'<a target="anjoman-site" href="../'+esc(it[1].split('/')[0])+'/">'+esc(secName(it[0]))+'</a>';
  $('ntitle').textContent=it[2+L()];$('nby').textContent=it[5]||'';
  if(st.live){$('barf').style.width=(100*st.off/x.d)+'%';$('tcur').textContent=fmt(st.off);$('tdur').textContent=fmt(x.d)}
  else{$('cdlabel').textContent=L()?'Nästa sändning börjar om':'پخش بعدی تا';const w=Math.ceil(st.wait),h=Math.floor(w/3600),m=Math.floor(w%3600/60),s=w%60;$('cd').textContent=num((h?h+':':'')+('0'+m).slice(-2)+':'+('0'+s).slice(-2))}
