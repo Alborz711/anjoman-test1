@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سفرهٔ هوشمند | انجمن ایرانیان سوندبی‌بری</title>
+<meta name="description" content="سفرهٔ هوشمند، انجمن ایرانیان سوندبی‌بری: پادکست خودمانی دربارهٔ غذای سالم، ارزان و بدون دورریز؛ bäst före و sista förbrukningsdag، خرید هوشمند، یخچال و فریزر، غذای مانده. Smart mat – podd om hälsosam, billig mat utan matsvinn.">
+<link rel="stylesheet" href="../bazgasht/bazgasht.css">
+<style>
+@font-face{font-family:"Vazirmatn";src:url(fonts/vazirmatn-arabic-400-normal.woff2) format("woff2");font-weight:400;unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Vazirmatn";src:url(fonts/vazirmatn-latin-400-normal.woff2) format("woff2");font-weight:400;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Vazirmatn";src:url(fonts/vazirmatn-arabic-700-normal.woff2) format("woff2");font-weight:700;unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Vazirmatn";src:url(fonts/vazirmatn-latin-700-normal.woff2) format("woff2");font-weight:700;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Lalezar";src:url(fonts/lalezar-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Lalezar";src:url(fonts/lalezar-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+:root{
+  --ink:#1d3340; --soft:#4b6472; --teal:#2a8c8c; --lilac:#7d6bb3; --navy:#16304a;
+  --glass:rgba(255,255,255,.55); --glass-b:rgba(255,255,255,.75);
+}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
+body{
+  font-family:"Vazirmatn",system-ui,sans-serif; color:var(--ink); line-height:1.9;
+  background:
+    radial-gradient(1200px 600px at 85% -10%,#cfeee9 0%,transparent 60%),
+    radial-gradient(900px 600px at 0% 30%,#e4dcf6 0%,transparent 60%),
+    radial-gradient(900px 700px at 100% 100%,#d9ecf7 0%,transparent 60%),
+    #f4f7f8;
+  min-height:100vh;
+}
+.wrap{max-width:760px;margin:0 auto;padding:16px 16px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.lang{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(10px)}
+.lang button{font:inherit;font-size:13px;border:0;border-radius:999px;padding:4px 12px;cursor:pointer;background:transparent;color:var(--soft)}
+.lang button.on{background:var(--teal);color:#fff}
+
+.banner{
+  position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/9;width:100%;
+  background:#1f4f7a url(tasvir/banner-960.webp) center/cover no-repeat;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;color:#fff;padding:5% 18px 0;
+  box-shadow:0 10px 30px rgba(29,51,64,.18);
+}
+
+@media (min-width:700px){.banner{background-image:url(tasvir/banner.webp)}}
+.banner::before{content:"";position:absolute;inset:0 0 45% 0;background:linear-gradient(180deg,rgba(20,30,55,.45),transparent);pointer-events:none}
+.banner h1{position:relative;font-family:"Lalezar",sans-serif;font-weight:400;font-size:clamp(30px,8vw,58px);margin:0;line-height:1.25;text-shadow:0 2px 12px rgba(0,0,0,.45)}
+.banner p{position:relative;margin:0;font-size:clamp(12px,2.6vw,16px);opacity:.96;text-shadow:0 1px 8px rgba(0,0,0,.6);max-width:34em}
+
+.glass{
+  background:var(--glass);border:1px solid var(--glass-b);border-radius:20px;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 8px 24px rgba(29,51,64,.08);
+}
+h2.sec{font-family:"Lalezar",sans-serif;font-weight:400;font-size:26px;margin:28px 4px 10px;color:var(--navy)}
+h2.sec small{display:block;line-height:1.4;font-family:"Vazirmatn";font-size:13px;color:var(--soft);margin-inline-start:8px}
+
+/* episode card */
+.ep{padding:0;overflow:hidden}
+.player{
+  position:relative;height:auto;aspect-ratio:16/9;cursor:pointer;background-color:#35507e;background-size:100% 100%;background-position:center;background-repeat:no-repeat;
+}
+.player canvas{position:absolute;inset:0;width:100%;height:100%}
+.player .meta{position:absolute;top:14px;right:18px;left:18px;color:#fff;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.player .num{text-shadow:0 1px 6px rgba(0,0,0,.6);font-size:12px;letter-spacing:.5px;opacity:.85}
+.player .title{text-shadow:0 2px 10px rgba(0,0,0,.5);font-family:"Lalezar",sans-serif;font-size:26px;line-height:1.3;margin-top:2px}
+.play{
+  flex:none;width:56px;height:56px;border-radius:50%;border:1px solid rgba(255,255,255,.7);
+  background:rgba(255,255,255,.22);backdrop-filter:blur(6px);display:grid;place-items:center;cursor:pointer;
+}
+.play svg{width:22px;height:22px;fill:#fff}
+.cbar{position:absolute;left:0;right:0;bottom:0;direction:ltr;padding:0 10px 4px;background:linear-gradient(180deg,transparent,rgba(10,18,35,.55) 45%)}
+.track{position:relative;height:5px;border-radius:3px;background:rgba(255,255,255,.3);cursor:pointer;margin:6px 2px 4px}
+.track::before{content:"";position:absolute;inset:-8px 0}
+.fill{position:absolute;top:0;bottom:0;left:0;width:0;border-radius:3px;background:#6fb6ff}
+.crow{display:flex;align-items:center;gap:2px}
+.crow button{width:36px;height:34px;display:grid;place-items:center;background:none;border:0;border-radius:8px;cursor:pointer;padding:0}
+.crow button svg{width:26px;height:26px;fill:#fff;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
+.crow button:hover{background:rgba(255,255,255,.12)}
+.crow button:focus-visible{outline:2px solid #f0b429}
+.time{color:#fff;font-size:12.5px;margin-left:6px;text-shadow:0 1px 4px rgba(0,0,0,.7);font-variant-numeric:tabular-nums}
+.ep-body{padding:16px 18px 18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{font-size:12px;padding:2px 10px;border-radius:999px;background:rgba(42,140,140,.12);color:#1f6c6c;border:1px solid rgba(42,140,140,.25)}
+.blk{border-radius:14px;padding:10px 14px;margin-top:10px}
+.blk h3{margin:0 0 4px;font-size:15px}
+.blk ul{margin:0;padding-inline-start:20px}
+.sum{background:rgba(255,255,255,.6);border:1px solid rgba(42,140,140,.2)}
+.task{background:linear-gradient(135deg,rgba(125,107,179,.14),rgba(42,140,140,.12));border:1px solid rgba(125,107,179,.28)}
+.more{
+  margin-top:12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;border-radius:999px;
+  padding:6px 18px;border:1px solid rgba(29,51,64,.2);background:rgba(255,255,255,.7);color:var(--navy)
+}
+.script{display:none;margin-top:12px;max-height:420px;overflow:auto;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.7);border:1px solid rgba(29,51,64,.1);font-size:14.5px}
+.script.open{display:block}
+.script p{margin:0 0 8px}
+.script b{color:var(--teal)}
+.script b.k{color:var(--lilac)}
+.script .sv-note{font-size:13px;color:var(--soft)}
+
+/* coming soon */
+.soon{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.soon div{padding:10px 14px;font-size:14px;color:var(--soft)}
+.soon span{display:block;font-size:11px;color:var(--lilac);font-weight:700}
+
+/* help */
+.help{padding:18px;border:1px solid rgba(42,140,140,.35);background:linear-gradient(160deg,rgba(255,255,255,.72),rgba(214,240,236,.6))}
+.help .intro{margin:0 0 12px;color:var(--soft);font-size:14.5px}
+.urgent{
+  display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;margin-bottom:12px;
+  background:rgba(180,40,40,.08);border:1px solid rgba(180,40,40,.3)
+}
+.urgent .n{font-size:28px;font-weight:700;color:#a42828;direction:ltr;min-width:58px;text-align:center}
+.lines{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.line{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.75);border:1px solid rgba(29,51,64,.1)}
+.line .n{font-size:22px;font-weight:700;color:var(--teal);direction:ltr;display:inline-block}
+a.line,a.line:visited{color:inherit;text-decoration:none;display:block}
+.line h4{margin:0;font-size:15px}
+.line p{margin:2px 0 0;font-size:13.5px;color:var(--soft);line-height:1.7}
+.src{font-size:11.5px;color:var(--soft);margin:12px 2px 0}
+
+footer{margin-top:30px;text-align:center;font-size:12.5px;color:var(--soft)}
+[data-sv]{}
+html[lang=sv] .fa-only{display:none}
+html[lang=fa] .sv-only{display:none}
+@media (max-width:480px){
+  .player{height:auto}
+  .player .title{text-shadow:0 2px 10px rgba(0,0,0,.5);font-size:22px}
+}
+
+.ep+.ep{margin-top:14px}
+.ep.playing .player{box-shadow:inset 0 0 0 2px #9fe3d6}
+.ep .script{max-height:none}
+
+.sum{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 6px 18px rgba(29,51,64,.07)}
+.ep[data-i="0"] .sum{background:linear-gradient(135deg,rgba(120,205,170,.5),rgba(120,205,170,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(40,140,100,.5)}.ep[data-i="0"] .sum h3{color:#1d6b4a}
+.ep[data-i="1"] .sum{background:linear-gradient(135deg,rgba(130,190,240,.5),rgba(130,190,240,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(60,120,190,.5)}.ep[data-i="1"] .sum h3{color:#1f4f8a}
+.ep[data-i="2"] .sum{background:linear-gradient(135deg,rgba(250,190,150,.5),rgba(250,190,150,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(210,120,70,.5)}.ep[data-i="2"] .sum h3{color:#8a4a1c}
+.ep[data-i="3"] .sum{background:linear-gradient(135deg,rgba(190,165,235,.5),rgba(190,165,235,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(120,90,190,.5)}.ep[data-i="3"] .sum h3{color:#53389a}
+.ep[data-i="4"] .sum{background:linear-gradient(135deg,rgba(245,215,120,.5),rgba(245,215,120,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(190,150,30,.5)}.ep[data-i="4"] .sum h3{color:#7a5a00}
+.ep[data-i="5"] .sum{background:linear-gradient(135deg,rgba(245,165,190,.5),rgba(245,165,190,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(196,80,120,.5)}.ep[data-i="5"] .sum h3{color:#8f2a55}
+.ep[data-i="6"] .sum{background:linear-gradient(135deg,rgba(120,210,205,.5),rgba(120,210,205,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(30,130,130,.5)}.ep[data-i="6"] .sum h3{color:#176b6b}
+.ep[data-i="7"] .sum{background:linear-gradient(135deg,rgba(175,175,230,.5),rgba(175,175,230,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(95,95,170,.5)}.ep[data-i="7"] .sum h3{color:#3f3f8a}
+.ep[data-i="8"] .sum{background:linear-gradient(135deg,rgba(185,220,130,.5),rgba(185,220,130,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(110,150,40,.5)}.ep[data-i="8"] .sum h3{color:#4a6b12}
+.ep[data-i="9"] .sum{background:linear-gradient(135deg,rgba(140,215,235,.5),rgba(140,215,235,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(40,140,170,.5)}.ep[data-i="9"] .sum h3{color:#155f78}
+.ep[data-i="10"] .sum{background:linear-gradient(135deg,rgba(230,200,160,.5),rgba(230,200,160,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(170,120,60,.5)}.ep[data-i="10"] .sum h3{color:#6e4a1a}
+.ep[data-i="11"] .sum{background:linear-gradient(135deg,rgba(225,170,225,.5),rgba(225,170,225,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(160,80,160,.5)}.ep[data-i="11"] .sum h3{color:#7a2f7a}
+.ep[data-i="12"] .sum{background:linear-gradient(135deg,rgba(150,200,230,.5),rgba(150,200,230,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(60,120,170,.5)}.ep[data-i="12"] .sum h3{color:#1f5480}
+.ep[data-i="13"] .sum{background:linear-gradient(135deg,rgba(240,175,140,.5),rgba(240,175,140,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(200,110,70,.5)}.ep[data-i="13"] .sum h3{color:#8a3f1c}
+.ep[data-i="14"] .sum{background:linear-gradient(135deg,rgba(150,210,170,.5),rgba(150,210,170,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(50,140,90,.5)}.ep[data-i="14"] .sum h3{color:#1f6640}
+.task{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 6px 18px rgba(29,51,64,.08)}
+.ep[data-i="0"] .task{background:linear-gradient(135deg,rgba(255,196,120,.38),rgba(255,236,200,.5));border:1px solid rgba(214,140,40,.45)}
+.ep[data-i="1"] .task{background:linear-gradient(135deg,rgba(240,140,170,.32),rgba(255,220,230,.5));border:1px solid rgba(196,80,120,.4)}
+.ep[data-i="2"] .task{background:linear-gradient(135deg,rgba(110,170,240,.34),rgba(210,230,255,.5));border:1px solid rgba(60,110,190,.4)}
+.ep[data-i="3"] .task{background:linear-gradient(135deg,rgba(110,200,150,.34),rgba(215,245,225,.5));border:1px solid rgba(40,140,90,.4)}
+.ep[data-i="4"] .task{background:linear-gradient(135deg,rgba(170,140,230,.36),rgba(230,220,255,.5));border:1px solid rgba(120,90,190,.4)}
+.ep[data-i="5"] .task{background:linear-gradient(135deg,rgba(120,210,215,.36),rgba(215,245,245,.5));border:1px solid rgba(30,130,140,.42)}
+.ep[data-i="6"] .task{background:linear-gradient(135deg,rgba(240,150,110,.34),rgba(255,225,210,.5));border:1px solid rgba(200,90,50,.4)}
+.ep[data-i="6"] .task h3{color:#9a3f1c}
+.ep[data-i="7"] .task{background:linear-gradient(135deg,rgba(150,160,185,.34),rgba(225,230,242,.55));border:1px solid rgba(90,100,135,.4)}
+.ep[data-i="7"] .task h3{color:#3f4a6e}
+.ep[data-i="0"] .task h3{color:#8a4b00}.ep[data-i="1"] .task h3{color:#9a2c58}.ep[data-i="2"] .task h3{color:#1f4f9a}.ep[data-i="3"] .task h3{color:#1d6b43}.ep[data-i="4"] .task h3{color:#5a3b9e}.ep[data-i="5"] .task h3{color:#176e74}
+.srcbox{padding:16px 18px;font-size:13.5px;line-height:1.8}.srcbox ul{margin:0;padding-inline-start:1.2em}.srcbox li{margin:.35em 0}.srcbox a{color:#2a8c8c;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back bzg bzg-attr" href="../index.html" data-fa="بازگشت به صفحهٔ اصلی" data-sv="Tillbaka till startsidan">بازگشت به صفحهٔ اصلی</a>
+    <div class="lang" role="group" aria-label="زبان"><button class="on" data-l="fa">فارسی</button><button data-l="sv">Svenska</button></div>
+  </div>
+  <header class="banner">
+    <h1 data-fa="سفرهٔ هوشمند" data-sv="Smart mat">سفرهٔ هوشمند</h1>
+    <p data-fa="غذای سالم، ارزان و بدون دورریز" data-sv="Hälsosam och billig mat utan matsvinn">غذای سالم، ارزان و بدون دورریز</p>
+  </header>
+  <h2 class="sec"><span data-fa="پادکست سفرهٔ هوشمند" data-sv="Podden Smart mat">پادکست سفرهٔ هوشمند</span><small data-fa="هر قسمت حدود چهار دقیقه" data-sv="Varje avsnitt cirka fyra minuter, på persiska">هر قسمت حدود چهار دقیقه</small></h2>
+  <div id="eps"></div>
+  <h2 class="sec"><span data-fa="منابع" data-sv="Källor">منابع</span></h2>
+<section class="glass srcbox" dir="rtl"><ul>
+<li>۱۶ کیلو دورریز غذای قابل خوردن و ۱۸ کیلو در سینک برای هر نفر: <a href="https://www.naturvardsverket.se/data-och-statistik/avfall/avfall-mat/">naturvardsverket.se</a></li>
+<li>هزینهٔ دورریز برای خانوادهٔ چهارنفره: <a href="https://livsmedelsverket.se/globalassets/publikationsdatabas/pm/2024/pm-2024-vad-kostar-matsvinnet-i-hemmet.pdf">livsmedelsverket.se</a></li>
+<li>فروش غذا پس از bäst före و ممنوعیت پس از sista förbrukningsdag: <a href="https://kontrollwiki.livsmedelsverket.se/artikel/print/pdf/521">livsmedelsverket.se</a></li>
+<li>پختن یا فریز کردن تا sista förbrukningsdag: <a href="https://www.livsmedelsverket.se/globalassets/publikationsdatabas/pm/2022/pm-2022-sensoriska-tester-av-mjolk-och-havredryck.pdf">livsmedelsverket.se</a></li>
+<li>برچسب «ofta bra efter»: <a href="https://www.livsmedelsverket.se/globalassets/publikationsdatabas/rapporter/2023/2023_bast-fore-ofta-bra-efter.pdf">livsmedelsverket.se</a></li>
+<li>jämförpris در قانون اطلاع‌رسانی قیمت: <a href="https://lagen.nu/2004:347">lagen.nu</a></li>
+<li>یخچال ۴ درجه: <a href="https://www.tv4.se/artikel/tt-260722-rotmanad1-d4b64034/titta-lukta-och-smaka-rotmanad-hela-sommaren">tv4.se</a></li>
+<li>نگهداری نان و غذای مانده: <a href="https://dev.livsmedelsverket.se/globalassets/publikationsdatabas/rapporter/2011/2011_livsmedelsverket_20_forvaring_och_hallbarhet.pdf">livsmedelsverket.se</a></li>
+<li>میوه و سبزی، بیشترین سهم دورریز: <a href="https://www.livsmedelsverket.se/496aa4/globalassets/publikationsdatabas/rapporter/2025/livsmedelsverkets-konsumentundersokning-matsvinn-2024.pdf">livsmedelsverket.se</a></li>
+<li>Nyckelhålet از ۱۹۸۹: <a href="https://www.livsmedelsverket.se/globalassets/publikationsdatabas/rapporter/2021/l-2021-nr-06-vad-tycker-konsumenterna-om-nyckelhalet.pdf">livsmedelsverket.se</a></li>
+</ul><p class="src" data-fa="عددها و قاعده‌ها با سایت‌های رسمی سوئد تا دسامبر ۲۰۲۶ بررسی شده است. این پادکست توصیهٔ پزشکی یا تغذیه‌ای فردی نیست." data-sv="Siffror och regler är kontrollerade mot officiella svenska källor fram till december 2026. Lagar och siffror kan ändras.">عددها و قاعده‌ها با سایت‌های رسمی سوئد تا دسامبر ۲۰۲۶ بررسی شده است. این پادکست توصیهٔ پزشکی یا تغذیه‌ای فردی نیست.</p></section>
+  <footer data-fa="انجمن ایرانیان سوندبی‌بری" data-sv="Iranska föreningen i Sundbyberg">انجمن ایرانیان سوندبی‌بری</footer>
+</div>
+<script id="data" type="application/json">[{"n": "۱", "fa": "‏bäst före یا sista förbrukningsdag؟", "sv": "Bäst före eller sista förbrukningsdag?", "src": "seda/01.mp3", "dur": 254, "chips": [["تاریخ", "Datum"], ["برچسب", "Märkning"], ["دورریز", "Matsvinn"]], "sumFa": ["«bäst före» دربارهٔ کیفیت است. بعد از این تاریخ اگر بسته سالم مانده و درست نگهداری شده، نگاه کنید، بو کنید و بچشید؛ معمولاً هنوز خوردنی است.", "«sista förbrukningsdag» دربارهٔ سلامت است و روی غذاهای حساس مثل گوشت، مرغ و ماهی می‌آید. بعد از این تاریخ، حتی اگر ظاهرش خوب است، نخورید.", "غذای «sista förbrukningsdag» را تا همان روز بپزید یا فریز کنید. بعد از باز کردن بسته، راهنمای روی آن را بخوانید و یخچال را حدود ۴ درجه یا سردتر نگه دارید."], "sumSv": ["Bäst före handlar om kvalitet. Efter datumet: titta, lukta och smaka om förpackningen varit hel och förvarats rätt.", "Sista förbrukningsdag handlar om säkerhet och finns på känsliga varor som kött, kyckling och fisk. Ät inte efter datumet.", "Tillaga eller frys varor med sista förbrukningsdag senast samma dag. Läs anvisningen efter öppning och håll kylen runt 4 grader."], "taskFa": "پنج بسته از یخچال بردارید، ببینید کدام «bäst före» و کدام «sista förbrukningsdag» دارد، و آن‌هایی را که تاریخشان نزدیک است جلوی یخچال بگذارید.", "taskSv": "Ta fram fem förpackningar ur kylen, se vilken märkning de har och ställ de med närmast datum längst fram.", "lines": [["مجری", "قسمت اول: «bäst före» یا «sista förbrukningsdag»؟ درود به همه‌ی شنوندگان. با یه مجموعه‌ی تازه اومدیم: «سفره‌ی هوشمند»، درباره‌ی غذای سالم، ارزون و بدون دورریز. امروز از یه چیز کوچیک شروع می‌کنیم که هر روز تو آشپزخونه می‌بینیمش: تاریخ روی بسته‌ی غذا. کارشناس عزیز، خوش اومدین."], ["کارشناس", "ممنونم. و جالبه بدونین همین تاریخ کوچیک یکی از دلیل‌های اصلی دور ریختن غذاست، چون خیلیا فرق دو تا برچسب رو نمی‌دونن و برای اطمینان می‌ندازنش دور."], ["مجری", "اصلاً چقدر غذا دور می‌ریزیم؟"], ["کارشناس", "طبق آمار رسمی، تو خونه‌های سوئد هر نفر سالی حدود شونزده کیلو غذای قابل خوردن رو می‌ندازه تو سطل زباله، و حدود هجده کیلو غذا و نوشیدنی دیگه هم می‌ریزه تو سینک، مثل شیر و قهوه. اداره‌ی غذا حساب کرده یه خونواده‌ی دو بزرگسال و دو بچه، سالی بیش از پنج هزار کرون غذا دور می‌ریزه."], ["مجری", "پنج هزار کرون! یعنی پول یه مسافرت کوتاه."], ["کارشناس", "(می‌خندد) دقیقاً. حالا بریم سراغ برچسب‌ها. رو بیشتر بسته‌ها یکی از این دو تا نوشته شده: «bäst före» یا «sista förbrukningsdag»."], ["مجری", "اول «bäst före»."], ["کارشناس", "«bäst före» یعنی «بهترین تا». این تاریخ درباره‌ی کیفیته، نه سلامت. یعنی تولیدکننده تضمین می‌کنه تا این روز طعم و بو و ظاهر غذا همونیه که باید باشه. بعدش غذا یه‌دفعه خطرناک نمی‌شه؛ ممکنه فقط طعمش یه کم عوض بشه."], ["مجری", "پس بعد از تاریخ «bäst före» چی‌کار کنیم؟"], ["کارشناس", "یه قاعده‌ی ساده: نگاه کن، بو کن، بچش. اگه بسته سالم بوده و درست نگهداری شده، و ظاهر و بو و طعمش خوبه، معمولاً می‌شه خوردش. برای همینه که بعضی شرکت‌های لبنیاتی کنار «bäst före» یه جمله‌ی دیگه هم اضافه کردن: «ofta bra efter»، یعنی «اغلب بعدش هم خوبه». حتی فروشگاه‌ها هم اجازه دارن غذایی رو که از «bäst före» گذشته، اگه هنوز سالمه، بفروشن."], ["مجری", "این برچسب معمولاً رو چه غذاهایی هست؟"], ["کارشناس", "رو خیلی چیزها: ماکارونی، برنج، حبوبات خشک، کنسرو، ماست و شیر، پنیر، و همه‌ی غذاهای یخ‌زده. غذای یخ‌زده همیشه «bäst före» داره."], ["مجری", "و «sista förbrukningsdag»؟"], ["کارشناس", "این یکی کاملاً فرق داره. یعنی «آخرین روز مصرف». این برچسب رو غذاهای حساس می‌زنن که زود خراب می‌شن و ممکنه آدمو مریض کنن، مثل گوشت چرخ‌کرده، مرغ، ماهی تازه و بعضی غذاهای آماده. بعد از این تاریخ، غذا دیگه سالم حساب نمی‌شه."], ["مجری", "یعنی اینجا دیگه بو کردن و چشیدن جواب نمی‌ده؟"], ["کارشناس", "نه. این خیلی مهمه: بعضی میکروب‌ها بو یا طعم غذا رو عوض نمی‌کنن. پس اگه تاریخ «sista förbrukningsdag» گذشته، حتی اگه ظاهرش خوبه، نخورینش. فروشگاه هم حق نداره بعد از این تاریخ بفروشه یا حتی ببخشدش."], ["مجری", "خب، پس چطوری این غذاها رو هدر ندیم؟"], ["کارشناس", "یه راه ساده: اگه می‌بینین تا آخرین روز مصرف نمی‌رسین بخورینش، تا همون روز یا بپزینش یا بذارینش تو فریزر. مثلاً مرغی که فردا تاریخش تموم می‌شه، امروز بپزین یا فریز کنین. یخ زدن، زمان رو نگه می‌داره."], ["مجری", "و وقتی بسته رو باز کردیم، تاریخ هنوز معتبره؟"], ["کارشناس", "سؤال خوبیه. تاریخ روی بسته فقط برای بسته‌ی باز نشده‌ست که درست نگهداری شده. وقتی بازش کردین، رو بسته معمولاً نوشته که چند روز بعد از باز کردن خوبه، مثلاً «hållbar tre dagar efter öppning». اونو بخونین. یخچال هم باید سرد باشه، حدود چهار درجه یا کمتر."], ["مجری", "یه جمع‌بندی کوتاه؟"], ["کارشناس", "«bäst före» یعنی کیفیت: نگاه کن، بو کن، بچش. «sista förbrukningsdag» یعنی سلامت: بعد از تاریخ، نخور. و قبل از تاریخ، یا بپز یا فریز کن."], ["مجری", "و یه تمرین؟"], ["کارشناس", "امروز در یخچالتونو باز کنین و پنج تا بسته رو بردارین. ببینین کدوم «bäst före» داره و کدوم «sista förbrukningsdag». اونایی که تاریخشون نزدیکه، بیارین جلوی یخچال تا یادتون بمونه اول اونا رو بخورین."], ["مجری", "خیلی ممنون از شما. عزیزان، قسمت بعد می‌ریم سراغ خرید هوشمند. تا قسمت بعد، مواظب خودتون باشین. تا دیداری دیگر!"], ["کارشناس", "بله، تا دیداری دیگر!"]]}, {"n": "۲", "fa": "خرید هوشمند", "sv": "Smart handling", "src": "seda/02.mp3", "dur": 199, "chips": [["خرید", "Handla"], ["قیمت", "Jämförpris"], ["برنامه", "Veckomeny"]], "sumFa": ["قبل از خرید یخچال را ببینید، یک برنامهٔ غذایی ساده برای هفته بنویسید و گرسنه به خرید نروید.", "قیمت هر کیلو یا هر لیتر (jämförpris) را روی برچسب قفسه، با زمینهٔ زرد، مقایسه کنید؛ قانون فروشگاه‌ها را موظف به نوشتنش کرده است.", "حراج فقط وقتی به‌صرفه است که همه‌اش مصرف یا فریز شود. مارک خود فروشگاه، سبزی فصل و سبزی یخ‌زده معمولاً ارزان‌ترند."], "sumSv": ["Titta i kylen före handlingen, skriv en enkel veckomeny och handla inte hungrig.", "Jämför priset per kilo eller liter (jämförpris) på hyllkantsetiketten.", "Erbjudanden lönar sig bara om allt används eller fryses. Butikens egna märken, säsongens grönsaker och frysta grönsaker är ofta billigare."], "taskFa": "در خرید بعدی، قیمت هر کیلوی سه کالا را بین دو مارک مقایسه کنید.", "taskSv": "Jämför kilopriset på tre varor mellan två märken nästa gång du handlar.", "lines": [["مجری", "قسمت دوم: خرید هوشمند. درود به همه‌ی شنوندگان. قسمت قبل گفتیم یه خونواده‌ی چهار نفره سالی بیش از پنج هزار کرون غذا دور می‌ریزه. خیلی از این دورریز، همون موقع خرید شروع می‌شه. امروز می‌خوایم ببینیم چطور هوشمندتر خرید کنیم. کارشناس عزیز، خوش اومدین."], ["کارشناس", "ممنونم. آره، فروشگاه جاییه که بیشتر تصمیم‌های غذایی ما گرفته می‌شه، خیلی وقتا هم بی‌اینکه بفهمیم."], ["مجری", "از کجا شروع کنیم؟"], ["کارشناس", "از خونه، قبل از خرید. اول یه نگاه به یخچال و فریزر و کابینت بندازین. یه عکس با گوشی بگیرین، کافیه. خیلی وقتا آدم چیزی می‌خره که از قبل داره."], ["مجری", "و بعد فهرست خرید؟"], ["کارشناس", "آره، ولی بهتر از اون، یه برنامه‌ی غذایی ساده برای هفته. لازم نیست کامل باشه؛ مثلاً بنویسین سه شب چی می‌پزین و یه شب هم «شب غذای مونده» باشه. بعد فهرست خرید رو از روی همین برنامه بنویسین."], ["مجری", "و تو خود فروشگاه؟"], ["کارشناس", "چند تا قاعده. یکی اینکه گرسنه نرین خرید؛ آدم گرسنه بیشتر می‌خره. دوم، به فهرست وفادار بمونین. و سوم، به قیمت مقایسه‌ای نگاه کنین."], ["مجری", "قیمت مقایسه‌ای یعنی چی؟"], ["کارشناس", "تو سوئد، کنار قیمت هر کالا یه قیمت دیگه هم هست که بهش می‌گن «jämförpris». یعنی قیمت هر کیلو یا هر لیتر. معمولاً رو برچسب قفسه، با زمینه‌ی زرد، کنار قیمت اصلی نوشته شده. قانون فروشگاه‌ها رو موظف کرده اینو بنویسن."], ["مجری", "چرا مهمه؟"], ["کارشناس", "چون بسته‌ها اندازه‌هاشون فرق داره. ممکنه یه بسته‌ی کوچیک ارزون‌تر به نظر برسه، ولی وقتی قیمت هر کیلو رو ببینین، می‌فهمین بسته‌ی بزرگ‌تر یا یه مارک دیگه به‌صرفه‌تره. فقط با قیمت هر کیلو می‌شه منصفانه مقایسه کرد."], ["مجری", "و این حراج‌های «سه تا بخر، دو تا پول بده»؟"], ["کارشناس", "اینجا باید مراقب بود. حراج فقط وقتی به‌صرفه‌ست که واقعاً همه‌شو مصرف کنین، یا بشه فریزش کرد. سه تا بسته سالاد که دو تاش خراب بشه، دیگه ارزون نیست."], ["مجری", "چیزای دیگه‌ای هم هست که پول رو نگه داره؟"], ["کارشناس", "آره. مارک خود فروشگاه معمولاً ارزون‌تره و کیفیتش خیلی وقتا فرقی نداره. قفسه‌های پایین‌تر هم معمولاً کالاهای ارزون‌تر دارن؛ گرون‌ترها رو جلوی چشم می‌ذارن. خیلی از فروشگاه‌ها هم یه قفسه دارن برای غذاهایی که تاریخشون نزدیکه و ارزون‌تر می‌فروشن. اگه همون روز یا فردا مصرفشون می‌کنین، یا فریزشون می‌کنین، خیلی به‌صرفه‌ست."], ["مجری", "و میوه و سبزی؟"], ["کارشناس", "سبزی و میوه‌ی فصل معمولاً ارزون‌تر و خوشمزه‌تره. سبزی یخ‌زده هم یه راه خوبه: ارزونه، دیر خراب می‌شه و هر وقت لازم باشه همون‌قدر که می‌خواین برمی‌دارین. اگه هم میوه و سبزی رو فله و تکی بخرین، فقط همون‌قدر که لازم دارین می‌گیرین."], ["مجری", "یه جمع‌بندی؟"], ["کارشناس", "قبل از خرید یخچال رو ببین، برنامه‌ی هفته رو بنویس، سیر برو خرید، به قیمت هر کیلو نگاه کن، و فقط چیزی بخر که واقعاً می‌خوری."], ["مجری", "یه تمرین؟"], ["کارشناس", "این هفته، دفعه‌ی بعد که خرید می‌رین، برای سه تا کالا قیمت هر کیلو رو بین دو تا مارک مقایسه کنین. ببینین چقدر فرق دارن."], ["مجری", "خیلی ممنون از شما. عزیزان، قسمت بعد می‌ریم سراغ یخچال و فریزر. تا قسمت بعد، مواظب خودتون باشین. تا دیداری دیگر!"], ["کارشناس", "بله، تا دیداری دیگر!"]]}, {"n": "۳", "fa": "یخچال و فریزر", "sv": "Kyl och frys", "src": "seda/03.mp3", "dur": 186, "chips": [["یخچال", "Kyl"], ["فریزر", "Frys"], ["نان", "Bröd"]], "sumFa": ["یخچال حدود ۴ درجه. در این دما غذا تقریباً دو برابر بیشتر از ۸ درجه سالم می‌ماند. در یخچال گرم‌ترین جاست.", "گوجه، خیار، موز و نان نرم را در یخچال نگذارید. نان را برش بزنید و فریز کنید.", "فریزر منفی ۱۸ درجه یا سردتر. غذا را دربسته، با نام و تاریخ و به اندازهٔ یک وعده فریز کنید و در یخچال آب کنید."], "sumSv": ["Kylen runt 4 grader – maten håller ungefär dubbelt så länge som vid 8 grader. Dörren är varmast.", "Tomat, gurka, banan och mjukt bröd mår inte bra i kylen. Skiva brödet och frys det.", "Frysen minus 18 grader eller kallare. Frys tätt, märkt och i portioner, och tina i kylen."], "taskFa": "یک دماسنج وسط یخچال بگذارید و فردا صبح دما را ببینید.", "taskSv": "Ställ en termometer mitt i kylen och läs av temperaturen nästa morgon.", "lines": [["مجری", "قسمت سوم: یخچال و فریزر. درود به همه‌ی شنوندگان. خریدمون رو هوشمندانه انجام دادیم، حالا رسیدیم خونه. امروز می‌خوایم ببینیم غذا رو کجا و چطور نگه داریم که دیرتر خراب بشه. کارشناس عزیز، خوش اومدین."], ["کارشناس", "ممنونم. و اولین نکته یه عدده: چهار. یخچال باید حدود چهار درجه باشه."], ["مجری", "چرا چهار؟"], ["کارشناس", "چون تو این دما رشد میکروب‌ها کند می‌شه. طبق اداره‌ی غذای سوئد، غذا تو چهار درجه تقریباً دو برابر بیشتر از هشت درجه سالم می‌مونه. خیلی از یخچال‌ها گرم‌تر از اونی‌ان که فکر می‌کنیم. یه دماسنج ساده و ارزون بخرین و بذارین تو یخچال."], ["مجری", "همه‌جای یخچال یه دماست؟"], ["کارشناس", "نه، اصلاً. در یخچال گرم‌ترین جاست، پس شیر و غذای حساس رو اونجا نذارین؛ اونجا برای سس‌ها و نوشیدنی‌هاست. گوشت و مرغ و ماهی رو بذارین تو سردترین قسمت، معمولاً طبقه‌ی پایین، و همیشه تو یه ظرف، تا آبش رو غذاهای دیگه نچکه."], ["مجری", "و چیزایی هست که اصلاً نباید تو یخچال بذاریم؟"], ["کارشناس", "آره. گوجه‌فرنگی و خیار و موز تو سرمای یخچال اذیت می‌شن. سیب‌زمینی رو بهتره جای تاریک و خنک نگه دارین، نه لزوماً تو یخچال. نون نرم هم تو یخچال زودتر بیات می‌شه؛ یا بیرون نگهش دارین یا اگه زیاده، فریزش کنین."], ["مجری", "نون فریز کنیم؟"], ["کارشناس", "حتماً. نون یکی از بهترین چیزها برای فریز کردنه. قبلش برش بزنین، بعد هر صبح همون‌قدر که لازم دارین درمیارین و می‌ذارین تو توستر. نون بربری و سنگک رو هم می‌شه این‌جوری نگه داشت."], ["مجری", "و فریزر چه دمایی باید باشه؟"], ["کارشناس", "منفی هجده درجه یا سردتر. فریزر مثل یه دکمه‌ی توقفه: میکروب‌ها رو نمی‌کشه، ولی جلوی رشدشونو می‌گیره. برای همین، چیزی که فریز می‌کنین باید تازه و سالم باشه."], ["مجری", "چند تا نکته برای فریز کردن؟"], ["کارشناس", "یک، غذا رو تو ظرف یا کیسه‌ی دربسته بذارین و هوای کیسه رو تا جای ممکن بیرون بدین. دو، روی هر ظرف بنویسین چیه و کِی فریز شده. سه، تیکه‌تیکه و به اندازه‌ی یه وعده فریز کنین، تا لازم نباشه همه‌شو یه‌جا آب کنین. و چهار، غذای گرم رو مستقیم نذارین تو فریزر؛ اول بذارین خنک بشه."], ["مجری", "و برای آب کردن؟"], ["کارشناس", "بهترین راه اینه که شب قبل بذارین تو یخچال تا آروم آب بشه. گوشت و مرغ رو روی میز آشپزخونه آب نکنین. اگه عجله دارین، مایکروویو هم هست، ولی بعدش زود بپزینش."], ["مجری", "و یه قاعده برای نظم یخچال؟"], ["کارشناس", "یه قاعده‌ی ساده: «اول قدیمی‌ها». وقتی خرید تازه رو می‌ذارین تو یخچال، چیزای قدیمی‌تر رو بکشین جلو و تازه‌ها رو بذارین پشت. بعضی خونواده‌ها هم یه جعبه تو یخچال دارن به اسم «اول اینو بخور»."], ["مجری", "یه تمرین؟"], ["کارشناس", "یه دماسنج بذارین وسط یخچال و فردا صبح ببینین چند درجه‌ست. اگه بالای پنج بود، تنظیم یخچال رو یه کم سردتر کنین."], ["مجری", "خیلی ممنون از شما. عزیزان، قسمت بعد می‌ریم سراغ یکی از خوشمزه‌ترین موضوع‌ها: آشپزی با غذای مونده. تا قسمت بعد، مواظب خودتون باشین. تا دیداری دیگر!"], ["کارشناس", "بله، تا دیداری دیگر!"]]}, {"n": "۴", "fa": "آشپزی با غذای مانده", "sv": "Laga mat av rester", "src": "seda/04.mp3", "dur": 182, "chips": [["غذای مانده", "Rester"], ["برنج", "Ris"], ["مهمانی", "Fest"]], "sumFa": ["آشپزی ایرانی پر از غذا برای استفاده از مانده‌هاست: کوکو، آش، ته‌چین، ترید.", "برنج پخته را زود خنک کنید و در یخچال بگذارید، ظرف یک یا دو روز بخورید و خوب داغ کنید. باقی غذاهای مانده معمولاً دو سه روز در یخچال خوب‌اند؛ وگرنه فریز کنید.", "هفته‌ای یک «شب غذای مانده» بگذارید. بعد از مهمانی، غذا را با مهمانان تقسیم کنید یا یک‌وعده‌ای فریز کنید."], "sumSv": ["Persiska köket är fullt av resträtter: kuku, ash, tahchin, tarid.", "Kyl kokt ris snabbt, ät inom ett par dagar och värm ordentligt. Andra rester håller oftast två–tre dagar i kylen – annars frys.", "Ha en restkväll i veckan. Dela ut mat efter kalaset eller frys i portioner."], "taskFa": "این هفته یک «شب غذای مانده» بگذارید یا با سبزی‌های ته یخچال کوکو درست کنید.", "taskSv": "Ha en restkväll den här veckan eller laga kuku av grönsakerna i kylen.", "lines": [["مجری", "قسمت چهارم: آشپزی با غذای مونده. درود به همه‌ی شنوندگان. همه‌مون این صحنه رو دیدیم: یه کم برنج مونده، نصف یه بادمجون، یه تیکه نون بیات، و یه سؤال: «اینا رو چی‌کار کنم؟» امروز جوابشو پیدا می‌کنیم. کارشناس عزیز، خوش اومدین."], ["کارشناس", "ممنونم. و یه خبر خوب: آشپزی ایرانی پر از غذاهاییه که اصلاً برای همین کار ساخته شدن. مادربزرگ‌های ما استاد بی‌دورریزی بودن."], ["مجری", "مثلاً؟"], ["کارشناس", "کوکو یکی از بهتریناشه. تقریباً هر سبزی یا سیب‌زمینی یا حتی مرغ پخته‌ی مونده رو می‌شه با تخم‌مرغ کوکو کرد. آش هم همین‌طوره: یه کم حبوبات، یه کم سبزی، یه کم رشته یا برنج مونده، و یه آش گرم و خوشمزه آماده‌ست."], ["مجری", "و برنج مونده؟"], ["کارشناس", "برنج مونده رو می‌شه ته‌چین کرد، یا با سبزی و تخم‌مرغ سرخ کرد، یا ریخت تو سوپ. ولی یه نکته‌ی مهم درباره‌ی برنج: برنج پخته رو زیاد بیرون نذارین. زود خنکش کنین، تو یه ظرف کم‌عمق، و بذارینش تو یخچال. تو یه روز یا دو روز هم مصرفش کنین، و وقتی گرمش می‌کنین، خوب داغش کنین."], ["مجری", "چرا برنج این‌قدر حساسه؟"], ["کارشناس", "چون بعضی میکروب‌ها تو برنجی که مدت زیادی گرم بیرون مونده رشد می‌کنن و دوباره گرم کردن هم همیشه از بین نمی‌برتشون. پس قاعده اینه: زود خنک کن، زود بذار یخچال."], ["مجری", "و غذاهای مونده‌ی دیگه چند روز تو یخچال خوب می‌مونن؟"], ["کارشناس", "معمولاً دو سه روز. اگه می‌دونین تو این مدت نمی‌خورینش، همون روز اول فریزش کنین. یه ظرف خورش یا قورمه‌سبزی تو فریزر، یه شام آماده برای یه روز شلوغه."], ["مجری", "و نون بیات؟"], ["کارشناس", "نون بیات رو می‌شه توستر کرد، با پنیر و سبزی تو فر داغ کرد، کرد تو ترید یا آبگوشت، یا خرد کرد و تو فر برشته کرد و ریخت تو سالاد. تو سوئد هم یه دسر معروف هست با نون بیات به اسم «fattiga riddare»."], ["مجری", "و میوه‌ای که داره نرم می‌شه؟"], ["کارشناس", "موز سیاه‌شده برای کیک موز یا اسموتی عالیه. میوه‌های نرم رو می‌شه مربا کرد یا ریخت تو ماست. سبزی‌هایی که دارن پلاسیده می‌شن، مثل هویج و کرفس و پیاز، برای سوپ یا آب‌گوشت مناسبن. طبق آمار، میوه و سبزی بیشترین سهم غذاهایی رو دارن که دور ریخته می‌شه."], ["مجری", "یه ایده هم برای کل خونواده؟"], ["کارشناس", "«شب غذای مونده». هفته‌ای یه شب، هر چی تو یخچال مونده رو درمیارین، گرم می‌کنین و می‌ذارین وسط سفره، مثل یه بوفه‌ی کوچیک. بچه‌ها معمولاً دوستش دارن، چون از هر چیزی یه کم دارن."], ["مجری", "و مهمونی؟ ما ایرانی‌ها همیشه زیاد می‌پزیم."], ["کارشناس", "(می‌خندد) دقیقاً. راهش اینه که آخر مهمونی چند تا ظرف دربسته آماده داشته باشین و به مهمونا غذا بدین ببرن. بقیه‌ش رو هم همون شب، به اندازه‌ی یه وعده، تقسیم کنین و فریز کنین."], ["مجری", "یه تمرین؟"], ["کارشناس", "این هفته یه شب رو «شب غذای مونده» بذارین، یا با سبزی‌های ته یخچال یه کوکو درست کنین."], ["مجری", "خیلی ممنون از شما. عزیزان، قسمت بعد، قسمت آخر این مجموعه‌ست: غذای سالم ولی ارزون. تا قسمت بعد، مواظب خودتون باشین. تا دیداری دیگر!"], ["کارشناس", "بله، تا دیداری دیگر!"]]}, {"n": "۵", "fa": "سالم ولی ارزان", "sv": "Nyttigt men billigt", "src": "seda/05.mp3", "dur": 177, "chips": [["حبوبات", "Baljväxter"], ["سالم", "Nyttigt"], ["ارزان", "Billigt"]], "sumFa": ["حبوبات، سبزی فصل و یخ‌زده، سیب‌زمینی، جو دوسر، تخم‌مرغ و غلات سبوس‌دار هم سالم‌اند و هم ارزان.", "نشان سبز Nyckelhålet از ۱۹۸۹ گزینهٔ سالم‌تر را در هر گروه کالا نشان می‌دهد: قند و نمک کمتر، چربی بهتر یا فیبر بیشتر.", "برای تشنگی آب بنوشید و غذا را در حجم زیاد بپزید و یک‌وعده‌ای فریز کنید."], "sumSv": ["Baljväxter, säsongens och frysta grönsaker, potatis, havre, ägg och fullkorn är både nyttiga och billiga.", "Nyckelhålet, sedan 1989, visar det nyttigare valet inom en varugrupp: mindre socker och salt, bättre fett eller mer fibrer.", "Drick vatten mot törst och laga stora satser som du fryser i portioner."], "taskFa": "یک غذای این هفته را با حبوبات درست کنید و در فروشگاه دنبال نشان Nyckelhålet بگردید.", "taskSv": "Laga en av veckans middagar med baljväxter och leta efter Nyckelhålet i butiken.", "lines": [["مجری", "قسمت پنجم و آخر: سالم ولی ارزون. درود به همه‌ی شنوندگان. خیلیا فکر می‌کنن غذای سالم گرونه. امروز می‌خوایم ببینیم این حرف چقدر درسته. کارشناس عزیز، خوش اومدین."], ["کارشناس", "ممنونم. و جواب کوتاهم اینه: خیلی وقتا برعکسه. بعضی از سالم‌ترین غذاها جزو ارزون‌ترینا هم هستن."], ["مجری", "مثلاً چی؟"], ["کارشناس", "حبوبات: عدس، نخود، لوبیا، لپه. پر از پروتئین و فیبرن و از گوشت خیلی ارزون‌ترن. خشکش ارزون‌تره، ولی کنسروش هم بد نیست، فقط آبشو بشورین. ما ایرانی‌ها با حبوبات کلی غذا داریم: عدسی، آش، خورش‌ها، و می‌تونیم تو غذاهامون یه کم از گوشت کم کنیم و حبوبات اضافه کنیم."], ["مجری", "و چیزای دیگه؟"], ["کارشناس", "سبزیجات فصل، سبزیجات یخ‌زده، سیب‌زمینی، هویج، کلم، جو دوسر، تخم‌مرغ، و غلات سبوس‌دار مثل نون و ماکارونی سبوس‌دار. اینا همه ارزونن و سالم."], ["مجری", "تو فروشگاه چطور بفهمیم چی سالم‌تره؟"], ["کارشناس", "یه علامت سبز هست به اسم «Nyckelhålet»، یعنی «سوراخ کلید». این علامت رو اداره‌ی غذای سوئد سال هزار و نهصد و هشتاد و نه درست کرده و حالا تو نروژ و دانمارک و ایسلند هم استفاده می‌شه."], ["مجری", "چه معنی‌ای داره؟"], ["کارشناس", "یعنی بین کالاهای یه گروه، این یکی گزینه‌ی سالم‌تره: قند و نمک کمتر، چربی بهتر، یا فیبر بیشتر. مثلاً از بین چند جور نون یا ماست یا غذای آماده، اونی که این علامت رو داره سالم‌تره. علامت مثبتیه؛ نمی‌گه چی نخور، می‌گه بین مشابه‌ها کدوم بهتره."], ["مجری", "و قند و نمک؟"], ["کارشناس", "این دو تا رو خیلی وقتا بی‌اینکه بفهمیم زیاد می‌خوریم، مخصوصاً تو نوشابه و آبمیوه‌ی آماده، شیرینی، سس‌ها و غذاهای آماده. یکی از ساده‌ترین و ارزون‌ترین کارها اینه که برای تشنگی آب بخوریم. آب لوله‌کشی سوئد هم تمیز و تقریباً مجانیه."], ["مجری", "و یه نکته برای خونواده‌های پرجمعیت؟"], ["کارشناس", "پختن در حجم زیاد. یه قابلمه‌ی بزرگ عدسی یا خورش لوبیا، به اندازه‌ی یه وعده تقسیم کنین و فریز کنین. هم ارزون‌تره، هم وقت کمتری می‌گیره، و تو شب‌های شلوغ دیگه وسوسه نمی‌شین غذای بیرون بگیرین."], ["مجری", "یعنی همه‌ی قسمت‌ها به هم وصل می‌شن."], ["کارشناس", "دقیقاً. خرید با برنامه، نگهداری درست، استفاده از غذای مونده، و انتخاب‌های ساده و سالم. اینا با هم هم پول رو نگه می‌دارن، هم سلامتی رو، هم طبیعت رو."], ["مجری", "و تمرین آخر؟"], ["کارشناس", "این هفته یه غذای اصلی‌تون رو با حبوبات درست کنین، مثلاً جای نصف گوشت چرخ‌کرده‌ی یه غذا، عدس بریزین. و دفعه‌ی بعد تو فروشگاه، دنبال علامت Nyckelhålet بگردین."], ["مجری", "خیلی ممنون از شما برای همه‌ی این قسمت‌ها. عزیزان، این آخرین قسمت مجموعه‌ی سفره‌ی هوشمند بود. اگه شما هم یه ترفند خوب برای هدر ندادن غذا دارین، برامون بنویسین. مواظب خودتون باشین. تا دیداری دیگر!"], ["کارشناس", "بله، تا دیداری دیگر!"]]}]</script>
+<script>
+{
+const E=JSON.parse(document.getElementById('data').textContent);
+const box=document.getElementById('eps');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+('0'+s%60).slice(-2)};
+const ICB='<svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/><text x="12" y="15.1" text-anchor="middle" font-size="5.4" letter-spacing="-.2" font-weight="700" font-family="Vazirmatn,Arial,sans-serif" fill="#fff">-10</text></svg>', ICF='<svg viewBox="0 0 24 24"><path d="M12 5V2l5 4-5 4V7a6 6 0 1 0 6 6h2a8 8 0 1 1-8-8z"/><text x="12" y="15.1" text-anchor="middle" font-size="5.4" letter-spacing="-.2" font-weight="700" font-family="Vazirmatn,Arial,sans-serif" fill="#fff">+10</text></svg>', ICST='<svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>';
+const ICP='<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>', ICS='<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+box.innerHTML=E.map((e,i)=>`
+<article class="glass ep" data-i="${i}">
+  <div class="player" style="background-image:linear-gradient(180deg,rgba(15,25,45,.4) 0%,rgba(15,25,45,0) 28%,rgba(15,25,45,0) 80%,rgba(15,25,45,.45) 100%),url(tasvir/ghesmat-${('0'+(i+1)).slice(-2)}.webp)">
+    <canvas></canvas>
+    <div class="meta"><div><div class="num" data-fa="قسمت ${fa(e.n)}" data-sv="Avsnitt ${i+1}">قسمت ${fa(e.n)}</div>
+      <div class="title" data-fa="${esc(e.fa)}" data-sv="${esc(e.sv)}">${esc(e.fa)}</div></div></div>
+    <audio src="${esc(e.src)}" preload="none"></audio>
+    <div class="cbar">
+      <div class="track"><div class="fill"></div></div>
+      <div class="crow">
+        <button data-a="play" aria-label="پخش">${ICP}</button>
+        <button data-a="back" aria-label="۱۰ ثانیه عقب">${ICB}</button>
+        <button data-a="fwd" aria-label="۱۰ ثانیه جلو">${ICF}</button>
+        <span class="time">0:00 / ${fmt(e.dur)}</span>
+      </div>
+    </div>
+  </div>
+  <div class="ep-body">
+    <div class="chips">${e.chips.map(c=>`<span class="chip" data-fa="${esc(c[0])}" data-sv="${esc(c[1])}">${esc(c[0])}</span>`).join('')}</div>
+    <div class="blk sum"><h3 data-fa="در یک نگاه" data-sv="I korthet">در یک نگاه</h3>
+      <ul class="fa-only">${e.sumFa.map(s=>'<li>'+esc(s)+'</li>').join('')}</ul>
+      <ul class="sv-only">${e.sumSv.map(s=>'<li>'+esc(s)+'</li>').join('')}</ul></div>
+    <div class="blk task"><h3 data-fa="یک تمرین" data-sv="En övning">یک تمرین</h3>
+      <p class="fa-only" style="margin:0">${esc(e.taskFa)}</p><p class="sv-only" style="margin:0">${esc(e.taskSv)}</p></div>
+    <button class="more" data-fa="بیشتر بخوانید: متن کامل گفت‌وگو" data-sv="Läs mer: hela samtalet (på persiska)">بیشتر بخوانید: متن کامل گفت‌وگو</button>
+    <div class="script" dir="rtl" lang="fa"><p class="sv-note sv-only" dir="ltr" lang="sv">Samtalet är på persiska.</p>
+      ${e.lines.map(l=>`<p><b class="${l[0]==='کارشناس'?'k':''}">${esc(l[0])}:</b> ${esc(l[1])}</p>`).join('')}</div>
+  </div>
+</article>`).join('');
+
+let ac=null, cur=null, idle=0;
+const eps=[...box.querySelectorAll('.ep')].map(el=>{
+  const o={el,aud:el.querySelector('audio'),cv:el.querySelector('canvas'),fill:el.querySelector('.fill'),time:el.querySelector('.time'),track:el.querySelector('.track'),an:null,data:null};
+  o.ctx=o.cv.getContext('2d');return o;
+});
+function size(){eps.forEach(o=>{const r=o.cv.getBoundingClientRect(),d=window.devicePixelRatio||1;o.cv.width=r.width*d;o.cv.height=r.height*d})}
+window.addEventListener('resize',size);size();
+function hook(o){
+  if(o.an) return;
+  try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    const src=ac.createMediaElementSource(o.aud); o.an=ac.createAnalyser(); o.an.fftSize=256; o.an.smoothingTimeConstant=.8;
+    src.connect(o.an); o.an.connect(ac.destination); o.data=new Uint8Array(o.an.frequencyBinCount);
+  }catch(e){o.an=null}
+}
+function drawOne(o){
+  const c=o.ctx,w=o.cv.width,h=o.cv.height,n=48,gap=w/n,base=h-52*(window.devicePixelRatio||1);
+  c.clearRect(0,0,w,h); const live=o.an&&!o.aud.paused; if(live) o.an.getByteFrequencyData(o.data);
+  for(let i=0;i<n;i++){
+    const v=live?o.data[Math.floor(i*o.data.length*0.7/n)]/255:0.08+0.05*Math.sin(idle+i*0.45);
+    const bh=Math.max(4,v*h*0.32),x=i*gap+gap*0.25,bw=gap*0.5,r=bw/2;
+    const g=c.createLinearGradient(0,base-bh,0,base); g.addColorStop(0,'rgba(159,227,214,.95)'); g.addColorStop(1,'rgba(196,182,240,.35)');
+    c.fillStyle=g; c.beginPath(); c.moveTo(x,base); c.lineTo(x,base-bh+r); c.arc(x+r,base-bh+r,r,Math.PI,0); c.lineTo(x+bw,base); c.closePath(); c.fill();
+  }
+}
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function loop(){idle+=0.03;eps.forEach(o=>{if(!still||!o.aud.paused)drawOne(o)});requestAnimationFrame(loop)}
+eps.forEach(drawOne); loop();
+function toggle(o){
+  hook(o); if(ac&&ac.state==='suspended') ac.resume();
+  if(o.aud.paused){ eps.forEach(x=>{if(x!==o&&!x.aud.paused)x.aud.pause()}); o.aud.play().catch(()=>{}); } else o.aud.pause();
+}
+eps.forEach(o=>{
+  o.el.querySelector('.player').addEventListener('click',ev=>{if(!ev.target.closest('.cbar'))toggle(o)});
+  const mainB=o.el.querySelector('.crow [data-a=play]');
+  o.aud.addEventListener('play',()=>{mainB.innerHTML=ICS;mainB.setAttribute('aria-label','مکث');o.el.classList.add('playing')});
+  o.aud.addEventListener('pause',()=>{mainB.innerHTML=ICP;mainB.setAttribute('aria-label','پخش');o.el.classList.remove('playing')});
+  o.aud.addEventListener('ended',()=>{o.aud.currentTime=0});
+  const ready=fn=>{if(o.aud.readyState<1){o.aud.addEventListener('loadedmetadata',fn,{once:true});o.aud.load()}else fn()};
+  const seekBy=d=>ready(()=>{o.aud.currentTime=Math.max(0,Math.min((o.aud.duration||0)-0.2,o.aud.currentTime+d))});
+  o.el.querySelector('.crow').addEventListener('click',ev=>{
+    ev.stopPropagation();const b=ev.target.closest('button');if(!b)return;const a=b.dataset.a;
+    if(a==='play') toggle(o);
+    else if(a==='back') seekBy(-10);
+    else if(a==='fwd') seekBy(10);
+  });
+  o.aud.addEventListener('timeupdate',()=>{const d=o.aud.duration||E[+o.el.dataset.i].dur;o.fill.style.width=(o.aud.currentTime/d*100)+'%';o.time.textContent=fmt(o.aud.currentTime)+' / '+fmt(d)});
+  o.track.addEventListener('click',ev=>{
+    ev.stopPropagation(); const r=o.track.getBoundingClientRect(); const p=Math.max(0,Math.min(1,(ev.clientX-r.left)/r.width));
+    ready(()=>{o.aud.currentTime=p*o.aud.duration});
+  });
+  const more=o.el.querySelector('.more'), sc=o.el.querySelector('.script');
+  more.addEventListener('click',()=>{const open=sc.classList.toggle('open');
+    more.dataset.fa=open?'بستن متن':'بیشتر بخوانید: متن کامل گفت‌وگو'; more.dataset.sv=open?'Stäng texten':'Läs mer: hela samtalet (på persiska)';
+    more.textContent=document.documentElement.lang==='sv'?more.dataset.sv:more.dataset.fa});
+});
+function setLang(l){
+  const h=document.documentElement; h.lang=l; h.dir=l==='sv'?'ltr':'rtl';
+  document.querySelectorAll('[data-fa]').forEach(el=>{if(!el.classList.contains('bzg-attr'))el.textContent=el.dataset[l]});
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+  try{localStorage.setItem('lang',l)}catch(e){}
+}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+try{if(localStorage.getItem('lang')==='sv')setLang('sv')}catch(e){}
+}
+</script>
+</body>
+</html>
