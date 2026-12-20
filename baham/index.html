@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>با هم: زندگی انجمنی در سوئد | انجمن ایرانیان سوندبی‌بری</title>
+<meta name="description" content="با هم، انجمن ایرانیان سوندبی‌بری: گپ دوستانهٔ نسرین و فرهاد دربارهٔ زندگی انجمنی در سوئد؛ از دورهمی‌های ایرانی تا مجمع سالانه و ساختن انجمن. Tillsammans – podd om föreningslivet i Sverige.">
+<link rel="stylesheet" href="../bazgasht/bazgasht.css">
+<style>
+@font-face{font-family:"Vazirmatn";src:url(fonts/vazirmatn-arabic-400-normal.woff2) format("woff2");font-weight:400;unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Vazirmatn";src:url(fonts/vazirmatn-latin-400-normal.woff2) format("woff2");font-weight:400;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Vazirmatn";src:url(fonts/vazirmatn-arabic-700-normal.woff2) format("woff2");font-weight:700;unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Vazirmatn";src:url(fonts/vazirmatn-latin-700-normal.woff2) format("woff2");font-weight:700;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Lalezar";src:url(fonts/lalezar-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Lalezar";src:url(fonts/lalezar-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+:root{
+  --ink:#1d3340; --soft:#4b6472; --teal:#2a8c8c; --lilac:#7d6bb3; --navy:#16304a;
+  --glass:rgba(255,255,255,.55); --glass-b:rgba(255,255,255,.75);
+}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
+body{
+  font-family:"Vazirmatn",system-ui,sans-serif; color:var(--ink); line-height:1.9;
+  background:
+    radial-gradient(1200px 600px at 85% -10%,#cfeee9 0%,transparent 60%),
+    radial-gradient(900px 600px at 0% 30%,#e4dcf6 0%,transparent 60%),
+    radial-gradient(900px 700px at 100% 100%,#d9ecf7 0%,transparent 60%),
+    #f4f7f8;
+  min-height:100vh;
+}
+.wrap{max-width:760px;margin:0 auto;padding:16px 16px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.lang{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(10px)}
+.lang button{font:inherit;font-size:13px;border:0;border-radius:999px;padding:4px 12px;cursor:pointer;background:transparent;color:var(--soft)}
+.lang button.on{background:var(--teal);color:#fff}
+
+.banner{
+  position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/9;width:100%;
+  background:#1f4f7a url(tasvir/banner-960.webp) center/cover no-repeat;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;color:#fff;padding:5% 18px 0;
+  box-shadow:0 10px 30px rgba(29,51,64,.18);
+}
+
+@media (min-width:700px){.banner{background-image:url(tasvir/banner.webp)}}
+.banner::before{content:"";position:absolute;inset:0 0 40% 0;background:linear-gradient(180deg,rgba(20,30,55,.62),transparent);pointer-events:none}
+.banner h1{position:relative;font-family:"Lalezar",sans-serif;font-weight:400;font-size:clamp(30px,8vw,58px);margin:0;line-height:1.25;text-shadow:0 2px 12px rgba(0,0,0,.45)}
+.banner p{position:relative;margin:0;font-size:clamp(12px,2.6vw,16px);opacity:.96;text-shadow:0 1px 8px rgba(0,0,0,.6);max-width:34em}
+
+.glass{
+  background:var(--glass);border:1px solid var(--glass-b);border-radius:20px;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 8px 24px rgba(29,51,64,.08);
+}
+h2.sec{font-family:"Lalezar",sans-serif;font-weight:400;font-size:26px;margin:28px 4px 10px;color:var(--navy)}
+h2.sec small{display:block;line-height:1.4;font-family:"Vazirmatn";font-size:13px;color:var(--soft);margin-inline-start:8px}
+
+/* episode card */
+.ep{padding:0;overflow:hidden}
+.player{
+  position:relative;height:auto;aspect-ratio:16/9;cursor:pointer;background-color:#35507e;background-size:100% 100%;background-position:center;background-repeat:no-repeat;
+}
+.player canvas{position:absolute;inset:0;width:100%;height:100%}
+.player .meta{position:absolute;top:14px;right:18px;left:18px;color:#fff;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.player .num{text-shadow:0 1px 6px rgba(0,0,0,.6);font-size:12px;letter-spacing:.5px;opacity:.85}
+.player .title{text-shadow:0 2px 10px rgba(0,0,0,.5);font-family:"Lalezar",sans-serif;font-size:26px;line-height:1.3;margin-top:2px}
+.play{
+  flex:none;width:56px;height:56px;border-radius:50%;border:1px solid rgba(255,255,255,.7);
+  background:rgba(255,255,255,.22);backdrop-filter:blur(6px);display:grid;place-items:center;cursor:pointer;
+}
+.play svg{width:22px;height:22px;fill:#fff}
+.cbar{position:absolute;left:0;right:0;bottom:0;direction:ltr;padding:0 10px 4px;background:linear-gradient(180deg,transparent,rgba(10,18,35,.55) 45%)}
+.track{position:relative;height:5px;border-radius:3px;background:rgba(255,255,255,.3);cursor:pointer;margin:6px 2px 4px}
+.track::before{content:"";position:absolute;inset:-8px 0}
+.fill{position:absolute;top:0;bottom:0;left:0;width:0;border-radius:3px;background:#6fb6ff}
+.crow{display:flex;align-items:center;gap:2px}
+.crow button{width:36px;height:34px;display:grid;place-items:center;background:none;border:0;border-radius:8px;cursor:pointer;padding:0}
+.crow button svg{width:26px;height:26px;fill:#fff;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
+.crow button:hover{background:rgba(255,255,255,.12)}
+.crow button:focus-visible{outline:2px solid #f0b429}
+.time{color:#fff;font-size:12.5px;margin-left:6px;text-shadow:0 1px 4px rgba(0,0,0,.7);font-variant-numeric:tabular-nums}
+.ep-body{padding:16px 18px 18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{font-size:12px;padding:2px 10px;border-radius:999px;background:rgba(42,140,140,.12);color:#1f6c6c;border:1px solid rgba(42,140,140,.25)}
+.blk{border-radius:14px;padding:10px 14px;margin-top:10px}
+.blk h3{margin:0 0 4px;font-size:15px}
+.blk ul{margin:0;padding-inline-start:20px}
+.sum{background:rgba(255,255,255,.6);border:1px solid rgba(42,140,140,.2)}
+.task{background:linear-gradient(135deg,rgba(125,107,179,.14),rgba(42,140,140,.12));border:1px solid rgba(125,107,179,.28)}
+.more{
+  margin-top:12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;border-radius:999px;
+  padding:6px 18px;border:1px solid rgba(29,51,64,.2);background:rgba(255,255,255,.7);color:var(--navy)
+}
+.script{display:none;margin-top:12px;max-height:420px;overflow:auto;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.7);border:1px solid rgba(29,51,64,.1);font-size:14.5px}
+.script.open{display:block}
+.script p{margin:0 0 8px}
+.script b{color:var(--teal)}
+.script b.k{color:var(--lilac)}
+.script .sv-note{font-size:13px;color:var(--soft)}
+
+/* coming soon */
+.soon{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.soon div{padding:10px 14px;font-size:14px;color:var(--soft)}
+.soon span{display:block;font-size:11px;color:var(--lilac);font-weight:700}
+
+/* help */
+.help{padding:18px;border:1px solid rgba(42,140,140,.35);background:linear-gradient(160deg,rgba(255,255,255,.72),rgba(214,240,236,.6))}
+.help .intro{margin:0 0 12px;color:var(--soft);font-size:14.5px}
+.urgent{
+  display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;margin-bottom:12px;
+  background:rgba(180,40,40,.08);border:1px solid rgba(180,40,40,.3)
+}
+.urgent .n{font-size:28px;font-weight:700;color:#a42828;direction:ltr;min-width:58px;text-align:center}
+.lines{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.line{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.75);border:1px solid rgba(29,51,64,.1)}
+.line .n{font-size:22px;font-weight:700;color:var(--teal);direction:ltr;display:inline-block}
+a.line,a.line:visited{color:inherit;text-decoration:none;display:block}
+.line h4{margin:0;font-size:15px}
+.line p{margin:2px 0 0;font-size:13.5px;color:var(--soft);line-height:1.7}
+.src{font-size:11.5px;color:var(--soft);margin:12px 2px 0}
+
+footer{margin-top:30px;text-align:center;font-size:12.5px;color:var(--soft)}
+[data-sv]{}
+html[lang=sv] .fa-only{display:none}
+html[lang=fa] .sv-only{display:none}
+@media (max-width:480px){
+  .player{height:auto}
+  .player .title{text-shadow:0 2px 10px rgba(0,0,0,.5);font-size:22px}
+}
+
+.ep+.ep{margin-top:14px}
+.ep.playing .player{box-shadow:inset 0 0 0 2px #9fe3d6}
+.ep .script{max-height:none}
+
+.sum{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 6px 18px rgba(29,51,64,.07)}
+.ep[data-i="0"] .sum{background:linear-gradient(135deg,rgba(120,205,170,.5),rgba(120,205,170,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(40,140,100,.5)}.ep[data-i="0"] .sum h3{color:#1d6b4a}
+.ep[data-i="1"] .sum{background:linear-gradient(135deg,rgba(130,190,240,.5),rgba(130,190,240,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(60,120,190,.5)}.ep[data-i="1"] .sum h3{color:#1f4f8a}
+.ep[data-i="2"] .sum{background:linear-gradient(135deg,rgba(250,190,150,.5),rgba(250,190,150,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(210,120,70,.5)}.ep[data-i="2"] .sum h3{color:#8a4a1c}
+.ep[data-i="3"] .sum{background:linear-gradient(135deg,rgba(190,165,235,.5),rgba(190,165,235,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(120,90,190,.5)}.ep[data-i="3"] .sum h3{color:#53389a}
+.ep[data-i="4"] .sum{background:linear-gradient(135deg,rgba(245,215,120,.5),rgba(245,215,120,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(190,150,30,.5)}.ep[data-i="4"] .sum h3{color:#7a5a00}
+.ep[data-i="5"] .sum{background:linear-gradient(135deg,rgba(245,165,190,.5),rgba(245,165,190,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(196,80,120,.5)}.ep[data-i="5"] .sum h3{color:#8f2a55}
+.ep[data-i="6"] .sum{background:linear-gradient(135deg,rgba(120,210,205,.5),rgba(120,210,205,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(30,130,130,.5)}.ep[data-i="6"] .sum h3{color:#176b6b}
+.ep[data-i="7"] .sum{background:linear-gradient(135deg,rgba(175,175,230,.5),rgba(175,175,230,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(95,95,170,.5)}.ep[data-i="7"] .sum h3{color:#3f3f8a}
+.ep[data-i="8"] .sum{background:linear-gradient(135deg,rgba(185,220,130,.5),rgba(185,220,130,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(110,150,40,.5)}.ep[data-i="8"] .sum h3{color:#4a6b12}
+.ep[data-i="9"] .sum{background:linear-gradient(135deg,rgba(140,215,235,.5),rgba(140,215,235,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(40,140,170,.5)}.ep[data-i="9"] .sum h3{color:#155f78}
+.ep[data-i="10"] .sum{background:linear-gradient(135deg,rgba(230,200,160,.5),rgba(230,200,160,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(170,120,60,.5)}.ep[data-i="10"] .sum h3{color:#6e4a1a}
+.ep[data-i="11"] .sum{background:linear-gradient(135deg,rgba(225,170,225,.5),rgba(225,170,225,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(160,80,160,.5)}.ep[data-i="11"] .sum h3{color:#7a2f7a}
+.ep[data-i="12"] .sum{background:linear-gradient(135deg,rgba(150,200,230,.5),rgba(150,200,230,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(60,120,170,.5)}.ep[data-i="12"] .sum h3{color:#1f5480}
+.ep[data-i="13"] .sum{background:linear-gradient(135deg,rgba(240,175,140,.5),rgba(240,175,140,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(200,110,70,.5)}.ep[data-i="13"] .sum h3{color:#8a3f1c}
+.ep[data-i="14"] .sum{background:linear-gradient(135deg,rgba(150,210,170,.5),rgba(150,210,170,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(50,140,90,.5)}.ep[data-i="14"] .sum h3{color:#1f6640}
+.task{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 6px 18px rgba(29,51,64,.08)}
+.ep[data-i="0"] .task{background:linear-gradient(135deg,rgba(255,196,120,.38),rgba(255,236,200,.5));border:1px solid rgba(214,140,40,.45)}
+.ep[data-i="1"] .task{background:linear-gradient(135deg,rgba(240,140,170,.32),rgba(255,220,230,.5));border:1px solid rgba(196,80,120,.4)}
+.ep[data-i="2"] .task{background:linear-gradient(135deg,rgba(110,170,240,.34),rgba(210,230,255,.5));border:1px solid rgba(60,110,190,.4)}
+.ep[data-i="3"] .task{background:linear-gradient(135deg,rgba(110,200,150,.34),rgba(215,245,225,.5));border:1px solid rgba(40,140,90,.4)}
+.ep[data-i="4"] .task{background:linear-gradient(135deg,rgba(170,140,230,.36),rgba(230,220,255,.5));border:1px solid rgba(120,90,190,.4)}
+.ep[data-i="5"] .task{background:linear-gradient(135deg,rgba(120,210,215,.36),rgba(215,245,245,.5));border:1px solid rgba(30,130,140,.42)}
+.ep[data-i="6"] .task{background:linear-gradient(135deg,rgba(240,150,110,.34),rgba(255,225,210,.5));border:1px solid rgba(200,90,50,.4)}
+.ep[data-i="6"] .task h3{color:#9a3f1c}
+.ep[data-i="7"] .task{background:linear-gradient(135deg,rgba(150,160,185,.34),rgba(225,230,242,.55));border:1px solid rgba(90,100,135,.4)}
+.ep[data-i="7"] .task h3{color:#3f4a6e}
+.ep[data-i="0"] .task h3{color:#8a4b00}.ep[data-i="1"] .task h3{color:#9a2c58}.ep[data-i="2"] .task h3{color:#1f4f9a}.ep[data-i="3"] .task h3{color:#1d6b43}.ep[data-i="4"] .task h3{color:#5a3b9e}.ep[data-i="5"] .task h3{color:#176e74}
+.srcbox{padding:16px 18px;font-size:13.5px;line-height:1.8}.srcbox ul{margin:0;padding-inline-start:1.2em}.srcbox li{margin:.35em 0}.srcbox a{color:#2a8c8c;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back bzg bzg-attr" href="../index.html" data-fa="بازگشت به صفحهٔ اصلی" data-sv="Tillbaka till startsidan">بازگشت به صفحهٔ اصلی</a>
+    <div class="lang" role="group" aria-label="زبان"><button class="on" data-l="fa">فارسی</button><button data-l="sv">Svenska</button></div>
+  </div>
+  <header class="banner">
+    <h1 data-fa="با هم" data-sv="Tillsammans">با هم</h1>
+    <p data-fa="گپ دوستانه دربارهٔ زندگی انجمنی در سوئد" data-sv="Ett vänligt samtal om föreningslivet i Sverige">گپ دوستانه دربارهٔ زندگی انجمنی در سوئد</p>
+  </header>
+  <h2 class="sec"><span data-fa="پادکست با هم" data-sv="Podden Tillsammans">پادکست با هم</span><small data-fa="هر قسمت حدود چهار دقیقه" data-sv="Varje avsnitt cirka fyra minuter, på persiska">هر قسمت حدود چهار دقیقه</small></h2>
+  <div id="eps"></div>
+  <h2 class="sec"><span data-fa="منابع" data-sv="Källor">منابع</span></h2>
+<section class="glass srcbox" dir="rtl"><ul>
+<li>۶۹٪ مردم ۱۶ سال به بالا عضو انجمن: <a href="https://www.scb.se/contentassets/07e14c651f0a46ae875c4462d1b1d759/nv0117_2023a01_br_x105br2502.pdf">scb.se</a></li>
+<li>۱۶۴٬۲۵۰ انجمن غیرانتفاعی در ۲۰۲۴: <a href="https://www.scb.se/publikation/60046">scb.se</a></li>
+<li>سه جنبش مردمی کلاسیک: <a href="https://www.abf.se/wp-content/uploads/sites/38/2025/06/folk-i-rorelse_webb.pdf">abf.se</a></li>
+<li>انجمن به‌عنوان «مدرسهٔ دموکراسی»: <a href="https://www.macgregorishistory.com/wp-content/uploads/2026/04/Foreningsliv-i-Goteborg-vid-sekelskiftet-1900.pdf">macgregorishistory.com</a></li>
+<li>ده سازمان آموزش مردمی با کمک دولتی: <a href="https://folkbildningsradet.se/media/lsyev5h5/fbr_fickfakta2022_webb.pdf">folkbildningsradet.se</a></li>
+<li>دست کم سه نفر، اساسنامه و جلسهٔ نخست: <a href="https://skatteverket.se/foreningar/driva/ideellforening/startaenideellforening.4.70ac421612e2a997f85800028338.html">skatteverket.se</a></li>
+<li>شخص حقوقی و مسئول نبودن اعضا برای بدهی: <a href="https://www.skatteverket.se/ideellforening">skatteverket.se</a></li>
+<li>فرم شمارهٔ ثبت سازمان (SKV 8400): <a href="https://www.skatteverket.se/4.39f16f103821c58f680007104.html">skatteverket.se</a></li>
+<li>اظهارنامهٔ سالانه با شمارهٔ ثبت: <a href="https://www.skatteverket.se/download/18.32a87cee16d2b11f30e46a2/1571040771641/dags-att-deklarera-forening-skv331-utgava08.pdf">skatteverket.se</a></li>
+</ul><p class="src" data-fa="عددها و قاعده‌ها با سایت‌های رسمی سوئد تا دسامبر ۲۰۲۶ بررسی شده است. این پادکست مشاورهٔ حقوقی فردی نیست." data-sv="Siffror och regler är kontrollerade mot officiella svenska källor fram till december 2026. Lagar och siffror kan ändras.">عددها و قاعده‌ها با سایت‌های رسمی سوئد تا دسامبر ۲۰۲۶ بررسی شده است. این پادکست مشاورهٔ حقوقی فردی نیست.</p></section>
+  <footer data-fa="انجمن ایرانیان سوندبی‌بری" data-sv="Iranska föreningen i Sundbyberg">انجمن ایرانیان سوندبی‌بری</footer>
+</div>
+<script id="data" type="application/json">[{"n": "۱", "fa": "از دورهمی تا انجمن", "sv": "Från dorehami till förening", "src": "seda/01.mp3", "dur": 290, "chips": [["کار جمعی", "Gemenskap"], ["اعتماد", "Förtroende"], ["انجمن", "Förening"]], "sumFa": ["ما ایرانی‌ها سنت کار جمعی داریم: دورهمی، صندوق خانگی، تعاونی، انجمن اولیا و مربیان، و کمک همسایه‌ها.", "کار جمعی ما بیشتر غیررسمی و بر اعتماد شخصی استوار بود. انجمن سوئدی (förening) رسمی است: اساسنامه، رأی برابر، صورت‌جلسه و بازرس.", "نگرانی‌ها دربارهٔ دعوا، پول یا رنگ سیاسی جای خودش را دارد، ولی انجمن سوئدی برایشان ابزار دارد. مهمان‌نوازی، شبکهٔ دوستی و شوق فرهنگی ما سرمایهٔ خوبی برای انجمن است."], "sumSv": ["Vi iranier har traditioner av gemensamt arbete: släktträffar, hemmakassa, kooperativ, föräldraföreningar och grannhjälp.", "Vårt gemensamma arbete byggde ofta på personligt förtroende. Den svenska föreningen bygger på regler: stadgar, lika rösträtt, protokoll och revisor.", "Oro för bråk, pengar eller politik är begriplig, men föreningen har verktyg för det. Gästfrihet, nätverk och kulturglädje är en bra tillgång."], "taskFa": "در دو ستون بنویسید در ایران عضو چه جمع‌هایی بودید و در سوئد عضو کدام انجمن‌ها هستید.", "taskSv": "Skriv i två kolumner vilka grupper du var med i i Iran och vilka föreningar du är med i i Sverige.", "lines": [["نسرین", "قسمت اول: از دورهمی تا انجمن. سلام به همه‌ی شنوندگان! من نسرینم."], ["فرهاد", "منم فرهادم، سلام! و امروز با یه مجموعه‌ی تازه اومدیم به اسم «با هم». قراره یه گپ دوستانه بزنیم درباره‌ی زندگی انجمنی تو سوئد."], ["نسرین", "فرهاد، یادته اولین بار که یکی بهت گفت «بیا عضو förening بشو»، چه حسی داشتی؟"], ["فرهاد", "(می‌خندد) راستشو بخوای؟ اول فکر کردم یه چیز اداری و رسمیه، یه جایی که باید فرم پر کنی و پول بدی. اصلاً نمی‌دونستم چیه."], ["نسرین", "منم! اولین بار تو انجمن ساختمونمون بود. یه نامه اومد که «årsmöte» داریم. فکر کردم اگه نرم جریمه می‌شم."], ["فرهاد", "وای، آره! بعد رفتی؟"], ["نسرین", "رفتم، و تعجب کردم. یه عده همسایه نشسته بودن، قهوه و کیک بود، و درباره‌ی رنگ راه‌پله و تعمیر سقف رأی می‌دادن. منم دستمو بالا بردم. حس عجیبی بود."], ["فرهاد", "جالبه. ولی می‌دونی، من بعداً فهمیدم ما ایرانی‌ها اصلاً هم بی‌تجربه نیستیم تو کار جمعی."], ["نسرین", "چطور؟"], ["فرهاد", "خب فکر کن: دورهمی‌های ماهانه‌ی فامیل. صندوق خونگی. یادته مادرت با چند تا خانم دیگه هر ماه پول می‌ذاشتن و هر بار نوبت یکی بود؟"], ["نسرین", "آره! مامانم با پول صندوق یه یخچال نو خرید. (می‌خندد) هنوزم تعریفشو می‌کنه."], ["فرهاد", "دیدی؟ این یه جور انجمن بود! بدون هیچ کاغذ و امضا، سال‌ها کار می‌کرد."], ["نسرین", "راست می‌گی. یا وقتی یکی تو کوچه مریض می‌شد یا عزادار بود، همه‌ی همسایه‌ها غذا می‌آوردن. یا انجمن اولیا و مربیان مدرسه. یا گروه کوه‌پیمایی جمعه‌ها."], ["فرهاد", "آره، شب شعرخونی‌ها هم بود. پس ما کار جمعی بلدیم. فقط شکلش فرق داشت."], ["نسرین", "خب پس فرقش چیه؟ چرا انجمن سوئدی برامون غریبه‌ست؟"], ["فرهاد", "به نظرم فرق اصلی اینه که کار جمعی ما روی اعتماد به آدم‌ها بود. صندوق خونگی کار می‌کرد چون همه همدیگه رو می‌شناختن، و اگه کسی بدقولی می‌کرد، آبروش می‌رفت."], ["نسرین", "و تو سوئد؟"], ["فرهاد", "اینجا روی قاعده‌ست. یه اساسنامه‌ی نوشته هست، همه رأی می‌دن، صورت‌جلسه نوشته می‌شه، و یه نفر دیگه حساب‌ها رو بررسی می‌کنه. یعنی لازم نیست همه همدیگه رو از قبل بشناسن."], ["نسرین", "و یه چیز دیگه که منو اول خیلی شگفت‌زده کرد: تو اون جلسه‌ی انجمن ساختمون، یه دختر جوون بیست و چند ساله با همون یه رأی من و همون یه رأی رئیس انجمن رأی داد."], ["فرهاد", "آره، این خیلی سوئدیه. تو جمع‌های ما معمولاً بزرگ‌تر یا کسی که پیشنهاد داده تصمیم می‌گیره، نه؟"], ["نسرین", "(می‌خندد) دقیقاً. تو فامیل ما همیشه عمو بزرگه حرف آخرو می‌زد!"], ["فرهاد", "ولی بیا رک باشیم. خیلی از ما ایرانی‌ها به انجمن یه کم با شک نگاه می‌کنیم، نه؟"], ["نسرین", "آره، من خودم اول همین‌طور بودم. یه کم می‌ترسیدم آخرش دعوا بشه. دیده بودم چند تا جمع دوستانه آخرش به دلخوری کشیده."], ["فرهاد", "منم نگران بودم پول جمع درست خرج نشه. و یه نگرانی دیگه هم بود: اینکه انجمن یه رنگ سیاسی یا گروهی داشته باشه و منم ناخواسته بچسبونن به یه طرف."], ["نسرین", "و فکر می‌کنی این نگرانی‌ها بی‌جاست؟"], ["فرهاد", "نه، کاملاً بی‌جا نیست. هر جمعی ممکنه دعوا داشته باشه. ولی بعداً دیدم انجمن سوئدی برای همین مشکلات ابزار داره. حساب‌ها رو بازرس بررسی می‌کنه. تصمیم‌ها تو جلسه گرفته می‌شه، نه پشت در. و اساسنامه می‌گه هدف انجمن چیه. اگه انجمن فرهنگیه، باید فرهنگی بمونه."], ["نسرین", "این خیلی خوبه. یعنی لازم نیست فقط به آدم‌ها اعتماد کنی؛ می‌تونی به قاعده هم اعتماد کنی."], ["فرهاد", "دقیقاً. و حالا یه سؤال برعکس: ما ایرانی‌ها چی با خودمون به انجمن‌ها میاریم؟"], ["نسرین", "اوه، خیلی چیزا! مهمون‌نوازی، اول از همه. یه برنامه‌ی انجمن که ایرانی‌ها توش باشن، بی‌چای و شیرینی نمی‌گذره."], ["فرهاد", "(می‌خندد) آره! و شبکه‌ی دوستی. یه خبر تو گروه‌های ما تو یه روز به صد نفر می‌رسه."], ["نسرین", "و جشن‌هامون: نوروز، چهارشنبه‌سوری، یلدا. و شعر و موسیقی. و اون حس همبستگی که وقتی یکی گرفتاره، بقیه پاش وایمیستن."], ["فرهاد", "پس اگه این گرمای ایرانی رو با نظم و شفافیت انجمن سوئدی ترکیب کنیم..."], ["نسرین", "...یه انجمن خیلی خوب داریم! (می‌خندد)"], ["فرهاد", "خب، یه پیشنهاد برای شنوندگان؟"], ["نسرین", "آره. یه کاغذ بردارین و دو ستون بکشین. تو یکی بنویسین تو ایران عضو چه جمع‌هایی بودین، رسمی یا غیررسمی. تو اون یکی بنویسین تو سوئد عضو کدوم انجمن‌ها هستین."], ["فرهاد", "شاید تعجب کنین که بیشتر از اونی هستین که فکر می‌کردین. مثلاً اگه آپارتمان ملکی دارین، عضو انجمن ساختمونین. اگه بچه‌تون فوتبال می‌ره، شاید عضو باشگاهشین."], ["نسرین", "و قسمت بعد؟"], ["فرهاد", "قسمت بعد می‌خوایم ببینیم چرا به سوئد می‌گن «سرزمین انجمن‌ها»، و این قصه از کجا شروع شد."], ["نسرین", "خیلی خوب. تا قسمت بعد، مواظب خودتون باشین. تا دیداری دیگر!"], ["فرهاد", "تا دیداری دیگر!"]]}, {"n": "۲", "fa": "چرا سوئد «سرزمین انجمن‌ها»ست", "sv": "Varför Sverige är föreningarnas land", "src": "seda/02.mp3", "dur": 252, "chips": [["تاریخ", "Historia"], ["جنبش مردمی", "Folkrörelse"], ["دموکراسی", "Demokrati"]], "sumFa": ["نزدیک ۷۰٪ مردم سوئد (۱۶ سال به بالا) عضو دست کم یک انجمن‌اند. بیش از ۱۶۰ هزار انجمن غیرانتفاعی در سوئد هست.", "ریشهٔ این فرهنگ جنبش‌های مردمی (folkrörelser) قرن نوزدهم است: جنبش کارگری، جنبش پرهیز از الکل و یک جنبش دینی مستقل. در این انجمن‌ها مردم جلسه گرفتن، رأی دادن و صورت‌جلسه نوشتن را یاد گرفتند؛ برای همین انجمن را «مدرسهٔ دموکراسی» می‌گویند.", "حلقهٔ مطالعه (studiecirkel) و آموزش مردمی (folkbildning) هنوز زنده‌اند: ده سازمان آموزش مردمی (studieförbund) از دولت کمک می‌گیرند."], "sumSv": ["Nästan 70 procent av befolkningen över 16 år är medlemmar i någon förening, och det finns över 160 000 ideella föreningar.", "Rötterna finns i 1800-talets folkrörelser. Där lärde sig vanliga människor att hålla möten, rösta och skriva protokoll – föreningen kallas demokratins skola.", "Studiecirklar och folkbildning lever kvar: tio studieförbund får statsbidrag."], "taskFa": "در سایت کمون‌تان دنبال فهرست انجمن‌ها (föreningsregister) بگردید و ببینید کدام به شما می‌خورد.", "taskSv": "Leta upp föreningsregistret på kommunens webbplats och se vilken förening som passar dig.", "lines": [["نسرین", "قسمت دوم: چرا سوئد «سرزمین انجمن‌ها»ست. سلام به همه‌ی شنوندگان! من نسرینم."], ["فرهاد", "منم فرهادم، سلام! نسرین، قسمت قبل قول دادیم بگیم چرا به سوئد می‌گن سرزمین انجمن‌ها. ولی اول یه عدد بگم که خودم وقتی شنیدم شاخ درآوردم."], ["نسرین", "بگو ببینم."], ["فرهاد", "طبق آمار رسمی سوئد، نزدیک هفتاد درصد مردم بالای شونزده سال عضو یه انجمنن. تقریباً از هر ده نفر، هفت نفر!"], ["نسرین", "وای! یعنی همسایه‌ی کناری ما هم احتمالاً عضو یه انجمنه."], ["فرهاد", "(می‌خندد) احتمالاً دو سه تا! و تعداد خود انجمن‌ها هم بیشتر از صد و شصت هزار تاست."], ["نسرین", "صد و شصت هزار؟ تو کشوری که کمتر از یازده میلیون نفر جمعیت داره؟"], ["فرهاد", "آره. از باشگاه فوتبال محله گرفته تا انجمن ماهیگیری، گروه کر، انجمن حفاظت از طبیعت، و انجمن‌هایی مثل انجمن خودمون."], ["نسرین", "خب، این از کجا شروع شد؟ سوئدی‌ها از اول این‌جوری بودن؟"], ["فرهاد", "نه، اینجاست که قصه جالب می‌شه. صد و پنجاه سال پیش، سوئد یه کشور فقیر و کشاورزی بود. خیلیا حتی مهاجرت می‌کردن به آمریکا. و یه مشکل بزرگ هم داشتن: الکل. خیلی از مردها حقوقشونو خرج مشروب می‌کردن و خونواده‌ها گرسنه می‌موندن."], ["نسرین", "جدی؟ فکرشم نمی‌کردم."], ["فرهاد", "آره. و همینجا تو قرن نوزدهم، چند تا جنبش بزرگ مردمی راه افتاد که بهشون می‌گن folkrörelser، یعنی جنبش‌های مردمی. سه تا از معروف‌ترین‌هاش: جنبش پرهیز از الکل، جنبش کارگری، و یه جنبش دینی مستقل از کلیسای رسمی."], ["نسرین", "و اینا چی‌کار می‌کردن؟"], ["فرهاد", "مردم عادی، کشاورزها، کارگرهای کارخونه، تو هر شهر و روستا انجمن می‌ساختن. و جالبیش اینه که تو این انجمن‌ها یاد می‌گرفتن چطوری جلسه بگیرن، رأی بدن، صورت‌جلسه بنویسن و رئیس انتخاب کنن."], ["نسرین", "یعنی یه جورایی کلاس دموکراسی بوده."], ["فرهاد", "دقیقاً! برای همینه که تو سوئد به انجمن‌ها می‌گن «مدرسه‌ی دموکراسی». اون موقع خیلی از این آدما هنوز حق رأی تو انتخابات کشور رو نداشتن، ولی تو انجمنشون رأی می‌دادن."], ["نسرین", "چه جالب. پس وقتی بالاخره حق رأی گرفتن، بلد بودن چی‌کار کنن."], ["فرهاد", "آره. و خیلی از رهبرهای سیاسی اون دوره، اولش منشی یا رئیس یه انجمن محلی بودن."], ["نسرین", "و یه چیزی هم شنیدم درباره‌ی حلقه‌های مطالعه."], ["فرهاد", "آه، آره، studiecirkel! اینم از همون دوره‌ست. چند نفر دور هم جمع می‌شدن، یه کتاب می‌خوندن و درباره‌ش حرف می‌زدن. کارگری که مدرسه نرفته بود، اینجا خوندن و فکر کردن یاد می‌گرفت. به این می‌گن folkbildning، یعنی آموزش مردمی."], ["نسرین", "و هنوزم هست؟"], ["فرهاد", "خیلی زیاد! امروز ده تا سازمان بزرگ آموزش مردمی هست که بهشون می‌گن studieförbund، مثل ABF یا Studiefrämjandet یا Medborgarskolan، که از دولت کمک می‌گیرن تا حلقه‌های مطالعه و برنامه‌های فرهنگی برگزار کنن. خیلی از کلاس‌های فارسی و موسیقی و شعرخونی انجمن‌های ایرانی هم با همکاری همین سازمان‌ها برگزار می‌شه."], ["نسرین", "اوه، پس اینا به درد ما هم می‌خورن."], ["فرهاد", "حتماً. قسمت پنجم بیشتر درباره‌ش حرف می‌زنیم."], ["نسرین", "فرهاد، چرا دولت و کمون از انجمن‌ها حمایت می‌کنن؟ تو خیلی از کشورها دولت از انجمن‌های مستقل خوشش نمیاد."], ["فرهاد", "سؤال خوبیه. تو سوئد نگاه اینه که انجمن‌ها بخشی از دموکراسی‌ان. بهشون می‌گن «جامعه‌ی مدنی»، یعنی civilsamhälle. هر چی مردم بیشتر با هم کار کنن و حرف بزنن، جامعه قوی‌تر می‌شه. برای همین کمون‌ها به انجمن‌ها کمک‌هزینه می‌دن، سالن ارزون می‌دن، و تو تصمیم‌ها نظرشونو می‌پرسن."], ["نسرین", "این برای ما که از جای دیگه اومدیم یه کم عجیبه، ولی قشنگه."], ["فرهاد", "آره. و یه نکته‌ی دیگه: انجمن‌ها مستقلن. کمون کمک می‌کنه، ولی به انجمن نمی‌گه چی فکر کنه."], ["نسرین", "خب، یه پیشنهاد برای شنوندگان؟"], ["فرهاد", "برین تو سایت کمون خودتون و دنبال «föreningsregister» بگردین. بیشتر کمون‌ها فهرست انجمن‌های شهرشونو دارن. ببینین چند تا انجمن تو شهرتونه و کدومش به شما می‌خوره."], ["نسرین", "خیلی خوب. قسمت بعد درباره‌ی انجمن‌هایی حرف می‌زنیم که خیلی از ما بی‌اینکه بدونیم، عضوشونیم. تا قسمت بعد، مواظب خودتون باشین. تا دیداری دیگر!"], ["فرهاد", "تا دیداری دیگر!"]]}, {"n": "۳", "fa": "انجمن‌هایی که هر روز با آن‌ها سر و کار داریم", "sv": "Föreningar vi möter varje dag", "src": "seda/03.mp3", "dur": 216, "chips": [["ساختمان", "Bostadsrätt"], ["باشگاه", "Idrott"], ["اتحادیه", "Fack"]], "sumFa": ["آپارتمان ملکی (bostadsrätt) یعنی عضویت در انجمن ساختمان (bostadsrättsförening): حق رأی دربارهٔ شارژ، تعمیرات و هیئت‌مدیره.", "انجمن مستأجران (Hyresgästföreningen) دربارهٔ اجاره مذاکره می‌کند و مشاوره می‌دهد. باشگاه‌های ورزشی بچه‌ها معمولاً انجمن غیرانتفاعی‌اند و از پدر و مادرها انتظار کمک داوطلبانه دارند.", "انجمن والدین مدرسه و اتحادیهٔ کارگری (fackförbund) هم انجمن‌اند. در همهٔ این‌ها شما عضوید، نه فقط مشتری: حق دارید در جلسه شرکت کنید و رأی بدهید."], "sumSv": ["Bostadsrätt innebär medlemskap i en bostadsrättsförening med rösträtt om avgift, underhåll och styrelse.", "Hyresgästföreningen förhandlar hyror och ger råd. Barnens idrottsföreningar är oftast ideella och räknar med föräldrarnas hjälp.", "Föräldraföreningar och fackförbund är också föreningar. Du är medlem, inte bara kund."], "taskFa": "فهرست کنید عضو کدام انجمن‌ها هستید و کنار هرکدام بنویسید آخرین بار کی در جلسه‌شان بودید.", "taskSv": "Lista dina föreningar och skriv när du senast var på ett möte.", "lines": [["نسرین", "قسمت سوم: انجمن‌هایی که هر روز با آن‌ها سر و کار داریم. سلام به همه‌ی شنوندگان! من نسرینم."], ["فرهاد", "منم فرهادم، سلام! نسرین، قسمت اول گفتی اولین بار با انجمن ساختمون آشنا شدی. امروز می‌خوایم ببینیم چند تا از این انجمن‌ها تو زندگی روزمره‌ی ما هستن."], ["نسرین", "آره. با همون انجمن ساختمون شروع کنیم؟"], ["فرهاد", "حتماً. تو سوئد اگه آپارتمان ملکی بخری، که بهش می‌گن bostadsrätt، در واقع عضو یه انجمن می‌شی به اسم bostadsrättsförening. یعنی خود ساختمون مال انجمنه، و تو حق داری تو یه آپارتمانش زندگی کنی."], ["نسرین", "آره، اینو اولش نمی‌دونستم. فکر می‌کردم مثل ایران، آپارتمان مال خودمه."], ["فرهاد", "(می‌خندد) خیلیا همین فکرو می‌کنن. ولی این یعنی تو تصمیم‌های ساختمون حق رأی داری: شارژ ماهانه، تعمیرات، حتی رنگ راه‌پله. و می‌تونی عضو هیئت‌مدیره، یعنی styrelse، هم بشی."], ["نسرین", "و اگه مستأجر باشیم؟"], ["فرهاد", "مستأجرها هم یه انجمن بزرگ دارن به اسم Hyresgästföreningen. تو خیلی از ساختمون‌ها این انجمن با صاحبخونه درباره‌ی اجاره مذاکره می‌کنه. اعضاش مشاوره هم می‌گیرن، مثلاً وقتی خونه کپک داره یا صاحبخونه کاری نمی‌کنه."], ["نسرین", "خب، بریم سراغ بچه‌ها. من دخترم فوتبال می‌ره."], ["فرهاد", "پس عضو یه باشگاه ورزشی هستین! تو سوئد بیشتر باشگاه‌های ورزشی بچه‌ها انجمن‌های غیرانتفاعی‌ان، نه شرکت. و اینجا یه چیز هست که خیلی از پدر و مادرهای ایرانی رو غافلگیر می‌کنه."], ["نسرین", "چی؟"], ["فرهاد", "اینکه از پدر و مادرها انتظار دارن کمک کنن. مثلاً نوبتی بچه‌ها رو به مسابقه برسونن، تو کافه‌ی باشگاه قهوه بفروشن، یا جوراب و کاغذ توالت بفروشن تا پول سفر تیم جمع بشه."], ["نسرین", "(می‌خندد) آره! یه بار یه بسته‌ی بزرگ دستمال توالت دادن دستمون که بفروشیم. اول فکر کردم شوخی می‌کنن."], ["فرهاد", "(می‌خندد) نه، خیلی هم جدیه! اینجا بهش می‌گن ideellt arbete، یعنی کار داوطلبانه. مربی‌ها هم خیلی وقتا خودشون پدر و مادرن و پول نمی‌گیرن."], ["نسرین", "پس اگه کمک نکنیم، یه کم بد می‌شه."], ["فرهاد", "یه کم آره. ولی خوبیش اینه که این بهترین راه برای آشنا شدن با پدر و مادرهای سوئدیه. سر کافه‌ی باشگاه آدم کلی دوست پیدا می‌کنه و سوئدیشم بهتر می‌شه."], ["نسرین", "و مدرسه چی؟"], ["فرهاد", "تو خیلی از مدرسه‌ها یه انجمن والدین هست، یا یه شورا که نماینده‌ی والدین توشه. اونجا درباره‌ی چیزایی مثل امنیت مسیر مدرسه، جشن‌ها یا غذای مدرسه حرف می‌زنن. مثل انجمن اولیا و مربیان خودمون، ولی معمولاً با نقش مشورتی."], ["نسرین", "و یکی دیگه که مهمه: اتحادیه‌ی کارگری."], ["فرهاد", "آره، fackförbund. اتحادیه هم یه انجمنه، ولی برای کار. تو سوئد خیلی از کارگرها و کارمندها عضو اتحادیه‌ان. اتحادیه درباره‌ی حقوق و شرایط کار قرارداد می‌بنده، و اگه مشکلی با کارفرما داشتی، کمکت می‌کنه."], ["نسرین", "یعنی این‌همه انجمن هست و ما خیلی وقتا حواسمون نیست."], ["فرهاد", "دقیقاً. و نکته‌ی مهم اینه: تو همه‌ی اینا، تو فقط مشتری نیستی؛ عضوی. یعنی حق داری بری جلسه، سؤال کنی و رأی بدی."], ["نسرین", "خب، پیشنهاد امروز؟"], ["فرهاد", "یه فهرست بنویسین: عضو کدوم انجمن‌ها هستین؟ انجمن ساختمون، باشگاه بچه‌ها، اتحادیه، انجمن ایرانی. بعد کنار هر کدوم بنویسین آخرین بار کِی تو جلسه‌شون بودین."], ["نسرین", "(می‌خندد) فکر کنم کنار خیلیاش بنویسم «هیچ‌وقت»!"], ["فرهاد", "(می‌خندد) پس قسمت بعد به دردت می‌خوره!"], ["نسرین", "خیلی خوب. قسمت بعد می‌ریم سراغ اینکه وقتی عضو شدیم، تو جلسه و مجمع سالانه چی‌کار کنیم. تا قسمت بعد، مواظب خودتون باشین. تا دیداری دیگر!"], ["فرهاد", "تا دیداری دیگر!"]]}, {"n": "۴", "fa": "وقتی عضو شدیم؛ حق رأی، جلسه و مجمع سالانه", "sv": "Som medlem: rösträtt, möten och årsmöte", "src": "seda/04.mp3", "dur": 214, "chips": [["مجمع", "Årsmöte"], ["رأی", "Rösträtt"], ["پیشنهاد", "Motion"]], "sumFa": ["مجمع سالانه (årsmöte): گزارش کار و گزارش مالی، نظر بازرس (revisor)، رأی به تأیید کار هیئت‌مدیره (ansvarsfrihet)، انتخاب هیئت‌مدیرهٔ تازه و تصویب بودجه.", "هر عضو می‌تواند پیشنهاد کتبی (motion) بدهد. کمیتهٔ انتخابات (valberedning) نامزدهای هیئت‌مدیره را پیشنهاد می‌کند.", "در جلسه نوبت بگیرید، کوتاه و دربارهٔ موضوع حرف بزنید و رأی اکثریت را بپذیرید. صورت‌جلسه (protokoll) سند رسمی انجمن است."], "sumSv": ["Årsmötet: verksamhets- och ekonomisk berättelse, revisorns rapport, ansvarsfrihet, ny styrelse och budget.", "Alla medlemmar kan lämna en motion. Valberedningen föreslår kandidater till styrelsen.", "Begär ordet, håll dig till saken och respektera majoritetens beslut. Protokollet är föreningens officiella dokument."], "taskFa": "در مجمع سالانهٔ بعدی یکی از انجمن‌هایتان شرکت کنید و اگر توانستید، یک پیشنهاد کوتاه بنویسید.", "taskSv": "Gå på nästa årsmöte i någon av dina föreningar och skriv gärna en kort motion.", "lines": [["نسرین", "قسمت چهارم: وقتی عضو شدیم؛ حق رأی، جلسه و مجمع سالانه. سلام به همه‌ی شنوندگان! من نسرینم."], ["فرهاد", "منم فرهادم، سلام! خب نسرین، قسمت قبل گفتی کنار خیلی از انجمن‌هات می‌نویسی «هیچ‌وقت جلسه نرفتم». امروز می‌خوایم این ترسو بریزیم."], ["نسرین", "(می‌خندد) راستش ترس نیست؛ فقط نمی‌دونم اونجا چه خبره. یه کلمه‌هایی می‌گن که نمی‌فهمم."], ["فرهاد", "پس بیا با مهم‌ترین جلسه شروع کنیم: årsmöte، یعنی مجمع سالانه. هر انجمنی، سالی یه بار، باید این جلسه رو داشته باشه."], ["نسرین", "و اونجا چی می‌شه؟"], ["فرهاد", "چند تا کار اصلی. اول، هیئت‌مدیره گزارش می‌ده که تو سال گذشته چی‌کار کرده. دوم، گزارش مالی خونده می‌شه: چقدر پول اومد، کجا خرج شد. سوم، بازرس، که بهش می‌گن revisor، می‌گه حساب‌ها رو بررسی کرده و درست بوده یا نه."], ["نسرین", "و بعد؟"], ["فرهاد", "بعد یه رأی‌گیری مهم هست که بهش می‌گن ansvarsfrihet. یعنی اعضا رأی می‌دن که «ما کار هیئت‌مدیره‌ی سال گذشته رو قبول داریم». اگه کسی کار اشتباهی کرده باشه، اعضا می‌تونن این تأیید رو ندن."], ["نسرین", "اوه، این مهمه. پس هیئت‌مدیره باید جواب پس بده."], ["فرهاد", "دقیقاً. و بعد، هیئت‌مدیره‌ی جدید انتخاب می‌شه، بودجه و حق عضویت سال بعد تصویب می‌شه، و پیشنهادهای اعضا بررسی می‌شه."], ["نسرین", "پیشنهادهای اعضا؟ یعنی من می‌تونم پیشنهاد بدم؟"], ["فرهاد", "حتماً! بهش می‌گن motion. هر عضوی می‌تونه یه پیشنهاد کتبی بده، مثلاً «پیشنهاد می‌کنم انجمن کلاس فارسی برای بچه‌ها راه بندازه». معمولاً باید چند هفته قبل از مجمع بفرستیش، و تو اساسنامه نوشته تا کِی."], ["نسرین", "و کسی پیشنهادمو می‌خونه؟"], ["فرهاد", "آره، هیئت‌مدیره نظرشو درباره‌ش می‌نویسه و تو مجمع همه رأی می‌دن. حتی اگه رد بشه، صداتو شنیدن."], ["نسرین", "یه کلمه‌ی دیگه هم هست: valberedning."], ["فرهاد", "آره، کمیته‌ی انتخابات. این چند نفر کارشون اینه که قبل از مجمع، دنبال آدم‌های مناسب برای هیئت‌مدیره بگردن و پیشنهاد بدن. پس اگه دوست داری عضو هیئت‌مدیره بشی، به این کمیته بگو."], ["نسرین", "خیلی منظمه. حالا یه سؤال: تو جلسه چطور رفتار کنیم؟ آخه تو جلسه‌های ما ایرانی‌ها گاهی همه با هم حرف می‌زنن!"], ["فرهاد", "(می‌خندد) آره، اینجا یه کم فرق داره. یه رئیس جلسه هست که نوبت می‌ده. دستتو بلند می‌کنی، صبر می‌کنی تا نوبتت بشه، و کوتاه و روشن حرف می‌زنی."], ["نسرین", "و اگه مخالف باشم؟"], ["فرهاد", "خیلی هم خوب! مخالفت تو جلسه کاملاً عادیه. فقط با احترام و درباره‌ی موضوع حرف بزن، نه درباره‌ی آدم. و وقتی رأی گرفته شد، حتی اگه نظر تو رد شد، رأی اکثریت رو قبول می‌کنیم. این قاعده‌ی بازیه."], ["نسرین", "این یکیش برای ما سخته. آخه ما دوست داریم حتماً حرفمون به کرسی بشینه!"], ["فرهاد", "(می‌خندد) آره، ولی اینو هم یادت باشه: سال بعد دوباره مجمع هست و می‌تونی دوباره پیشنهاد بدی."], ["نسرین", "و صورت‌جلسه؟"], ["فرهاد", "صورت‌جلسه یعنی protokoll. هر تصمیمی تو جلسه گرفته بشه، نوشته می‌شه، و معمولاً دو نفر از حاضرین می‌خونن و تأییدش می‌کنن. این سند رسمی انجمنه و هر عضوی حق داره ببینتش."], ["نسرین", "پس اگه یه روز یکی بگه «ما همچین تصمیمی نگرفتیم»..."], ["فرهاد", "...صورت‌جلسه رو باز می‌کنی! (می‌خندد) دقیقاً برای همین مهمه."], ["نسرین", "خب، پیشنهاد امروز؟"], ["فرهاد", "دفعه‌ی بعد که دعوت‌نامه‌ی مجمع سالانه‌ی یکی از انجمن‌هاتون اومد، برین. اگه جرئتشو داشتین، یه پیشنهاد کوچیک هم بنویسین. حتی یه جمله کافیه."], ["نسرین", "خیلی خوب. قسمت بعد می‌خوایم ببینیم چطور می‌شه یه انجمن تازه ساخت. تا قسمت بعد، مواظب خودتون باشین. تا دیداری دیگر!"], ["فرهاد", "تا دیداری دیگر!"]]}, {"n": "۵", "fa": "ساختن انجمن خودمان", "sv": "Att starta en egen förening", "src": "seda/05.mp3", "dur": 216, "chips": [["اساسنامه", "Stadgar"], ["ثبت", "Organisationsnummer"], ["کمک‌هزینه", "Föreningsbidrag"]], "sumFa": ["برای ساختن انجمن غیرانتفاعی دست کم سه نفر لازم است. اساسنامه (stadgar) باید دست کم نام، هدف و شیوهٔ تصمیم‌گیری را داشته باشد. با تصویب اساسنامه و انتخاب هیئت‌مدیره، انجمن شخص حقوقی می‌شود و اعضا شخصاً مسئول بدهی‌هایش نیستند.", "شمارهٔ ثبت سازمان (organisationsnummer) اجباری نیست ولی برای حساب بانکی و کمک‌هزینه لازم است؛ آن را از Skatteverket می‌گیرید. با این شماره، انجمن هر سال باید اظهارنامه بدهد.", "پول انجمن: حق عضویت، کمک‌هزینهٔ کمون (föreningsbidrag) و همکاری با سازمان‌های آموزش مردمی. اشتباه‌های رایج: همه‌کاره شدن یک نفر، مخلوط کردن پول انجمن با پول شخصی، و آوردن دعوای شخصی به انجمن."], "sumSv": ["Det krävs minst tre personer. Stadgarna ska minst ha namn, ändamål och beslutsordning. Med stadgar och styrelse blir föreningen en juridisk person och medlemmarna ansvarar inte personligen för skulderna.", "Organisationsnummer är frivilligt men behövs för bankkonto och bidrag och söks hos Skatteverket. Då ska föreningen deklarera varje år.", "Pengar: medlemsavgift, kommunens föreningsbidrag och samarbete med studieförbund. Vanliga misstag: en person gör allt, privata pengar blandas med föreningens och privata konflikter."], "taskFa": "اگر ایدهٔ انجمنی دارید، هدفش را در سه جمله بنویسید و دو نفر هم‌فکر پیدا کنید.", "taskSv": "Har du en idé? Skriv föreningens syfte i tre meningar och hitta två till som delar idén.", "lines": [["نسرین", "قسمت پنجم: ساختن انجمن خودمون. سلام به همه‌ی شنوندگان! من نسرینم."], ["فرهاد", "منم فرهادم، سلام! نسرین، تو یه بار گفتی دوست داری با چند تا مادر دیگه یه گروه پیاده‌روی راه بندازی. هنوز سر حرفت هستی؟"], ["نسرین", "(می‌خندد) آره! ولی نمی‌دونم از کجا شروع کنم. باید برم اداره؟ ثبت کنم؟"], ["فرهاد", "خبر خوب اینه که ساختن یه انجمن غیرانتفاعی تو سوئد خیلی ساده‌ست. اول از همه، دست کم سه نفر لازمه."], ["نسرین", "فقط سه نفر؟"], ["فرهاد", "آره. بعد شما سه نفر یه پیش‌نویس اساسنامه می‌نویسین، که بهش می‌گن stadgar. اساسنامه یعنی قانون‌های انجمن."], ["نسرین", "و توش چی باید باشه؟"], ["فرهاد", "دست کم سه چیز: اسم انجمن، هدفش، و اینکه تصمیم‌ها چطور گرفته می‌شه. معمولاً چیزای دیگه هم توش هست، مثل اینکه کی می‌تونه عضو بشه، حق عضویت چطور تعیین می‌شه، و مجمع سالانه کِی برگزار می‌شه. خیلی از کمون‌ها و سازمان‌های آموزش مردمی نمونه‌ی اساسنامه دارن، لازم نیست از صفر بنویسین."], ["نسرین", "خوبه. بعد؟"], ["فرهاد", "بعد یه جلسه‌ی تأسیس می‌گیرین. تو این جلسه اساسنامه رو تصویب می‌کنین و هیئت‌مدیره رو انتخاب می‌کنین. از همین لحظه، انجمن شما یه «شخص حقوقی»ه."], ["نسرین", "شخص حقوقی یعنی چی؟"], ["فرهاد", "یعنی خود انجمن می‌تونه قرارداد ببنده، پول داشته باشه و سالن اجاره کنه. و یه نکته‌ی مهم: اعضا شخصاً مسئول بدهی‌های انجمن نیستن؛ خود انجمن مسئوله."], ["نسرین", "و ثبت کجا؟"], ["فرهاد", "لازم نیست حتماً جایی ثبت کنین. ولی برای باز کردن حساب بانکی یا گرفتن کمک‌هزینه از کمون، یه شماره‌ی ثبت سازمانی لازم دارین، که بهش می‌گن organisationsnummer. این شماره رو از اداره‌ی مالیات، Skatteverket، می‌گیرین، با یه فرم ساده، و همراهش اساسنامه و صورت‌جلسه‌ای که هیئت‌مدیره رو نشون می‌ده می‌فرستین."], ["نسرین", "مثل شماره‌ی شخصی برای انجمن!"], ["فرهاد", "دقیقاً. فقط یادتون باشه: وقتی شماره گرفتین، باید هر سال یه اظهارنامه به اداره‌ی مالیات بدین، حتی اگه درآمد زیادی ندارین."], ["نسرین", "خب، تو هیئت‌مدیره کیا هستن؟"], ["فرهاد", "معمولاً یه رئیس، که جلسه‌ها رو هماهنگ می‌کنه؛ یه منشی، که صورت‌جلسه می‌نویسه؛ و یه خزانه‌دار، که بهش می‌گن kassör، و حساب‌ها رو نگه می‌داره. یه بازرس هم بیرون از هیئت‌مدیره انتخاب می‌شه تا حساب‌ها رو بررسی کنه."], ["نسرین", "و پول انجمن از کجا میاد؟"], ["فرهاد", "اول حق عضویت اعضا. بعد کمک‌هزینه‌ی کمون برای انجمن‌ها، که بهش می‌گن föreningsbidrag. هر کمونی قاعده‌های خودشو داره؛ مثلاً بعضی‌هاشون برای فعالیت جوون‌ها بیشتر کمک می‌کنن. و همکاری با سازمان‌های آموزش مردمی، که اگه کلاس یا حلقه‌ی مطالعه برگزار کنین، کمک می‌کنن."], ["نسرین", "حالا یه سؤال سخت: اشتباه‌های رایج چیه؟"], ["فرهاد", "(می‌خندد) سؤال خوبیه. اولیش اینکه یه نفر همه‌کاره بشه. همه‌چی دست یه نفره، و وقتی خسته شد یا رفت، انجمن هم می‌خوابه. دومیش اینکه پول انجمن با پول شخصی قاطی بشه. هیچ‌وقت پول انجمن رو تو حساب شخصی‌تون نگه ندارین."], ["نسرین", "و سومی؟"], ["فرهاد", "اینکه دلخوری‌های شخصی بیاد تو انجمن. اگه با یکی دعوا داری، جاش جلسه‌ی انجمن نیست. انجمن برای هدف مشترکه."], ["نسرین", "خیلی کاربردی بود. پیشنهاد امروز؟"], ["فرهاد", "اگه ایده‌ی یه انجمن یا یه گروه تو ذهنتونه، همین امروز هدفشو تو سه جمله بنویسین. و دو نفر دیگه پیدا کنین که همین ایده رو دارن. همین، شروعشه."], ["نسرین", "(می‌خندد) پس من دو تا مادر برای گروه پیاده‌روی پیدا می‌کنم!"], ["نسرین", "خیلی خوب. قسمت بعد که قسمت آخره، درباره‌ی انجمن‌های مهاجران حرف می‌زنیم. تا قسمت بعد، مواظب خودتون باشین. تا دیداری دیگر!"], ["فرهاد", "تا دیداری دیگر!"]]}, {"n": "۶", "fa": "انجمن مهاجران؛ پل یا دیوار؟", "sv": "Invandrarföreningen – bro eller mur?", "src": "seda/06.mp3", "dur": 222, "chips": [["ریشه", "Rötter"], ["پل", "Bro"], ["جوانان", "Unga"]], "sumFa": ["انجمن مهاجران می‌تواند هم پل باشد و هم دیوار؛ بستگی دارد چطور کار کند.", "ریشه: جشن‌ها (نوروز، چهارشنبه‌سوری، یلدا)، کلاس فارسی، شب شعر، و کمک به تازه‌واردها. پل: همکاری با کتابخانه، کمون و انجمن‌های سوئدی، دعوت از همسایه‌ها، و سایت و برنامه‌های دوزبانه.", "جوان‌ها را فقط دعوت نکنید، به آن‌ها مسئولیت بدهید. داوطلبی یعنی هر کس با هر توانی سهمی داشته باشد."], "sumSv": ["En invandrarförening kan vara både bro och mur – det beror på hur den arbetar.", "Rötter: högtider, persiska för barn, poesikvällar och hjälp till nyanlända. Bro: samarbete med bibliotek, kommun och svenska föreningar, öppna fester och tvåspråkig information.", "Ge unga ansvar, inte bara inbjudningar. Ideellt arbete betyder att alla bidrar efter förmåga."], "taskFa": "یک کار کوچک داوطلبانه برای انجمن‌تان پیشنهاد بدهید و دفعهٔ بعد یک جوان از خانواده را با خودتان بیاورید.", "taskSv": "Föreslå en liten ideell insats för din förening och ta med en ung person nästa gång.", "lines": [["نسرین", "قسمت ششم و آخر: انجمن مهاجران؛ پل یا دیوار؟ سلام به همه‌ی شنوندگان! من نسرینم."], ["فرهاد", "منم فرهادم، سلام! نسرین، اسم این قسمت یه کم فلسفیه، نه؟ پل یا دیوار؟"], ["نسرین", "(می‌خندد) آره. ولی سؤال واقعیه. بعضیا می‌گن انجمن‌های مهاجرها باعث می‌شن آدما فقط با هم‌زبونای خودشون بگردن و با جامعه‌ی سوئد قاطی نشن."], ["فرهاد", "و بعضیا می‌گن برعکس، انجمن مهاجرها اولین قدم برای ورود به جامعه‌ست. نظر تو چیه؟"], ["نسرین", "من فکر می‌کنم بستگی داره خود انجمن چطور کار کنه. می‌تونه پل باشه، می‌تونه دیوار باشه."], ["فرهاد", "موافقم. بیا اول ببینیم یه انجمن ایرانی چه کاری برای نگه داشتن ریشه‌ها می‌کنه."], ["نسرین", "خب، اول از همه جشن‌ها: نوروز، چهارشنبه‌سوری، یلدا. اینا برای بچه‌هایی که اینجا بزرگ می‌شن خیلی مهمه. خیلی از بچه‌ها فقط تو جشن انجمن، سفره‌ی هفت‌سین واقعی رو می‌بینن."], ["فرهاد", "و زبان. کلاس فارسی بچه‌ها، شب شعر، کتاب‌خونی. یه جایی که آدم بتونه حافظ و سعدی و فروغ رو با بقیه بخونه."], ["نسرین", "و یه چیز دیگه: برای تازه‌واردها، انجمن یه جای امنه. وقتی تازه اومدی و زبون بلد نیستی، یه جایی که یکی بهت بگه «این نامه از کجاست» یا «کجا باید ثبت‌نام کنی»، خیلی کمکه."], ["فرهاد", "دقیقاً. این بخش ریشه بود. حالا بخش پل: چطور انجمن ما رو به جامعه‌ی سوئد وصل کنه؟"], ["نسرین", "به نظرم با همکاری. مثلاً انجمن با کتابخونه‌ی شهر یه شب شعر فارسی و سوئدی برگزار کنه. یا جشن نوروز رو تو یه سالن عمومی بگیره و همسایه‌های سوئدی رو هم دعوت کنه."], ["فرهاد", "آره! من یه بار یه جشن یلدا دیدم که نصف مهموناش سوئدی بودن. انار و هندونه و فال حافظ، با ترجمه‌ی سوئدی. خیلی قشنگ بود."], ["نسرین", "و با کمون. انجمن‌ها می‌تونن صدای جامعه‌ی ایرانی رو به کمون برسونن، مثلاً وقتی کمون درباره‌ی یه برنامه نظر می‌خواد."], ["فرهاد", "و یه چیز مهم دیگه: سایت و رسانه‌های انجمن دوزبانه باشه. این‌جوری هم ایرانی‌ها می‌فهمن، هم سوئدی‌ها و هم بچه‌هایی که سوئدیشون از فارسیشون بهتره."], ["نسرین", "(می‌خندد) که روز به روز بیشتر می‌شن!"], ["فرهاد", "دقیقاً. و این می‌رسونه ما رو به یه چالش بزرگ: جوون‌ها. خیلی از انجمن‌های ایرانی اعضاشون مسن‌تر می‌شن و جوون‌ها کمتر میان."], ["نسرین", "آره. به نظرت چرا؟"], ["فرهاد", "شاید چون برنامه‌ها بیشتر برای نسل اول طراحی شده. به نظرم باید به جوون‌ها مسئولیت داد، نه فقط دعوتشون کرد. مثلاً بگیم «تو مسئول برنامه‌ی موسیقی امسال باش» یا «تو سایت انجمن رو اداره کن»."], ["نسرین", "و از ایده‌هاشون استقبال کنیم، حتی اگه با سلیقه‌ی ما فرق داره."], ["فرهاد", "آره. و یه چیز دیگه: داوطلبی. انجمن با کار داوطلبانه زنده‌ست. ولی خیلیا فکر می‌کنن داوطلب یعنی باید هر هفته بیای و کلی وقت بذاری."], ["نسرین", "در حالی که این‌طور نیست."], ["فرهاد", "نه. هر کسی با هر توانی. یکی چای می‌ریزه، یکی عکس می‌گیره، یکی پوستر طراحی می‌کنه، یکی فقط یه شب کمک می‌کنه صندلی‌ها رو بچینه. همه‌ش ارزش داره."], ["نسرین", "خب فرهاد، جمع‌بندی کل مجموعه؟"], ["فرهاد", "اینکه ما ایرانی‌ها کار جمعی بلدیم، و سوئد هم یه سنت طولانی انجمنی داره. اگه گرمای جمع‌های ایرانی رو با نظم و شفافیت انجمن سوئدی ترکیب کنیم، انجمن ما هم ریشه‌مون رو نگه می‌داره، هم پلی می‌شه به جامعه‌ی جدیدمون."], ["نسرین", "و تمرین آخر؟"], ["فرهاد", "یه کار کوچیک داوطلبانه برای انجمن خودتون پیشنهاد بدین. هر چی که از دستتون برمیاد. و اگه جوونی تو خونواده‌تون هست، دفعه‌ی بعد با خودتون بیاریدش."], ["نسرین", "خیلی ممنون فرهاد جان، گپ خیلی خوبی بود. شنوندگان عزیز، این آخرین قسمت مجموعه‌ی «با هم» بود. اگه تجربه‌ای از زندگی انجمنی دارین، برامون بنویسین. مواظب خودتون باشین. تا دیداری دیگر!"], ["فرهاد", "تا دیداری دیگر!"]]}]</script>
+<script>
+{
+const E=JSON.parse(document.getElementById('data').textContent);
+const box=document.getElementById('eps');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+('0'+s%60).slice(-2)};
+const ICB='<svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/><text x="12" y="15.1" text-anchor="middle" font-size="5.4" letter-spacing="-.2" font-weight="700" font-family="Vazirmatn,Arial,sans-serif" fill="#fff">-10</text></svg>', ICF='<svg viewBox="0 0 24 24"><path d="M12 5V2l5 4-5 4V7a6 6 0 1 0 6 6h2a8 8 0 1 1-8-8z"/><text x="12" y="15.1" text-anchor="middle" font-size="5.4" letter-spacing="-.2" font-weight="700" font-family="Vazirmatn,Arial,sans-serif" fill="#fff">+10</text></svg>', ICST='<svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>';
+const ICP='<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>', ICS='<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+box.innerHTML=E.map((e,i)=>`
+<article class="glass ep" data-i="${i}">
+  <div class="player" style="background-image:linear-gradient(180deg,rgba(15,25,45,.4) 0%,rgba(15,25,45,0) 28%,rgba(15,25,45,0) 80%,rgba(15,25,45,.45) 100%),url(tasvir/ghesmat-${('0'+(i+1)).slice(-2)}.webp)">
+    <canvas></canvas>
+    <div class="meta"><div><div class="num" data-fa="قسمت ${fa(e.n)}" data-sv="Avsnitt ${i+1}">قسمت ${fa(e.n)}</div>
+      <div class="title" data-fa="${esc(e.fa)}" data-sv="${esc(e.sv)}">${esc(e.fa)}</div></div></div>
+    <audio src="${esc(e.src)}" preload="none"></audio>
+    <div class="cbar">
+      <div class="track"><div class="fill"></div></div>
+      <div class="crow">
+        <button data-a="play" aria-label="پخش">${ICP}</button>
+        <button data-a="back" aria-label="۱۰ ثانیه عقب">${ICB}</button>
+        <button data-a="fwd" aria-label="۱۰ ثانیه جلو">${ICF}</button>
+        <span class="time">0:00 / ${fmt(e.dur)}</span>
+      </div>
+    </div>
+  </div>
+  <div class="ep-body">
+    <div class="chips">${e.chips.map(c=>`<span class="chip" data-fa="${esc(c[0])}" data-sv="${esc(c[1])}">${esc(c[0])}</span>`).join('')}</div>
+    <div class="blk sum"><h3 data-fa="در یک نگاه" data-sv="I korthet">در یک نگاه</h3>
+      <ul class="fa-only">${e.sumFa.map(s=>'<li>'+esc(s)+'</li>').join('')}</ul>
+      <ul class="sv-only">${e.sumSv.map(s=>'<li>'+esc(s)+'</li>').join('')}</ul></div>
+    <div class="blk task"><h3 data-fa="یک تمرین" data-sv="En övning">یک تمرین</h3>
+      <p class="fa-only" style="margin:0">${esc(e.taskFa)}</p><p class="sv-only" style="margin:0">${esc(e.taskSv)}</p></div>
+    <button class="more" data-fa="بیشتر بخوانید: متن کامل گفت‌وگو" data-sv="Läs mer: hela samtalet (på persiska)">بیشتر بخوانید: متن کامل گفت‌وگو</button>
+    <div class="script" dir="rtl" lang="fa"><p class="sv-note sv-only" dir="ltr" lang="sv">Samtalet är på persiska.</p>
+      ${e.lines.map(l=>`<p><b class="${l[0]==='فرهاد'?'k':''}">${esc(l[0])}:</b> ${esc(l[1])}</p>`).join('')}</div>
+  </div>
+</article>`).join('');
+
+let ac=null, cur=null, idle=0;
+const eps=[...box.querySelectorAll('.ep')].map(el=>{
+  const o={el,aud:el.querySelector('audio'),cv:el.querySelector('canvas'),fill:el.querySelector('.fill'),time:el.querySelector('.time'),track:el.querySelector('.track'),an:null,data:null};
+  o.ctx=o.cv.getContext('2d');return o;
+});
+function size(){eps.forEach(o=>{const r=o.cv.getBoundingClientRect(),d=window.devicePixelRatio||1;o.cv.width=r.width*d;o.cv.height=r.height*d})}
+window.addEventListener('resize',size);size();
+function hook(o){
+  if(o.an) return;
+  try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    const src=ac.createMediaElementSource(o.aud); o.an=ac.createAnalyser(); o.an.fftSize=256; o.an.smoothingTimeConstant=.8;
+    src.connect(o.an); o.an.connect(ac.destination); o.data=new Uint8Array(o.an.frequencyBinCount);
+  }catch(e){o.an=null}
+}
+function drawOne(o){
+  const c=o.ctx,w=o.cv.width,h=o.cv.height,n=48,gap=w/n,base=h-52*(window.devicePixelRatio||1);
+  c.clearRect(0,0,w,h); const live=o.an&&!o.aud.paused; if(live) o.an.getByteFrequencyData(o.data);
+  for(let i=0;i<n;i++){
+    const v=live?o.data[Math.floor(i*o.data.length*0.7/n)]/255:0.08+0.05*Math.sin(idle+i*0.45);
+    const bh=Math.max(4,v*h*0.32),x=i*gap+gap*0.25,bw=gap*0.5,r=bw/2;
+    const g=c.createLinearGradient(0,base-bh,0,base); g.addColorStop(0,'rgba(159,227,214,.95)'); g.addColorStop(1,'rgba(196,182,240,.35)');
+    c.fillStyle=g; c.beginPath(); c.moveTo(x,base); c.lineTo(x,base-bh+r); c.arc(x+r,base-bh+r,r,Math.PI,0); c.lineTo(x+bw,base); c.closePath(); c.fill();
+  }
+}
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function loop(){idle+=0.03;eps.forEach(o=>{if(!still||!o.aud.paused)drawOne(o)});requestAnimationFrame(loop)}
+eps.forEach(drawOne); loop();
+function toggle(o){
+  hook(o); if(ac&&ac.state==='suspended') ac.resume();
+  if(o.aud.paused){ eps.forEach(x=>{if(x!==o&&!x.aud.paused)x.aud.pause()}); o.aud.play().catch(()=>{}); } else o.aud.pause();
+}
+eps.forEach(o=>{
+  o.el.querySelector('.player').addEventListener('click',ev=>{if(!ev.target.closest('.cbar'))toggle(o)});
+  const mainB=o.el.querySelector('.crow [data-a=play]');
+  o.aud.addEventListener('play',()=>{mainB.innerHTML=ICS;mainB.setAttribute('aria-label','مکث');o.el.classList.add('playing')});
+  o.aud.addEventListener('pause',()=>{mainB.innerHTML=ICP;mainB.setAttribute('aria-label','پخش');o.el.classList.remove('playing')});
+  o.aud.addEventListener('ended',()=>{o.aud.currentTime=0});
+  const ready=fn=>{if(o.aud.readyState<1){o.aud.addEventListener('loadedmetadata',fn,{once:true});o.aud.load()}else fn()};
+  const seekBy=d=>ready(()=>{o.aud.currentTime=Math.max(0,Math.min((o.aud.duration||0)-0.2,o.aud.currentTime+d))});
+  o.el.querySelector('.crow').addEventListener('click',ev=>{
+    ev.stopPropagation();const b=ev.target.closest('button');if(!b)return;const a=b.dataset.a;
+    if(a==='play') toggle(o);
+    else if(a==='back') seekBy(-10);
+    else if(a==='fwd') seekBy(10);
+  });
+  o.aud.addEventListener('timeupdate',()=>{const d=o.aud.duration||E[+o.el.dataset.i].dur;o.fill.style.width=(o.aud.currentTime/d*100)+'%';o.time.textContent=fmt(o.aud.currentTime)+' / '+fmt(d)});
+  o.track.addEventListener('click',ev=>{
+    ev.stopPropagation(); const r=o.track.getBoundingClientRect(); const p=Math.max(0,Math.min(1,(ev.clientX-r.left)/r.width));
+    ready(()=>{o.aud.currentTime=p*o.aud.duration});
+  });
+  const more=o.el.querySelector('.more'), sc=o.el.querySelector('.script');
+  more.addEventListener('click',()=>{const open=sc.classList.toggle('open');
+    more.dataset.fa=open?'بستن متن':'بیشتر بخوانید: متن کامل گفت‌وگو'; more.dataset.sv=open?'Stäng texten':'Läs mer: hela samtalet (på persiska)';
+    more.textContent=document.documentElement.lang==='sv'?more.dataset.sv:more.dataset.fa});
+});
+function setLang(l){
+  const h=document.documentElement; h.lang=l; h.dir=l==='sv'?'ltr':'rtl';
+  document.querySelectorAll('[data-fa]').forEach(el=>{if(!el.classList.contains('bzg-attr'))el.textContent=el.dataset[l]});
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+  try{localStorage.setItem('lang',l)}catch(e){}
+}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+try{if(localStorage.getItem('lang')==='sv')setLang('sv')}catch(e){}
+}
+</script>
+</body>
+</html>
