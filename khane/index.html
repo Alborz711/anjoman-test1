@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خانهٔ سالم | انجمن ایرانیان سوندبی‌بری</title>
+<meta name="description" content="خانهٔ سالم، انجمن ایرانیان سوندبی‌بری: پادکست خودمانی دربارهٔ هوای خانه و تهویه، رطوبت و کپک، رادون، دمای خانه و حق مستأجر. Friskt hem – podd om ventilation, fukt och mögel, radon och inomhustemperatur.">
+<link rel="stylesheet" href="../bazgasht/bazgasht.css">
+<style>
+@font-face{font-family:"Vazirmatn";src:url(fonts/vazirmatn-arabic-400-normal.woff2) format("woff2");font-weight:400;unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Vazirmatn";src:url(fonts/vazirmatn-latin-400-normal.woff2) format("woff2");font-weight:400;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Vazirmatn";src:url(fonts/vazirmatn-arabic-700-normal.woff2) format("woff2");font-weight:700;unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Vazirmatn";src:url(fonts/vazirmatn-latin-700-normal.woff2) format("woff2");font-weight:700;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Lalezar";src:url(fonts/lalezar-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Lalezar";src:url(fonts/lalezar-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+:root{
+  --ink:#1d3340; --soft:#4b6472; --teal:#2a8c8c; --lilac:#7d6bb3; --navy:#16304a;
+  --glass:rgba(255,255,255,.55); --glass-b:rgba(255,255,255,.75);
+}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
+body{
+  font-family:"Vazirmatn",system-ui,sans-serif; color:var(--ink); line-height:1.9;
+  background:
+    radial-gradient(1200px 600px at 85% -10%,#cfeee9 0%,transparent 60%),
+    radial-gradient(900px 600px at 0% 30%,#e4dcf6 0%,transparent 60%),
+    radial-gradient(900px 700px at 100% 100%,#d9ecf7 0%,transparent 60%),
+    #f4f7f8;
+  min-height:100vh;
+}
+.wrap{max-width:760px;margin:0 auto;padding:16px 16px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.lang{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(10px)}
+.lang button{font:inherit;font-size:13px;border:0;border-radius:999px;padding:4px 12px;cursor:pointer;background:transparent;color:var(--soft)}
+.lang button.on{background:var(--teal);color:#fff}
+
+.banner{
+  position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/9;width:100%;
+  background:#1f4f7a url(tasvir/banner-960.webp) center/cover no-repeat;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;color:#fff;padding:5% 18px 0;
+  box-shadow:0 10px 30px rgba(29,51,64,.18);
+}
+
+@media (min-width:700px){.banner{background-image:url(tasvir/banner.webp)}}
+.banner::before{content:"";position:absolute;inset:0 0 40% 0;background:linear-gradient(180deg,rgba(20,30,55,.62),transparent);pointer-events:none}
+.banner h1{position:relative;font-family:"Lalezar",sans-serif;font-weight:400;font-size:clamp(30px,8vw,58px);margin:0;line-height:1.25;text-shadow:0 2px 12px rgba(0,0,0,.45)}
+.banner p{position:relative;margin:0;font-size:clamp(12px,2.6vw,16px);opacity:.96;text-shadow:0 1px 8px rgba(0,0,0,.6);max-width:34em}
+
+.glass{
+  background:var(--glass);border:1px solid var(--glass-b);border-radius:20px;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 8px 24px rgba(29,51,64,.08);
+}
+h2.sec{font-family:"Lalezar",sans-serif;font-weight:400;font-size:26px;margin:28px 4px 10px;color:var(--navy)}
+h2.sec small{display:block;line-height:1.4;font-family:"Vazirmatn";font-size:13px;color:var(--soft);margin-inline-start:8px}
+
+/* episode card */
+.ep{padding:0;overflow:hidden}
+.player{
+  position:relative;height:auto;aspect-ratio:16/9;cursor:pointer;background-color:#35507e;background-size:100% 100%;background-position:center;background-repeat:no-repeat;
+}
+.player canvas{position:absolute;inset:0;width:100%;height:100%}
+.player .meta{position:absolute;top:14px;right:18px;left:18px;color:#fff;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.player .num{text-shadow:0 1px 6px rgba(0,0,0,.6);font-size:12px;letter-spacing:.5px;opacity:.85}
+.player .title{text-shadow:0 2px 10px rgba(0,0,0,.5);font-family:"Lalezar",sans-serif;font-size:26px;line-height:1.3;margin-top:2px}
+.play{
+  flex:none;width:56px;height:56px;border-radius:50%;border:1px solid rgba(255,255,255,.7);
+  background:rgba(255,255,255,.22);backdrop-filter:blur(6px);display:grid;place-items:center;cursor:pointer;
+}
+.play svg{width:22px;height:22px;fill:#fff}
+.cbar{position:absolute;left:0;right:0;bottom:0;direction:ltr;padding:0 10px 4px;background:linear-gradient(180deg,transparent,rgba(10,18,35,.55) 45%)}
+.track{position:relative;height:5px;border-radius:3px;background:rgba(255,255,255,.3);cursor:pointer;margin:6px 2px 4px}
+.track::before{content:"";position:absolute;inset:-8px 0}
+.fill{position:absolute;top:0;bottom:0;left:0;width:0;border-radius:3px;background:#6fb6ff}
+.crow{display:flex;align-items:center;gap:2px}
+.crow button{width:36px;height:34px;display:grid;place-items:center;background:none;border:0;border-radius:8px;cursor:pointer;padding:0}
+.crow button svg{width:26px;height:26px;fill:#fff;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
+.crow button:hover{background:rgba(255,255,255,.12)}
+.crow button:focus-visible{outline:2px solid #f0b429}
+.time{color:#fff;font-size:12.5px;margin-left:6px;text-shadow:0 1px 4px rgba(0,0,0,.7);font-variant-numeric:tabular-nums}
+.ep-body{padding:16px 18px 18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{font-size:12px;padding:2px 10px;border-radius:999px;background:rgba(42,140,140,.12);color:#1f6c6c;border:1px solid rgba(42,140,140,.25)}
+.blk{border-radius:14px;padding:10px 14px;margin-top:10px}
+.blk h3{margin:0 0 4px;font-size:15px}
+.blk ul{margin:0;padding-inline-start:20px}
+.sum{background:rgba(255,255,255,.6);border:1px solid rgba(42,140,140,.2)}
+.task{background:linear-gradient(135deg,rgba(125,107,179,.14),rgba(42,140,140,.12));border:1px solid rgba(125,107,179,.28)}
+.more{
+  margin-top:12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;border-radius:999px;
+  padding:6px 18px;border:1px solid rgba(29,51,64,.2);background:rgba(255,255,255,.7);color:var(--navy)
+}
+.script{display:none;margin-top:12px;max-height:420px;overflow:auto;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.7);border:1px solid rgba(29,51,64,.1);font-size:14.5px}
+.script.open{display:block}
+.script p{margin:0 0 8px}
+.script b{color:var(--teal)}
+.script b.k{color:var(--lilac)}
+.script .sv-note{font-size:13px;color:var(--soft)}
+
+/* coming soon */
+.soon{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.soon div{padding:10px 14px;font-size:14px;color:var(--soft)}
+.soon span{display:block;font-size:11px;color:var(--lilac);font-weight:700}
+
+/* help */
+.help{padding:18px;border:1px solid rgba(42,140,140,.35);background:linear-gradient(160deg,rgba(255,255,255,.72),rgba(214,240,236,.6))}
+.help .intro{margin:0 0 12px;color:var(--soft);font-size:14.5px}
+.urgent{
+  display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;margin-bottom:12px;
+  background:rgba(180,40,40,.08);border:1px solid rgba(180,40,40,.3)
+}
+.urgent .n{font-size:28px;font-weight:700;color:#a42828;direction:ltr;min-width:58px;text-align:center}
+.lines{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.line{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.75);border:1px solid rgba(29,51,64,.1)}
+.line .n{font-size:22px;font-weight:700;color:var(--teal);direction:ltr;display:inline-block}
+a.line,a.line:visited{color:inherit;text-decoration:none;display:block}
+.line h4{margin:0;font-size:15px}
+.line p{margin:2px 0 0;font-size:13.5px;color:var(--soft);line-height:1.7}
+.src{font-size:11.5px;color:var(--soft);margin:12px 2px 0}
+
+footer{margin-top:30px;text-align:center;font-size:12.5px;color:var(--soft)}
+[data-sv]{}
+html[lang=sv] .fa-only{display:none}
+html[lang=fa] .sv-only{display:none}
+@media (max-width:480px){
+  .player{height:auto}
+  .player .title{text-shadow:0 2px 10px rgba(0,0,0,.5);font-size:22px}
+}
+
+.ep+.ep{margin-top:14px}
+.ep.playing .player{box-shadow:inset 0 0 0 2px #9fe3d6}
+.ep .script{max-height:none}
+
+.sum{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 6px 18px rgba(29,51,64,.07)}
+.ep[data-i="0"] .sum{background:linear-gradient(135deg,rgba(120,205,170,.5),rgba(120,205,170,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(40,140,100,.5)}.ep[data-i="0"] .sum h3{color:#1d6b4a}
+.ep[data-i="1"] .sum{background:linear-gradient(135deg,rgba(130,190,240,.5),rgba(130,190,240,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(60,120,190,.5)}.ep[data-i="1"] .sum h3{color:#1f4f8a}
+.ep[data-i="2"] .sum{background:linear-gradient(135deg,rgba(250,190,150,.5),rgba(250,190,150,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(210,120,70,.5)}.ep[data-i="2"] .sum h3{color:#8a4a1c}
+.ep[data-i="3"] .sum{background:linear-gradient(135deg,rgba(190,165,235,.5),rgba(190,165,235,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(120,90,190,.5)}.ep[data-i="3"] .sum h3{color:#53389a}
+.ep[data-i="4"] .sum{background:linear-gradient(135deg,rgba(245,215,120,.5),rgba(245,215,120,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(190,150,30,.5)}.ep[data-i="4"] .sum h3{color:#7a5a00}
+.ep[data-i="5"] .sum{background:linear-gradient(135deg,rgba(245,165,190,.5),rgba(245,165,190,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(196,80,120,.5)}.ep[data-i="5"] .sum h3{color:#8f2a55}
+.ep[data-i="6"] .sum{background:linear-gradient(135deg,rgba(120,210,205,.5),rgba(120,210,205,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(30,130,130,.5)}.ep[data-i="6"] .sum h3{color:#176b6b}
+.ep[data-i="7"] .sum{background:linear-gradient(135deg,rgba(175,175,230,.5),rgba(175,175,230,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(95,95,170,.5)}.ep[data-i="7"] .sum h3{color:#3f3f8a}
+.ep[data-i="8"] .sum{background:linear-gradient(135deg,rgba(185,220,130,.5),rgba(185,220,130,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(110,150,40,.5)}.ep[data-i="8"] .sum h3{color:#4a6b12}
+.ep[data-i="9"] .sum{background:linear-gradient(135deg,rgba(140,215,235,.5),rgba(140,215,235,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(40,140,170,.5)}.ep[data-i="9"] .sum h3{color:#155f78}
+.ep[data-i="10"] .sum{background:linear-gradient(135deg,rgba(230,200,160,.5),rgba(230,200,160,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(170,120,60,.5)}.ep[data-i="10"] .sum h3{color:#6e4a1a}
+.ep[data-i="11"] .sum{background:linear-gradient(135deg,rgba(225,170,225,.5),rgba(225,170,225,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(160,80,160,.5)}.ep[data-i="11"] .sum h3{color:#7a2f7a}
+.ep[data-i="12"] .sum{background:linear-gradient(135deg,rgba(150,200,230,.5),rgba(150,200,230,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(60,120,170,.5)}.ep[data-i="12"] .sum h3{color:#1f5480}
+.ep[data-i="13"] .sum{background:linear-gradient(135deg,rgba(240,175,140,.5),rgba(240,175,140,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(200,110,70,.5)}.ep[data-i="13"] .sum h3{color:#8a3f1c}
+.ep[data-i="14"] .sum{background:linear-gradient(135deg,rgba(150,210,170,.5),rgba(150,210,170,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(50,140,90,.5)}.ep[data-i="14"] .sum h3{color:#1f6640}
+.task{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 6px 18px rgba(29,51,64,.08)}
+.ep[data-i="0"] .task{background:linear-gradient(135deg,rgba(255,196,120,.38),rgba(255,236,200,.5));border:1px solid rgba(214,140,40,.45)}
+.ep[data-i="1"] .task{background:linear-gradient(135deg,rgba(240,140,170,.32),rgba(255,220,230,.5));border:1px solid rgba(196,80,120,.4)}
+.ep[data-i="2"] .task{background:linear-gradient(135deg,rgba(110,170,240,.34),rgba(210,230,255,.5));border:1px solid rgba(60,110,190,.4)}
+.ep[data-i="3"] .task{background:linear-gradient(135deg,rgba(110,200,150,.34),rgba(215,245,225,.5));border:1px solid rgba(40,140,90,.4)}
+.ep[data-i="4"] .task{background:linear-gradient(135deg,rgba(170,140,230,.36),rgba(230,220,255,.5));border:1px solid rgba(120,90,190,.4)}
+.ep[data-i="5"] .task{background:linear-gradient(135deg,rgba(120,210,215,.36),rgba(215,245,245,.5));border:1px solid rgba(30,130,140,.42)}
+.ep[data-i="6"] .task{background:linear-gradient(135deg,rgba(240,150,110,.34),rgba(255,225,210,.5));border:1px solid rgba(200,90,50,.4)}
+.ep[data-i="6"] .task h3{color:#9a3f1c}
+.ep[data-i="7"] .task{background:linear-gradient(135deg,rgba(150,160,185,.34),rgba(225,230,242,.55));border:1px solid rgba(90,100,135,.4)}
+.ep[data-i="7"] .task h3{color:#3f4a6e}
+.ep[data-i="0"] .task h3{color:#8a4b00}.ep[data-i="1"] .task h3{color:#9a2c58}.ep[data-i="2"] .task h3{color:#1f4f9a}.ep[data-i="3"] .task h3{color:#1d6b43}.ep[data-i="4"] .task h3{color:#5a3b9e}.ep[data-i="5"] .task h3{color:#176e74}
+.srcbox{padding:16px 18px;font-size:13.5px;line-height:1.8}.srcbox ul{margin:0;padding-inline-start:1.2em}.srcbox li{margin:.35em 0}.srcbox a{color:#2a8c8c;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back bzg bzg-attr" href="../index.html" data-fa="بازگشت به صفحهٔ اصلی" data-sv="Tillbaka till startsidan">بازگشت به صفحهٔ اصلی</a>
+    <div class="lang" role="group" aria-label="زبان"><button class="on" data-l="fa">فارسی</button><button data-l="sv">Svenska</button></div>
+  </div>
+  <header class="banner">
+    <h1 data-fa="خانهٔ سالم" data-sv="Friskt hem">خانهٔ سالم</h1>
+    <p data-fa="هوا، رطوبت، کپک، رادون و دمای خانه" data-sv="Luft, fukt, mögel, radon och värme hemma">هوا، رطوبت، کپک، رادون و دمای خانه</p>
+  </header>
+  <h2 class="sec"><span data-fa="پادکست خانهٔ سالم" data-sv="Podden Friskt hem">پادکست خانهٔ سالم</span><small data-fa="هر قسمت حدود چهار دقیقه" data-sv="Varje avsnitt cirka fyra minuter, på persiska">هر قسمت حدود چهار دقیقه</small></h2>
+  <div id="eps"></div>
+  <h2 class="sec"><span data-fa="منابع" data-sv="Källor">منابع</span></h2>
+<section class="glass srcbox" dir="rtl"><ul>
+<li>۹۰٪ وقت در داخل ساختمان: <a href="https://energiochklimatradgivningen.se/download/18.5e9a579b195c021e865e6616/1742900645492/Ventilation_en%20guide%20fr%C3%A5n%20energi-%20och%20klimatr%C3%A5dgivningen%202025.pdf.pdf">energiochklimatradgivningen.se</a></li>
+<li>هوا دادن کوتاه در زمستان و حمام: <a href="https://brfkvisten.bostadsratterna.se/system/files/brfkvisten_bostadsratterna_se/2026/b33374c28989a7dae40c07fef7c4bc8d/information_om_sjalvdragsventilation.pdf">bostadsratterna.se</a></li>
+<li>پنجرهٔ اتاق کناری هنگام سرخ کردن، هوا دادن اتاق خواب: <a href="https://cms.sfv.se/Media/tywfnbkg/sfv-ventilation-boende-web.pdf">sfv.se</a></li>
+<li>۱۵٪ آسم تازهٔ کودکان و رطوبت و کپک: <a href="https://www.boverket.se/sv/byggande/forebygg-fel-brister-skador/konsekvenser-samhallet/konsekvenser-halsan/halsa-fukt-mogel/">boverket.se</a></li>
+<li>نشانه‌ها و حق مستأجر، دفتر بهداشت محیط کمون: <a href="https://www.fohm.se/globalassets/livsvillkor-levnadsvanor/halsoskydd-miljohalsa/inomhusmiljo/informationsblad/har-du-problem-med-inomhusmiljon-i-din-bostad.pdf">fohm.se</a></li>
+<li>بستن دریچه‌ها و رادون: <a href="https://www.uppsala.se/globalassets/bygga-och-bo/informationsblad/inomhusmiljon-i-din-bostad-sv.pdf">uppsala.se</a></li>
+<li>جریمهٔ صاحبخانه‌ها در کمون‌ها: <a href="https://www.svt.se/nyheter/granskning/luna-bodde-i-mogel-oseriosa-hyresvardar-i-85-svenska-kommuner">svt.se</a></li>
+<li>۵۰۰ مورد سرطان ریه و ۴۵۰ سیگاری، سطح ۲۰۰: <a href="https://www.boverket.se/sv/byggande/forebygg-fel-brister-skador/konsekvenser-samhallet/konsekvenser-halsan/Halsa-radon/">boverket.se</a></li>
+<li>اندازه‌گیری دو ماهه در فصل گرمایش: <a href="https://www.stralsakerhetsmyndigheten.se/contentassets/b7176285ec09407e97fb4fbdc383f486/vagen-till-ett-radonfritt-boende">stralsakerhetsmyndigheten.se</a></li>
+<li>هدف زیر ۱۰۰ بکرل: <a href="https://www.stralsakerhetsmyndigheten.se/contentassets/22f76b2a86b143a693a4ecccc697ed0c/hur-farligt-ar-radon">stralsakerhetsmyndigheten.se</a></li>
+<li>اندازه‌گیری دوباره پس از ۱۰ سال: <a href="https://www.boverket.se/sv/byggande/forebygg-fel-brister-skador/risker-byggande/risker-felaktig-ventilation/radon/mat/">boverket.se</a></li>
+<li>دمای ۱۸، ۲۰ و ۲۰ تا ۲۳ درجه: <a href="https://www.kristianstad.se/download/18.4d588ff118bb75301d1574/1699609485258/Informationsblad%20om%20inomhustemperatur%20231110.pdf">kristianstad.se</a></li>
+<li>بررسی دمای زیر ۲۰ درجه توسط صاحبخانه: <a href="https://lawline.se/answers/kallt-i-lagenheten">lawline.se</a></li>
+<li>حداکثر ۲۶ و ۲۴ درجه: <a href="https://www.tv4.se/artikel/4BAQ9OwI3a83iIt4MhJLNu/fhm-aendrar-raden-foer-inomhustemperaturer-haer-aer-hyresvaerdens">tv4.se</a></li>
+</ul><p class="src" data-fa="عددها و قاعده‌ها با سایت‌های رسمی سوئد تا دسامبر ۲۰۲۶ بررسی شده است. این پادکست مشاورهٔ حقوقی یا فنی فردی نیست." data-sv="Siffror och regler är kontrollerade mot officiella svenska källor fram till december 2026. Lagar och siffror kan ändras.">عددها و قاعده‌ها با سایت‌های رسمی سوئد تا دسامبر ۲۰۲۶ بررسی شده است. این پادکست مشاورهٔ حقوقی یا فنی فردی نیست.</p></section>
+  <footer data-fa="انجمن ایرانیان سوندبی‌بری" data-sv="Iranska föreningen i Sundbyberg">انجمن ایرانیان سوندبی‌بری</footer>
+</div>
+<script id="data" type="application/json">[{"n": "۱", "fa": "هوای خانه و تهویه", "sv": "Luften hemma och ventilation", "src": "seda/01.mp3", "dur": 199, "chips": [["هوا", "Luft"], ["تهویه", "Ventilation"], ["آشپزخانه", "Kök"]], "sumFa": ["حدود ۹۰٪ وقتمان را داخل ساختمان می‌گذرانیم. تهویه هوای کهنه و مرطوب را بیرون می‌برد و هوای تازه می‌آورد.", "دریچه‌های هوای تازه را کامل نبندید؛ رطوبت، کپک و رادون بیشتر می‌شود. اگر کوران دارد، به صاحبخانه خبر بدهید.", "زمستان: هوا دادن کوتاه و کامل، نه پنجرهٔ نیمه‌باز. موقع آشپزی هود روی بیشترین قدرت، و موقع سرخ کردن پنجرهٔ اتاق کناری را باز کنید."], "sumSv": ["Vi tillbringar omkring 90 procent av tiden inomhus. Ventilationen för ut fuktig och förbrukad luft och tar in frisk luft.", "Stäng inte tilluftsventilerna helt – fukt, mögel och radon kan öka. Kontakta hyresvärden om det drar.", "Vintervädra kort men ordentligt. Köksfläkten på max vid matlagning och öppna fönstret i ett rum intill när du steker."], "taskFa": "دریچه‌های هوای خانه را پیدا کنید، اگر بسته‌اند بازشان کنید و گرد و خاکشان را بگیرید.", "taskSv": "Leta upp ventilerna hemma, öppna dem som är stängda och torka bort dammet.", "lines": [["مجری", "قسمت اول: هوای خونه و تهویه. درود به همه‌ی شنوندگان. با یه مجموعه‌ی تازه اومدیم: «خونه‌ی سالم». تو سوئد زمستون‌ها طولانیه و ما بیشتر وقتمونو تو خونه می‌گذرونیم. پس هوایی که تو خونه نفس می‌کشیم خیلی مهمه. کارشناس عزیز، خوش اومدین."], ["کارشناس", "ممنونم. و یه عدد جالب برای شروع: ما تو سوئد حدود نود درصد وقتمونو داخل ساختمون‌ها می‌گذرونیم؛ خونه، محل کار، مدرسه. پس کیفیت هوای داخل، مستقیم به سلامتمون ربط داره."], ["مجری", "هوای داخل خونه چرا خراب می‌شه؟"], ["کارشناس", "چون ما هر روز کلی رطوبت و آلودگی تو خونه درست می‌کنیم: نفس کشیدن، آشپزی، دوش گرفتن، خشک کردن لباس، شمع، و حتی مبل و فرش نو. اگه این هوا عوض نشه، هم رطوبت بالا می‌ره، هم هوا سنگین می‌شه. کار تهویه اینه که هوای کهنه رو بیرون ببره و هوای تازه بیاره."], ["مجری", "و تو آپارتمان‌های سوئد تهویه چطوریه؟"], ["کارشناس", "بیشتر خونه‌ها یه سیستم تهویه دارن. معمولاً تو آشپزخونه و حموم یه دریچه هست که هوا رو می‌کشه بیرون، و تو اتاق‌ها، بالای پنجره یا روی دیوار، یه دریچه‌ی کوچیک هست که هوای تازه رو میاره تو. خیلیا این دریچه‌های هوای تازه رو تو زمستون می‌بندن، چون حس می‌کنن سرد میاد."], ["مجری", "و این کار اشتباهه؟"], ["کارشناس", "آره، یکی از رایج‌ترین اشتباهاست. اگه دریچه‌ها رو کامل ببندین، هوا عوض نمی‌شه، رطوبت جمع می‌شه و خطر کپک بالا می‌ره. حتی یه گاز نامرئی به اسم رادون هم ممکنه بیشتر جمع بشه که قسمت سوم درباره‌ش حرف می‌زنیم. اگه از دریچه کوران میاد، به صاحبخونه خبر بدین، ولی نبندینش."], ["مجری", "و باز کردن پنجره چی؟ ما ایرانیا عادت داریم پنجره رو باز بذاریم."], ["کارشناس", "(می‌خندد) آره. تو زمستون سوئد، پنجره‌ی نیمه‌باز برای ساعت‌ها هم انرژی رو هدر می‌ده، هم دیوار کنار پنجره رو سرد می‌کنه و ممکنه رطوبت روش بشینه. قاعده‌ی زمستون اینه: کوتاه ولی کامل. چند دقیقه پنجره‌ها رو کامل باز کنین، اگه بشه دو تا پنجره‌ی روبه‌روی هم، تا هوا یه‌دفعه عوض بشه، و بعد ببندین."], ["مجری", "و آشپزی؟ با غذاهای ایرانی، بوی سرخ‌کردنی همه‌جا رو می‌گیره."], ["کارشناس", "هود رو همیشه موقع آشپزی روشن کنین، روی بیشترین قدرت، و تا چند دقیقه بعد از آشپزی هم خاموشش نکنین. یه نکته‌ی جالب: وقتی دارین سرخ می‌کنین، پنجره‌ی خود آشپزخونه رو باز نکنین؛ بهتره پنجره‌ی اتاق کناری رو باز کنین. این‌جوری جریان هوا آروم‌تره و هود بو رو بهتر می‌کشه."], ["مجری", "و حموم؟"], ["کارشناس", "بعد از دوش، در حموم رو ببندین تا بخار نره تو بقیه‌ی خونه، و بذارین دریچه‌ی حموم کارشو بکنه. اگه دریچه‌ی تنظیمی داره، بعد از دوش روی حداکثر بذارین. دوش کوتاه‌تر هم بخار کمتری درست می‌کنه."], ["مجری", "و یه نکته برای اتاق خواب؟"], ["کارشناس", "اتاق خواب رو صبح و شب یه بار کوتاه هوا بدین. و اگه شمع روشن کردین، بعدش حتماً هوا بدین. تمیز کردن دریچه‌ها هم مهمه؛ دریچه‌ای که پر از گرد و خاکه، درست کار نمی‌کنه."], ["مجری", "یه تمرین؟"], ["کارشناس", "امروز یه دور تو خونه بزنین و دریچه‌های هوا رو پیدا کنین. ببینین کدوم بسته‌ست یا پر از گرد و خاکه. بازشون کنین و یه دستمال روشون بکشین."], ["مجری", "خیلی ممنون از شما. عزیزان، قسمت بعد درباره‌ی رطوبت و کپک حرف می‌زنیم. تا قسمت بعد، مواظب خودتون باشین. تا دیداری دیگر!"], ["کارشناس", "بله، تا دیداری دیگر!"]]}, {"n": "۲", "fa": "رطوبت و کپک", "sv": "Fukt och mögel", "src": "seda/02.mp3", "dur": 220, "chips": [["رطوبت", "Fukt"], ["کپک", "Mögel"], ["مستأجر", "Hyresgäst"]], "sumFa": ["رطوبت و کپک می‌تواند به سلامت آسیب بزند؛ به گفتهٔ WHO حدود ۱۵٪ آسم تازه در کودکان اروپا به آن ربط دارد. بچه‌ها و افراد دارای آسم یا آلرژی حساس‌ترند.", "نشانه‌ها: بوی نم، لک روی سقف و دیوار، حباب رنگ، قطرهٔ آب هر روزه روی شیشه. لباس را در اتاق خواب خشک نکنید و مبل را کمی دور از دیوار بیرونی بگذارید.", "مستأجر: اول به صاحبخانه گزارش کتبی با عکس بدهید. اگر کاری نشد، دفتر بهداشت محیط کمون (miljö- och hälsoskyddskontor) کمک می‌کند."], "sumSv": ["Fukt och mögel kan påverka hälsan – enligt WHO hänger cirka 15 procent av ny astma hos barn i Europa ihop med det. Barn och personer med astma eller allergi är känsligare.", "Tecken: unken lukt, fläckar i tak och på väggar, bubblor i färgen, daglig kondens på fönstren. Torka inte tvätt i sovrummet och ställ möbler en bit från ytterväggen.", "Hyresgäst: felanmäl skriftligt med bilder till hyresvärden. Händer inget kan kommunens miljö- och hälsoskyddskontor hjälpa."], "taskFa": "پشت کمد و مبل کنار دیوار بیرونی، گوشه‌های پنجره و سقف حمام را نگاه کنید و اگر نشانه‌ای دیدید، عکس بگیرید.", "taskSv": "Titta bakom skåp och soffor vid ytterväggen, i fönsterhörn och i badrumstaket och fotografera det du hittar.", "lines": [["مجری", "قسمت دوم: رطوبت و کپک. درود به همه‌ی شنوندگان. لکه‌های سیاه کنار پنجره، گوشه‌ی سقف حموم، یا یه بوی نم که از یه جایی میاد. خیلی از ما اینا رو دیدیم. امروز می‌خوایم ببینیم چقدر جدیه و چی‌کار کنیم. کارشناس عزیز، خوش اومدین."], ["کارشناس", "ممنونم. و اول بگم که این فقط یه مشکل ظاهری نیست. طبق سازمان جهانی بهداشت، حدود پونزده درصد موارد تازه‌ی آسم در بچه‌های اروپا به خاطر رطوبت و کپک ساختمونه."], ["مجری", "پونزده درصد! چه کسایی بیشتر آسیب می‌بینن؟"], ["کارشناس", "کسایی که آلرژی یا آسم دارن، یا ریه‌هاشون حساسه، و البته بچه‌ها و نوجوون‌ها. رطوبت باعث می‌شه کپک و باکتری رشد کنن، و یه حشره‌ی خیلی ریز تو گرد و خاک به اسم مایت هم تو هوای مرطوب بیشتر می‌شه."], ["مجری", "از کجا بفهمیم خونه‌مون مشکل داره؟"], ["کارشناس", "جالبه بدونین آسیب رطوبت و کپک خیلی وقتا دیده نمی‌شه و اول از بوش معلوم می‌شه: یه بوی نم یا بوی کهنگی. نشونه‌های دیگه لکه روی سقف و دیوار، حباب زدن رنگ یا کاغذ دیواری، و قطره‌های آب روی شیشه‌ی پنجره‌ست که هر روز تکرار می‌شه."], ["مجری", "خودمون چی‌کار می‌تونیم بکنیم که کپک نزنه؟"], ["کارشناس", "همون چیزایی که قسمت قبل گفتیم: دریچه‌ها رو باز بذارین، موقع آشپزی هود رو روشن کنین، بعد از دوش بذارین بخار بره. چند تا نکته‌ی دیگه هم هست. لباس خیس رو تو اتاق خواب پهن نکنین؛ اگه خشک‌کن یا اتاق خشک کردن تو ساختمون هست، ازش استفاده کنین. مبل‌ها و کمدها رو کاملاً چسبیده به دیوار بیرونی نذارین؛ یه کم فاصله بدین تا هوا پشتشون بچرخه. و دمای خونه رو خیلی پایین نیارین؛ دیوار سرد جای خوبی برای رطوبته."], ["مجری", "و اگه یه لکه‌ی کوچیک کپک تو درز کاشی حموم دیدیم؟"], ["کارشناس", "کپک‌های کوچیک سطحی، مثلاً روی درز سیلیکون حموم، معمولاً با تمیز کردن و خشک نگه داشتن حل می‌شن. ولی اگه سریع برمی‌گرده، یا لکه بزرگه، یا بو میاد حتی وقتی چیزی نمی‌بینین، اون دیگه کار شما نیست. ممکنه آسیب رطوبتی تو خود ساختمون باشه."], ["مجری", "و اونجا باید چی‌کار کنیم؟"], ["کارشناس", "این مهم‌ترین بخش امروزه. اگه مستأجرین، خونه‌تون باید بدون آسیب رطوبت و کپک باشه، و این مسئولیت صاحبخونه‌ست. لازم نیست خودتون ثابت کنین ساختمون آسیب دیده؛ بررسی و تعمیرش با صاحبخونه‌ست. اول به صاحبخونه گزارش خرابی بدین. اگه تو آپارتمان ملکی زندگی می‌کنین، به هیئت‌مدیره‌ی انجمن ساختمون."], ["مجری", "و اگه صاحبخونه کاری نکرد؟"], ["کارشناس", "اون‌وقت می‌شه سراغ دفتر بهداشت محیط کمون رفت، که بهش می‌گن miljö- och hälsoskyddskontor. اونا می‌تونن بیان خونه رو بررسی کنن و صاحبخونه رو موظف به تعمیر کنن. تو گزارشی که تلویزیون سوئد پخش کرد، بعضی کمون‌ها حتی صاحبخونه‌هایی رو که کپک رو درست نکرده بودن جریمه کردن. پس پیگیری جواب می‌ده. قسمت آخر این مجموعه کامل درباره‌ی این مسیر حرف می‌زنیم."], ["مجری", "یه نکته‌ی عملی برای پیگیری؟"], ["کارشناس", "عکس بگیرین، تاریخ بنویسین، و گزارش خرابی رو کتبی بدین، مثلاً از سایت یا اپ صاحبخونه یا با ایمیل، تا یه سابقه داشته باشین."], ["مجری", "یه تمرین؟"], ["کارشناس", "این هفته پشت کمد و مبل‌هایی رو که به دیوار بیرونی چسبیدن نگاه کنین، و گوشه‌های پنجره و سقف حموم رو هم ببینین. اگه چیزی دیدین، عکس بگیرین."], ["مجری", "خیلی ممنون از شما. عزیزان، قسمت بعد می‌ریم سراغ یه خطر نامرئی به اسم رادون. تا قسمت بعد، مواظب خودتون باشین. تا دیداری دیگر!"], ["کارشناس", "بله، تا دیداری دیگر!"]]}, {"n": "۳", "fa": "رادون، خطر نامرئی", "sv": "Radon – den osynliga risken", "src": "seda/03.mp3", "dur": 189, "chips": [["رادون", "Radon"], ["اندازه‌گیری", "Mätning"], ["سیگار", "Rökning"]], "sumFa": ["رادون گازی طبیعی، بی‌بو و بی‌رنگ از زمین است. به برآورد اداره ایمنی پرتو، سالانه حدود ۵۰۰ نفر در سوئد به خاطر رادون خانه سرطان ریه می‌گیرند که حدود ۴۵۰ نفرشان سیگاری‌اند.", "فقط با اندازه‌گیری معلوم می‌شود: دست کم دو ماه، در فصل گرمایش (اکتبر تا آوریل). سطح مرجع ۲۰۰ بکرل در متر مکعب است، و هرچه پایین‌تر بهتر.", "در خانهٔ اجاره‌ای مسئولیت با صاحبخانه است؛ نتیجهٔ آخرین اندازه‌گیری را بپرسید. بستن دریچه‌های هوا رادون را بیشتر می‌کند."], "sumSv": ["Radon är en naturlig gas från marken utan lukt och färg. Strålsäkerhetsmyndigheten uppskattar att cirka 500 personer per år får lungcancer av radon i bostaden, varav cirka 450 är rökare.", "Bara mätning visar halten: minst två månader under eldningssäsongen (oktober–april). Referensnivån är 200 Bq/m³ – ju lägre desto bättre.", "I hyresrätt ansvarar hyresvärden – fråga efter senaste mätningen. Stängda ventiler kan höja radonhalten."], "taskFa": "اگر خانه مال خودتان است، همین زمستان اندازه‌گیری رادون سفارش بدهید؛ اگر مستأجرید، نتیجهٔ آخرین اندازه‌گیری را از صاحبخانه بپرسید.", "taskSv": "Beställ en radonmätning i vinter om du äger bostaden, eller fråga hyresvärden om senaste mätresultatet.", "lines": [["مجری", "قسمت سوم: رادون، خطر نامرئی. درود به همه‌ی شنوندگان. امروز می‌خوایم درباره‌ی چیزی حرف بزنیم که نه بو داره، نه رنگ، نه مزه، ولی تو خیلی از خونه‌های سوئد هست: رادون. کارشناس عزیز، خوش اومدین."], ["کارشناس", "ممنونم. و حدس می‌زنم خیلی از شنوندگان ما حتی اسمشم نشنیدن، چون تو ایران کمتر درباره‌ش حرف زده می‌شه. ولی تو سوئد موضوع جدیه."], ["مجری", "اصلاً رادون چیه؟"], ["کارشناس", "رادون یه گاز طبیعیه که از زمین میاد؛ از خاک و سنگ زیر خونه‌ها، و تو بعضی جاها از آب چاه یا مصالح ساختمونی، مثلاً یه نوع بتن قدیمی به اسم بتن آبی. این گاز رادیواکتیوه و وقتی مدت طولانی تو هوای خونه نفسش کنیم، به ریه آسیب می‌زنه."], ["مجری", "چقدر خطرناکه؟"], ["کارشناس", "اداره‌ی ایمنی پرتو سوئد برآورد کرده که هر سال حدود پونصد نفر تو سوئد به خاطر رادون خونه سرطان ریه می‌گیرن. و نکته‌ی مهم اینه که حدود چهارصد و پنجاه نفر از اینا سیگاری‌ان. یعنی سیگار و رادون با هم، خطر رو خیلی بیشتر می‌کنن."], ["مجری", "پس برای سیگاری‌ها یه دلیل دیگه برای ترک."], ["کارشناس", "دقیقاً. و حتی دود سیگار تو خونه برای بقیه‌ی خونواده هم این خطر رو بیشتر می‌کنه."], ["مجری", "از کجا بفهمیم خونه‌مون رادون داره؟"], ["کارشناس", "فقط با اندازه‌گیری. چون نه می‌شه دیدش، نه بوش کرد. اندازه‌گیری هم ساده و ارزونه: چند تا قوطی کوچیک سفارش می‌دین، تو خونه می‌ذارین، و بعد برای آزمایشگاه پست می‌کنین."], ["مجری", "هر وقت می‌شه اندازه گرفت؟"], ["کارشناس", "نه، اینجا یه نکته‌ی مهم هست. اندازه‌گیری باید تو فصل گرمایش باشه، یعنی از اول اکتبر تا آخر آوریل، و دست کم دو ماه طول بکشه. چون وقتی بیرون سرده و تو خونه گرم، هوای زیر خونه بیشتر به داخل کشیده می‌شه. یعنی همین الان، وسط زمستون، بهترین وقتشه."], ["مجری", "و چه عددی خوبه؟"], ["کارشناس", "رادون رو با یه واحد به اسم بکرل در متر مکعب می‌سنجن. سطح مرجع سوئد دویست بکرله. اگه بیشتر بود، باید کاری کرد. ولی اداره‌های ایمنی پرتو کشورهای شمال اروپا توصیه می‌کنن تا جای ممکن پایین‌تر، حتی زیر صد باشه."], ["مجری", "و اگه بالا بود؟"], ["کارشناس", "راه‌حل داره. معمولاً با بهتر کردن تهویه یا با یه سیستم مخصوص که هوای زیر خونه رو بیرون می‌کشه، پایین میاد. برای این کار باید با یه متخصص مشورت کرد."], ["مجری", "و ما که تو آپارتمان اجاره‌ای زندگی می‌کنیم؟"], ["کارشناس", "تو آپارتمان، خطر بیشتر برای طبقه‌ی همکف و زیرزمینه، یا ساختمون‌هایی که با بتن آبی ساخته شدن. اونجا مسئولیت با صاحبخونه‌ست. می‌تونین بپرسین آخرین بار کِی رادون اندازه گرفته شده و نتیجه‌ش چی بوده. اگه بیشتر از ده سال گذشته یا ساختمون بازسازی شده، اندازه‌گیری دوباره توصیه می‌شه. و یادتون باشه: بستن دریچه‌های هوا، رادون رو بیشتر می‌کنه."], ["مجری", "یه تمرین؟"], ["کارشناس", "اگه خونه‌ی خودتونه و تا حالا رادون اندازه نگرفتین، همین زمستون اندازه‌گیری رو سفارش بدین. اگه مستأجرین، از صاحبخونه بپرسین نتیجه‌ی آخرین اندازه‌گیری رادون چی بوده."], ["مجری", "خیلی ممنون از شما. عزیزان، قسمت بعد درباره‌ی دمای خونه حرف می‌زنیم؛ هم برای سلامت، هم برای جیب. تا قسمت بعد، مواظب خودتون باشین. تا دیداری دیگر!"], ["کارشناس", "بله، تا دیداری دیگر!"]]}, {"n": "۴", "fa": "دمای خانه، سلامت و صرفه‌جویی", "sv": "Temperatur, hälsa och sparande", "src": "seda/04.mp3", "dur": 180, "chips": [["دما", "Temperatur"], ["گرما", "Värme"], ["صرفه‌جویی", "Spara"]], "sumFa": ["دمای توصیه‌شده ۲۰ تا ۲۳ درجه. زیر ۱۸ درجه از نظر بهداشتی مشکل است؛ برای افراد حساس حد پایین ۲۰ درجه است. اگر زیر ۲۰ است، صاحبخانه باید بررسی کند.", "حداکثر توصیه‌شده: ۲۶ درجه در تابستان و ۲۴ درجه در بقیهٔ سال.", "هر یک درجه کمتر حدود ۵٪ انرژی گرمایش کمتر. جلوی شوفاژ را باز بگذارید، شب پرده بکشید و درزها را بگیرید."], "sumSv": ["Rekommenderad temperatur är 20–23 grader. Under 18 grader är en olägenhet för hälsan; för känsliga grupper är gränsen 20 grader. Under 20 grader bör hyresvärden utreda orsaken.", "Rekommenderad högsta temperatur: 26 grader på sommaren och 24 grader resten av året.", "En grad lägre sparar ungefär fem procent uppvärmningsenergi. Ställ inget framför elementen, dra för gardinerna på kvällen och täta dragen."], "taskFa": "یک دماسنج در نشیمن و اتاق خواب بگذارید و دمای واقعی خانه را ببینید.", "taskSv": "Ställ en termometer i vardagsrummet och sovrummet och se den verkliga temperaturen.", "lines": [["مجری", "قسمت چهارم: دمای خونه، سلامت و صرفه‌جویی. درود به همه‌ی شنوندگان. تو هر خونه‌ای یه نفر هست که همیشه سردشه و یه نفر که همیشه گرمش. امروز می‌خوایم ببینیم دمای درست خونه چقدره. کارشناس عزیز، خوش اومدین."], ["کارشناس", "(می‌خندد) ممنونم. آره، این دعوای همیشگی خونواده‌هاست. ولی خوشبختانه اداره‌ی بهداشت عمومی سوئد درباره‌ش راهنمایی روشن داده."], ["مجری", "خب، چقدر؟"], ["کارشناس", "دمای توصیه‌شده برای خونه، حدود بیست تا بیست و سه درجه‌ست. ولی یه عدد دیگه هم مهمه: هجده. اگه دمای خونه کمتر از هجده درجه باشه، از نظر بهداشتی مشکل حساب می‌شه. برای آدم‌های حساس، مثل سالمندها، بیمارها یا بچه‌های کوچیک، این حد پایین بیست درجه‌ست."], ["مجری", "و اگه خونه‌ی ما سرده؟"], ["کارشناس", "اگه مستأجرین، وقتی دما زیر بیست درجه‌ست، صاحبخونه باید بررسی کنه چرا. اول یه دماسنج وسط اتاق بذارین، دور از پنجره و شوفاژ، حدود یک متر بالاتر از زمین، چند روز یادداشت کنین، و بعد گزارش بدین. فقط یادتون باشه اول پاییز ممکنه چند روز یا چند هفته دما به بیست نرسه."], ["مجری", "و گرمای زیاد چی؟ تابستون‌ها هم بعضی خونه‌ها خیلی گرم می‌شن."], ["کارشناس", "آره، و این تازه‌ست. اداره‌ی بهداشت عمومی تو راهنمای جدیدش به گرما هم توجه کرده، چون موج گرما بیشتر شده. حداکثر توصیه‌شده تو تابستون بیست و شش درجه‌ست و بقیه‌ی سال بیست و چهار. برای سالمندها و بیمارها، گرمای زیاد خیلی خطرناکه."], ["مجری", "حالا بریم سراغ جیب. کم کردن دما چقدر صرفه‌جویی داره؟"], ["کارشناس", "یه قاعده‌ی معروف هست: هر یه درجه کمتر، حدود پنج درصد انرژی گرمایش کمتر. ولی نه زیر حد سلامت. مثلاً اگه خونه‌تون بیست و چهار درجه‌ست، اومدن به بیست و دو هم راحته هم به‌صرفه."], ["مجری", "و راه‌های دیگه برای اینکه با دمای کمتر هم گرم باشیم؟"], ["کارشناس", "چند تا ترفند ساده. جلوی شوفاژ مبل یا پرده‌ی بلند نذارین، چون گرما رو حبس می‌کنه. شب‌ها پرده‌ها رو بکشین. کوران پنجره و در رو با نوار درزگیر بگیرین. اتاق خواب می‌تونه یه کم خنک‌تر از نشیمن باشه؛ خیلیا تو هوای خنک‌تر بهتر می‌خوابن. و البته جوراب و لباس گرم تو خونه هم یه راه قدیمی و خوبه."], ["مجری", "و هوای خشک زمستون؟ خیلیا شکایت دارن گلوشون خشک می‌شه."], ["کارشناس", "تو زمستون هوای سرد بیرون رطوبت کمی داره و وقتی گرم می‌شه، هوای خونه خشک‌تر حس می‌شه. این طبیعیه. آب کافی بخورین، و قبل از اینکه دستگاه مرطوب‌کننده بخرین، فکر کنین، چون رطوبت زیاد هم همون مشکل کپک رو میاره که قسمت دوم گفتیم. اگه استفاده می‌کنین، تمیز نگهش دارین."], ["مجری", "یه تمرین؟"], ["کارشناس", "این هفته یه دماسنج تو نشیمن و اتاق خواب بذارین و ببینین دمای خونه‌تون واقعاً چنده. اگه بالای بیست و سه‌ست، یه درجه کمش کنین؛ اگه زیر هجده‌ست، به صاحبخونه خبر بدین."], ["مجری", "خیلی ممنون از شما. عزیزان، قسمت بعد که قسمت آخره، می‌بینیم وقتی خونه مشکل داره، از کی کمک بخوایم. تا قسمت بعد، مواظب خودتون باشین. تا دیداری دیگر!"], ["کارشناس", "بله، تا دیداری دیگر!"]]}, {"n": "۵", "fa": "وقتی خانه مشکل دارد، از چه کسی کمک بخواهیم", "sv": "Var du får hjälp när bostaden har problem", "src": "seda/05.mp3", "dur": 219, "chips": [["کمک", "Hjälp"], ["گزارش خرابی", "Felanmälan"], ["کمون", "Kommun"]], "sumFa": ["مستأجر حق خانهٔ سالم دارد: دمای مناسب، تهویهٔ درست، بدون کپک و حشره. قدم اول همیشه گزارش کتبی خرابی (felanmälan) با عکس و تاریخ به صاحبخانه است.", "اگر کاری نشد: انجمن مستأجران (Hyresgästföreningen) مشاوره می‌دهد و دفتر بهداشت محیط کمون (miljö- och hälsoskyddskontor) می‌تواند صاحبخانه را موظف به تعمیر کند. برای کاهش اجاره، هیئت رسیدگی به اجاره (hyresnämnden) هست.", "آپارتمان ملکی: هیئت‌مدیرهٔ انجمن ساختمان. خانهٔ ویلایی: مسئولیت با خودتان است؛ بیمه، کمون و مشاوران انرژی کمون کمک می‌کنند."], "sumSv": ["Hyresgästen har rätt till en hälsosam bostad. Första steget är alltid en skriftlig felanmälan med bild och datum.", "Händer inget: Hyresgästföreningen ger råd och kommunens miljö- och hälsoskyddskontor kan förelägga hyresvärden. För hyresnedsättning finns hyresnämnden.", "Bostadsrätt: kontakta styrelsen. Villa: du ansvarar själv – försäkringsbolaget, kommunen och den kommunala energirådgivningen kan hjälpa."], "taskFa": "ببینید صاحبخانه‌تان چطور گزارش خرابی می‌گیرد و اسم و شمارهٔ دفتر بهداشت محیط کمون‌تان را یادداشت کنید.", "taskSv": "Ta reda på hur din hyresvärd tar emot felanmälningar och skriv upp kontaktuppgifter till kommunens miljö- och hälsoskyddskontor.", "lines": [["مجری", "قسمت پنجم و آخر: وقتی خونه مشکل داره، از کی کمک بخوایم؟ درود به همه‌ی شنوندگان. تو این مجموعه درباره‌ی تهویه، کپک، رادون و دما حرف زدیم. امروز می‌خوایم ببینیم اگه یکی از این مشکلات رو داشتیم، دقیقاً باید چی‌کار کنیم. کارشناس عزیز، خوش اومدین."], ["کارشناس", "ممنونم. و اولین سؤال اینه: شما تو چه جور خونه‌ای زندگی می‌کنین؟ چون جواب برای مستأجر، صاحب آپارتمان ملکی و صاحب خونه‌ی ویلایی فرق داره."], ["مجری", "با مستأجرها شروع کنیم، چون بیشتر شنوندگان ما مستأجرن."], ["کارشناس", "مستأجر حق داره خونه‌ای داشته باشه که سالم باشه: دمای مناسب، تهویه‌ی درست، بدون کپک و آسیب رطوبتی، و بدون حشره و موش. نگهداری از خونه در طول اجاره هم با صاحبخونه‌ست. پس قدم اول همیشه گزارش خرابی به صاحبخونه‌ست."], ["مجری", "چطوری گزارش بدیم؟"], ["کارشناس", "کتبی. بیشتر شرکت‌های صاحبخونه یه فرم روی سایت یا اپ دارن که بهش می‌گن felanmälan. اگه نداشتن، ایمیل بزنین. مشکل رو دقیق بنویسین، عکس بذارین، و تاریخ رو یادداشت کنین. اگه با تلفن گزارش دادین، بعدش یه ایمیل کوتاه بفرستین که «امروز به شما زنگ زدم و درباره‌ی فلان مشکل گفتم». این سابقه بعداً خیلی به کار میاد."], ["مجری", "و اگه صاحبخونه جواب نداد یا کاری نکرد؟"], ["کارشناس", "دو تا راه اصلی هست. یکی انجمن مستأجران، که بهش می‌گن Hyresgästföreningen. اونا به اعضاشون مشاوره می‌دن و کمک می‌کنن. دوم، دفتر بهداشت محیط کمون، یعنی miljö- och hälsoskyddskontor. این دفتر بر سلامت محیط خونه‌ها نظارت داره. اگه صاحبخونه با وجود گزارش شما کاری نکنه، می‌تونین به این دفتر شکایت کنین. اونا معمولاً میان خونه رو بررسی می‌کنن، و می‌تونن صاحبخونه رو موظف به تعمیر کنن و حتی جریمه بذارن."], ["مجری", "شکایت به کمون هزینه داره؟"], ["کارشناس", "برای مستأجر معمولاً نه. و یه راه سوم هم هست: اگه خونه مدت زیادی ایراد داشته، مستأجر ممکنه حق کاهش اجاره داشته باشه. برای این موضوع می‌شه به هیئت رسیدگی به اجاره، یعنی hyresnämnden، مراجعه کرد. اینجا خوبه اول با انجمن مستأجران مشورت کنین."], ["مجری", "و کسایی که آپارتمان ملکی دارن؟"], ["کارشناس", "اگه تو آپارتمان ملکی، یعنی bostadsrätt، زندگی می‌کنین، مشکلات ساختمون، مثل تهویه‌ی مشترک یا رادون، معمولاً با هیئت‌مدیره‌ی انجمن ساختمونه. پس به هیئت‌مدیره گزارش بدین. داخل خود آپارتمان، بعضی مسئولیت‌ها با خودتونه؛ قرارداد و اساسنامه‌ی انجمن اینو مشخص می‌کنه."], ["مجری", "و صاحب خونه‌ی ویلایی؟"], ["کارشناس", "اونجا مسئولیت کامل با خودتونه. ولی تنها نیستین. می‌تونین از شرکت بیمه‌تون مشورت بگیرین، و دفتر بهداشت محیط کمون هم معمولاً راهنمایی می‌کنه. خیلی از کمون‌ها مشاور انرژی رایگان هم دارن که درباره‌ی تهویه و گرمایش کمک می‌کنن."], ["مجری", "یه جمع‌بندی برای کل مجموعه؟"], ["کارشناس", "هوا رو جریان بدین و دریچه‌ها رو نبندین. کپک رو جدی بگیرین. رادون رو اندازه بگیرین. دما رو نه خیلی پایین نگه دارین، نه خیلی بالا. و وقتی مشکلی هست، ساکت نمونین: کتبی گزارش بدین، و اگه کاری نشد، می‌دونین از کجا کمک بخواین."], ["مجری", "و تمرین آخر؟"], ["کارشناس", "ببینین صاحبخونه‌تون چطور گزارش خرابی می‌گیره، و اسم و شماره‌ی دفتر بهداشت محیط کمونتونو یه جا یادداشت کنین. امیدوارم هیچ‌وقت لازم نشه، ولی خوبه آماده باشیم."], ["مجری", "خیلی ممنون از شما برای همه‌ی این قسمت‌ها. عزیزان، این آخرین قسمت مجموعه‌ی خونه‌ی سالم بود. اگه تجربه‌ای از مشکل خونه و حل کردنش دارین، برامون بنویسین. مواظب خودتون باشین. تا دیداری دیگر!"], ["کارشناس", "بله، تا دیداری دیگر!"]]}]</script>
+<script>
+{
+const E=JSON.parse(document.getElementById('data').textContent);
+const box=document.getElementById('eps');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+('0'+s%60).slice(-2)};
+const ICB='<svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/><text x="12" y="15.1" text-anchor="middle" font-size="5.4" letter-spacing="-.2" font-weight="700" font-family="Vazirmatn,Arial,sans-serif" fill="#fff">-10</text></svg>', ICF='<svg viewBox="0 0 24 24"><path d="M12 5V2l5 4-5 4V7a6 6 0 1 0 6 6h2a8 8 0 1 1-8-8z"/><text x="12" y="15.1" text-anchor="middle" font-size="5.4" letter-spacing="-.2" font-weight="700" font-family="Vazirmatn,Arial,sans-serif" fill="#fff">+10</text></svg>', ICST='<svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>';
+const ICP='<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>', ICS='<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+box.innerHTML=E.map((e,i)=>`
+<article class="glass ep" data-i="${i}">
+  <div class="player" style="background-image:linear-gradient(180deg,rgba(15,25,45,.4) 0%,rgba(15,25,45,0) 28%,rgba(15,25,45,0) 80%,rgba(15,25,45,.45) 100%),url(tasvir/ghesmat-${('0'+(i+1)).slice(-2)}.webp)">
+    <canvas></canvas>
+    <div class="meta"><div><div class="num" data-fa="قسمت ${fa(e.n)}" data-sv="Avsnitt ${i+1}">قسمت ${fa(e.n)}</div>
+      <div class="title" data-fa="${esc(e.fa)}" data-sv="${esc(e.sv)}">${esc(e.fa)}</div></div></div>
+    <audio src="${esc(e.src)}" preload="none"></audio>
+    <div class="cbar">
+      <div class="track"><div class="fill"></div></div>
+      <div class="crow">
+        <button data-a="play" aria-label="پخش">${ICP}</button>
+        <button data-a="back" aria-label="۱۰ ثانیه عقب">${ICB}</button>
+        <button data-a="fwd" aria-label="۱۰ ثانیه جلو">${ICF}</button>
+        <span class="time">0:00 / ${fmt(e.dur)}</span>
+      </div>
+    </div>
+  </div>
+  <div class="ep-body">
+    <div class="chips">${e.chips.map(c=>`<span class="chip" data-fa="${esc(c[0])}" data-sv="${esc(c[1])}">${esc(c[0])}</span>`).join('')}</div>
+    <div class="blk sum"><h3 data-fa="در یک نگاه" data-sv="I korthet">در یک نگاه</h3>
+      <ul class="fa-only">${e.sumFa.map(s=>'<li>'+esc(s)+'</li>').join('')}</ul>
+      <ul class="sv-only">${e.sumSv.map(s=>'<li>'+esc(s)+'</li>').join('')}</ul></div>
+    <div class="blk task"><h3 data-fa="یک تمرین" data-sv="En övning">یک تمرین</h3>
+      <p class="fa-only" style="margin:0">${esc(e.taskFa)}</p><p class="sv-only" style="margin:0">${esc(e.taskSv)}</p></div>
+    <button class="more" data-fa="بیشتر بخوانید: متن کامل گفت‌وگو" data-sv="Läs mer: hela samtalet (på persiska)">بیشتر بخوانید: متن کامل گفت‌وگو</button>
+    <div class="script" dir="rtl" lang="fa"><p class="sv-note sv-only" dir="ltr" lang="sv">Samtalet är på persiska.</p>
+      ${e.lines.map(l=>`<p><b class="${l[0]==='کارشناس'?'k':''}">${esc(l[0])}:</b> ${esc(l[1])}</p>`).join('')}</div>
+  </div>
+</article>`).join('');
+
+let ac=null, cur=null, idle=0;
+const eps=[...box.querySelectorAll('.ep')].map(el=>{
+  const o={el,aud:el.querySelector('audio'),cv:el.querySelector('canvas'),fill:el.querySelector('.fill'),time:el.querySelector('.time'),track:el.querySelector('.track'),an:null,data:null};
+  o.ctx=o.cv.getContext('2d');return o;
+});
+function size(){eps.forEach(o=>{const r=o.cv.getBoundingClientRect(),d=window.devicePixelRatio||1;o.cv.width=r.width*d;o.cv.height=r.height*d})}
+window.addEventListener('resize',size);size();
+function hook(o){
+  if(o.an) return;
+  try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    const src=ac.createMediaElementSource(o.aud); o.an=ac.createAnalyser(); o.an.fftSize=256; o.an.smoothingTimeConstant=.8;
+    src.connect(o.an); o.an.connect(ac.destination); o.data=new Uint8Array(o.an.frequencyBinCount);
+  }catch(e){o.an=null}
+}
+function drawOne(o){
+  const c=o.ctx,w=o.cv.width,h=o.cv.height,n=48,gap=w/n,base=h-52*(window.devicePixelRatio||1);
+  c.clearRect(0,0,w,h); const live=o.an&&!o.aud.paused; if(live) o.an.getByteFrequencyData(o.data);
+  for(let i=0;i<n;i++){
+    const v=live?o.data[Math.floor(i*o.data.length*0.7/n)]/255:0.08+0.05*Math.sin(idle+i*0.45);
+    const bh=Math.max(4,v*h*0.32),x=i*gap+gap*0.25,bw=gap*0.5,r=bw/2;
+    const g=c.createLinearGradient(0,base-bh,0,base); g.addColorStop(0,'rgba(159,227,214,.95)'); g.addColorStop(1,'rgba(196,182,240,.35)');
+    c.fillStyle=g; c.beginPath(); c.moveTo(x,base); c.lineTo(x,base-bh+r); c.arc(x+r,base-bh+r,r,Math.PI,0); c.lineTo(x+bw,base); c.closePath(); c.fill();
+  }
+}
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function loop(){idle+=0.03;eps.forEach(o=>{if(!still||!o.aud.paused)drawOne(o)});requestAnimationFrame(loop)}
+eps.forEach(drawOne); loop();
+function toggle(o){
+  hook(o); if(ac&&ac.state==='suspended') ac.resume();
+  if(o.aud.paused){ eps.forEach(x=>{if(x!==o&&!x.aud.paused)x.aud.pause()}); o.aud.play().catch(()=>{}); } else o.aud.pause();
+}
+eps.forEach(o=>{
+  o.el.querySelector('.player').addEventListener('click',ev=>{if(!ev.target.closest('.cbar'))toggle(o)});
+  const mainB=o.el.querySelector('.crow [data-a=play]');
+  o.aud.addEventListener('play',()=>{mainB.innerHTML=ICS;mainB.setAttribute('aria-label','مکث');o.el.classList.add('playing')});
+  o.aud.addEventListener('pause',()=>{mainB.innerHTML=ICP;mainB.setAttribute('aria-label','پخش');o.el.classList.remove('playing')});
+  o.aud.addEventListener('ended',()=>{o.aud.currentTime=0});
+  const ready=fn=>{if(o.aud.readyState<1){o.aud.addEventListener('loadedmetadata',fn,{once:true});o.aud.load()}else fn()};
+  const seekBy=d=>ready(()=>{o.aud.currentTime=Math.max(0,Math.min((o.aud.duration||0)-0.2,o.aud.currentTime+d))});
+  o.el.querySelector('.crow').addEventListener('click',ev=>{
+    ev.stopPropagation();const b=ev.target.closest('button');if(!b)return;const a=b.dataset.a;
+    if(a==='play') toggle(o);
+    else if(a==='back') seekBy(-10);
+    else if(a==='fwd') seekBy(10);
+  });
+  o.aud.addEventListener('timeupdate',()=>{const d=o.aud.duration||E[+o.el.dataset.i].dur;o.fill.style.width=(o.aud.currentTime/d*100)+'%';o.time.textContent=fmt(o.aud.currentTime)+' / '+fmt(d)});
+  o.track.addEventListener('click',ev=>{
+    ev.stopPropagation(); const r=o.track.getBoundingClientRect(); const p=Math.max(0,Math.min(1,(ev.clientX-r.left)/r.width));
+    ready(()=>{o.aud.currentTime=p*o.aud.duration});
+  });
+  const more=o.el.querySelector('.more'), sc=o.el.querySelector('.script');
+  more.addEventListener('click',()=>{const open=sc.classList.toggle('open');
+    more.dataset.fa=open?'بستن متن':'بیشتر بخوانید: متن کامل گفت‌وگو'; more.dataset.sv=open?'Stäng texten':'Läs mer: hela samtalet (på persiska)';
+    more.textContent=document.documentElement.lang==='sv'?more.dataset.sv:more.dataset.fa});
+});
+function setLang(l){
+  const h=document.documentElement; h.lang=l; h.dir=l==='sv'?'ltr':'rtl';
+  document.querySelectorAll('[data-fa]').forEach(el=>{if(!el.classList.contains('bzg-attr'))el.textContent=el.dataset[l]});
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+  try{localStorage.setItem('lang',l)}catch(e){}
+}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+try{if(localStorage.getItem('lang')==='sv')setLang('sv')}catch(e){}
+}
+</script>
+</body>
+</html>
