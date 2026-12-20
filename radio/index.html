@@ -141,19 +141,22 @@ function clock(){let ms;
 /* which items each night: an item starts before 21:00 and must end by 21:08 */
 const starts=[0];
 function dayStart(day){day=((day%1e5)+1e5)%1e5;while(starts.length<=day){let i=starts[starts.length-1],t=0;while(t<LEN&&t+IT[i][4]<=MAXEND){t+=IT[i][4];i=(i+1)%N}starts.push(i)}return starts[day]}
-function night(day){const out=[];let i=dayStart(day),t=0;while(t<LEN&&t+IT[i][4]<=MAXEND){out.push({i,at:t,d:IT[i][4]});t+=IT[i][4];i=(i+1)%N}return out}
-function state(){const c=clock(),rel=c.sec-START,list=night(c.day),end=list.length?list[list.length-1].at+list[list.length-1].d:0;
- if(rel>=0&&rel<end){const k=list.findIndex(x=>rel<x.at+x.d);return{live:true,day:c.day,list,k,off:rel-list[k].at,rel}}
- const next=rel<0?c.day:c.day+1, wait=rel<0?-rel:86400-c.sec+START;return{live:false,day:next,list:night(next),wait}}
+/* one-time extra broadcast: 2026-12-20 (day -1) 23:00-24:00, using the program of night 4 */
+const EXTRA={'-1':{start:23*3600,len:3600,use:4}};
+function win(day){const x=EXTRA[day];return x?{start:x.start,len:x.len,from:x.use}:{start:START,len:LEN,from:day}}
+function night(day){const w=win(day),out=[];let i=dayStart(w.from),t=0;while(t<w.len&&t+IT[i][4]<=w.len+480){out.push({i,at:t,d:IT[i][4]});t+=IT[i][4];i=(i+1)%N}return out}
+function state(){const c=clock(),w=win(c.day),rel=c.sec-w.start,list=night(c.day),end=list.length?list[list.length-1].at+list[list.length-1].d:0;
+ if(rel>=0&&rel<end&&c.sec<86400){const k=list.findIndex(x=>rel<x.at+x.d);return{live:true,day:c.day,start:w.start,list,k,off:rel-list[k].at,rel}}
+ const next=rel<0?c.day:c.day+1,nw=win(next),wait=rel<0?-rel:86400-c.sec+nw.start;return{live:false,day:next,start:nw.start,list:night(next),wait}}
 /* ui */
 const au=$('au'),pbtn=$('pbtn');let playing=false,curKey=null,listenSec=0,lastTick=0,marks={},sid=Math.random().toString(36).slice(2,12);
 const ICP='<path d="M7 4.5v15l12-7.5z"/>',ICS='<path d="M6 5h12v14H6z"/>';
 function secName(s){return (SEC[s]||[s,s])[L()]}
 function setIcon(){$('pico').innerHTML=playing?ICS:ICP;pbtn.setAttribute('aria-label',playing?(L()?'Stoppa':'توقف'):(L()?'Spela':'پخش'))}
 function renderProg(st){
- const tonight=st.live||clock().sec<START;
+ const tonight=st.live||st.day===clock().day;
  $('progh').textContent=tonight?(L()?'Kvällens program':'برنامهٔ امشب'):(L()?'Programmet i morgon kväll':'برنامهٔ فردا شب');
- $('prog').innerHTML=st.list.map((x,j)=>{const it=IT[x.i];return `<li class="${st.live?(j===st.k?'cur':(j<st.k?'done':'')):''}"><span class="t">${hm(START+x.at)}</span><span class="x"><b>${esc(it[2+L()])}</b><span>${esc(secName(it[0]))}</span></span></li>`}).join('')}
+ $('prog').innerHTML=st.list.map((x,j)=>{const it=IT[x.i];return `<li class="${st.live?(j===st.k?'cur':(j<st.k?'done':'')):''}"><span class="t">${hm(st.start+x.at)}</span><span class="x"><b>${esc(it[2+L()])}</b><span>${esc(secName(it[0]))}</span></span></li>`}).join('')}
 function show(st){
  const card=$('card');card.classList.toggle('live',st.live);
  $('badge').textContent=st.live?(L()?'Direkt nu':'در حال پخش'):(L()?'Ingen sändning just nu':'الان پخش نداریم');

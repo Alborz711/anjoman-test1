@@ -959,7 +959,7 @@ html[dir="ltr"] .ft-news input{border-radius:12px 0 0 12px}html[dir="ltr"] .ft-n
  <h1 class="bn-tt"><b>انجمن ایرانیان سوندبی‌بری</b><small>Iranska Föreningen i Sundbyberg</small></h1>
  <button type="button" class="bn-lang" id="lang2" aria-label="Språk / زبان">Svenska</button>
  <a class="bn-radio" id="bnradio" href="radio/index.html"><i></i><span data-fa="رادیو انجمن" data-sv="Föreningsradion">رادیو انجمن</span></a>
- <script>(function(){try{var p={};new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Stockholm",hour:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});if(+p.hour===20||+p.hour===21)document.getElementById("bnradio").classList.add("live")}catch(e){}})();</script>
+ <script>(function(){try{var p={};new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Stockholm",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});if(+p.hour===20||+p.hour===21||(p.year+p.month+p.day==="20261220"&&+p.hour===23))document.getElementById("bnradio").classList.add("live")}catch(e){}})();</script>
  <p class="bn-wl" data-fa="خوش آمدید" data-sv="Välkommen">خوش آمدید</p>
 </div>
 <!-- ===== festbar markup: start ===== -->
