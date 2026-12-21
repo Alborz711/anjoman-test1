@@ -97,6 +97,16 @@ background:linear-gradient(160deg,rgba(255,255,255,.82),rgba(255,255,255,.5));bo
 .btn.alt{background:linear-gradient(135deg,#ffd45e,var(--saffron));color:#3a2600}
 .result{text-align:center;display:grid;gap:10px}
 .result .big{font-family:"Lalezar","Vazirmatn",sans-serif;font-size:46px;color:var(--lapis)}
+/* بنر */
+.banner{position:relative;overflow:hidden;border-radius:24px;aspect-ratio:1200/420;min-height:190px;box-shadow:0 14px 34px rgba(20,40,126,.3);border:1px solid rgba(255,255,255,.7);isolation:isolate}
+.banner .bn-bg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bn-w text{animation:bnf 9s ease-in-out infinite alternate}
+@keyframes bnf{from{transform:translateY(-4px)}to{transform:translateY(5px)}}
+.bn-txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:0 16px;color:#fff;padding-bottom:3%}
+.bn-txt h2{margin:0;font-family:"Lalezar","Vazirmatn",sans-serif;font-weight:400;font-size:clamp(30px,8.4vw,72px);line-height:1.15;color:#fff;text-shadow:0 2px 0 #e2a400,0 4px 16px rgba(10,20,70,.6)}
+html[lang="sv"] .bn-txt h2{font-family:"Vazirmatn",sans-serif;font-weight:900;letter-spacing:-.5px}
+.bn-txt p{margin:0;font-size:clamp(12.5px,2.6vw,19px);font-weight:700;opacity:.95;text-shadow:0 1px 6px rgba(10,20,70,.6)}
+@media(prefers-reduced-motion:reduce){.bn-w text{animation:none}}
 footer{text-align:center;font-size:12.5px;color:var(--mute);padding:8px 0 4px}
 @media(prefers-reduced-motion:reduce){.card,.prog i{transition:none}}
 </style>
@@ -111,6 +121,7 @@ footer{text-align:center;font-size:12.5px;color:var(--mute);padding:8px 0 4px}
 </header>
 
 <main>
+  <section class="banner" aria-labelledby="bnT"><svg class="bn-bg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><linearGradient id="bnG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14287e"/><stop offset=".5" stop-color="#1d3fbb"/><stop offset="1" stop-color="#008f84"/></linearGradient><radialGradient id="bnS" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffb400" stop-opacity=".55"/><stop offset="1" stop-color="#ffb400" stop-opacity="0"/></radialGradient><radialGradient id="bnR" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff3d6e" stop-opacity=".45"/><stop offset="1" stop-color="#ff3d6e" stop-opacity="0"/></radialGradient><pattern id="bnP" width="90" height="90" patternUnits="userSpaceOnUse"><g fill="none" stroke="#fff" stroke-opacity=".09" stroke-width="1.4"><rect x="25" y="25" width="40" height="40"/><rect x="25" y="25" width="40" height="40" transform="rotate(45 45 45)"/><circle cx="45" cy="45" r="9"/><path d="M0 45H16M74 45H90M45 0V16M45 74V90"/></g></pattern><linearGradient id="bnL" x1="0" x2="1"><stop offset="0" stop-color="#ffcf4d" stop-opacity="0"/><stop offset=".5" stop-color="#ffcf4d"/><stop offset="1" stop-color="#ffcf4d" stop-opacity="0"/></linearGradient></defs><rect width="1200" height="420" fill="url(#bnG)"/><rect width="1200" height="420" fill="url(#bnP)"/><circle cx="1080" cy="40" r="260" fill="url(#bnS)"/><circle cx="90" cy="400" r="240" fill="url(#bnR)"/><g class="bn-w" font-family="Lalezar,Vazirmatn,sans-serif" fill="#fff" direction="rtl" text-anchor="middle"><text x="1102" y="182" font-size="30" fill-opacity="0.1" style="animation-delay:-1.8s">آذرخش</text><text x="960" y="74" font-size="22" fill-opacity="0.1" style="animation-delay:-2.8s">پگاه</text><text x="280" y="71" font-size="44" fill-opacity="0.24" style="animation-delay:-2.7s">شکیب</text><text x="92" y="349" font-size="26" fill-opacity="0.18" style="animation-delay:-6.8s">پرنیان</text><text x="149" y="296" font-size="30" fill-opacity="0.1" style="animation-delay:-2.6s">سپنج</text><text x="172" y="191" font-size="22" fill-opacity="0.18" style="animation-delay:-4.5s">نیوشیدن</text><text x="127" y="241" font-size="52" fill-opacity="0.18" style="animation-delay:-1.6s">گیتی</text><text x="765" y="398" font-size="30" fill-opacity="0.24" style="animation-delay:-3.1s">خجسته</text><text x="843" y="359" font-size="30" fill-opacity="0.18" style="animation-delay:-0.2s">تندر</text><text x="171" y="61" font-size="44" fill-opacity="0.18" style="animation-delay:-2.3s">آوند</text><text x="1008" y="140" font-size="36" fill-opacity="0.24" style="animation-delay:-0.1s">اورنگ</text><text x="778" y="44" font-size="26" fill-opacity="0.14" style="animation-delay:-6.6s">دیهیم</text><text x="1047" y="321" font-size="36" fill-opacity="0.24" style="animation-delay:-5.0s">پسین</text><text x="487" y="77" font-size="36" fill-opacity="0.24" style="animation-delay:-1.7s">نیمروز</text><text x="253" y="394" font-size="22" fill-opacity="0.24" style="animation-delay:-4.3s">آبخوست</text><text x="40" y="94" font-size="22" fill-opacity="0.1" style="animation-delay:-8.4s">نغز</text><text x="728" y="93" font-size="26" fill-opacity="0.18" style="animation-delay:-1.0s">شیدا</text><text x="991" y="398" font-size="22" fill-opacity="0.24" style="animation-delay:-7.4s">فرجام</text><text x="621" y="367" font-size="30" fill-opacity="0.18" style="animation-delay:-3.9s">انوشه</text><text x="290" y="332" font-size="52" fill-opacity="0.14" style="animation-delay:-7.5s">پستو</text><text x="957" y="306" font-size="26" fill-opacity="0.14" style="animation-delay:-3.5s">آزرم</text><text x="1148" y="324" font-size="22" fill-opacity="0.24" style="animation-delay:-4.6s">همال</text><text x="56" y="390" font-size="22" fill-opacity="0.1" style="animation-delay:-6.2s">خنیاگر</text><text x="879" y="90" font-size="44" fill-opacity="0.14" style="animation-delay:-8.8s">ژرف</text><text x="1029" y="60" font-size="22" fill-opacity="0.14" style="animation-delay:-3.1s">آدینه</text><text x="1074" y="361" font-size="30" fill-opacity="0.14" style="animation-delay:-7.5s">گشاده‌رو</text><text x="1045" y="96" font-size="22" fill-opacity="0.18" style="animation-delay:-6.4s">اپاختر</text><text x="1128" y="78" font-size="26" fill-opacity="0.18" style="animation-delay:-5.7s">پژمان</text><text x="1126" y="134" font-size="22" fill-opacity="0.14" style="animation-delay:-3.6s">انباز</text></g><rect x="380" y="318" width="440" height="3" rx="1.5" fill="url(#bnL)"/><g fill="#ffcf4d"><rect x="594" y="313" width="12" height="12" transform="rotate(45 600 319)"/></g></svg><div class="bn-txt"><h2 id="bnT"></h2><p id="bnSub"></p></div></section>
   <p class="intro" id="intro"></p>
 
   <section class="glass today" id="today" aria-live="polite"></section>
@@ -231,14 +242,14 @@ var W=[
 ];
 
 var T={
-fa:{ttl:"واژه‌های فراموش‌شده",intro:"واژه‌هایی زیبا که روزگاری بر زبان نیاکان ما بود و امروز کمتر شنیده می‌شود. هر کارت را بزنید تا معنی، نمونهٔ جمله و برگردان سوئدی آن را ببینید — و بکوشید یکی‌دو تا را دوباره به کار ببرید.",
+fa:{ttl:"واژه‌های فراموش‌شده",bn:"واژه‌های فراموش‌شده",bnS:"واژه‌های کهنِ فارسی را دوباره به زبان بیاوریم",intro:"واژه‌هایی زیبا که روزگاری بر زبان نیاکان ما بود و امروز کمتر شنیده می‌شود. هر کارت را بزنید تا معنی، نمونهٔ جمله و برگردان سوئدی آن را ببینید — و بکوشید یکی‌دو تا را دوباره به کار ببرید.",
  today:"واژهٔ امروز",list:"واژه‌نامه",quiz:"بازیابی واژه",q:"جست‌وجوی واژه یا معنی…",all:"همه",count:function(n){return fa(n)+" واژه"},
  tap:"برای دیدن معنی بزنید",mean:"معنی",ex:"نمونه",sv:"به سوئدی",none:"واژه‌ای پیدا نشد.",
  qq:"معنی این واژه کدام است؟",of:function(a,b){return "پرسش "+fa(a)+" از "+fa(b)},score:function(s){return "امتیاز: "+fa(s)},
  right:"درست است!",wrong:"معنی درست: ",next:"پرسش بعدی",end:"دیدن نتیجه",again:"دوباره بازی کنید",res:function(s,n){return fa(s)+" از "+fa(n)},
  resTxt:function(s,n){return s===n?"همهٔ واژه‌ها را بازیافتید؛ آفرین!":s>=n*0.7?"بسیار خوب؛ گنجینهٔ واژه‌هایتان پربار است.":"هر بار که بازی کنید، واژه‌های تازه‌ای به یادتان می‌ماند."},
  foot:"انجمن ایرانیان سوندبی‌بری · پاسداشت زبان فارسی"},
-sv:{ttl:"Bortglömda persiska ord",intro:"Vackra ord som en gång fanns i våra förfäders språk men som sällan hörs i dag. Tryck på ett kort för att se betydelse, exempelmening och svensk översättning — och försök att börja använda något av dem igen.",
+sv:{ttl:"Bortglömda persiska ord",bn:"Bortglömda ord",bnS:"Låt oss väcka gamla persiska ord till liv igen",intro:"Vackra ord som en gång fanns i våra förfäders språk men som sällan hörs i dag. Tryck på ett kort för att se betydelse, exempelmening och svensk översättning — och försök att börja använda något av dem igen.",
  today:"Dagens ord",list:"Ordlista",quiz:"Ordquiz",q:"Sök ord eller betydelse…",all:"Alla",count:function(n){return n+" ord"},
  tap:"Tryck för att se betydelsen",mean:"Betydelse",ex:"Exempel",sv:"Persiskt exempel",none:"Inga ord hittades.",
  qq:"Vad betyder ordet?",of:function(a,b){return "Fråga "+a+" av "+b},score:function(s){return "Poäng: "+s},
@@ -339,7 +350,7 @@ function setLang(l){
   lang=l;var u=U(),h=document.documentElement;h.lang=l;h.dir=l==="fa"?"rtl":"ltr";store.set("lang",l);
   $("bFa").setAttribute("aria-pressed",l==="fa");$("bSv").setAttribute("aria-pressed",l==="sv");
   $("ttl").textContent=u.ttl;document.title=u.ttl+(l==="fa"?" · انجمن ایرانیان سوندبی‌بری":" · Iranska föreningen i Sundbyberg");
-  $("intro").textContent=u.intro;$("mList").textContent=u.list;$("mQuiz").textContent=u.quiz;$("q").placeholder=u.q;$("foot").textContent=u.foot;
+  $("intro").textContent=u.intro;$("bnT").textContent=u.bn;$("bnSub").textContent=u.bnS;$("mList").textContent=u.list;$("mQuiz").textContent=u.quiz;$("q").placeholder=u.q;$("foot").textContent=u.foot;
   renderToday();renderChips();renderGrid();if(mode==="quiz")startQuiz();
 }
 $("bFa").onclick=function(){setLang("fa")};
