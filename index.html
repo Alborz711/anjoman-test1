@@ -1324,7 +1324,7 @@ ui();load();
 #mgfull .sk i:after{content:"";position:absolute;right:-7px;top:-5px;width:14px;height:14px;border-radius:50%;background:#f2b632}
 #mgfull .tm{position:absolute;right:20px;bottom:12px;line-height:48px;color:#fff;font-size:14px;font-variant-numeric:tabular-nums}
 </style>
-<p class="mg-sub" data-fa="موشن گرافیک ۵ دقیقه‌ای، با تکنوازی تار" data-sv="Femminuters animation med tarsolo">موشن گرافیک ۵ دقیقه‌ای، با تکنوازی تار</p>
+<p class="mg-sub" data-fa="موشن گرافیک ۵ دقیقه‌ای، با ترانهٔ «ای ایران» با صدای محمد نوری" data-sv="Femminuters animation med sången ”Ey Iran”, framförd av Mohammad Nouri">موشن گرافیک ۵ دقیقه‌ای، با ترانهٔ «ای ایران» با صدای محمد نوری</p>
 <div class="mg-frame">
 <img class="qab" src="motion/qab2.webp" alt="" width="1053" height="667">
 <div class="mg" id="mgbox">
@@ -1337,7 +1337,7 @@ ui();load();
    where the browser has no lock (iPhone, in-app browsers) the player itself is turned 90 degrees. Computers: plays in the frame. */
 var b=document.getElementById("mgplay"),box=document.getElementById("mgbox");if(!b||!box)return;
 var v=null,full=null,pushed=false;
-function mk(){if(v)return;v=document.createElement("video");v.src="motion/sverige-iran.mp4";v.poster="motion/sverige-iran-poster.webp";v.playsInline=true;v.setAttribute("playsinline","")}
+function mk(){if(v)return;v=document.createElement("video");v.src="motion/sverige-iran.mp4?v=2";v.poster="motion/sverige-iran-poster.webp";v.playsInline=true;v.setAttribute("playsinline","")}
 function play(){var p=v.play();if(p&&p.catch)p.catch(function(){})}
 function touch(){return window.matchMedia&&matchMedia("(hover:none) and (pointer:coarse)").matches}
 b.addEventListener("click",function(){mk();if(touch())open();else{v.controls=true;box.innerHTML="";box.appendChild(v);play()}});
