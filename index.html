@@ -1306,6 +1306,23 @@ ui();load();
 #mgfx .mg-play svg{width:44%;height:44%;fill:#fff;margin-left:8%}
 @media(max-width:560px){#mgfx .mg-play b{display:none}#mgfx .mg-play span{padding:4px;background:transparent;border:0;backdrop-filter:none;-webkit-backdrop-filter:none}#mgfx .mg-play{align-items:center;padding:0}}
 #mgfx .mg-play:focus-visible span{outline:3px solid #f2b632;outline-offset:3px}
+#mgfull{position:fixed;inset:0;z-index:2147483000;background:#000;overflow:hidden;touch-action:none;overscroll-behavior:contain;direction:ltr}
+#mgfull .st{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+#mgfull.rot .st{transform:translate(-50%,-50%) rotate(90deg)}
+#mgfull.wait .st{opacity:0}
+#mgfull video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+#mgfull .ui{position:absolute;inset:0;transition:opacity .25s}
+#mgfull.hid .ui{opacity:0;pointer-events:none}
+#mgfull button{position:absolute;border:0;border-radius:50%;width:48px;height:48px;padding:0;display:grid;place-items:center;background:rgba(20,20,30,.62);color:#fff;cursor:pointer}
+#mgfull button svg{width:24px;height:24px;fill:currentColor}
+#mgfull .x{top:14px;right:18px}
+#mgfull .bar{position:absolute;left:0;right:0;bottom:0;height:76px;background:linear-gradient(transparent,#000b)}
+#mgfull .pp{left:18px;bottom:12px}
+#mgfull .sk{position:absolute;left:80px;right:128px;bottom:12px;height:48px;touch-action:none;cursor:pointer}
+#mgfull .sk:before,#mgfull .sk i{content:"";position:absolute;left:0;top:22px;height:4px;border-radius:2px;background:#fff6;width:100%}
+#mgfull .sk i{background:#f2b632;width:0}
+#mgfull .sk i:after{content:"";position:absolute;right:-7px;top:-5px;width:14px;height:14px;border-radius:50%;background:#f2b632}
+#mgfull .tm{position:absolute;right:20px;bottom:12px;line-height:48px;color:#fff;font-size:14px;font-variant-numeric:tabular-nums}
 </style>
 <p class="mg-sub" data-fa="موشن گرافیک ۵ دقیقه‌ای، با تکنوازی تار" data-sv="Femminuters animation med tarsolo">موشن گرافیک ۵ دقیقه‌ای، با تکنوازی تار</p>
 <div class="mg-frame">
@@ -1315,7 +1332,60 @@ ui();load();
 <button class="mg-play" type="button" id="mgplay" aria-label="پخش موشن گرافیک / Spela animationen"><span><i><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg></i><b data-fa="پخش، ۵ دقیقه" data-sv="Spela, 5 min">پخش، ۵ دقیقه</b></span></button>
 </div>
 </div>
-<script>(function(){var b=document.getElementById("mgplay");if(!b)return;b.addEventListener("click",function(){var box=document.getElementById("mgbox"),v=document.createElement("video");v.src="motion/sverige-iran.mp4";v.poster="motion/sverige-iran-poster.webp";v.controls=true;v.playsInline=true;v.setAttribute("playsinline","");box.innerHTML="";box.appendChild(v);var p=v.play();if(p&&p.catch)p.catch(function(){})})})();</script>
+<script>(function(){
+/* Phones/tablets: the film opens full screen and landscape by itself. Android gets real fullscreen + orientation lock;
+   where the browser has no lock (iPhone, in-app browsers) the player itself is turned 90 degrees. Computers: plays in the frame. */
+var b=document.getElementById("mgplay"),box=document.getElementById("mgbox");if(!b||!box)return;
+var v=null,full=null,pushed=false;
+function mk(){if(v)return;v=document.createElement("video");v.src="motion/sverige-iran.mp4";v.poster="motion/sverige-iran-poster.webp";v.playsInline=true;v.setAttribute("playsinline","")}
+function play(){var p=v.play();if(p&&p.catch)p.catch(function(){})}
+function touch(){return window.matchMedia&&matchMedia("(hover:none) and (pointer:coarse)").matches}
+b.addEventListener("click",function(){mk();if(touch())open();else{v.controls=true;box.innerHTML="";box.appendChild(v);play()}});
+var P='<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>',S='<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
+function t(x){x=Math.floor(x||0);return Math.floor(x/60)+":"+("0"+x%60).slice(-2)}
+function open(){
+ if(full)return;
+ var o=full=document.createElement("div");o.id="mgfull";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label","سوئد و ایران / Sverige och Iran");
+ o.innerHTML='<div class="st"><div class="ui"><div class="bar"></div><button type="button" class="x" aria-label="بستن / Stäng"><svg viewBox="0 0 24 24"><path d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7l-1.4-1.4L9.2 12 2.9 5.7l1.4-1.4 6.3 6.3 6.3-6.3z"/></svg></button><button type="button" class="pp" aria-label="پخش یا ایست / Spela eller pausa"></button><div class="sk"><i></i></div><span class="tm"></span></div></div>';
+ var st=o.firstChild,ui=st.firstChild,pp=o.querySelector(".pp"),sk=o.querySelector(".sk"),bar=sk.firstChild,tm=o.querySelector(".tm"),timer,drag=false,wasFs=false;
+ v.controls=false;st.insertBefore(v,ui);document.body.appendChild(o);
+ function layout(){var w=o.clientWidth,h=o.clientHeight,r=h>w;o.classList.toggle("rot",r);st.style.width=(r?h:w)+"px";st.style.height=(r?w:h)+"px"}
+ function show(){o.classList.remove("hid");clearTimeout(timer);timer=setTimeout(function(){if(!v.paused&&!drag)o.classList.add("hid")},3000)}
+ function upd(){pp.innerHTML=v.paused?P:S;var d=v.duration||300;bar.style.width=100*v.currentTime/d+"%";tm.textContent=t(v.currentTime)+" / "+t(d)}
+ function seek(e){var r=sk.getBoundingClientRect(),f=o.classList.contains("rot")?(e.clientY-r.top)/r.height:(e.clientX-r.left)/r.width;if(v.duration){v.currentTime=Math.max(0,Math.min(.999,f))*v.duration;upd()}}
+ function ps(){upd();show()}
+ function fs(){if(document.fullscreenElement===o)wasFs=true;else if(wasFs)close()}
+ function pop(){pushed=false;close()}
+ function key(e){if(e.key==="Escape")close()}
+ function ended(){v.currentTime=0;close()}
+ function close(){
+  if(full!==o)return;full=null;clearTimeout(timer);v.pause();
+  window.removeEventListener("resize",layout);window.removeEventListener("popstate",pop);document.removeEventListener("fullscreenchange",fs);document.removeEventListener("keydown",key);
+  v.removeEventListener("play",ps);v.removeEventListener("pause",ps);v.removeEventListener("timeupdate",upd);v.removeEventListener("ended",ended);
+  try{screen.orientation.unlock()}catch(e){}
+  if(document.fullscreenElement){var q=document.exitFullscreen();if(q&&q.catch)q.catch(function(){})}
+  o.remove();document.documentElement.style.overflow="";
+  if(pushed){pushed=false;history.back()}
+  setTimeout(function(){if(!full)box.scrollIntoView({block:"center",behavior:"instant"})},350);
+  try{b.focus({preventScroll:true})}catch(e){}
+ }
+ o.addEventListener("click",function(e){if(e.target.closest("button,.sk"))return;if(o.classList.contains("hid"))show();else{clearTimeout(timer);if(!v.paused)o.classList.add("hid")}});
+ o.querySelector(".x").onclick=close;
+ pp.onclick=function(){if(v.paused)play();else v.pause()};
+ sk.addEventListener("pointerdown",function(e){drag=true;try{sk.setPointerCapture(e.pointerId)}catch(x){}seek(e);show()});
+ sk.addEventListener("pointermove",function(e){if(drag)seek(e)});
+ ["pointerup","pointercancel"].forEach(function(n){sk.addEventListener(n,function(){drag=false;show()})});
+ v.addEventListener("play",ps);v.addEventListener("pause",ps);v.addEventListener("timeupdate",upd);v.addEventListener("ended",ended);
+ window.addEventListener("resize",layout);window.addEventListener("popstate",pop);document.addEventListener("fullscreenchange",fs);document.addEventListener("keydown",key);
+ document.documentElement.style.overflow="hidden";layout();upd();show();play();
+ try{history.pushState({mgfull:1},"");pushed=true}catch(e){}
+ if(/Android/i.test(navigator.userAgent)&&o.requestFullscreen){
+  /* hide the picture briefly so it does not turn twice while the phone switches */
+  o.classList.add("wait");var done=function(){layout();o.classList.remove("wait")};setTimeout(done,900);
+  try{Promise.resolve(o.requestFullscreen({navigationUI:"hide"})).then(function(){if(full===o)return screen.orientation.lock("landscape")}).then(function(){setTimeout(done,150)},done)}catch(e){done()}
+ }
+}
+})();</script>
 </section>
 
 <section id="cal">
