@@ -86,6 +86,9 @@ html[lang=sv] .in h3{font-family:Vazirmatn,sans-serif;font-weight:700;font-size:
 footer{background:var(--navy);color:#dfe5f2;padding:26px 0;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .card p.ex,dialog p.ex{border:1.5px solid var(--c);border-radius:12px;padding:8px 12px;font-weight:700;background:#ffffffb3}
+a.go{display:inline-flex;align-items:center;justify-content:center;gap:9px}
+.cam{flex:none}
+@media(max-width:480px){.acts{gap:6px}.acts a.go,.acts a.ham{padding-inline:12px}.acts a.go{gap:7px}.acts .cam{width:24px;height:20px}}
 </style>
 </head>
 <body>
@@ -352,7 +355,9 @@ const T={
 const dg=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]),$=id=>document.getElementById(id);
 let L='fa',F='all';
 try{const q=new URLSearchParams(location.search).get('lang');L=(q||localStorage.getItem('lang'))==='sv'?'sv':'fa'}catch(e){}
-const watch=(m,t)=>`<a class="go" href="${m.u}" target="_blank" rel="noopener" aria-label="${m.p==='svt'?t.svt:t.f}: ${m.n}${t.nt}">${m.p==='svt'?t.svt:t.f}</a>`;
+/* دوربین فیلم‌برداری با دو حلقه، کنار دکمهٔ تماشا */
+const CAM='<svg class="cam" viewBox="0 0 32 26" width="28" height="23" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.5 0a5.5 5.5 0 1 1 0 11a5.5 5.5 0 0 1 0-11zM7.5 3.6a1.9 1.9 0 1 0 0 3.8a1.9 1.9 0 0 0 0-3.8zM17.5 1.5a4.75 4.75 0 1 1 0 9.5a4.75 4.75 0 0 1 0-9.5zM17.5 4.6a1.65 1.65 0 1 0 0 3.3a1.65 1.65 0 0 0 0-3.3z"/><rect x="1" y="12" width="21" height="13" rx="2.5"/><path d="M23.5 16.8L30 13a.8.8 0 0 1 1.2.7v9.6a.8.8 0 0 1-1.2.7l-6.5-3.8z"/></svg>';
+const watch=(m,t)=>`<a class="go" href="${m.u}" target="_blank" rel="noopener" aria-label="${m.p==='svt'?t.svt:t.f}: ${m.n}${t.nt}">${CAM}${m.p==='svt'?t.svt:t.f}</a>`;
 const pic=(m,k)=>{const a=H[m.h]?.a,t=T[L];return `<div class="film"${a?` data-h="${m.h}"`:''}>${m.nb?'':`<img src="aks/${m.h}.webp" width="1000" height="562" alt="" loading="lazy" decoding="async">`}<span dir="ltr" class="y${m.y[k].length>4?' long':''}">${m.y[k]}</span>${a?`<canvas aria-hidden="true"></canvas><div class="cbar"><div class="track"><div class="fill"></div></div><div class="crow"><button data-a="play" aria-label="${t.pl}: ${m.t[k]}"></button><button data-a="back" aria-label="${t.bk}">${ICB}</button><button data-a="fwd" aria-label="${t.fw}">${ICF}</button><span class="time"></span><span class="zb" dir="auto">${t.zb}</span></div></div>`:''}</div>`};
 /* پنجرهٔ همراه؛ دکمهٔ بازگشت گوشی آن را می‌بندد */
 const D=$('dlg');
