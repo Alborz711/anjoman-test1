@@ -83,6 +83,7 @@ html[lang=sv] .in h3{font-family:Vazirmatn,sans-serif;font-weight:700;font-size:
 @media(max-width:600px){dialog{max-height:100dvh;height:100dvh;border-radius:0}}
 footer{background:var(--navy);color:#dfe5f2;padding:26px 0;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.card p.ex,dialog p.ex{border:1.5px solid var(--c);border-radius:12px;padding:8px 12px;font-weight:700;background:#ffffffb3}
 </style>
 </head>
 <body>
@@ -175,8 +176,9 @@ const M=[
   w:[["gård", "مزرعه"], ["bonde", "کشاورز"], ["änka", "زن همسرازدست‌داده"]],h:'gardarna'},
  {r:'khanevade',y:["۱۹۹۹", "1999"],n:"Frida, en trotjänarinna",p:'svt',u:"https://www.svtplay.se/video/jV4Zoa8/frida-en-trotjanarinna",nb:1,
   t:["فریدا، خدمتکار وفادار", "Frida, en trotjänarinna"],m:["۵۹ دقیقه", "59 min"],
-  d:["فریدا در ۸۶ سالگی نخستین خانهٔ خودش را می‌گیرد. تا ۱۸ ژوئیهٔ ۲۰۲۷ در دسترس است و در همهٔ جهان پخش می‌شود.", "Frida är 86 år och får sitt första egna hem. Kan ses i hela världen till den 18 juli 2027."],
-  w:[["trotjänarinna", "خدمتکار وفادار (زن)"], ["hembiträde", "خدمتکار خانه"], ["nyckel", "کلید"]],h:'frida'},
+  d:["فریدا در ۸۶ سالگی نخستین خانهٔ خودش را می‌گیرد. او سال‌ها خدمتکار خانهٔ یک پزشک در استکهلم بود. این فیلم بیرون از سوئد هم پخش می‌شود.", "Frida är 86 år och får sitt första egna hem. I många år var hon hembiträde hos en läkare i Stockholm. Filmen kan även ses utanför Sverige."],
+  w:[["trotjänarinna", "خدمتکار وفادار (زن)"], ["hembiträde", "خدمتکار خانه"], ["nyckel", "کلید"]],
+  e:["لینک این فیلم تا ۱۸ ژوئیهٔ ۲۰۲۷ فعال است.","Länken till filmen fungerar till och med den 18 juli 2027."],h:'frida'},
  {r:'khanevade',y:["۲۰۰۳", "2003"],n:"Konsten att städa",p:'svt',u:"https://www.svtplay.se/video/8DWVM6K/konsten-att-stada",nb:1,
   t:["هنر نظافت", "Konsten att städa"],m:["۵۹ دقیقه", "59 min"],
   d:["والی پترسون با نظافت، نوه‌ها، گربه‌ها و ماهیگیری زندگی ساده و خشنودی دارد.", "Wally Pettersson lever ett enkelt och nöjt liv med städning, barnbarn, katter och fiske."],
@@ -342,8 +344,8 @@ sjal:{a:'seda/sjal.mp3',t:43,k:[],p:[["شهر روح دارد؟ آندش وال�
  s:"SVT Play"}
 };
 const T={
- fa:{t:'سوئد در گذر زمان',l:'سوئد دیروز چه شکلی بود؟ مردم چطور کار می‌کردند، کجا خرید می‌کردند و تعطیلات را کجا می‌گذراندند؟ این فیلم‌های قدیمی را با شرح کوتاه فارسی برگزیده‌ایم.',o:['این فیلم‌ها از آرشیو تلویزیون سوئد (SVT) هستند و یکی از آن‌ها از Filmarkivet است. ما اجازهٔ پخش مستقیم آن‌ها را نداریم. برای همین با دکمهٔ «تماشا» به سایت خودشان می‌روید و فیلم را رایگان همان‌جا می‌بینید.','کار ما توضیح کوتاهی به فارسی دربارهٔ هر فیلم است. این توضیح به شکل فایل صوتی روی عکس هر کارت آمده است؛ دکمهٔ پخش را بزنید و بشنوید.','فیلم‌ها به زبان سوئدی‌اند و فیلم‌های SVT Play، به‌جز یکی، فقط در سوئد پخش می‌شوند.'],ham:'همراه فارسی',pr:'پیش از تماشا',qh:'هنگام تماشا نگاه کنید',kh:'دقیقه به دقیقه',wh:'واژه‌هایی که به کارتان می‌آید',ab:'شنیدن این شرح',pl:'پخش شرح',ps:'مکث',bk:'۱۰ ثانیه عقب',fw:'۱۰ ثانیه جلو',zb:'شرح فارسی',no:'صدای این شرح هنوز ضبط نشده است.',cp:'رونوشت متن برای ضبط',ok:'رونوشت شد',er:'رونوشت نشد؛ متن را دستی برگزینید',x:'بستن',sr:'منابع شرح: ',svt:'تماشا در SVT Play',f:'تماشا در Filmarkivet',n:x=>dg(x)+' فیلم و مجموعه، به ترتیب سال',ft:'انجمن ایرانیان سوندبی‌بری',y:'۲۰۲۶',b:'بازگشت به صفحهٔ اصلی',nt:' (در زبانهٔ تازه باز می‌شود)'},
- sv:{t:'Sverige genom tiderna',l:'Hur såg Sverige ut förr? Hur arbetade man, var handlade man och hur tillbringade man semestern? Här är ett urval äldre filmer med korta beskrivningar.',o:['Filmerna kommer från Sveriges Televisions (SVT) arkiv, och en av dem från Filmarkivet. Vi har inte rätt att visa dem direkt här. Därför leder knappen "Se på" till deras egen webbplats, där du ser filmen utan kostnad.','Vårt bidrag är en kort berättelse på persiska om varje film. Den finns som ljudfil på bilden på varje kort. Tryck på uppspelningsknappen för att lyssna.','Filmerna är på svenska och filmerna på SVT Play kan, med ett undantag, bara ses i Sverige.'],ham:'Läs mer före filmen',pr:'Före filmen',qh:'Titta efter det här',kh:'Minut för minut',wh:'Ord som hjälper dig',ab:'Lyssna (på persiska)',pl:'Spela berättelsen',ps:'Pausa',bk:'10 sekunder bakåt',fw:'10 sekunder framåt',zb:'På persiska',no:'Ljudfilen är inte inspelad ännu.',cp:'Kopiera den persiska texten',ok:'Kopierat',er:'Kunde inte kopiera',x:'Stäng',sr:'Källor: ',svt:'Se på SVT Play',f:'Se på Filmarkivet',n:x=>x+(x===1?' titel':' titlar')+', i tidsordning',ft:'Iranska föreningen i Sundbyberg',y:'2026',b:'Tillbaka till startsidan',nt:' (öppnas i ny flik)'}
+ fa:{t:'سوئد در گذر زمان',l:'سوئد دیروز چه شکلی بود؟ مردم چطور کار می‌کردند، کجا خرید می‌کردند و تعطیلات را کجا می‌گذراندند؟ این فیلم‌های قدیمی را با شرح کوتاه فارسی برگزیده‌ایم.',o:['این فیلم‌ها از آرشیو تلویزیون سوئد (SVT) هستند و یکی از آن‌ها از Filmarkivet است. ما اجازهٔ پخش مستقیم آن‌ها را نداریم. برای همین با دکمهٔ «تماشا» به سایت خودشان می‌روید و فیلم را رایگان همان‌جا می‌بینید.','کار ما توضیح کوتاهی به فارسی دربارهٔ هر فیلم است. این توضیح به شکل فایل صوتی روی عکس هر کارت آمده است؛ دکمهٔ پخش را بزنید و بشنوید.','فیلم‌ها به زبان سوئدی‌اند و فیلم‌های SVT Play، به‌جز یکی، فقط در سوئد پخش می‌شوند. SVT ممکن است فیلمی را پس از مدتی بردارد. اگر تاریخ پایان را بدانیم، روی کارت آن فیلم نوشته‌ایم.'],ham:'همراه فارسی',pr:'پیش از تماشا',qh:'هنگام تماشا نگاه کنید',kh:'دقیقه به دقیقه',wh:'واژه‌هایی که به کارتان می‌آید',ab:'شنیدن این شرح',pl:'پخش شرح',ps:'مکث',bk:'۱۰ ثانیه عقب',fw:'۱۰ ثانیه جلو',zb:'شرح فارسی',no:'صدای این شرح هنوز ضبط نشده است.',cp:'رونوشت متن برای ضبط',ok:'رونوشت شد',er:'رونوشت نشد؛ متن را دستی برگزینید',x:'بستن',sr:'منابع شرح: ',svt:'تماشا در SVT Play',f:'تماشا در Filmarkivet',n:x=>dg(x)+' فیلم و مجموعه، به ترتیب سال',ft:'انجمن ایرانیان سوندبی‌بری',y:'۲۰۲۶',b:'بازگشت به صفحهٔ اصلی',nt:' (در زبانهٔ تازه باز می‌شود)'},
+ sv:{t:'Sverige genom tiderna',l:'Hur såg Sverige ut förr? Hur arbetade man, var handlade man och hur tillbringade man semestern? Här är ett urval äldre filmer med korta beskrivningar.',o:['Filmerna kommer från Sveriges Televisions (SVT) arkiv, och en av dem från Filmarkivet. Vi har inte rätt att visa dem direkt här. Därför leder knappen "Se på" till deras egen webbplats, där du ser filmen utan kostnad.','Vårt bidrag är en kort berättelse på persiska om varje film. Den finns som ljudfil på bilden på varje kort. Tryck på uppspelningsknappen för att lyssna.','Filmerna är på svenska och filmerna på SVT Play kan, med ett undantag, bara ses i Sverige. SVT kan ta bort en film efter en tid. Om vi vet slutdatumet står det på filmens kort.'],ham:'Läs mer före filmen',pr:'Före filmen',qh:'Titta efter det här',kh:'Minut för minut',wh:'Ord som hjälper dig',ab:'Lyssna (på persiska)',pl:'Spela berättelsen',ps:'Pausa',bk:'10 sekunder bakåt',fw:'10 sekunder framåt',zb:'På persiska',no:'Ljudfilen är inte inspelad ännu.',cp:'Kopiera den persiska texten',ok:'Kopierat',er:'Kunde inte kopiera',x:'Stäng',sr:'Källor: ',svt:'Se på SVT Play',f:'Se på Filmarkivet',n:x=>x+(x===1?' titel':' titlar')+', i tidsordning',ft:'Iranska föreningen i Sundbyberg',y:'2026',b:'Tillbaka till startsidan',nt:' (öppnas i ny flik)'}
 };
 const dg=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]),$=id=>document.getElementById(id);
 let L='fa',F='all';
@@ -382,7 +384,7 @@ function show(){
  const id=location.hash.slice(1),m=M.find(f=>f.h&&f.h===id);
  if(!m){if(D.open)D.close();return}
  const t=T[L],k=L==='fa'?0:1,h=H[id];D.style.setProperty('--c',R[m.r].c);
- D.innerHTML=`${pic(m,k)}<div class="in"><h2 id="dt">${m.t[k]}</h2><div class="orig"><bdi lang="sv">${m.n}</bdi> · ${m.m[k]}</div>
+ D.innerHTML=`${pic(m,k)}<div class="in"><h2 id="dt">${m.t[k]}</h2><div class="orig"><bdi lang="sv">${m.n}</bdi> · ${m.m[k]}</div>${m.e?`<p class="ex">${m.e[k]}</p>`:''}
  <h3>${t.pr}</h3>${h.p[k].map(x=>`<p>${x}</p>`).join('')}
  ${h.k.length?`<h3>${t.kh}</h3><ol>${h.k.map(x=>`<li><b>${x[0]}</b> ${x[k+1]}</li>`).join('')}</ol>`:''}
  <h3>${t.qh}</h3><ol>${h.q[k].map(x=>`<li>${x}</li>`).join('')}</ol>
@@ -410,7 +412,7 @@ function draw(){
  ${pic(m,k)}
  <div class="body"><div class="meta"><span>${R[m.r][L]}</span><span>${m.m[k]}</span></div>
  <h2>${m.t[k]}</h2>${m.t[k]===m.n?'':`<div class="orig"><bdi lang="sv">${m.n}</bdi></div>`}
- <p>${m.d[k]}</p>
+ <p>${m.d[k]}</p>${m.e?`<p class="ex">${m.e[k]}</p>`:''}
  <ul class="words">${m.w.map(w=>`<li><b lang="sv" dir="ltr">${w[0]}</b> <span lang="fa" dir="rtl">${w[1]}</span></li>`).join('')}</ul>
  <div class="acts">${m.h?`<a class="ham" href="#${m.h}">${t.ham}</a>`:''}${watch(m,t)}</div></div></article>`).join('');
  ui();
