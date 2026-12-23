@@ -24,7 +24,7 @@ button{font:inherit;cursor:pointer}
 .lang button,.bar button{min-height:44px;padding:6px 16px;border-radius:999px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(8px);color:var(--ink);font-weight:600}
 .lang button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
 .hero{position:relative;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.9);box-shadow:0 8px 26px rgba(20,40,90,.22);background:linear-gradient(180deg,#1d3a6e,#3f78a8 55%,#e9b872)}
-.hero svg{display:block;width:100%;height:clamp(210px,31vw,380px)}
+.hero img{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:540px;object-fit:cover;object-position:50% 62%}
 .hero h1{position:absolute;inset:0 0 auto;padding:22px 12px;text-align:center;font-size:clamp(30px,6.4vw,58px);color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.5)}
 .lead{max-width:68ch;margin:16px auto 0;text-align:center;color:var(--soft)}
 .note{max-width:68ch;margin:14px auto 0;padding:10px 18px;border-radius:16px;background:var(--glass);border:1px solid var(--line);text-align:center;font-size:15px}
@@ -33,13 +33,12 @@ button{font:inherit;cursor:pointer}
 .count{color:var(--soft);font-size:14px;margin:6px 0 0;text-align:center}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:20px;margin:18px auto 40px}
 .card{border-radius:22px;overflow:hidden;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 30%,transparent),var(--glass));border:1px solid var(--line);backdrop-filter:blur(12px);box-shadow:0 6px 22px color-mix(in srgb,var(--c) 22%,transparent);display:flex;flex-direction:column}
-.film{position:relative;height:158px;background:linear-gradient(150deg,color-mix(in srgb,var(--c) 82%,#fff),color-mix(in srgb,var(--c) 72%,#000));color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 22px}
-.film::before,.film::after{content:"";position:absolute;inset-inline:0;height:16px;background:repeating-linear-gradient(90deg,transparent 0 9px,rgba(255,255,255,.75) 9px 19px,transparent 19px 28px);-webkit-mask:linear-gradient(transparent 4px,#000 4px 12px,transparent 12px);mask:linear-gradient(transparent 4px,#000 4px 12px,transparent 12px)}
-.film::before{top:0}.film::after{bottom:0}
-.film .y{font:400 46px/1 Lalezar,Vazirmatn,sans-serif;text-shadow:0 2px 8px rgba(0,0,0,.35)}
-html[lang=sv] .film .y{font-family:Vazirmatn,sans-serif;font-weight:700;font-size:36px}
+.film{position:relative;aspect-ratio:16/9;background:var(--c);color:#fff;overflow:hidden}
+.film img{display:block;width:100%;height:100%;object-fit:cover}
+.film::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(10,16,32,.72))}
+.film .y{position:absolute;z-index:1;bottom:12px;inset-inline-start:18px;font:400 46px/1 Lalezar,Vazirmatn,sans-serif;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+html[lang=sv] .film .y{position:absolute;z-index:1;bottom:12px;inset-inline-start:18px;font-family:Vazirmatn,sans-serif;font-weight:700;font-size:36px}
 .film .y.long{font-size:28px}html[lang=sv] .film .y.long{font-size:23px}
-.film svg{width:104px;height:104px;flex:none;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .body{padding:16px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
 .meta{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--soft)}
 .body h2{font-size:25px}
@@ -54,7 +53,7 @@ html[lang=sv] .film .y{font-family:Vazirmatn,sans-serif;font-weight:700;font-siz
 .ham{display:inline-flex;align-items:center;min-height:44px;padding:6px 18px;border-radius:999px;border:2px solid var(--c);background:var(--glass);color:var(--ink);font-weight:700;text-decoration:none}
 dialog{border:0;padding:0;margin:auto;width:min(680px,100%);max-width:100%;max-height:92dvh;border-radius:24px;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.45);overflow-y:auto;overscroll-behavior:contain;font-size:17.5px;line-height:1.95}
 dialog::backdrop{background:rgba(8,16,36,.62)}
-dialog .film{height:150px;border-radius:0}
+dialog .film{border-radius:0}
 .in{padding:18px 22px 6px}
 .in h2{font-size:32px}.in .orig{margin:2px 0 14px;font-size:16px}
 .in h3{font:400 23px/1.3 Lalezar,Vazirmatn,sans-serif;margin:26px 0 8px}
@@ -84,15 +83,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </div>
   </div>
   <header class="hero">
-    <svg viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <circle cx="725" cy="172" r="32" fill="#ffe2a8" opacity=".9"/>
-      <g fill="#2b4d78" opacity=".55"><path d="M0 270h80v-60l40-30 40 30v40h70v-70h60v50h90v-60l35-60 35 60v60h110v-40h80v60h90v-80l45-35 45 35v50h100v-60h80v40h120v-20h80v200H0z"/></g>
-      <g><path d="M60 330V232l45-34 45 34v98z" fill="#c8553d"/><path d="M150 330V216h84v114z" fill="#e3a23b"/><path d="M234 330V240l38-30 38 30v90z" fill="#7d9c6a"/><path d="M840 330V224l46-34 46 34v106z" fill="#e3a23b"/><path d="M932 330V236h80v94z" fill="#b8453d"/><path d="M1012 330V220l44-32 44 32v110z" fill="#d9c7a0"/></g>
-      <g fill="#fff2cf"><path d="M80 246h16v22H80zM114 246h16v22h-16zM80 286h16v22H80zM114 286h16v22h-16zM166 234h16v22h-16zM200 234h16v22h-16zM166 276h16v22h-16zM200 276h16v22h-16zM252 254h14v20h-14zM280 254h14v20h-14zM860 240h16v22h-16zM896 240h16v22h-16zM860 282h16v22h-16zM896 282h16v22h-16zM948 252h14v20h-14zM982 252h14v20h-14z"/><path fill="#5a4632" d="M1032 238h14v22h-14zM1066 238h14v22h-14zM1032 280h14v22h-14zM1066 280h14v22h-14z"/></g>
-      <path d="M0 328h1200v52H0z" fill="#22304a"/><path d="M0 356h1200" stroke="#f4d58a" stroke-width="3" stroke-dasharray="34 26"/>
-      <path d="M330 218h500" stroke="#1b2740" stroke-width="2"/>
-      <g><path d="M520 218l24 26 24-26" fill="none" stroke="#1b2740" stroke-width="3"/><rect x="400" y="244" width="300" height="86" rx="12" fill="#1f5fa8"/><path d="M400 292h300v10H400z" fill="#f0c04a"/><g fill="#dcefff"><rect x="416" y="256" width="40" height="30" rx="4"/><rect x="466" y="256" width="40" height="30" rx="4"/><rect x="516" y="256" width="40" height="30" rx="4"/><rect x="566" y="256" width="40" height="30" rx="4"/><rect x="616" y="256" width="30" height="30" rx="4"/><rect x="656" y="256" width="30" height="58" rx="4"/></g><g fill="#141d30"><circle cx="450" cy="332" r="14"/><circle cx="490" cy="332" r="14"/><circle cx="610" cy="332" r="14"/><circle cx="650" cy="332" r="14"/></g></g>
-    </svg>
+    <img src="aks/banner.webp" width="1672" height="940" alt="">
     <h1 id="title"></h1>
   </header>
   <p class="lead" id="lead"></p>
@@ -118,39 +109,39 @@ const R={
 /* برای افزودن فیلم: یک سطر تازه با همین شکل. p: محل پخش */
 const S='https://www.svtplay.se/',FI='https://www.filmarkivet.se/movies/';
 const M=[
- {r:'zendegi',i:'roz',y:['۱۹۱۱–۱۹۵۶','1911–1956'],n:'Journalfilmer',p:'svt',u:S+'journalfilmer',
+ {r:'zendegi',y:['۱۹۱۱–۱۹۵۶','1911–1956'],n:'Journalfilmer',p:'svt',u:S+'journalfilmer',
   t:['خبرهای سینمایی قدیم','Gamla journalfilmer'],m:['چند فیلم کوتاه','Flera kortfilmer'],
   d:['فیلم‌های خبری کوتاه از دهه‌های نخست سدهٔ بیستم تا دههٔ ۱۹۵۰: راه‌آهن، اسکی، ورزش زنان خانه‌دار و جشن صلح ۱۹۴۵ در استکهلم و گوتنبرگ. برخی فیلم‌ها بی‌صدا هستند.','Korta journalfilmer från 1900-talets första decennier till 1950-talet: järnvägar, skidåkning, husmodersgymnastik och fredsdagen 1945. Några är stumma.'],
   w:[['järnväg','راه‌آهن'],['fred','صلح'],['nyheter','خبرها']],h:'journal'},
- {r:'tatil',i:'chador',y:['۱۹۶۱–۱۹۷۱','1961–1971'],n:'Semester',p:'svt',u:S+'semester',
+ {r:'tatil',y:['۱۹۶۱–۱۹۷۱','1961–1971'],n:'Semester',p:'svt',u:S+'semester',
   t:['تعطیلات تابستانی','Semester'],m:['قسمت ۱۹۷۱: ۳۲ دقیقه','Avsnittet från 1971: 32 min'],
   d:['سری به چادرنشین‌ها و خانه‌به‌دوش‌های تابستانی در فالستربو، در جنوب سوئد.','Bland vagabonder och stugtältare i Falsterbo i södra Sverige.'],
   w:[['semester','مرخصی، تعطیلات'],['tält','چادر'],['strand','ساحل']],h:'semester'},
- {r:'rah',i:'kamyon',y:['۱۹۶۲','1962'],n:'Långtradare',p:'svt',u:S+'video/jJQNN2e/langtradare',
+ {r:'rah',y:['۱۹۶۲','1962'],n:'Långtradare',p:'svt',u:S+'video/jJQNN2e/langtradare',
   t:['کامیون‌های راه دور','Långtradare'],m:['۲۰ دقیقه','20 min'],
   d:['گزارشی از لاسه فورسبری دربارهٔ کامیون‌های باربری، از سال‌هایی که تلویزیون سوئد هنوز تازه‌کار بود.','Ett reportage av Lasse Forsberg om långtradare, från svensk tv:s tidiga år.'],
   w:[['långtradare','کامیون بزرگ'],['chaufför','راننده'],['last','بار']],h:'langtradare'},
- {r:'zendegi',i:'deh',y:['۱۹۶۴','1964'],n:'Lilla samhället',p:'svt',u:S+'lilla-samhallet',
+ {r:'zendegi',y:['۱۹۶۴','1964'],n:'Lilla samhället',p:'svt',u:S+'lilla-samhallet',
   t:['جامعهٔ کوچک','Lilla samhället'],m:['هشت قسمت','8 avsnitt'],
   d:['یک شهر کوچک به نام اوریِنگ (Årjäng) و مردمش: مدرسه، بازار کار، خانه، فروشگاه، اوقات فراغت و مسیر زندگی از گهواره تا گور. در یک قسمت، دو زوج تازه‌ازدواج‌کرده برای خانه‌شان برنامه می‌ریزند.','Årjäng och dess invånare: skola, arbete, bostäder, handel, fritid och livet från vaggan till graven. I ett avsnitt planerar två nygifta par sina hem.'],
   w:[['samhälle','جامعه، آبادی'],['lanthandel','فروشگاه روستا'],['fritid','اوقات فراغت']],h:'arjang'},
- {r:'rah',i:'rast',y:['۱۹۶۷','1967'],n:'H – H – H – H',p:'fa',u:FI+'h-h-h-h/',
+ {r:'rah',y:['۱۹۶۷','1967'],n:'H – H – H – H',p:'fa',u:FI+'h-h-h-h/',
   t:['روزی که سوئد به راست پیچید','Dagen då Sverige bytte sida'],m:['۱۱ دقیقه','11 min'],
   d:['بامداد ۳ سپتامبر ۱۹۶۷ رانندگی در سراسر سوئد از سمت چپ به سمت راست رفت. این فیلم نشان می‌دهد آن شب چگونه گذشت.','Tidigt på morgonen den 3 september 1967 gick hela Sverige över från vänster- till högertrafik. Filmen visar hur det gick till.'],
   w:[['högertrafik','رانندگی از راست'],['vänster','چپ'],['omläggning','تغییر، جابه‌جایی']],h:'hhhh'},
- {r:'shahr',i:'shahr',y:['۱۹۶۹','1969'],n:'Porträtt av en stad',p:'svt',u:S+'portratt-av-en-stad',
+ {r:'shahr',y:['۱۹۶۹','1969'],n:'Porträtt av en stad',p:'svt',u:S+'portratt-av-en-stad',
   t:['چهرهٔ یک شهر','Porträtt av en stad'],m:['۲۵ دقیقه','25 min'],
   d:['پر آندش فوگلستروم، استیگ کلاسون و یان هالدوف از استکهلم و محلهٔ سودرمالم می‌گویند.','Per Anders Fogelström, Stig Claesson och Jan Halldoff berättar om Stockholm och Södermalm.'],
   w:[['stad','شهر'],['kvarter','محله، بلوک شهری'],['minne','خاطره']],h:'portratt'},
- {r:'shahr',i:'jarsaghil',y:['۱۹۹۰','1990'],n:'Staden i mitt hjärta',p:'svt',u:S+'video/jRgnaMK/staden-i-mitt-hjarta-1',
+ {r:'shahr',y:['۱۹۹۰','1990'],n:'Staden i mitt hjärta',p:'svt',u:S+'video/jRgnaMK/staden-i-mitt-hjarta-1',
   t:['شهری در دل من','Staden i mitt hjärta'],m:['۵۹ دقیقه','59 min'],
   d:['آندش والگرن به استکهلمِ کودکی‌اش برمی‌گردد. در دهه‌های ۱۹۵۰ و ۱۹۶۰ بیش از ۷۰۰ ساختمان ویران شد؛ کسانی که در آن کوچه‌ها زندگی و کار می‌کردند از آن روزها می‌گویند.','Anders Wahlgren återvänder till sin barndoms Stockholm. Över 700 hus revs på 50- och 60-talen, och människor som bott och arbetat i kvarteren berättar.'],
   w:[['riva','ویران کردن'],['barndom','کودکی'],['hjärta','دل، قلب']],h:'staden'},
- {r:'khanevade',i:'khane',y:['۱۹۹۲','1992'],n:'Fru Karlsson',p:'svt',u:S+'video/eaJ4o6j/fru-karlsson',
+ {r:'khanevade',y:['۱۹۹۲','1992'],n:'Fru Karlsson',p:'svt',u:S+'video/eaJ4o6j/fru-karlsson',
   t:['خانم کارلسون','Fru Karlsson'],m:['۴۸ دقیقه','48 min'],
   d:['الین کارلسون همهٔ عمر خانه‌دار بوده است. در همان سال‌ها، بحث جامعه دربارهٔ خانواده بارها رنگ عوض کرده. مستندی از کلاری یانسون.','Elin Karlsson har varit hemmafru hela livet, medan familjedebatten böljat fram och tillbaka. En dokumentär av Clary Jansson.'],
   w:[['hemmafru','زن خانه‌دار'],['omsorg','مراقبت'],['trygghet','امنیت، آرامش']],h:'karlsson'},
- {r:'kar',i:'karkhane',y:['۲۰۰۳','2003'],n:'Ett svenskt industriminne',p:'svt',u:S+'ett-svenskt-industriminne',
+ {r:'kar',y:['۲۰۰۳','2003'],n:'Ett svenskt industriminne',p:'svt',u:S+'ett-svenskt-industriminne',
   t:['یادگارهای صنعت سوئد','Ett svenskt industriminne'],m:['۱۲ قسمت کوتاه','12 korta avsnitt'],
   d:['دوازده جای تاریخی کار، هر کدام در کمتر از ده دقیقه: معدن مس فالون، کارخانهٔ کاغذ، بافندگی، کشتی‌سازی کارلسکرونا و چند جای دیگر.','Tolv historiska arbetsplatser i korta avsnitt: Falu gruva, pappersbruk, textilindustri, Karlskrona varv med flera.'],
   w:[['gruva','معدن'],['fabrik','کارخانه'],['arbetare','کارگر']],h:'industri'}
@@ -202,17 +193,6 @@ industri:{a:'seda/industriminne.mp3',k:[],p:[["سوئد ثروتمند از کج
  w:[["gruva", "معدن"], ["koppar", "مس"], ["järn", "آهن"], ["fabrik", "کارخانه"], ["varv", "کارگاه کشتی‌سازی"], ["papper", "کاغذ"], ["vattenfall", "آبشار"], ["världsarv", "میراث جهانی"]],
  s:"SVT Play، Falu gruva، Länsstyrelsen Dalarna، UNESCO"}
 };
-const I={
- roz:'<circle cx="32" cy="40" r="15"/><circle cx="66" cy="34" r="19"/><circle cx="32" cy="40" r="4"/><circle cx="66" cy="34" r="5"/><path d="M18 58h52v26H18zM70 66l16-8v26l-16-8M34 84l-8 12M54 84l8 12"/>',
- kamyon:'<path d="M6 32h54v38H6zM60 44h18l14 14v12H60zM68 50h8l8 9H68zM6 70h86"/><circle cx="22" cy="74" r="8"/><circle cx="42" cy="74" r="8"/><circle cx="78" cy="74" r="8"/>',
- deh:'<path d="M10 84V52l18-14 18 14v32zM22 84V66h12v18M54 84V40h22v44M54 40l11-22 11 22M65 18V10M4 84h92M62 52h6v8h-6zM84 84V68M84 68c-8-4-6-16 0-20 6 4 8 16 0 20"/>',
- rast:'<path d="M34 92C34 60 66 62 66 30M66 30l-9 10M66 30l9 10"/><path d="M14 92V12M86 92V12" /><path d="M34 12v12M34 34v8" stroke-dasharray="6 6"/>',
- shahr:'<path d="M6 86V46h20v40M26 86V26h24v60M50 86V54l14-12 14 12v32M78 86V36h16v50M2 86h96M33 36h4M41 36h4M33 48h4M41 48h4M33 60h4M41 60h4M13 56h6M13 68h6M61 62h6M61 74h6M84 46h4M84 58h4M84 70h4"/>',
- jarsaghil:'<path d="M28 90V12M18 90h20M12 22h70M28 12l54 10M28 12L12 22M70 22v22"/><circle cx="70" cy="52" r="8"/><path d="M54 90V72l8 5 6-9 10 8 8-5v19zM46 90h48"/>',
- chador:'<path d="M50 24L12 80h76zM50 24v-8M50 44L36 80M50 44l14 36M4 88c8-6 14 6 22 0s14 6 22 0 14 6 22 0 14 6 22 0"/><circle cx="82" cy="22" r="9"/>',
- khane:'<path d="M22 48h46v22a14 14 0 0 1-14 14H36a14 14 0 0 1-14-14zM68 54h8a9 9 0 0 1 0 18h-8M14 92h64M34 38c-5-6 5-10 0-18M46 38c-5-6 5-10 0-18M58 38c-5-6 5-10 0-18"/>',
- karkhane:'<path d="M8 88V50l20 12V50l20 12V50l20 12V24h14v64zM8 88h84M75 16c6-8 12 0 18-6M20 72h8M40 72h8M60 72h8"/>'
-};
 const T={
  fa:{t:'سوئد در گذر زمان',l:'سوئد دیروز چه شکلی بود؟ مردم چطور کار می‌کردند، کجا خرید می‌کردند و تعطیلات را کجا می‌گذراندند؟ این فیلم‌های قدیمی را با شرح کوتاه فارسی برگزیده‌ایم.',o:'فیلم‌ها به زبان سوئدی و رایگان‌اند و در سایت دارندهٔ خود باز می‌شوند. فیلم‌های SVT Play فقط در سوئد پخش می‌شوند.',ham:'همراه فارسی',pr:'پیش از تماشا',qh:'هنگام تماشا نگاه کنید',kh:'دقیقه به دقیقه',wh:'واژه‌هایی که به کارتان می‌آید',ab:'شنیدن این شرح',no:'صدای این شرح هنوز ضبط نشده است.',cp:'رونوشت متن برای ضبط',ok:'رونوشت شد',er:'رونوشت نشد؛ متن را دستی برگزینید',x:'بستن',sr:'منابع شرح: ',svt:'تماشا در SVT Play',f:'تماشا در Filmarkivet',n:x=>dg(x)+' فیلم و مجموعه، به ترتیب سال',ft:'انجمن ایرانیان سوندبی‌بری',y:'۲۰۲۶',b:'بازگشت به صفحهٔ اصلی',nt:' (در زبانهٔ تازه باز می‌شود)'},
  sv:{t:'Sverige genom tiderna',l:'Hur såg Sverige ut förr? Hur arbetade man, var handlade man och hur tillbringade man semestern? Här är ett urval äldre filmer med korta beskrivningar.',o:'Filmerna är på svenska, kostar inget att se och öppnas på respektive webbplats. Filmerna på SVT Play kan bara ses i Sverige.',ham:'Läs mer före filmen',pr:'Före filmen',qh:'Titta efter det här',kh:'Minut för minut',wh:'Ord som hjälper dig',ab:'Lyssna (på persiska)',no:'Ljudfilen är inte inspelad ännu.',cp:'Kopiera den persiska texten',ok:'Kopierat',er:'Kunde inte kopiera',x:'Stäng',sr:'Källor: ',svt:'Se på SVT Play',f:'Se på Filmarkivet',n:x=>x+(x===1?' titel':' titlar')+', i tidsordning',ft:'Iranska föreningen i Sundbyberg',y:'2026',b:'Tillbaka till startsidan',nt:' (öppnas i ny flik)'}
@@ -221,7 +201,7 @@ const dg=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]),$=id=>document
 let L='fa',F='all';
 try{const q=new URLSearchParams(location.search).get('lang');L=(q||localStorage.getItem('lang'))==='sv'?'sv':'fa'}catch(e){}
 const watch=(m,t)=>`<a class="go" href="${m.u}" target="_blank" rel="noopener" aria-label="${m.p==='svt'?t.svt:t.f}: ${m.n}${t.nt}">${m.p==='svt'?t.svt:t.f}</a>`;
-const pic=(m,k)=>`<div class="film"><span dir="ltr" class="y${m.y[k].length>4?' long':''}">${m.y[k]}</span><svg viewBox="0 0 100 100" aria-hidden="true">${I[m.i]}</svg></div>`;
+const pic=(m,k)=>`<div class="film"><span dir="ltr" class="y${m.y[k].length>4?' long':''}">${m.y[k]}</span><img src="aks/${m.h}.webp" width="1000" height="562" alt="" loading="lazy" decoding="async"></div>`;
 /* پنجرهٔ همراه؛ دکمهٔ بازگشت گوشی آن را می‌بندد */
 const D=$('dlg');
 function show(){
@@ -255,7 +235,7 @@ function draw(){
  $('bar').innerHTML=Object.entries(R).map(([r,v])=>`<button data-r="${r}" style="--c:${v.c}" aria-pressed="${r===F}">${v[L]}</button>`).join('');
  const s=M.filter(m=>F==='all'||m.r===F);$('count').textContent=t.n(s.length);
  $('grid').innerHTML=s.map(m=>`<article class="card" style="--c:${R[m.r].c}">
- <div class="film"><span dir="ltr" class="y${m.y[k].length>4?' long':''}">${m.y[k]}</span><svg viewBox="0 0 100 100" aria-hidden="true">${I[m.i]}</svg></div>
+ <div class="film"><span dir="ltr" class="y${m.y[k].length>4?' long':''}">${m.y[k]}</span><img src="aks/${m.h}.webp" width="1000" height="562" alt="" loading="lazy" decoding="async"></div>
  <div class="body"><div class="meta"><span>${R[m.r][L]}</span><span>${m.m[k]}</span></div>
  <h2>${m.t[k]}</h2>${m.t[k]===m.n?'':`<div class="orig"><bdi lang="sv">${m.n}</bdi></div>`}
  <p>${m.d[k]}</p>
