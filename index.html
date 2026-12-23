@@ -3501,26 +3501,7 @@ lb.onclick=function(e){if(e.target===lb)lb.hidden=true};
 document.addEventListener("keydown",function(e){if(lb.hidden)return;if(e.key==="Escape")lb.hidden=true;var r=document.documentElement.dir==="rtl";if(e.key==="ArrowLeft")show(i+(r?1:-1));if(e.key==="ArrowRight")show(i+(r?-1:1))});
 })();
 </script>
-<style>
-ruby.hm-gloss{ruby-position:under;ruby-align:center}
-ruby.hm-gloss rt{font-size:6px;line-height:1;font-weight:400;opacity:.85;letter-spacing:0;text-transform:none}
-</style>
-<script>
-(function(){
- var W="هموند",SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,OPTION:1,TITLE:1,RUBY:1,RT:1,NOSCRIPT:1,SELECT:1,INPUT:1};
- function bad(n){for(var p=n.parentNode;p&&p.nodeType===1;p=p.parentNode){if(SKIP[p.nodeName.toUpperCase()]||p.namespaceURI==="http://www.w3.org/2000/svg")return true}return false}
- function fix(t){if(!t.nodeValue||t.nodeValue.indexOf(W)<0||bad(t))return;
-  var parts=t.nodeValue.split(W),f=document.createDocumentFragment();
-  for(var i=0;i<parts.length;i++){if(parts[i])f.appendChild(document.createTextNode(parts[i]));
-   if(i<parts.length-1){var r=document.createElement("ruby");r.className="hm-gloss";r.appendChild(document.createTextNode(W));var rt=document.createElement("rt");rt.textContent="عضویت";r.appendChild(rt);f.appendChild(r)}}
-  t.parentNode.replaceChild(f,t)}
- function scan(root){if(!root)return;if(root.nodeType===3){fix(root);return}if(root.nodeType!==1&&root.nodeType!==11)return;
-  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),a=[],n;while(n=w.nextNode())if(n.nodeValue.indexOf(W)>=0)a.push(n);a.forEach(fix)}
- function start(){scan(document.body);
-  new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==="characterData")fix(m.target);else for(var i=0;i<m.addedNodes.length;i++)scan(m.addedNodes[i])})}).observe(document.body,{childList:true,subtree:true,characterData:true})}
- if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
-})();
-</script>
+<script src="hamvand.js"></script>
 <script>(function(){function go(){if(location.hash==="#p-takhte")location.replace("takhte-shatranj/nard.html")}addEventListener("hashchange",go);go()})();</script>
 
 <!-- ===== این روز در تاریخ: script ===== -->
