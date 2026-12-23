@@ -27,7 +27,7 @@ button{font:inherit;cursor:pointer}
 .hero img{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:540px;object-fit:cover;object-position:50% 62%}
 .hero h1{position:absolute;inset:0 0 auto;padding:22px 12px;text-align:center;font-size:clamp(30px,6.4vw,58px);color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.5)}
 .lead{max-width:68ch;margin:16px auto 0;text-align:center;color:var(--soft)}
-.note{max-width:68ch;margin:14px auto 0;padding:10px 18px;border-radius:16px;background:var(--glass);border:1px solid var(--line);text-align:center;font-size:15px}
+.note{max-width:68ch;margin:14px auto 0;padding:10px 18px;border-radius:16px;background:var(--glass);border:1px solid var(--line);text-align:center;font-size:15px}.note p{margin:4px 0}.note p:last-child{font-size:14px;color:var(--soft)}
 .bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:24px 0 6px}
 .bar button[aria-pressed=true]{color:#fff;border-color:transparent;background:var(--c)}
 .count{color:var(--soft);font-size:14px;margin:6px 0 0;text-align:center}
@@ -98,7 +98,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <h1 id="title"></h1>
   </header>
   <p class="lead" id="lead"></p>
-  <p class="note" id="note"></p>
+  <div class="note" id="note"></div>
   <div class="bar" id="bar" role="group"></div>
   <p class="count" id="count" aria-live="polite"></p>
 </div>
@@ -205,8 +205,8 @@ industri:{a:'seda/industriminne.mp3',t:57,k:[],p:[["سوئد ثروتمند از
  s:"SVT Play، Falu gruva، Länsstyrelsen Dalarna، UNESCO"}
 };
 const T={
- fa:{t:'سوئد در گذر زمان',l:'سوئد دیروز چه شکلی بود؟ مردم چطور کار می‌کردند، کجا خرید می‌کردند و تعطیلات را کجا می‌گذراندند؟ این فیلم‌های قدیمی را با شرح کوتاه فارسی برگزیده‌ایم.',o:'فیلم‌ها به زبان سوئدی و رایگان‌اند و در سایت دارندهٔ خود باز می‌شوند. فیلم‌های SVT Play فقط در سوئد پخش می‌شوند.',ham:'همراه فارسی',pr:'پیش از تماشا',qh:'هنگام تماشا نگاه کنید',kh:'دقیقه به دقیقه',wh:'واژه‌هایی که به کارتان می‌آید',ab:'شنیدن این شرح',pl:'پخش شرح',ps:'مکث',bk:'۱۰ ثانیه عقب',fw:'۱۰ ثانیه جلو',zb:'شرح فارسی',no:'صدای این شرح هنوز ضبط نشده است.',cp:'رونوشت متن برای ضبط',ok:'رونوشت شد',er:'رونوشت نشد؛ متن را دستی برگزینید',x:'بستن',sr:'منابع شرح: ',svt:'تماشا در SVT Play',f:'تماشا در Filmarkivet',n:x=>dg(x)+' فیلم و مجموعه، به ترتیب سال',ft:'انجمن ایرانیان سوندبی‌بری',y:'۲۰۲۶',b:'بازگشت به صفحهٔ اصلی',nt:' (در زبانهٔ تازه باز می‌شود)'},
- sv:{t:'Sverige genom tiderna',l:'Hur såg Sverige ut förr? Hur arbetade man, var handlade man och hur tillbringade man semestern? Här är ett urval äldre filmer med korta beskrivningar.',o:'Filmerna är på svenska, kostar inget att se och öppnas på respektive webbplats. Filmerna på SVT Play kan bara ses i Sverige.',ham:'Läs mer före filmen',pr:'Före filmen',qh:'Titta efter det här',kh:'Minut för minut',wh:'Ord som hjälper dig',ab:'Lyssna (på persiska)',pl:'Spela berättelsen',ps:'Pausa',bk:'10 sekunder bakåt',fw:'10 sekunder framåt',zb:'På persiska',no:'Ljudfilen är inte inspelad ännu.',cp:'Kopiera den persiska texten',ok:'Kopierat',er:'Kunde inte kopiera',x:'Stäng',sr:'Källor: ',svt:'Se på SVT Play',f:'Se på Filmarkivet',n:x=>x+(x===1?' titel':' titlar')+', i tidsordning',ft:'Iranska föreningen i Sundbyberg',y:'2026',b:'Tillbaka till startsidan',nt:' (öppnas i ny flik)'}
+ fa:{t:'سوئد در گذر زمان',l:'سوئد دیروز چه شکلی بود؟ مردم چطور کار می‌کردند، کجا خرید می‌کردند و تعطیلات را کجا می‌گذراندند؟ این فیلم‌های قدیمی را با شرح کوتاه فارسی برگزیده‌ایم.',o:['این فیلم‌ها از آرشیو تلویزیون سوئد (SVT) هستند و یکی از آن‌ها از Filmarkivet است. ما اجازهٔ پخش مستقیم آن‌ها را نداریم. برای همین با دکمهٔ «تماشا» به سایت خودشان می‌روید و فیلم را رایگان همان‌جا می‌بینید.','کار ما توضیح کوتاهی به فارسی دربارهٔ هر فیلم است. این توضیح به شکل فایل صوتی روی عکس هر کارت آمده است؛ دکمهٔ پخش را بزنید و بشنوید.','فیلم‌ها به زبان سوئدی‌اند و فیلم‌های SVT Play فقط در سوئد پخش می‌شوند.'],ham:'همراه فارسی',pr:'پیش از تماشا',qh:'هنگام تماشا نگاه کنید',kh:'دقیقه به دقیقه',wh:'واژه‌هایی که به کارتان می‌آید',ab:'شنیدن این شرح',pl:'پخش شرح',ps:'مکث',bk:'۱۰ ثانیه عقب',fw:'۱۰ ثانیه جلو',zb:'شرح فارسی',no:'صدای این شرح هنوز ضبط نشده است.',cp:'رونوشت متن برای ضبط',ok:'رونوشت شد',er:'رونوشت نشد؛ متن را دستی برگزینید',x:'بستن',sr:'منابع شرح: ',svt:'تماشا در SVT Play',f:'تماشا در Filmarkivet',n:x=>dg(x)+' فیلم و مجموعه، به ترتیب سال',ft:'انجمن ایرانیان سوندبی‌بری',y:'۲۰۲۶',b:'بازگشت به صفحهٔ اصلی',nt:' (در زبانهٔ تازه باز می‌شود)'},
+ sv:{t:'Sverige genom tiderna',l:'Hur såg Sverige ut förr? Hur arbetade man, var handlade man och hur tillbringade man semestern? Här är ett urval äldre filmer med korta beskrivningar.',o:['Filmerna kommer från Sveriges Televisions (SVT) arkiv, och en av dem från Filmarkivet. Vi har inte rätt att visa dem direkt här. Därför leder knappen "Se på" till deras egen webbplats, där du ser filmen utan kostnad.','Vårt bidrag är en kort berättelse på persiska om varje film. Den finns som ljudfil på bilden på varje kort. Tryck på uppspelningsknappen för att lyssna.','Filmerna är på svenska och filmerna på SVT Play kan bara ses i Sverige.'],ham:'Läs mer före filmen',pr:'Före filmen',qh:'Titta efter det här',kh:'Minut för minut',wh:'Ord som hjälper dig',ab:'Lyssna (på persiska)',pl:'Spela berättelsen',ps:'Pausa',bk:'10 sekunder bakåt',fw:'10 sekunder framåt',zb:'På persiska',no:'Ljudfilen är inte inspelad ännu.',cp:'Kopiera den persiska texten',ok:'Kopierat',er:'Kunde inte kopiera',x:'Stäng',sr:'Källor: ',svt:'Se på SVT Play',f:'Se på Filmarkivet',n:x=>x+(x===1?' titel':' titlar')+', i tidsordning',ft:'Iranska föreningen i Sundbyberg',y:'2026',b:'Tillbaka till startsidan',nt:' (öppnas i ny flik)'}
 };
 const dg=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]),$=id=>document.getElementById(id);
 let L='fa',F='all';
@@ -267,7 +267,7 @@ $('grid').addEventListener('click',e=>{if(e.target.closest('.ham'))setTimeout(()
 function draw(){
  const t=T[L],k=L==='fa'?0:1,h=document.documentElement;
  h.lang=L;h.dir=k?'ltr':'rtl';document.title=t.t+(k?' | Iranska föreningen i Sundbyberg':' | انجمن ایرانیان سوندبی‌بری');
- $('title').textContent=t.t;$('lead').textContent=t.l;$('note').textContent=t.o;$('foot').textContent=t.ft;$('yr').textContent=t.y;$('back').setAttribute('aria-label',t.b);
+ $('title').textContent=t.t;$('lead').textContent=t.l;$('note').innerHTML=t.o.map(x=>`<p>${x}</p>`).join('');$('foot').textContent=t.ft;$('yr').textContent=t.y;$('back').setAttribute('aria-label',t.b);
  $('lfa').setAttribute('aria-pressed',!k);$('lsv').setAttribute('aria-pressed',!!k);
  $('bar').innerHTML=Object.entries(R).map(([r,v])=>`<button data-r="${r}" style="--c:${v.c}" aria-pressed="${r===F}">${v[L]}</button>`).join('');
  const s=M.filter(m=>F==='all'||m.r===F);$('count').textContent=t.n(s.length);
