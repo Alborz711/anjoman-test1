@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ایران و سوئد | انجمن ایرانیان سوندبی‌بری</title>
+<meta name="description" content="ایران و سوئد، انجمن ایرانیان سوندبی‌بری: پادکست دونفره دربارهٔ چهارصد سال رفت‌وآمد میان ایران و سوئد؛ مسافران، سفیران، دندان‌پزشک شاه، ژاندارم‌ها و واژه‌ها. Iran och Sverige – podd om fyra hundra år av möten.">
+<link rel="stylesheet" href="../bazgasht/bazgasht.css">
+<style>
+.script .st{color:var(--soft);font-size:.9em}
+@font-face{font-family:"Vazirmatn";src:url(fonts/vazirmatn-arabic-400-normal.woff2) format("woff2");font-weight:400;unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Vazirmatn";src:url(fonts/vazirmatn-latin-400-normal.woff2) format("woff2");font-weight:400;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Vazirmatn";src:url(fonts/vazirmatn-arabic-700-normal.woff2) format("woff2");font-weight:700;unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Vazirmatn";src:url(fonts/vazirmatn-latin-700-normal.woff2) format("woff2");font-weight:700;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Lalezar";src:url(fonts/lalezar-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Lalezar";src:url(fonts/lalezar-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+:root{
+  --ink:#1d3340; --soft:#4b6472; --teal:#2a8c8c; --lilac:#7d6bb3; --navy:#16304a;
+  --glass:rgba(255,255,255,.55); --glass-b:rgba(255,255,255,.75);
+}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
+body{
+  font-family:"Vazirmatn",system-ui,sans-serif; color:var(--ink); line-height:1.9;
+  background:
+    radial-gradient(1200px 600px at 85% -10%,#cfeee9 0%,transparent 60%),
+    radial-gradient(900px 600px at 0% 30%,#e4dcf6 0%,transparent 60%),
+    radial-gradient(900px 700px at 100% 100%,#d9ecf7 0%,transparent 60%),
+    #f4f7f8;
+  min-height:100vh;
+}
+.wrap{max-width:760px;margin:0 auto;padding:16px 16px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.lang{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(10px)}
+.lang button{font:inherit;font-size:13px;border:0;border-radius:999px;padding:4px 12px;cursor:pointer;background:transparent;color:var(--soft)}
+.lang button.on{background:var(--teal);color:#fff}
+
+.banner{
+  position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/9;width:100%;
+  background:#1f4f7a url(tasvir/banner-960.webp) center/cover no-repeat;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;color:#fff;padding:5% 18px 0;
+  box-shadow:0 10px 30px rgba(29,51,64,.18);
+}
+
+@media (min-width:700px){.banner{background-image:url(tasvir/banner.webp)}}
+.banner::before{content:"";position:absolute;inset:0 0 40% 0;background:linear-gradient(180deg,rgba(20,30,55,.62),transparent);pointer-events:none}
+.banner h1{position:relative;font-family:"Lalezar",sans-serif;font-weight:400;font-size:clamp(30px,8vw,58px);margin:0;line-height:1.25;text-shadow:0 2px 12px rgba(0,0,0,.45)}
+.banner p{position:relative;margin:0;font-size:clamp(12px,2.6vw,16px);opacity:.96;text-shadow:0 1px 8px rgba(0,0,0,.6);max-width:34em}
+
+.glass{
+  background:var(--glass);border:1px solid var(--glass-b);border-radius:20px;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 8px 24px rgba(29,51,64,.08);
+}
+h2.sec{font-family:"Lalezar",sans-serif;font-weight:400;font-size:26px;margin:28px 4px 10px;color:var(--navy)}
+h2.sec small{display:block;line-height:1.4;font-family:"Vazirmatn";font-size:13px;color:var(--soft);margin-inline-start:8px}
+
+/* episode card */
+.ep{padding:0;overflow:hidden}
+.player{
+  position:relative;height:auto;aspect-ratio:16/9;cursor:pointer;background-color:#35507e;background-size:100% 100%;background-position:center;background-repeat:no-repeat;
+}
+.player canvas{position:absolute;inset:0;width:100%;height:100%}
+.player .meta{position:absolute;top:14px;right:18px;left:18px;color:#fff;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.player .num{text-shadow:0 1px 6px rgba(0,0,0,.6);font-size:12px;letter-spacing:.5px;opacity:.85}
+.player .title{text-shadow:0 2px 10px rgba(0,0,0,.5);font-family:"Lalezar",sans-serif;font-size:26px;line-height:1.3;margin-top:2px}
+.play{
+  flex:none;width:56px;height:56px;border-radius:50%;border:1px solid rgba(255,255,255,.7);
+  background:rgba(255,255,255,.22);backdrop-filter:blur(6px);display:grid;place-items:center;cursor:pointer;
+}
+.play svg{width:22px;height:22px;fill:#fff}
+.cbar{position:absolute;left:0;right:0;bottom:0;direction:ltr;padding:0 10px 4px;background:linear-gradient(180deg,transparent,rgba(10,18,35,.55) 45%)}
+.track{position:relative;height:5px;border-radius:3px;background:rgba(255,255,255,.3);cursor:pointer;margin:6px 2px 4px}
+.track::before{content:"";position:absolute;inset:-8px 0}
+.fill{position:absolute;top:0;bottom:0;left:0;width:0;border-radius:3px;background:#6fb6ff}
+.crow{display:flex;align-items:center;gap:2px}
+.crow button{width:36px;height:34px;display:grid;place-items:center;background:none;border:0;border-radius:8px;cursor:pointer;padding:0}
+.crow button svg{width:26px;height:26px;fill:#fff;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
+.crow button:hover{background:rgba(255,255,255,.12)}
+.crow button:focus-visible{outline:2px solid #f0b429}
+.time{color:#fff;font-size:12.5px;margin-left:6px;text-shadow:0 1px 4px rgba(0,0,0,.7);font-variant-numeric:tabular-nums}
+.ep-body{padding:16px 18px 18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{font-size:12px;padding:2px 10px;border-radius:999px;background:rgba(42,140,140,.12);color:#1f6c6c;border:1px solid rgba(42,140,140,.25)}
+.blk{border-radius:14px;padding:10px 14px;margin-top:10px}
+.blk h3{margin:0 0 4px;font-size:15px}
+.blk ul{margin:0;padding-inline-start:20px}
+.sum{background:rgba(255,255,255,.6);border:1px solid rgba(42,140,140,.2)}
+.task{background:linear-gradient(135deg,rgba(125,107,179,.14),rgba(42,140,140,.12));border:1px solid rgba(125,107,179,.28)}
+.more{
+  margin-top:12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;border-radius:999px;
+  padding:6px 18px;border:1px solid rgba(29,51,64,.2);background:rgba(255,255,255,.7);color:var(--navy)
+}
+.script{display:none;margin-top:12px;max-height:420px;overflow:auto;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.7);border:1px solid rgba(29,51,64,.1);font-size:14.5px}
+.script.open{display:block}
+.script p{margin:0 0 8px}
+.script b{color:var(--teal)}
+.script b.k{color:var(--lilac)}
+.script .sv-note{font-size:13px;color:var(--soft)}
+
+/* coming soon */
+.soon{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.soon div{padding:10px 14px;font-size:14px;color:var(--soft)}
+.soon span{display:block;font-size:11px;color:var(--lilac);font-weight:700}
+
+/* help */
+.help{padding:18px;border:1px solid rgba(42,140,140,.35);background:linear-gradient(160deg,rgba(255,255,255,.72),rgba(214,240,236,.6))}
+.help .intro{margin:0 0 12px;color:var(--soft);font-size:14.5px}
+.urgent{
+  display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;margin-bottom:12px;
+  background:rgba(180,40,40,.08);border:1px solid rgba(180,40,40,.3)
+}
+.urgent .n{font-size:28px;font-weight:700;color:#a42828;direction:ltr;min-width:58px;text-align:center}
+.lines{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.line{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.75);border:1px solid rgba(29,51,64,.1)}
+.line .n{font-size:22px;font-weight:700;color:var(--teal);direction:ltr;display:inline-block}
+a.line,a.line:visited{color:inherit;text-decoration:none;display:block}
+.line h4{margin:0;font-size:15px}
+.line p{margin:2px 0 0;font-size:13.5px;color:var(--soft);line-height:1.7}
+.src{font-size:11.5px;color:var(--soft);margin:12px 2px 0}
+
+footer{margin-top:30px;text-align:center;font-size:12.5px;color:var(--soft)}
+[data-sv]{}
+html[lang=sv] .fa-only{display:none}
+html[lang=fa] .sv-only{display:none}
+@media (max-width:480px){
+  .player{height:auto}
+  .player .title{text-shadow:0 2px 10px rgba(0,0,0,.5);font-size:22px}
+}
+
+.ep+.ep{margin-top:14px}
+.ep.playing .player{box-shadow:inset 0 0 0 2px #9fe3d6}
+.ep .script{max-height:none}
+
+.sum{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 6px 18px rgba(29,51,64,.07)}
+.ep[data-i="0"] .sum{background:linear-gradient(135deg,rgba(120,205,170,.5),rgba(120,205,170,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(40,140,100,.5)}.ep[data-i="0"] .sum h3{color:#1d6b4a}
+.ep[data-i="1"] .sum{background:linear-gradient(135deg,rgba(130,190,240,.5),rgba(130,190,240,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(60,120,190,.5)}.ep[data-i="1"] .sum h3{color:#1f4f8a}
+.ep[data-i="2"] .sum{background:linear-gradient(135deg,rgba(250,190,150,.5),rgba(250,190,150,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(210,120,70,.5)}.ep[data-i="2"] .sum h3{color:#8a4a1c}
+.ep[data-i="3"] .sum{background:linear-gradient(135deg,rgba(190,165,235,.5),rgba(190,165,235,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(120,90,190,.5)}.ep[data-i="3"] .sum h3{color:#53389a}
+.ep[data-i="4"] .sum{background:linear-gradient(135deg,rgba(245,215,120,.5),rgba(245,215,120,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(190,150,30,.5)}.ep[data-i="4"] .sum h3{color:#7a5a00}
+.ep[data-i="5"] .sum{background:linear-gradient(135deg,rgba(245,165,190,.5),rgba(245,165,190,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(196,80,120,.5)}.ep[data-i="5"] .sum h3{color:#8f2a55}
+.ep[data-i="6"] .sum{background:linear-gradient(135deg,rgba(120,210,205,.5),rgba(120,210,205,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(30,130,130,.5)}.ep[data-i="6"] .sum h3{color:#176b6b}
+.ep[data-i="7"] .sum{background:linear-gradient(135deg,rgba(175,175,230,.5),rgba(175,175,230,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(95,95,170,.5)}.ep[data-i="7"] .sum h3{color:#3f3f8a}
+.ep[data-i="8"] .sum{background:linear-gradient(135deg,rgba(185,220,130,.5),rgba(185,220,130,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(110,150,40,.5)}.ep[data-i="8"] .sum h3{color:#4a6b12}
+.ep[data-i="9"] .sum{background:linear-gradient(135deg,rgba(140,215,235,.5),rgba(140,215,235,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(40,140,170,.5)}.ep[data-i="9"] .sum h3{color:#155f78}
+.ep[data-i="10"] .sum{background:linear-gradient(135deg,rgba(230,200,160,.5),rgba(230,200,160,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(170,120,60,.5)}.ep[data-i="10"] .sum h3{color:#6e4a1a}
+.ep[data-i="11"] .sum{background:linear-gradient(135deg,rgba(225,170,225,.5),rgba(225,170,225,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(160,80,160,.5)}.ep[data-i="11"] .sum h3{color:#7a2f7a}
+.ep[data-i="12"] .sum{background:linear-gradient(135deg,rgba(150,200,230,.5),rgba(150,200,230,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(60,120,170,.5)}.ep[data-i="12"] .sum h3{color:#1f5480}
+.ep[data-i="13"] .sum{background:linear-gradient(135deg,rgba(240,175,140,.5),rgba(240,175,140,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(200,110,70,.5)}.ep[data-i="13"] .sum h3{color:#8a3f1c}
+.ep[data-i="14"] .sum{background:linear-gradient(135deg,rgba(150,210,170,.5),rgba(150,210,170,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(50,140,90,.5)}.ep[data-i="14"] .sum h3{color:#1f6640}
+.task{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 6px 18px rgba(29,51,64,.08)}
+.ep[data-i="0"] .task{background:linear-gradient(135deg,rgba(255,196,120,.38),rgba(255,236,200,.5));border:1px solid rgba(214,140,40,.45)}
+.ep[data-i="1"] .task{background:linear-gradient(135deg,rgba(240,140,170,.32),rgba(255,220,230,.5));border:1px solid rgba(196,80,120,.4)}
+.ep[data-i="2"] .task{background:linear-gradient(135deg,rgba(110,170,240,.34),rgba(210,230,255,.5));border:1px solid rgba(60,110,190,.4)}
+.ep[data-i="3"] .task{background:linear-gradient(135deg,rgba(110,200,150,.34),rgba(215,245,225,.5));border:1px solid rgba(40,140,90,.4)}
+.ep[data-i="4"] .task{background:linear-gradient(135deg,rgba(170,140,230,.36),rgba(230,220,255,.5));border:1px solid rgba(120,90,190,.4)}
+.ep[data-i="5"] .task{background:linear-gradient(135deg,rgba(120,210,215,.36),rgba(215,245,245,.5));border:1px solid rgba(30,130,140,.42)}
+.ep[data-i="6"] .task{background:linear-gradient(135deg,rgba(240,150,110,.34),rgba(255,225,210,.5));border:1px solid rgba(200,90,50,.4)}
+.ep[data-i="6"] .task h3{color:#9a3f1c}
+.ep[data-i="7"] .task{background:linear-gradient(135deg,rgba(150,160,185,.34),rgba(225,230,242,.55));border:1px solid rgba(90,100,135,.4)}
+.ep[data-i="7"] .task h3{color:#3f4a6e}
+.ep[data-i="0"] .task h3{color:#8a4b00}.ep[data-i="1"] .task h3{color:#9a2c58}.ep[data-i="2"] .task h3{color:#1f4f9a}.ep[data-i="3"] .task h3{color:#1d6b43}.ep[data-i="4"] .task h3{color:#5a3b9e}.ep[data-i="5"] .task h3{color:#176e74}
+.srcbox{padding:16px 18px;font-size:13.5px;line-height:1.8}.srcbox ul{margin:0;padding-inline-start:1.2em}.srcbox li{margin:.35em 0}.srcbox a{color:#2a8c8c;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back bzg bzg-attr" href="../index.html" data-fa="بازگشت به صفحهٔ اصلی" data-sv="Tillbaka till startsidan">بازگشت به صفحهٔ اصلی</a>
+    <div class="lang" role="group" aria-label="زبان"><button class="on" data-l="fa">فارسی</button><button data-l="sv">Svenska</button></div>
+  </div>
+  <header class="banner">
+    <h1 data-fa="ایران و سوئد" data-sv="Iran och Sverige">ایران و سوئد</h1>
+    <p data-fa="چهارصد سال رفت‌وآمد: از کاروانسرای اصفهان تا فرودگاه آرلاندا" data-sv="Fyra hundra år av resor: från karavanserajen i Isfahan till Arlanda">چهارصد سال رفت‌وآمد: از کاروانسرای اصفهان تا فرودگاه آرلاندا</p>
+  </header>
+  <h2 class="sec"><span data-fa="پادکست ایران و سوئد" data-sv="Podden Iran och Sverige">پادکست ایران و سوئد</span><small data-fa="هر قسمت حدود چهار دقیقه" data-sv="Varje avsnitt cirka fyra minuter, på persiska">هر قسمت حدود چهار دقیقه</small></h2>
+  <div id="eps"></div>
+  <h2 class="sec"><span data-fa="منابع" data-sv="Källor">منابع</span></h2>
+<section class="glass srcbox" dir="rtl"><ul>
+<li>بنگت و <bdi>Kiöping</bdi>: ترجمه و یادداشت‌های <bdi>Martin Rundkvist</bdi>: <a href="https://www.diva-portal.org/smash/record.jsf?pid=diva2:1650738"><bdi>diva-portal.org</bdi></a></li>
+<li><bdi>Ludvig Fabritius</bdi> و راه ابریشم: <a href="https://www.iranicaonline.org/articles/fabritius"><bdi>iranicaonline.org</bdi></a></li>
+<li><bdi>Sven Hedin</bdi>: <a href="https://www.iranicaonline.org/articles/hedin-sven"><bdi>iranicaonline.org</bdi></a></li>
+<li>سفر نخست هدین و <bdi>Bertrand Hybennet</bdi>: موزهٔ مردم‌نگاری سوئد: <a href="https://collections.smvk.se/carlotta-em/web/object/1560807"><bdi>smvk.se</bdi></a></li>
+<li>لقب‌های مسنن‌السلطنه و فک‌الممالک: <a href="https://www.cgie.org.ir/popup/fa/system/contentprint/153859"><bdi>cgie.org.ir</bdi></a></li>
+<li>افسران سوئدی و ژاندارمری: <a href="https://www.iranicaonline.org/articles/sweden-ii"><bdi>iranicaonline.org</bdi></a></li>
+<li>واژه‌های ایرانی در زبان‌های اروپایی: <a href="https://iranicaonline.org/articles/english"><bdi>iranicaonline.org</bdi></a></li>
+<li>ایرانیان در سوئد: <a href="https://iranicaonline.org/articles/sweden-iv"><bdi>iranicaonline.org</bdi></a></li>
+</ul><p class="src" data-fa="تاریخ‌ها و رویدادهای اصلی با این منابع سنجیده شده است. شوخی‌ها، خاطره‌های «همسفر» و صحنه‌های نمایشی ساختگی‌اند." data-sv="Årtal och huvudhändelser är kontrollerade mot dessa källor. Skämt, ”medresenärens” minnen och spelade scener är påhittade.">تاریخ‌ها و رویدادهای اصلی با این منابع سنجیده شده است. شوخی‌ها، خاطره‌های «همسفر» و صحنه‌های نمایشی ساختگی‌اند.</p></section>
+  <footer data-fa="انجمن ایرانیان سوندبی‌بری" data-sv="Iranska föreningen i Sundbyberg">انجمن ایرانیان سوندبی‌بری</footer>
+</div>
+<script id="data" type="application/json">[{"n": "۱", "fa": "بنگتِ مسافر", "sv": "Resare-Bengt", "src": "seda/01.mp3", "dur": 270, "chips": [["اصفهان", "Isfahan"], ["۱۶۱۷", "1617"], ["یادگاری", "Klotter"]], "sumFa": ["Bengt Oxenstierna، اشراف‌زادهٔ سوئدی، در زمان شاه‌عباس به ایران رفت و نخستین سوئدی است که سفرش به ایران ثبت شده.", "نوشته‌اند که نامش را روی دیوار صومعه‌ای در اصفهان کنده بود، ولی پژوهشگران در درستی این گزارش تردید دارند."], "sumSv": ["Bengt Oxenstierna reste till Persien under shah Abbas och är den förste svensk vars besök där är dokumenterat.", "Det berättas att han ristade sitt namn i en klostervägg i Isfahan, men forskare tvivlar på uppgiften."], "taskFa": "اگر روز اولتان در سوئد یک یادگاری روی دیوار می‌نوشتید، چه می‌نوشتید؟", "taskSv": "Om du fick skriva en rad på en vägg din första dag i Sverige, vad skulle det stå?", "lines": [["راوی", "(آرام و مرموز) شبه. یه کاروانسرای گِلی، وسط راه اصفهان. شترها خوابیدن. یه جوون موبور، با لباسی پر از خاک، یه چیز تیز برمی‌داره و روی دیوار اسمشو می‌کَنه."], ["همسفر", "(با اعتراض) صبر کن، صبر کن! یعنی یکی چهارصد سال پیش رو دیوار یادگاری نوشته؟ من فکر می‌کردم این عادت فقط مال خودمونه!"], ["راوی", "(می‌خندد) نه عزیزم، این یکی سوئدی بود! درود به همه‌ی شنوندگان. اسم این مجموعه‌ست «ایران و سوئد»، و این قسمت اولشه: Bengt، مسافری از سوئد."], ["همسفر", "Bengt؟ همون Bengt که همسایه‌ی ماست؟"], ["راوی", "اون نه، Bengt Oxenstierna. سال هزار و پونصد و نود و یک به دنیا اومد، تو یکی از قدرتمندترین خانواده‌های سوئد. فرستادنش آلمان درس بخونه. اونم درسشو خوند، و بعد به‌جای اینکه برگرده خونه، راه افتاد سمت شرق."], ["همسفر", "(با شیطنت) یعنی به مامانش گفت «یه سر می‌رم بیرون، زود میام»؟"], ["راوی", "و هفت سال بعد برگشت! اول رفت بیت‌المقدس. می‌گن تو راه دزد بهش زد و دست‌خالی برگشت ایتالیا."], ["همسفر", "خب، هر آدم عاقلی اینجا دیگه می‌ره خونه‌ش."], ["راوی", "Bengt نرفت. تابستون هزار و ششصد و شونزده دوباره راه افتاد. استانبول، حلب، بغداد، و بعد... (مکث) اصفهان."], ["همسفر", "(با هیجان) اصفهانِ شاه‌عباس!"], ["راوی", "خودشه. حدود بیستم ژوئن هزار و ششصد و هفده رسید. یه جوون بیست و پنج ساله از سرزمین برف. فکرشو بکن: میدون نقش جهان، سی‌وسه‌پل، بازار، بوی ادویه، و مسجد شاه که هنوز داشتن می‌ساختنش. تا جایی که می‌دونیم، اون اولین سوئدی بود که پاش به ایران رسید."], ["همسفر", "(با صدای گزارشگر ورزشی) و حالا، شنوندگان عزیز، لحظه‌ی بزرگ! Bengt وارد کاخ می‌شه! شاه‌عباس از تخت بلند می‌شه و..."], ["راوی", "(حرفش را می‌بُرد) شاه خونه نبود."], ["همسفر", "(وا رفته) چی؟"], ["راوی", "رفته بود آذربایجان، جنگ با عثمانی."], ["همسفر", "این همه راه، اون وقت صاحب‌خونه نیست! من بودم یه یادداشت می‌ذاشتم زیر در."], ["راوی", "Bengt یادداشت نذاشت، دنبال شاه راه افتاد! کل تابستون رو با سپاه ایران گذروند و ماه نوامبر برگشت اصفهان. جالبه، تو همون پاییز، تو سوئد داشتن تاج شاهی رو سر Gustav Adolf می‌ذاشتن."], ["همسفر", "پس مهمونی تاج‌گذاری رو از دست داد."], ["راوی", "ولی چیزای دیگه‌ای دید. از اصفهان رفت شیراز، لار، و بعد هرمز، لب خلیج فارس. فقط راه برگشتش چهل و هفت روز طول کشید."], ["همسفر", "چهل و هفت روز! من قطار استکهلم ده دقیقه دیر کنه، شکایت می‌نویسم."], ["راوی", "(جدی‌تر) حالا بریم سراغ یه معمای کارآگاهی. تو خیلی از کتاب‌ها نوشتن Bengt اسمشو روی سنگ‌های تخت جمشید کَنده."], ["همسفر", "(یواش) ای وای، Bengt، نکن این کارو."], ["راوی", "نکرده بود! پژوهشگرها اسم‌هایی رو که مسافرها اونجا کنده‌ن دونه‌دونه ثبت کردن، دویست و بیست و دو تا اسم. اسم Bengt بینشون نیست."], ["همسفر", "پس این حرف از کجا دراومد؟"], ["راوی", "یه مسافر سوئدی دیگه، شیراز رو «پرسپولیس جدید» صدا کرده بود. نویسنده‌ی بعدی اشتباهی نوشت «پرسپولیس قدیم». بقیه هم از رو دست هم نوشتن، دویست سال!"], ["همسفر", "(می‌خندد) مثل پیام‌های گروه خانوادگی! هیچ‌کس نمی‌پرسه منبعش چیه."], ["راوی", "دقیقاً. ولی یه یادگاری واقعی هست. حدود بیست سال بعد، یه مسافر آلمانی تو یه کاروانسرای ایران، اسم Oxenstierna رو روی دیوار دید."], ["همسفر", "(آرام) همون شب... همون کاروانسرا."], ["راوی", "شاید. Bengt تابستون هزار و ششصد و هجده از ایران رفت، و دو سال بعد رسید سوئد. می‌گن یه کم فارسی هم یاد گرفته بود. شد فرماندار و سفیر، و آخرش عضو شورای سلطنتی."], ["همسفر", "خاطره‌هاش چی؟ ننوشت؟"], ["راوی", "نوشته بود. یه دفتر خاطرات داشت که بعد از مرگش رسید به همسرش. امروز هیچ‌کس نمی‌دونه اون دفتر کجاست."], ["همسفر", "(با حسرت) وای... یعنی شاید همین الان تو یه انباری داره خاک می‌خوره."], ["راوی", "(گرم و آرام) می‌دونی چیش برام قشنگه؟ خیلی از ما از ایران تا سوئد اومدیم و فکر می‌کنیم این راه رو ما باز کردیم. ولی چهارصد سال پیش یه نفر همین راه رو برعکس رفته بود. اونم زبان بلد نبود، غذاها براش غریبه بود، و دلش می‌خواست یه جایی بنویسه: من اینجا بودم."], ["همسفر", "(مکث) شما چی، شنوندگان عزیز؟ اگه قرار بود روزی که رسیدین سوئد یه جمله روی دیوار بنویسین، چی می‌نوشتین؟"], ["راوی", "بهش فکر کنین. قسمت بعد می‌ریم سراغ پسر یه کشیش که هشت سال دور دنیا گشت، و بعضی از داستان‌هاش... خب، باورکردنش یه کم سخته!"], ["همسفر", "(می‌خندد) پس لابد فامیل ماست! تا دیداری دیگر."], ["راوی", "تا دیداری دیگر!"]]}, {"n": "۲", "fa": "راست یا لاف؟", "sv": "Sant eller skryt?", "src": "seda/02.mp3", "dur": 239, "chips": [["دریا", "Havet"], ["شاه‌عباس دوم", "Shah Abbas II"], ["مسابقه", "Frågelek"]], "sumFa": ["Nils Mattsson Kiöping، پسر یک کشیش، از ۱۶۴۸ تا ۱۶۵۶ در ساحل‌های آفریقا و آسیا گشت و مدتی سرباز شاه‌عباس دوم بود.", "کتابش در ۱۶۶۷ نخستین کتاب سوئدی دربارهٔ آن بخش از جهان بود. همهٔ حرف‌هایش را نمی‌شود باور کرد."], "sumSv": ["Prästsonen Nils Mattsson Kiöping reste 1648–1656 längs Afrikas och Asiens kuster och var en tid soldat hos shah Abbas II.", "Hans bok från 1667 var den första på svenska om området. Allt i den går inte att lita på."], "taskFa": "کدام خاطره‌تان هر بار که تعریفش می‌کنید کمی بزرگ‌تر می‌شود؟", "taskSv": "Vilket av dina minnen växer lite varje gång du berättar det?", "lines": [["همسفر", "(با صدای مجری مسابقه) خانم‌ها و آقایان! به مسابقه‌ی بزرگِ «راست یا لاف» خوش اومدین!"], ["راوی", "(می‌خندد) درود به همه‌ی شنوندگان. اینم از قسمت دوم «ایران و سوئد»، و این بار با مسافری طرفیم که نمی‌شه همه‌ی حرفاشو باور کرد. اسمش Nils Tjöping بود. پدرش کشیش بود، ولی خودش اهل یه‌جا نشستن نبود."], ["همسفر", "پس اهل چی بود؟"], ["راوی", "دریا! سال هزار و ششصد و چهل و هشت سوار یه کشتی هلندی شد. هشت سال تو ساحل‌های آفریقا و آسیا گشت، و وسط این هشت سال، رسید به ایران."], ["همسفر", "خب، بریم سراغ مسابقه. سؤال اول! Tjöping می‌گه تو ایران سرباز محافظ شخصی شاه‌عباس دوم بوده. راست یا لاف؟"], ["راوی", "احتمالاً راست. پژوهشگرها هم قبولش دارن. می‌گه تو گروهی بوده که همه‌شون مسیحی بودن، از کشورهای مختلف. حتی با سپاه تا قندهار رفته. ولی یه جای کارش می‌لنگه."], ["همسفر", "کجاش؟"], ["راوی", "تو یه کتابش نوشته چند ماه خدمت کرده، تو اون یکی نوشته هجده ماه."], ["همسفر", "(می‌خندد) مثل خاطره‌ی سربازی بابای من! هر سال که می‌گذره، شیش ماه بهش اضافه می‌شه."], ["راوی", "و جالب‌تر اینکه بعد از قندهار، با چند تا سرباز دیگه یه خواسته‌هایی مطرح کردن، و همه‌شون اخراج شدن."], ["همسفر", "پس اولین اعتصاب سوئدی تو ایران رو هم داریم! سؤال دوم! شاه برای شکار، دویست تا پلنگ دست‌آموز داشته. راست یا لاف؟"], ["راوی", "شکار با یوزپلنگ واقعاً رسم شاه‌ها بود. ولی عدد دویست تا رو باید از خودش بپرسیم. تازه می‌گه هر پلنگی که تو سه تا پرش شکارشو نمی‌گرفت، از خجالت سرشو می‌نداخت پایین و برمی‌گشت."], ["همسفر", "(با دلسوزی) آخی! پلنگِ خجالتی. من با این پلنگه همدردی می‌کنم."], ["راوی", "یه کلاغ سفید با نوک قرمز هم تعریف می‌کنه که مثل شاهین شکار می‌کرده."], ["همسفر", "(قاطع) لاف! اون دیگه لافه."], ["راوی", "(می‌خندد) داور، شمایین. سؤال آخر از من. می‌گه تو یه صومعه تو اصفهان، روی دیوار، اسم Bengt Oxenstierna رو دیده، همون مسافر قسمت قبل. با یه شعر کامل! راست یا لاف؟"], ["همسفر", "(فکر می‌کند) این یکی راسته! دلم می‌خواد راست باشه."], ["راوی", "مترجم کتابش شک داره. آخه Tjöping می‌گه همین اسم رو تو شیراز هم دیده، تو بغداد هم دیده! شاید اسم یه اشراف‌زاده‌ی معروف رو آورده که خواننده‌ها حرفاشو باور کنن."], ["همسفر", "عجب! پس چهارصد سال پیش هم مردم اسم آدمای معروف رو می‌نداختن وسط حرف!"], ["همسفر", "یه سؤال اضافه هم بده! من تازه گرم شدم."], ["راوی", "باشه. می‌گه تو سریلانکا دیده که چطور فیل وحشی می‌گیرن. راست یا لاف؟"], ["همسفر", "فیل؟ (مکث) لاف!"], ["راوی", "باختی! شکار و رام کردن فیل، تو سریلانکا رسم خیلی قدیمی‌ایه."], ["همسفر", "ای بابا! پلنگ خجالتی رو باور کردم، فیل واقعی رو نه."], ["راوی", "همین سختشه. راست و لاف رو کنار هم می‌ذاره، با یه لحن. (آرام‌تر) ولی بی‌انصافی نکنیم. یه پسر کشیش، بدون پول و مقام، شیراز و یزد و همدان و تبریز رو دید. مترجم یه تاجر هلندی شد. و وقتی برگشت، کتابی نوشت که اولین کتاب سوئدی درباره‌ی اون گوشه‌ی دنیا بود."], ["همسفر", "و مردم خوندنش؟"], ["راوی", "خیلی. بارها چاپ شد. یکی از خواننده‌هاش هم Carl von Linné بود، همون گیاه‌شناس معروف که عکسش روی اسکناس صد کرونی قدیم بود."], ["همسفر", "پس لاف‌هاش هم به یه دردی خورد. آخرش چی شد؟"], ["راوی", "(جدی و آرام) هشت سال اقیانوس‌ها رو گشته بود، توفان دیده بود، کشتی‌ش غرق شده بود و زنده مونده بود. ولی سال هزار و ششصد و هشتاد، تو خود استکهلم، تو آب غرق شد."], ["همسفر", "(مکث) تو خونه‌ی خودش..."], ["راوی", "آره. زندگی گاهی از هر لافی عجیب‌تره."], ["همسفر", "خب شنوندگان عزیز، حالا نوبت شماست. اون خاطره‌ای که هر بار تعریفش می‌کنین یه کم بزرگ‌تر می‌شه، کدومه؟ به ما نگین، به خودتون راستشو بگین!"], ["راوی", "قسمت بعد، سفیری می‌ره اصفهان که یه پیشنهاد کاری داره. پیشنهادی به بزرگی ابریشم ایران. تا دیداری دیگر."], ["همسفر", "تا دیداری دیگر!"]]}, {"n": "۳", "fa": "ابریشم برای پادشاه", "sv": "Siden åt kungen", "src": "seda/03.mp3", "dur": 236, "chips": [["ابریشم", "Siden"], ["خط میخی", "Kilskrift"], ["سفیر", "Sändebud"]], "sumFa": ["Ludvig Fabritius سه بار سفیر سوئد در ایران شد تا راه ابریشم را از روسیه و شهر Narva بگذراند.", "منشی یکی از این سفرها، Engelbert Kaempfer، تخت جمشید را دید و شکل خط میخی را توصیف کرد.", "با آغاز جنگ بزرگ شمال در ۱۷۰۰ این راه بسته شد."], "sumSv": ["Ludvig Fabritius var Sveriges sändebud i Persien tre gånger för att leda sidenhandeln via Ryssland och Narva.", "Sekreteraren Engelbert Kaempfer besökte Persepolis och beskrev kilskriften.", "Stora nordiska kriget satte stopp för handelsvägen år 1700."], "taskFa": "دنبال چه به سوئد آمدید و به‌جایش چه پیدا کردید؟", "taskSv": "Vad sökte du när du kom till Sverige, och vad fann du i stället?", "lines": [["راوی", "(با هیجان) سال هزار و ششصد و هفتاده. یه افسر جوون تو ارتش روسیه، اسیر شورشی‌ها شده. فرار می‌کنه، ولی بیرون شهر، تاتارها می‌گیرنش و می‌فروشنش."], ["همسفر", "(نفس‌بریده) می‌فروشنش؟! این که از فیلم‌ها هم بدتره!"], ["راوی", "آزاد می‌شه و پیاده و سواره خودشو می‌رسونه به یه جای امن. حدس بزن کجا؟"], ["همسفر", "سوئد؟"], ["راوی", "نه. ایران! درود به همه‌ی شنوندگان. رسیدیم به قسمت سوم «ایران و سوئد». اسم این جوون Ludvig Fabritius بود. تو برزیل به دنیا اومده بود، پدر و مادرش هلندی بودن، تو روسیه جنگیده بود، و آخرش شد سفیر سوئد."], ["همسفر", "صبر کن. برزیلی، هلندی، روسی، سوئدی. این آدم گذرنامه‌ش چند جلد بود؟"], ["راوی", "(می‌خندد) و همین به دردش خورد. راه‌ها رو بلد بود. رفت پیش پادشاه سوئد، Karl یازدهم، با یه نقشه‌ی بزرگ."], ["همسفر", "(با لحن فروشنده) اعلی‌حضرت، یه پیشنهاد دارم که نمی‌تونین رد کنین!"], ["راوی", "تقریباً همین! گفت: ابریشم ایران طلاست. الان از راه‌های دیگه می‌ره اروپا. بیاین کاری کنیم از روسیه رد بشه، برسه به دریای بالتیک، به شهر Narva که اون موقع مال سوئد بود. سودش هم برای ما."], ["همسفر", "شاه سوئد چی گفت؟"], ["راوی", "گفت برو. نه یه بار، نه دو بار. سه بار فرستادش ایران!"], ["همسفر", "سه بار! اون هم بدون هواپیما. من برای یه سفر سه ساعته با قطار، دو روز چمدون می‌بندم."], ["راوی", "بار اول رسید اصفهان، پیش شاه سلیمان صفوی. پیشنهاد سوئد این بود: تاجرهای ایرانی دو سال عوارض ندن، و سوئدی‌ها تو دریای خزر کشتی بسازن."], ["همسفر", "کشتی سوئدی تو دریای خزر! شاه سلیمان چی جواب داد؟"], ["راوی", "نه گفت آره، نه گفت نه. گفت اگه تاجرهای ارمنی بخوان، من حرفی ندارم."], ["همسفر", "(می‌خندد) این جواب رو من می‌شناسم. همون «حالا ببینیم چی می‌شه» خودمونه!"], ["راوی", "دقیقاً! ولی ارمنی‌های جلفای اصفهان خواستن. چند نفرشون همراه سفیر راهی سوئد شدن."], ["همسفر", "پس کار راه افتاد."], ["راوی", "تا حدی. سفر دوم، سال هزار و ششصد و هشتاد و چهار، سوئد یه خواسته‌ی تازه داشت: ایران بیاد با عثمانی بجنگه. شاه سلیمان گفت نه. جنگ نمی‌خواست."], ["همسفر", "عاقل بوده."], ["راوی", "Fabritius تو سه سال، یازده بار رفت پیش شاه. یازده بار!"], ["همسفر", "من یه بار برم اداره، شب سردرد دارم."], ["راوی", "(آرام‌تر) ولی یه نفر دیگه هم تو اون هیئت بود که شاید از خود سفیر مهم‌تر شد. منشی هیئت، یه پزشک آلمانی به اسم Kämpfer. وقتی بقیه منتظر شاه بودن، اون با قلم و کاغذ راه افتاد تو کوچه‌های اصفهان."], ["همسفر", "چی کار می‌کرد؟"], ["راوی", "همه‌چیزو می‌کشید و اندازه می‌گرفت: باغ‌ها، کاخ‌ها، خیابون‌ها. نزدیک بیست ماه! بعد رفت تخت جمشید، و سه روز فقط سنگ‌ها رو نگاه کرد. اون نقش‌های ریز روی سنگ رو دید و فهمید این‌ها تزئین نیستن، خطن. گفت شکل میخ‌ان."], ["همسفر", "(با ذوق) خط میخی! یعنی این اسم از اونجا اومده؟"], ["راوی", "آره، از همون سه روز. فکر کن: سفیر دنبال ابریشم بود، منشیش یه گنج دیگه پیدا کرد."], ["همسفر", "و ابریشم چی شد؟"], ["راوی", "راه Narva چند سالی باز شد و کار کرد. Fabritius یه بار دیگه هم رفت ایران، و یه سفیر ایرانی به اسم سارو خان بیگ راهی سوئد شد. سال هزار و هفتصد رسیدن استکهلم. ولی همون روزها جنگ بزرگ شمال شروع شد، و راه ابریشم سوئدی بسته شد."], ["همسفر", "(با حسرت) حیف! وگرنه الان به‌جای گوجه‌ی اسپانیایی، ابریشم کاشان از سوپر سر کوچه می‌خریدیم."], ["راوی", "(می‌خندد) شاید! ولی چیزی که موند، یه درسه: گاهی چیزی که دنبالش نبودی، از چیزی که دنبالش بودی باارزش‌تره."], ["همسفر", "شما چی، شنوندگان عزیز؟ دنبال چی اومدین سوئد، و به‌جاش چی پیدا کردین؟"], ["راوی", "قسمت بعد، یه پسر بیست و یک ساله با اسب راه می‌افته سمت خلیج فارس. با یه جیب خالی. تا دیداری دیگر."], ["همسفر", "تا دیداری دیگر!"]]}, {"n": "۴", "fa": "جیب خالی، اسب تازه", "sv": "Tom ficka, ny häst", "src": "seda/04.mp3", "dur": 218, "chips": [["Sven Hedin", "Sven Hedin"], ["۱۸۸۶", "1886"], ["دماوند", "Damavand"]], "sumFa": ["Sven Hedin در بیست‌ویک سالگی با اسب از تهران تا بوشهر تاخت؛ بیست و نه روزه و دست آخر بی‌پول.", "چهار سال بعد مترجم هیئت سوئدی نزد ناصرالدین‌شاه بود و به قلهٔ دماوند رفت.", "بعدها از آلمان در دو جنگ جهانی طرفداری کرد و نامش لکه‌دار شد."], "sumSv": ["Tjugoett år gammal red Sven Hedin från Teheran till Bushehr på 29 dagar och kom fram utan pengar.", "Fyra år senare var han tolk för en svensk delegation hos shahen och besteg Damavand.", "Senare tog han Tysklands parti i båda världskrigen, vilket fläckade hans namn."], "taskFa": "غریبه‌ای که در روزهای اولتان در سوئد کمکتان کرد که بود؟ امروز به او زنگ بزنید.", "taskSv": "Vem hjälpte dig under din första tid i Sverige? Ring den personen i dag.", "lines": [["راوی", "(تند و پرهیجان) آوریل هزار و هشتصد و هشتاد و شیش. دریای خزر توفانیه. یه کشتی بخار بالا و پایین می‌ره. روی عرشه، یه پسر بیست و یک ساله ایستاده و زیر لب فارسی تمرین می‌کنه."], ["همسفر", "(با لهجه‌ی غلیظ) «سَلام! حالِ شُما خوب اَست؟»"], ["راوی", "(می‌خندد) احتمالاً همین‌جوری! درود به همه‌ی شنوندگان. قسمت چهارم «ایران و سوئد»، و اسم این پسر Sven Hedin بود، که بعدها شد معروف‌ترین جهانگرد سوئد."], ["همسفر", "این پسر تو دریای خزر چی کار می‌کرد؟"], ["راوی", "تازه دیپلم گرفته بود. رفته بود باکو، معلم خصوصی یه پسر سوئدی بشه. پدر اون پسر مهندس بود و برای برادرهای Nobel کار می‌کرد، تو چاه‌های نفت."], ["همسفر", "همون Nobel معروف؟"], ["راوی", "برادرهاش. Hedin شب‌ها فارسی و ترکی می‌خوند. قراردادش که تموم شد، حقوقشو گذاشت تو جیبش و به‌جای خونه، رفت ایران."], ["همسفر", "این سوئدی‌ها چرا هیچ‌کدوم راه خونه رو بلد نیستن؟"], ["راوی", "از کوه‌های البرز رد شد و رسید تهران. و اونجا، در خونه‌ی یه هم‌وطن رو زد. یه سوئدی که یکی از حساس‌ترین شغل‌های ایران رو داشت."], ["همسفر", "وزیر بود؟"], ["راوی", "مهم‌تر."], ["همسفر", "ژنرال؟"], ["راوی", "دندون‌پزشک شاه!"], ["همسفر", "(قهقهه) واقعاً؟"], ["راوی", "واقعاً! Bertrand Hybennet. ناصرالدین‌شاه استخدامش کرده بود و بهش لقب هم داده بود: مسنن‌السلطنه."], ["همسفر", "تصور کن! شاهی که همه ازش می‌ترسن، جلوی یه سوئدی دهنشو باز کرده و می‌گه: «آآآ...»"], ["راوی", "Hedin براش یه سوغاتی آورده بود: چهار تا بطری پانچ سوئدی. دکتر هم در عوض بهش معرفی‌نامه داد."], ["همسفر", "معامله‌ی خوبیه."], ["راوی", "(ریتم تند) و بعد، بتاز! تهران، کاشان، اصفهان، تخت جمشید، شیراز. هر چند ساعت یه اسب تازه. گرما، گرد و خاک، کوه. همسفرش تو همون تهران مریض شده بود، و Hedin تنها می‌تاخت. بیست و نه روز بعد، رسید بوشهر."], ["همسفر", "(خسته) من از شنیدنش کمردرد گرفتم."], ["راوی", "پیاده شد، دست کرد تو جیبش... و هیچی نبود."], ["همسفر", "وای. بی‌پول، تو یه شهر غریب."], ["راوی", "اینجای داستان رو خیلی دوست دارم. یه تاجر ثروتمند ایرانی، به اسم آقا محمدحسن، کمکش کرد. اون غریبه‌ی خاکی تونست راهشو ادامه بده."], ["همسفر", "(گرم) مهمون‌نوازی ایرانی!"], ["راوی", "با کشتی رفت بغداد، از کرمانشاه برگشت تهران، بعد قفقاز و دریای سیاه. سپتامبر رسید خونه."], ["همسفر", "من جای مادرش بودم، در رو باز نمی‌کردم! می‌گفتم: پسرم، تو قرار بود بری درس بدی!"], ["راوی", "ولی اون نشست و کتاب سفرشو نوشت. چهار سال بعد، پادشاه سوئد یه نشان خیلی مهم برای ناصرالدین‌شاه فرستاد. و مترجم هیئت کی بود؟"], ["همسفر", "همون پسر جیب‌خالی!"], ["راوی", "خودش. این دفعه با شاه رفت ییلاق. هزار و دویست نفر همراه شاه بودن!"], ["همسفر", "هزار و دویست نفر برای یه پیک‌نیک! ما ده نفریم، سر کباب دعوامون می‌شه."], ["راوی", "و بعد خودش رفت بالای دماوند. بلندترین کوه ایران! بعد هم درباره‌ی همون کوه، رساله‌ی دکتراشو نوشت."], ["همسفر", "پس دماوند، دکترای یه سوئدیه! چه قشنگ."], ["راوی", "(جدی) ولی داستان Hedin یه طرف تاریک هم داره، و باید بگیمش. سال‌ها بعد، تو هر دو جنگ جهانی، از آلمان و رهبرهاش طرفداری کرد، حتی تو زمان هیتلر. اسمش برای همیشه لکه‌دار شد."], ["همسفر", "(مکث) یعنی کسی که این‌همه دنیا رو دید، آخرش اونجا رو درست ندید."], ["راوی", "آره. سفر چشم آدمو باز می‌کنه، ولی هیچ تضمینی نمی‌ده."], ["همسفر", "(آرام) من ولی به اون تاجر فکر می‌کنم. نمی‌دونست این پسر معروف می‌شه یا نه. فقط دید یکی کمک لازم داره."], ["راوی", "شما چی، شنوندگان عزیز؟ تو روزهای اولتون تو سوئد، اون غریبه‌ای که دستتونو گرفت کی بود؟"], ["همسفر", "اگه هنوز شماره‌شو دارین، امروز بهش زنگ بزنین."], ["راوی", "تا دیداری دیگر."], ["همسفر", "تا دیداری دیگر!"]]}, {"n": "۵", "fa": "فک‌الممالک", "sv": "Shahens tandläkare", "src": "seda/05.mp3", "dur": 233, "chips": [["طنز", "Humor"], ["ناصرالدین‌شاه", "Naser al-Din Shah"], ["تهران", "Teheran"]], "sumFa": ["Bertrand Hybennet در ۱۸۷۲ از پاریس راهی تهران شد و سی و چند سال دندان‌پزشک دربار بود.", "شاه به او لقب «مسنن‌السلطنه» داد. لقب «فک‌الممالک» هم احتمالاً از آنِ اوست.", "صحنه‌های خنده‌دار این قسمت ساختهٔ نویسنده است."], "sumSv": ["Bertrand Hybennet reste 1872 från Paris till Teheran och var hovtandläkare i drygt trettio år.", "Shahen gav honom en egen hederstitel. Titeln ”rikets käke” syftar troligen också på honom.", "De komiska scenerna är påhittade."], "taskFa": "اگر شاه می‌خواست به شغل شما لقب بدهد، چه می‌شد؟", "taskSv": "Vilken hederstitel hade shahen gett ditt yrke?", "lines": [["همسفر", "(با صدای شاهانه و کمی لوس) آخ! آخ! دندونم! یکی بیاد به داد شاه برسه!"], ["راوی", "(می‌خندد) درود به همه‌ی شنوندگان. قسمت پنجم «ایران و سوئد»، و امروز صدای ناله از کاخ گلستان میاد."], ["همسفر", "(شاهانه) حکیم نمی‌خوام! حکیم بلد نیست! یه دندون‌پزشک درست و حسابی پیدا کنین!"], ["راوی", "این صحنه رو از خودمون ساختیم، ولی اصل قصه راسته. سال هزار و هشتصد و هفتاد و دو، ناصرالدین‌شاه یه دندون‌پزشک فرنگی می‌خواست. پزشکش، دکتر Tholozan، تو پاریس بود. و اونجا با یه جوون سوئدی آشنا شد: Bertrand Hybennet."], ["همسفر", "خب این جوون کی بود؟"], ["راوی", "بیست و شیش سالش بود. پدرش اول ساعت‌ساز بود، بعد شغلشو عوض کرد و شد دندون‌پزشک."], ["همسفر", "(متعجب) ساعت‌ساز، دندون‌پزشک؟! یعنی یه روز صبح گفت: چرخ‌دنده با دندون چه فرقی داره؟"], ["راوی", "(می‌خندد) هر دو رو باید خوب تنظیم کرد! پسرش ولی تو آلمان و پاریس درس خونده بود. دکتر Tholozan ازش پرسید: میای دندون‌پزشک شاه ایران بشی؟"], ["همسفر", "من بودم می‌گفتم بذار فکر کنم. مثلاً... ده سال."], ["راوی", "Hybennet همون سال وسایلشو جمع کرد و راه افتاد!"], ["همسفر", "تصور کن سر مرز: آقا تو چمدونت چیه؟ «انبر، اره‌ی کوچیک، چکش.» و هدف سفر؟ «دیدار با شاه!»"], ["راوی", "(قهقهه) فکر کنم معرفی‌نامه داشت!"], ["همسفر", "حالا یه سؤال جدی. وقتی دندون شاه رو می‌کشی، چی می‌گی؟ «اعلی‌حضرت، یه کم درد داره»؟"], ["راوی", "این از اون شغل‌هاییه که اشتباه کوچیک نداره."], ["همسفر", "(شاهانه، با دهن باز) «اَآ... اِه... اوو!»"], ["راوی", "(با لحن مترجم رسمی) اعلی‌حضرت می‌فرمایند: دستتونو از دهن ما دربیارین!"], ["همسفر", "(می‌خندد) ولی معلومه کارش خوب بوده، چون موند."], ["راوی", "خیلی هم موند. و درباری‌ها هم مشتریش شدن. یکیشون نوشته که رفت پیشش و سفارش داد: «دو دهن دندان بسازد»!"], ["همسفر", "دو دهن؟! یکی برای مهمونی، یکی برای توی خونه؟"], ["راوی", "شاید یکی یدکی بوده! یه حاکم از خراسان هم تو سفرهاش به تهران می‌رفت سراغ همین دکتر، برای دندون مصنوعی."], ["همسفر", "پس همه از دکترشون دارو می‌گیرن، این‌ها دندون نو می‌گرفتن."], ["راوی", "و حالا بهترین قسمت داستان. بعد از بیست و چند سال، شاه تصمیم گرفت بهش یه لقب بده."], ["همسفر", "(با هیجان) اون موقع همه لقب داشتن! یکی چشم دولت بود، یکی شمشیر سلطنت. این چی شد؟"], ["راوی", "(رسمی و پرطمطراق) مُسَنِّن‌السلطنه!"], ["همسفر", "یعنی چی؟"], ["راوی", "یعنی دندون‌سازِ سلطنت."], ["همسفر", "(قهقهه) دندون‌ساز سلطنت! من از فردا روی زنگ خونه‌م می‌نویسم."], ["راوی", "صبر کن، هنوز مونده. تو چند تا نوشته‌ی دیگه، دندون‌ساز شاه یه لقب دیگه هم داره. احتمالاً همین آقاست: فَک‌الممالک!"], ["همسفر", "(نفسش بند می‌آید از خنده) فک... فک‌الممالک! یعنی فکِ همه‌ی کشور!"], ["راوی", "فکِ همه‌ی ولایت‌ها! تصور کن کارت ویزیتش رو."], ["همسفر", "(با صدای منشی مطب) مطب فک‌الممالک، بفرمایین؟ نه خانم، تا سه ماه دیگه وقت نداریم."], ["راوی", "(می‌خندد) دقیقاً مثل دندون‌پزشک‌های امروز سوئد!"], ["همسفر", "و Hedin هم که می‌رفت پیشش مهمونی."], ["راوی", "سه بار رفت تهران، و هر سه بار Hybennet تحویلش گرفت و شهر رو نشونش داد. (آرام‌تر) فکر کن، سی و چند سال تو تهران زندگی کرد. جوون رفت، موسفید برگشت."], ["همسفر", "(آرام) پس برگشت؟"], ["راوی", "آره، سال هزار و نهصد و شیش. با چمدون‌هایی پر از هدیه‌ها و چیزهایی که تو ایران خریده بود. امروز می‌شه ردّشونو تو مجموعه‌ی موزه‌های سوئد پیدا کرد."], ["همسفر", "من فکر می‌کنم روزهای اول تو استکهلم، صبح بیدار می‌شد و دلش چای تهران می‌خواست."], ["راوی", "(گرم) شاید. آدم وقتی سی سال یه جا زندگی کنه، دیگه از کدوم طرف مسافره؟"], ["همسفر", "این سؤال رو خوب می‌شناسم. شما چی، شنوندگان عزیز؟ اگه شاه می‌خواست به شغل شما لقب بده، چی می‌شد؟"], ["راوی", "راننده‌الممالک؟ آشپزالسلطنه؟"], ["همسفر", "فیکاالدوله!"], ["راوی", "(می‌خندد) قسمت بعد، داستان جدی‌تر می‌شه. سوئدی‌ها این بار با لباس نظامی میان. تا دیداری دیگر."], ["همسفر", "تا دیداری دیگر! و مسواک یادتون نره."]]}, {"n": "۶", "fa": "ژنرال یالمارشون و ژاندارم‌ها", "sv": "General Hjalmarson och gendarmerna", "src": "seda/06.mp3", "dur": 224, "chips": [["۱۹۱۱", "1911"], ["ژاندارمری", "Gendarmeriet"], ["دو نگاه", "Två perspektiv"]], "sumFa": ["ایران در ۱۹۱۱ از سوئدِ بی‌طرف افسر خواست تا راه‌ها را امن کنند. Harald Hjalmarson فرمانده آن‌ها بود.", "تا ۱۹۱۴ این نیرو حدود ۷٬۰۰۰ سرباز داشت. بیشتر افسران در ۱۹۱۵ برگشتند.", "نظم و آموزش آوردند، ولی رفتار خشن و کشته شدن بی‌گناهان هم بخشی از این تاریخ است."], "sumSv": ["1911 bad Persien det neutrala Sverige om officerare för att göra vägarna säkra. Harald Hjalmarson ledde dem.", "1914 hade styrkan omkring 7 000 man. De flesta officerarna kallades hem 1915.", "De skapade ordning och skolor, men hårda metoder och oskyldiga offer hör också till historien."], "taskFa": "از بزرگ‌ترهای خانواده بپرسید از ژاندارم‌های قدیم چه یادشان هست.", "taskSv": "Fråga äldre i familjen vad de minns av de gamla gendarmerna.", "lines": [["همسفر", "(آرام) مادربزرگ‌ها وقتی می‌خواستن بچه‌ها رو ساکت کنن، می‌گفتن: «هیس! ژاندارم میاد!»"], ["راوی", "درود به همه‌ی شنوندگان. و شاید ندونین که اون ژاندارم‌ها رو اول کی آموزش داد."], ["همسفر", "نگو که..."], ["راوی", "سوئدی‌ها!"], ["همسفر", "(متعجب) سوئدی‌ها؟ همین‌هایی که اگه تو صف یکی جلوشون بزنه، فقط یه آه می‌کشن؟"], ["راوی", "(می‌خندد) همین‌ها. ولی اون موقع، یعنی سال هزار و نهصد و یازده، ارتش سوئد اسم و رسمی داشت. ایران هم تازه مشروطه شده بود. راه‌ها ناامن بود، کاروان‌ها رو غارت می‌کردن، و دولت پول و سرباز نداشت."], ["همسفر", "خب چرا سوئد؟ چرا یه کشور نزدیک‌تر نه؟"], ["راوی", "چون روسیه و انگلیس، ایران رو بین خودشون به منطقه‌ی نفوذ تقسیم کرده بودن. هر کشور بزرگی رو که ایران انتخاب می‌کرد، یکیشون ناراحت می‌شد. ایران دنبال یه کشور بی‌طرف می‌گشت."], ["همسفر", "پس بی‌طرفی سوئد یه بار به درد ما هم خورد."], ["راوی", "ماه اوت، ژنرال Harald Jalmarson با افسرهاش رسید تهران. (با لحن گزارشگر جنگی) اکتبر، مدرسه‌ی افسری باز می‌شه. زمستون، مدرسه‌ی ژاندارم‌ها. بعد شیراز، اصفهان، کرمان، قزوین، بروجرد."], ["همسفر", "چه سرعتی!"], ["راوی", "سه سال بعد، این نیرو دویست تا افسر داشت، هفت هزار سرباز، و سه هزار اسب."], ["همسفر", "من تو سه سال هنوز نتونستم کمد IKEA رو کامل سر هم کنم."], ["راوی", "یه گروه پلیس سوئدی هم به ریاست Gunnar Westdahl اومدن و پلیس تهران رو از نو ساختن. اون‌ها حتی بیشتر موندن، تا سال هزار و نهصد و بیست و چهار."], ["همسفر", "زن و بچه‌هاشون چی؟"], ["راوی", "بعضی‌ها زنشونو هم آورده بودن. نزدیک شصت نفر سوئدی اون موقع تو ایران زندگی می‌کردن."], ["همسفر", "پس اون موقع، سوئدی‌ها تو تهران اقلیت بودن! لابد آخر هفته‌ها دور هم جمع می‌شدن و غر می‌زدن که اینجا شاه‌ماهی ترشی پیدا نمی‌شه."], ["راوی", "(می‌خندد) شاید یه انجمن هم داشتن!"], ["همسفر", "حالا تصور کن: افسر سوئدی، با لباس نظامی، وسط گرمای شیراز!"], ["راوی", "و زبان هم بلد نیست، کوه‌ها رو نمی‌شناسه، و نمی‌دونه کی دوسته و کی دشمن. خیلی‌هاشون جوون بودن و دنبال ماجراجویی و حقوق خوب اومده بودن."], ["همسفر", "(جدی) و همه‌شون برگشتن؟"], ["راوی", "(آرام) نه. چند نفرشون تو ایران کشته شدن، هزاران کیلومتر دور از خونه. یکیشون یه کنت جوون بود، از خانواده‌ی اشرافی Lewenhaupt. یکی دیگه هم سرگرد Ohlson."], ["همسفر", "(مکث) مادری تو یه ده سوئد، منتظر نامه‌ای که دیگه نیومد."], ["راوی", "ولی باید طرف دیگه رو هم گفت. پژوهشگرها نوشتن که رفتار بعضی از این افسرها خیلی خشن بود. اعدام بی‌محاکمه بود، و تو حمله به عشایر، آدم‌های بی‌گناه هم کشته شدن."], ["همسفر", "یعنی مادرهایی تو ایل هم منتظر موندن."], ["راوی", "دقیقاً. و بعضی از افسرها تو نوشته‌هاشون از ایرانی‌ها با تحقیر حرف زدن."], ["همسفر", "پس قهرمان بودن یا نه؟"], ["راوی", "فکر می‌کنم این سؤال جواب یک‌کلمه‌ای نداره. نظم آوردن، مدرسه ساختن، و کسانی هم از دستشون رنج کشیدن. هر دو راسته."], ["همسفر", "(آرام) تاریخ همینه. کاش مثل فیلم‌ها، آدم خوب‌هاش کلاه سفید داشتن."], ["راوی", "جنگ جهانی که شروع شد، روسیه و انگلیس به سوئد فشار آوردن. سال هزار و نهصد و پونزده بیشتر افسرها رو برگردوندن خونه. چند نفرشون هم نرفتن و قاطی جنگ شدن، طرف آلمان."], ["همسفر", "پس بی‌طرفی هم تموم شد. از اون ژاندارمری چی موند؟"], ["راوی", "خودش! اسمش عوض شد، شکلش عوض شد، ولی ژاندارمری تا سال‌های سال بخشی از زندگی ایران بود. تا همون هیس گفتن مادربزرگ‌ها."], ["همسفر", "(گرم) عجیبه. من بچه بودم و از ژاندارم می‌ترسیدم، و نمی‌دونستم یه روز میام تو کشور معلم‌هاش زندگی می‌کنم."], ["راوی", "شما چی، شنوندگان عزیز؟ تو خانواده‌تون از ژاندارم‌های قدیم خاطره‌ای مونده؟"], ["همسفر", "از بزرگ‌ترها بپرسین، تا یادشون هست."], ["راوی", "تا دیداری دیگر."], ["همسفر", "تا دیداری دیگر!"]]}, {"n": "۷", "fa": "گمرک واژه‌ها", "sv": "Ordens tull", "src": "seda/07.mp3", "dur": 244, "chips": [["persika", "persika"], ["kiosk", "kiosk"], ["schack", "schack"]], "sumFa": ["persika، pyjamas، kiosk، basar، schack، spenat و paradis ریشه یا گذشته‌ای ایرانی دارند.", "namn و نام، bror و برادر، stjärna و ستاره وام‌واژه نیستند: فارسی و سوئدی هر دو از خانوادهٔ زبان‌های هندواروپایی‌اند."], "sumSv": ["Persika, pyjamas, kiosk, basar, schack, spenat och paradis har alla ett iranskt förflutet.", "Namn–nâm, bror–barâdar och stjärna–setâre är inte lån: persiska och svenska hör båda till de indoeuropeiska språken."], "taskFa": "امروز در خانه بشمارید چند واژهٔ سوئدی وسط فارسی‌تان می‌آید.", "taskSv": "Räkna hur många svenska ord som smyger sig in i persiskan hemma i dag.", "lines": [["همسفر", "(خشک و رسمی، مثل مأمور مرز) نفر بعدی! گذرنامه!"], ["راوی", "(با صدای نازک) بفرمایین."], ["همسفر", "اسم؟"], ["راوی", "Persika."], ["همسفر", "شغل؟"], ["راوی", "میوه‌ام. هلو."], ["همسفر", "محل تولد؟"], ["راوی", "خب... اسمم می‌گه ایران."], ["همسفر", "(مشکوک) لطفاً بیاین این‌طرف!"], ["راوی", "(با صدای خودش، می‌خندد) درود به همه‌ی شنوندگان. رسیدیم به قسمت هفتم «ایران و سوئد». به گمرک واژه‌ها خوش اومدین! امروز کلمه‌هایی رو نگه می‌داریم که سال‌هاست تو زبان سوئدی زندگی می‌کنن، ولی ریشه‌شون جای دیگه‌ست."], ["همسفر", "و من مأمور سخت‌گیر گمرکم. این هلو چرا اسمش ایرانیه؟"], ["راوی", "رومی‌ها بهش می‌گفتن «سیب ایرانی». بعد سیبش افتاد، ایرانیش موند. سوئدی‌ها هنوز می‌گن persika."], ["همسفر", "پس هر بار از ICA هلو می‌خریم، داریم می‌گیم: یه کیلو ایرانی لطفاً!"], ["راوی", "(قهقهه) ولی یه راز داره. هلو اصلاً مال ایران نیست، مال چینه! فقط از راه ایران رسید به اروپا."], ["همسفر", "(داد می‌زند) مدارک جعلی! ببرینش اتاق بازجویی!"], ["راوی", "(می‌خندد) نفر بعدی. با لباس خواب اومده."], ["همسفر", "آقا، با این سر و وضع؟ اسم؟"], ["راوی", "(خواب‌آلود) Pyjamas."], ["همسفر", "معنی؟"], ["راوی", "پا و جامه. جامه‌ی پا! از فارسی رفتم هند، از هند رفتم انگلیس، از اونجا اومدم سوئد. (خمیازه) خیلی خسته‌م."], ["همسفر", "این یکی راست می‌گه. بفرما، بخواب. بعدی!"], ["راوی", "Kiosk."], ["همسفر", "همون دکه‌ی روزنامه و نوشابه؟"], ["راوی", "خودش. ولی تو جوونیش «کوشک» بود. یه عمارت قشنگ وسط باغ!"], ["همسفر", "(با دلسوزی) آخی! از کاخ رسیده به همبرگر فروشی."], ["راوی", "مهاجرته دیگه. تو کشور خودش مهندس بوده، اینجا سوسیس می‌فروشه."], ["همسفر", "(می‌خندد) این یکی رو همه‌مون می‌شناسیم! بهش اقامت دائم بدین. بعدی!"], ["راوی", "(باوقار) Schack."], ["همسفر", "شطرنج! این از کجا میاد؟"], ["راوی", "از خود شاه. شاه از فارسی رفت عربی، رفت لاتین، رفت آلمانی، و وقتی رسید سوئد، شد schack."], ["همسفر", "و وقتی می‌گن schackmatt؟"], ["راوی", "همون شاه‌ماتِ خودمونه!"], ["همسفر", "پس وقتی یه سوئدی منو می‌بره، داره به فارسی می‌بره. این دیگه خیلی زور داره!"], ["راوی", "(با صدای فروشنده‌ی دوره‌گرد) بدو بدو! حراجه، حراج! Basar!"], ["همسفر", "آقا، داد نزن! بازار خودمون؟"], ["راوی", "خودمه! سوئدی‌ها هم منو دارن. مدرسه و انجمن basar می‌ذارن، کیک و جوراب دست‌باف می‌فروشن."], ["همسفر", "چونه هم می‌زنن؟"], ["راوی", "(غمگین) نه. قیمت رو می‌پرسن، پول رو می‌دن، می‌رن."], ["همسفر", "(با تأسف) پس فقط اسمش رسیده. روحش تو راه گم شده! بعدی!"], ["راوی", "یه خانم سبزپوش. Spenat."], ["همسفر", "اسفناج! از قیافه‌ش معلومه فامیله."], ["راوی", "و بعدی... (آرام و لطیف) paradis."], ["همسفر", "بهشت؟"], ["راوی", "ریشه‌ش یه واژه‌ی خیلی قدیمی ایرانیه، از خانواده‌ی «پردیس». یعنی باغی که دورش دیوار کشیدن."], ["همسفر", "(آرام) پس بهشت سوئدی‌ها، یه باغ ایرانیه. (مکث) این یکی گذرنامه نمی‌خواد. بفرمایین."], ["راوی", "ولی حالا نوبت توئه، جناب مأمور. گذرنامه‌ی خودتو نشون بده!"], ["همسفر", "(دستپاچه) من؟ من اینجا کار می‌کنم!"], ["راوی", "بگو ببینم، به سوئدی به «نام» چی می‌گن؟"], ["همسفر", "Namn."], ["راوی", "به «برادر»؟"], ["همسفر", "Bror."], ["راوی", "به «مادر»؟"], ["همسفر", "Mor. (مکث) صبر کن ببینم..."], ["راوی", "ستاره؟"], ["همسفر", "Stjärna. (با تعجب) ستاره، stjärna! این‌ها هم از ایران اومدن؟"], ["راوی", "نه. این‌ها هیچ‌کدوم از اون یکی نیومده. فارسی و سوئدی دخترخاله‌ن! هزاران سال پیش، یه مادربزرگ مشترک داشتن."], ["همسفر", "(می‌خندد) یعنی من این همه سال تو کلاس سوئدی عرق ریختم، بعد معلوم می‌شه زبان فامیله؟"], ["راوی", "فامیلِ دور! از اون‌ها که سال‌هاست ندیدیشون و لهجه‌شون عوض شده."], ["همسفر", "پس تعطیلش می‌کنم. گمرک بسته‌ست! همه فامیلیم!"], ["راوی", "(گرم) کلمه‌ها بهترین مسافرها هستن. نه ویزا می‌خوان، نه چمدون دارن. هر جا برن، یه خونه پیدا می‌کنن."], ["همسفر", "شما چی، شنوندگان عزیز؟ کدوم کلمه‌ی سوئدی اومده تو فارسیِ خونه‌تون و دیگه بیرون نمی‌ره؟"], ["راوی", "من شروع می‌کنم: «برم tvättstuga، لباسا مونده!»"], ["همسفر", "(قهقهه) «وقت ندارم، فردا möte دارم!»"], ["راوی", "قسمت بعد، قسمت آخره. این بار مسافرها خود ماییم. تا دیداری دیگر."], ["همسفر", "تا دیداری دیگر!"]]}, {"n": "۸", "fa": "من اینجا هستم", "sv": "Jag är här", "src": "seda/08.mp3", "dur": 228, "chips": [["مهاجرت", "Migration"], ["انجمن", "Föreningsliv"], ["خاطره", "Minnen"]], "sumFa": ["در ۱۹۷۶ حدود ۱٬۴۰۰ ایرانی در سوئد زندگی می‌کردند. در ۱۹۸۸ در یک سال بیش از ۶٬۰۰۰ نفر آمدند.", "تا ۲۰۰۶ نسل اول به بیش از ۵۵٬۰۰۰ و نسل دوم به بیش از ۲۰٬۰۰۰ نفر رسید."], "sumSv": ["1976 bodde omkring 1 400 iranier i Sverige. Bara under 1988 kom fler än 6 000.", "År 2006 fanns över 55 000 i första generationen och över 20 000 i andra."], "taskFa": "خاطرهٔ روز اول، اولین کار یا اولین زمستانتان را ضبط کنید و برای انجمن بفرستید.", "taskSv": "Spela in ett minne från din första dag, ditt första jobb eller din första vinter och skicka det till föreningen.", "lines": [["همسفر", "(آرام) فرودگاه Arlanda. زمستونه. یه در شیشه‌ای باز می‌شه، و سرما می‌زنه تو صورتت."], ["راوی", "(آرام) یه چمدون. یه آدرس روی کاغذ. و زبونی که یه کلمه‌شم نمی‌فهمی."], ["همسفر", "درود به همه‌ی شنوندگان. رسیدیم به قسمت آخر «ایران و سوئد». امروز نوبت خودمونه."], ["راوی", "بیا از یه عدد شروع کنیم. سال هزار و نهصد و هفتاد و شیش، تو کل سوئد فکر می‌کنی چند تا ایرانی زندگی می‌کردن؟"], ["همسفر", "ده هزار تا؟"], ["راوی", "هزار و چهارصد نفر. بیشترشون دانشجو و تاجر."], ["همسفر", "فقط؟! یعنی اگه تو مترو یکی فارسی حرف می‌زد، بغلش می‌کردی!"], ["راوی", "(می‌خندد) احتمالاً فامیل هم درمی‌اومدین! بعد انقلاب شد، و بعد جنگ هشت‌ساله. ولی تا سال هشتاد و چهار هنوز سالی کمتر از پونصد ششصد نفر می‌اومدن."], ["همسفر", "و بعد؟"], ["راوی", "بعد موج اومد. فقط تو سال هزار و نهصد و هشتاد و هشت، بیشتر از شیش هزار نفر. کسایی که از فشار و زندان فرار کرده بودن، پسرهایی که نمی‌خواستن برن جبهه، مادرهایی با بچه‌ی کوچیک."], ["همسفر", "یادمه اون سال‌ها، برای زنگ زدن به ایران، پول‌هامونو جمع می‌کردیم. ده دقیقه حرف می‌زدیم، پنج دقیقه‌ش گریه بود."], ["راوی", "و پنج دقیقه‌ی دیگه‌ش: «صدام میاد؟ الو؟ صدام میاد؟»"], ["همسفر", "(می‌خندد، بعد آرام) هر کدوم یه داستان."], ["راوی", "و هر کدوم یه Bengt Oxenstierna! یادته؟ زبان بلد نبود، غذاها غریبه بود، راه دراز بود."], ["همسفر", "فقط یه فرق داشت. اون می‌تونست هر وقت خواست برگرده."], ["راوی", "(مکث) آره. این فرق کمی نیست."], ["همسفر", "(با انرژی) خب، غمگین نشیم! بریم سراغ امتحان ورودی زندگی تو سوئد. سؤال اول: همسایه‌ت می‌گه «باید یه روز فیکا کنیم». یعنی کی؟"], ["راوی", "یعنی هیچ‌وقت!"], ["همسفر", "آفرین! سؤال دوم: ساعت هفت دعوتی. کی می‌رسی؟"], ["راوی", "شیش و پنجاه و پنج. و پنج دقیقه پشت در وایمیستم."], ["همسفر", "(می‌خندد) شما دیگه سوئدی شدین! سؤال آخر: مهمون سوئدی می‌گه «سیرم». چی کار می‌کنی؟"], ["راوی", "دوباره براش می‌کشم."], ["همسفر", "نه، پس هنوز ایرانی هستین!"], ["راوی", "(می‌خندد) و خوبیش همینه. از هر دو طرف یه چیزی برداشتیم. سال دو هزار و شیش، بیشتر از پنجاه و پنج هزار نفر از نسل اول اینجا بودن، و بیشتر از بیست هزار نفر از نسل دوم. رادیو راه انداختن، کتاب چاپ کردن، و نزدیک صد و بیست و پنج تا انجمن ساختن."], ["همسفر", "پس ما ایرانی‌ها هر جا سه نفر بشیم، یه انجمن می‌زنیم!"], ["راوی", "و چهارمی که بیاد، می‌شه دو تا انجمن!"], ["همسفر", "(قهقهه) این یکی راسته، لاف نیست!"], ["راوی", "چهارشنبه‌سوری رو هم آوردن. از وسط‌های دهه‌ی هشتاد تو استکهلم جشنش می‌گیرن. ایرانی از روی آتیش می‌پره، سوئدی هم کنارش وایساده و با تعجب نگاه می‌کنه."], ["همسفر", "و سال بعد خودش هم می‌پره!"], ["راوی", "و بچه‌هامون؟ به فارسی خواب می‌بینن، به سوئدی دعوا می‌کنن."], ["همسفر", "مال من برعکسه! با من فقط وقتی فارسی حرف می‌زنه که پول می‌خواد."], ["راوی", "یه چیز دیگه. آکادمی سوئد رو می‌شناسی، همون که جایزه‌ی ادبی Nobel رو می‌ده. هجده تا صندلی داره. روی یکیشون شاعری نشسته که تو تهران به دنیا اومده: ژیلا مساعد."], ["همسفر", "(با احترام) چهارصد سال پیش یه سوئدی رفت ایران و اسمشو روی دیوار کند. حالا یه ایرانی اسمشو روی صندلی آکادمی سوئد نوشته."], ["راوی", "(گرم) این همون جمله‌ست: من اینجا بودم."], ["همسفر", "نه. این بار یه کم فرق داره. (مکث) من اینجا هستم."], ["راوی", "(آرام) شنوندگان عزیز، این مجموعه اینجا تموم می‌شه، ولی داستانش نه. قسمت بعدی رو شما باید بگین."], ["همسفر", "روز اولتون. اولین کارتون. اولین زمستون. اولین باری که خواب سوئدی دیدین."], ["راوی", "صداتونو ضبط کنین و برای انجمن بفرستین. بذارین چهارصد سال بعد، یکی پیدا کنه و بگه: ببین، اینا اینجا بودن."], ["همسفر", "مواظب خودتون باشین."], ["راوی", "تا دیداری دیگر."], ["همسفر", "تا دیداری دیگر!"]]}]</script>
+<script>
+{
+const E=JSON.parse(document.getElementById('data').textContent);
+const box=document.getElementById('eps');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+('0'+s%60).slice(-2)};
+const ICB='<svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/><text x="12" y="15.1" text-anchor="middle" font-size="5.4" letter-spacing="-.2" font-weight="700" font-family="Vazirmatn,Arial,sans-serif" fill="#fff">-10</text></svg>', ICF='<svg viewBox="0 0 24 24"><path d="M12 5V2l5 4-5 4V7a6 6 0 1 0 6 6h2a8 8 0 1 1-8-8z"/><text x="12" y="15.1" text-anchor="middle" font-size="5.4" letter-spacing="-.2" font-weight="700" font-family="Vazirmatn,Arial,sans-serif" fill="#fff">+10</text></svg>', ICST='<svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>';
+const ICP='<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>', ICS='<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+box.innerHTML=E.map((e,i)=>`
+<article class="glass ep" data-i="${i}">
+  <div class="player" style="background-image:linear-gradient(180deg,rgba(15,25,45,.4) 0%,rgba(15,25,45,0) 28%,rgba(15,25,45,0) 80%,rgba(15,25,45,.45) 100%),url(tasvir/ghesmat-${('0'+(i+1)).slice(-2)}.webp)">
+    <canvas></canvas>
+    <div class="meta"><div><div class="num" data-fa="قسمت ${fa(e.n)}" data-sv="Avsnitt ${i+1}">قسمت ${fa(e.n)}</div>
+      <div class="title" data-fa="${esc(e.fa)}" data-sv="${esc(e.sv)}">${esc(e.fa)}</div></div></div>
+    <audio src="${esc(e.src)}" preload="none"></audio>
+    <div class="cbar">
+      <div class="track"><div class="fill"></div></div>
+      <div class="crow">
+        <button data-a="play" aria-label="پخش">${ICP}</button>
+        <button data-a="back" aria-label="۱۰ ثانیه عقب">${ICB}</button>
+        <button data-a="fwd" aria-label="۱۰ ثانیه جلو">${ICF}</button>
+        <span class="time">0:00 / ${fmt(e.dur)}</span>
+      </div>
+    </div>
+  </div>
+  <div class="ep-body">
+    <div class="chips">${e.chips.map(c=>`<span class="chip" data-fa="${esc(c[0])}" data-sv="${esc(c[1])}">${esc(c[0])}</span>`).join('')}</div>
+    <div class="blk sum"><h3 data-fa="در یک نگاه" data-sv="I korthet">در یک نگاه</h3>
+      <ul class="fa-only">${e.sumFa.map(s=>'<li>'+esc(s)+'</li>').join('')}</ul>
+      <ul class="sv-only">${e.sumSv.map(s=>'<li>'+esc(s)+'</li>').join('')}</ul></div>
+    <div class="blk task"><h3 data-fa="یک پرسش برای شما" data-sv="En fråga till dig">یک پرسش برای شما</h3>
+      <p class="fa-only" style="margin:0">${esc(e.taskFa)}</p><p class="sv-only" style="margin:0">${esc(e.taskSv)}</p></div>
+    <button class="more" data-fa="بیشتر بخوانید: متن کامل گفت‌وگو" data-sv="Läs mer: hela samtalet (på persiska)">بیشتر بخوانید: متن کامل گفت‌وگو</button>
+    <div class="script" dir="rtl" lang="fa"><p class="sv-note sv-only" dir="ltr" lang="sv">Samtalet är på persiska.</p>
+      ${e.lines.map(l=>`<p><b class="${l[0]==='همسفر'?'k':''}">${esc(l[0])}:</b> ${esc(l[1]).replace(/[A-Za-zÅÄÖåäöé]+(?:[ ][A-Za-zÅÄÖåäöé]+)*/g,'<bdi lang="sv">$&</bdi>')}</p>`).join('')}</div>
+  </div>
+</article>`).join('');
+
+let ac=null, cur=null, idle=0;
+const eps=[...box.querySelectorAll('.ep')].map(el=>{
+  const o={el,aud:el.querySelector('audio'),cv:el.querySelector('canvas'),fill:el.querySelector('.fill'),time:el.querySelector('.time'),track:el.querySelector('.track'),an:null,data:null};
+  o.ctx=o.cv.getContext('2d');return o;
+});
+function size(){eps.forEach(o=>{const r=o.cv.getBoundingClientRect(),d=window.devicePixelRatio||1;o.cv.width=r.width*d;o.cv.height=r.height*d})}
+window.addEventListener('resize',size);size();
+function hook(o){
+  if(o.an) return;
+  try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    const src=ac.createMediaElementSource(o.aud); o.an=ac.createAnalyser(); o.an.fftSize=256; o.an.smoothingTimeConstant=.8;
+    src.connect(o.an); o.an.connect(ac.destination); o.data=new Uint8Array(o.an.frequencyBinCount);
+  }catch(e){o.an=null}
+}
+function drawOne(o){
+  const c=o.ctx,w=o.cv.width,h=o.cv.height,n=48,gap=w/n,base=h-52*(window.devicePixelRatio||1);
+  c.clearRect(0,0,w,h); const live=o.an&&!o.aud.paused; if(live) o.an.getByteFrequencyData(o.data);
+  for(let i=0;i<n;i++){
+    const v=live?o.data[Math.floor(i*o.data.length*0.7/n)]/255:0.08+0.05*Math.sin(idle+i*0.45);
+    const bh=Math.max(4,v*h*0.32),x=i*gap+gap*0.25,bw=gap*0.5,r=bw/2;
+    const g=c.createLinearGradient(0,base-bh,0,base); g.addColorStop(0,'rgba(159,227,214,.95)'); g.addColorStop(1,'rgba(196,182,240,.35)');
+    c.fillStyle=g; c.beginPath(); c.moveTo(x,base); c.lineTo(x,base-bh+r); c.arc(x+r,base-bh+r,r,Math.PI,0); c.lineTo(x+bw,base); c.closePath(); c.fill();
+  }
+}
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function loop(){idle+=0.03;eps.forEach(o=>{if(!still||!o.aud.paused)drawOne(o)});requestAnimationFrame(loop)}
+eps.forEach(drawOne); loop();
+function toggle(o){
+  hook(o); if(ac&&ac.state==='suspended') ac.resume();
+  if(o.aud.paused){ eps.forEach(x=>{if(x!==o&&!x.aud.paused)x.aud.pause()}); o.aud.play().catch(()=>{}); } else o.aud.pause();
+}
+eps.forEach(o=>{
+  o.el.querySelector('.player').addEventListener('click',ev=>{if(!ev.target.closest('.cbar'))toggle(o)});
+  const mainB=o.el.querySelector('.crow [data-a=play]');
+  o.aud.addEventListener('play',()=>{mainB.innerHTML=ICS;mainB.setAttribute('aria-label','مکث');o.el.classList.add('playing')});
+  o.aud.addEventListener('pause',()=>{mainB.innerHTML=ICP;mainB.setAttribute('aria-label','پخش');o.el.classList.remove('playing')});
+  o.aud.addEventListener('ended',()=>{o.aud.currentTime=0});
+  const ready=fn=>{if(o.aud.readyState<1){o.aud.addEventListener('loadedmetadata',fn,{once:true});o.aud.load()}else fn()};
+  const seekBy=d=>ready(()=>{o.aud.currentTime=Math.max(0,Math.min((o.aud.duration||0)-0.2,o.aud.currentTime+d))});
+  o.el.querySelector('.crow').addEventListener('click',ev=>{
+    ev.stopPropagation();const b=ev.target.closest('button');if(!b)return;const a=b.dataset.a;
+    if(a==='play') toggle(o);
+    else if(a==='back') seekBy(-10);
+    else if(a==='fwd') seekBy(10);
+  });
+  o.aud.addEventListener('timeupdate',()=>{const d=o.aud.duration||E[+o.el.dataset.i].dur;o.fill.style.width=(o.aud.currentTime/d*100)+'%';o.time.textContent=fmt(o.aud.currentTime)+' / '+fmt(d)});
+  o.track.addEventListener('click',ev=>{
+    ev.stopPropagation(); const r=o.track.getBoundingClientRect(); const p=Math.max(0,Math.min(1,(ev.clientX-r.left)/r.width));
+    ready(()=>{o.aud.currentTime=p*o.aud.duration});
+  });
+  const more=o.el.querySelector('.more'), sc=o.el.querySelector('.script');
+  more.addEventListener('click',()=>{const open=sc.classList.toggle('open');
+    more.dataset.fa=open?'بستن متن':'بیشتر بخوانید: متن کامل گفت‌وگو'; more.dataset.sv=open?'Stäng texten':'Läs mer: hela samtalet (på persiska)';
+    more.textContent=document.documentElement.lang==='sv'?more.dataset.sv:more.dataset.fa});
+});
+function setLang(l){
+  const h=document.documentElement; h.lang=l; h.dir=l==='sv'?'ltr':'rtl';
+  document.querySelectorAll('[data-fa]').forEach(el=>{if(!el.classList.contains('bzg-attr'))el.textContent=el.dataset[l]});
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+  try{localStorage.setItem('lang',l)}catch(e){}
+}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+try{if(localStorage.getItem('lang')==='sv')setLang('sv')}catch(e){}
+}
+</script>
+</body>
+</html>
