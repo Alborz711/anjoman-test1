@@ -38,12 +38,12 @@ body{
 
 .banner{
   position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/9;width:100%;
-  background:#1f4f7a url(tasvir/banner-960.webp?v=2) center/cover no-repeat;
+  background:#1f4f7a url(tasvir/banner-960.webp?v=3) center/cover no-repeat;
   display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;color:#fff;padding:5% 18px 0;
   box-shadow:0 10px 30px rgba(29,51,64,.18);
 }
 
-@media (min-width:700px){.banner{background-image:url(tasvir/banner.webp?v=2)}}
+@media (min-width:700px){.banner{background-image:url(tasvir/banner.webp?v=3)}}
 .banner::before{content:"";position:absolute;inset:0 0 40% 0;background:linear-gradient(180deg,rgba(20,30,55,.62),transparent);pointer-events:none}
 .banner h1{position:relative;font-family:"Lalezar",sans-serif;font-weight:400;font-size:clamp(30px,8vw,58px);margin:0;line-height:1.25;text-shadow:0 2px 12px rgba(0,0,0,.45)}
 .banner p{position:relative;margin:0;font-size:clamp(12px,2.6vw,16px);opacity:.96;text-shadow:0 1px 8px rgba(0,0,0,.6);max-width:34em}
@@ -162,6 +162,7 @@ html[lang=fa] .sv-only{display:none}
 .ep[data-i="7"] .task h3{color:#3f4a6e}
 .ep[data-i="0"] .task h3{color:#8a4b00}.ep[data-i="1"] .task h3{color:#9a2c58}.ep[data-i="2"] .task h3{color:#1f4f9a}.ep[data-i="3"] .task h3{color:#1d6b43}.ep[data-i="4"] .task h3{color:#5a3b9e}.ep[data-i="5"] .task h3{color:#176e74}
 .srcbox{padding:16px 18px;font-size:13.5px;line-height:1.8}.srcbox ul{margin:0;padding-inline-start:1.2em}.srcbox li{margin:.35em 0}.srcbox a{color:#2a8c8c;overflow-wrap:anywhere}
+.player .meta{top:0!important;padding-top:9px!important}.player .meta>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}.player .meta .num,.player .meta .title{margin:0!important}
 </style>
 </head>
 <body>
@@ -172,7 +173,7 @@ html[lang=fa] .sv-only{display:none}
   </div>
   <header class="banner">
     <h1 data-fa="عادت‌های روزمرهٔ سوئدی‌ها" data-sv="Svenska vardagsvanor">عادت‌های روزمرهٔ سوئدی‌ها</h1>
-    <p data-fa="از رختشورخانه تا تعطیلات یولی: داستان پشت عادت‌هایی که هر روز می‌بینیم" data-sv="Från tvättstugan till julisemestern: historien bakom det vi ser varje dag">از رختشورخانه تا تعطیلات یولی: داستان پشت عادت‌هایی که هر روز می‌بینیم</p>
+    <p data-fa="از رختشورخانه تا تعطیلات یولی" data-sv="Från tvättstugan till julisemestern">از رختشورخانه تا تعطیلات یولی</p>
   </header>
   <h2 class="sec"><span data-fa="پادکست مینا و بهرام" data-sv="Podden med Mina och Bahram">پادکست مینا و بهرام</span><small data-fa="هر قسمت سه تا چهار دقیقه" data-sv="Varje avsnitt tre till fyra minuter, på persiska">هر قسمت سه تا چهار دقیقه</small></h2>
   <div id="eps"></div>
@@ -203,7 +204,7 @@ const ICB='<svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8
 const ICP='<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>', ICS='<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
 box.innerHTML=E.map((e,i)=>`
 <article class="glass ep" data-i="${i}">
-  <div class="player" style="background-image:linear-gradient(180deg,rgba(15,25,45,.4) 0%,rgba(15,25,45,0) 28%,rgba(15,25,45,0) 80%,rgba(15,25,45,.45) 100%),url(tasvir/ghesmat-${('0'+(i+1)).slice(-2)}.webp?v=1)">
+  <div class="player" style="background-image:linear-gradient(180deg,rgba(15,25,45,.4) 0%,rgba(15,25,45,0) 28%,rgba(15,25,45,0) 80%,rgba(15,25,45,.45) 100%),url(tasvir/ghesmat-${('0'+(i+1)).slice(-2)}.webp?v=2)">
     <canvas></canvas>
     <div class="meta"><div><div class="num" data-fa="قسمت ${fa(e.n)}" data-sv="${e.sp?'Specialavsnitt':'Avsnitt '+(i+1)}">قسمت ${fa(e.n)}</div>
       <div class="title" data-fa="${esc(e.fa)}" data-sv="${esc(e.sv)}">${esc(e.fa)}</div></div></div>
