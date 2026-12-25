@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دام‌های گفت‌وگو | انجمن ایرانیان سوندبی‌بری</title>
+<meta name="description" content="دام‌های گفت‌وگو، انجمن ایرانیان سوندبی‌بری: پادکست دونفره دربارهٔ مغالطه‌ها در گفت‌وگوهای هر روز؛ حمله به شخص، دوراهی کاذب، پهلوان‌پنبه و دیگر دام‌ها. Samtalets fällor – podd på persiska om argumentationsfel i vardagen.">
+<link rel="stylesheet" href="../bazgasht/bazgasht.css">
+<style>
+.ep[data-i="8"] .task{background:linear-gradient(135deg,rgba(90,110,180,.3),rgba(220,226,245,.55));border:1px solid rgba(70,90,160,.4)}.ep[data-i="8"] .task h3{color:#2f3f80}
+.script .st{color:var(--soft);font-size:.9em}
+@font-face{font-family:"Vazirmatn";src:url(fonts/vazirmatn-arabic-400-normal.woff2) format("woff2");font-weight:400;unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Vazirmatn";src:url(fonts/vazirmatn-latin-400-normal.woff2) format("woff2");font-weight:400;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Vazirmatn";src:url(fonts/vazirmatn-arabic-700-normal.woff2) format("woff2");font-weight:700;unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Vazirmatn";src:url(fonts/vazirmatn-latin-700-normal.woff2) format("woff2");font-weight:700;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Lalezar";src:url(fonts/lalezar-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Lalezar";src:url(fonts/lalezar-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+:root{
+  --ink:#1d3340; --soft:#4b6472; --teal:#2a8c8c; --lilac:#7d6bb3; --navy:#16304a;
+  --glass:rgba(255,255,255,.55); --glass-b:rgba(255,255,255,.75);
+}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
+body{
+  font-family:"Vazirmatn",system-ui,sans-serif; color:var(--ink); line-height:1.9;
+  background:
+    radial-gradient(1200px 600px at 85% -10%,#cfeee9 0%,transparent 60%),
+    radial-gradient(900px 600px at 0% 30%,#e4dcf6 0%,transparent 60%),
+    radial-gradient(900px 700px at 100% 100%,#d9ecf7 0%,transparent 60%),
+    #f4f7f8;
+  min-height:100vh;
+}
+.wrap{max-width:760px;margin:0 auto;padding:16px 16px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.lang{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(10px)}
+.lang button{font:inherit;font-size:13px;border:0;border-radius:999px;padding:4px 12px;cursor:pointer;background:transparent;color:var(--soft)}
+.lang button.on{background:var(--teal);color:#fff}
+
+.banner{
+  position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/9;width:100%;
+  background:#1f4f7a url(tasvir/banner-960.webp?v=1) center/cover no-repeat;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;color:#fff;padding:5% 18px 0;
+  box-shadow:0 10px 30px rgba(29,51,64,.18);
+}
+
+@media (min-width:700px){.banner{background-image:url(tasvir/banner.webp?v=1)}}
+.banner::before{content:"";position:absolute;inset:0 0 40% 0;background:linear-gradient(180deg,rgba(20,30,55,.62),transparent);pointer-events:none}
+.banner h1{position:relative;font-family:"Lalezar",sans-serif;font-weight:400;font-size:clamp(30px,8vw,58px);margin:0;line-height:1.25;text-shadow:0 2px 12px rgba(0,0,0,.45)}
+.banner p{position:relative;margin:0;font-size:clamp(12px,2.6vw,16px);opacity:.96;text-shadow:0 1px 8px rgba(0,0,0,.6);max-width:34em}
+
+.glass{
+  background:var(--glass);border:1px solid var(--glass-b);border-radius:20px;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 8px 24px rgba(29,51,64,.08);
+}
+h2.sec{font-family:"Lalezar",sans-serif;font-weight:400;font-size:26px;margin:28px 4px 10px;color:var(--navy)}
+h2.sec small{display:block;line-height:1.4;font-family:"Vazirmatn";font-size:13px;color:var(--soft);margin-inline-start:8px}
+
+/* episode card */
+.ep{padding:0;overflow:hidden}
+.player{
+  position:relative;height:auto;aspect-ratio:16/9;cursor:pointer;background-color:#35507e;background-size:100% 100%;background-position:center;background-repeat:no-repeat;
+}
+.player canvas{position:absolute;inset:0;width:100%;height:100%}
+.player .meta{position:absolute;top:14px;right:18px;left:18px;color:#fff;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.player .num{text-shadow:0 1px 6px rgba(0,0,0,.6);font-size:12px;letter-spacing:.5px;opacity:.85}
+.player .title{text-shadow:0 2px 10px rgba(0,0,0,.5);font-family:"Lalezar",sans-serif;font-size:26px;line-height:1.3;margin-top:2px}
+.play{
+  flex:none;width:56px;height:56px;border-radius:50%;border:1px solid rgba(255,255,255,.7);
+  background:rgba(255,255,255,.22);backdrop-filter:blur(6px);display:grid;place-items:center;cursor:pointer;
+}
+.play svg{width:22px;height:22px;fill:#fff}
+.cbar{position:absolute;left:0;right:0;bottom:0;direction:ltr;padding:0 10px 4px;background:linear-gradient(180deg,transparent,rgba(10,18,35,.55) 45%)}
+.track{position:relative;height:5px;border-radius:3px;background:rgba(255,255,255,.3);cursor:pointer;margin:6px 2px 4px}
+.track::before{content:"";position:absolute;inset:-8px 0}
+.fill{position:absolute;top:0;bottom:0;left:0;width:0;border-radius:3px;background:#6fb6ff}
+.crow{display:flex;align-items:center;gap:2px}
+.crow button{width:36px;height:34px;display:grid;place-items:center;background:none;border:0;border-radius:8px;cursor:pointer;padding:0}
+.crow button svg{width:26px;height:26px;fill:#fff;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
+.crow button:hover{background:rgba(255,255,255,.12)}
+.crow button:focus-visible{outline:2px solid #f0b429}
+.time{color:#fff;font-size:12.5px;margin-left:6px;text-shadow:0 1px 4px rgba(0,0,0,.7);font-variant-numeric:tabular-nums}
+.ep-body{padding:16px 18px 18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{font-size:12px;padding:2px 10px;border-radius:999px;background:rgba(42,140,140,.12);color:#1f6c6c;border:1px solid rgba(42,140,140,.25)}
+.blk{border-radius:14px;padding:10px 14px;margin-top:10px}
+.blk h3{margin:0 0 4px;font-size:15px}
+.blk ul{margin:0;padding-inline-start:20px}
+.sum{background:rgba(255,255,255,.6);border:1px solid rgba(42,140,140,.2)}
+.task{background:linear-gradient(135deg,rgba(125,107,179,.14),rgba(42,140,140,.12));border:1px solid rgba(125,107,179,.28)}
+.more{
+  margin-top:12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;border-radius:999px;
+  padding:6px 18px;border:1px solid rgba(29,51,64,.2);background:rgba(255,255,255,.7);color:var(--navy)
+}
+.script{display:none;margin-top:12px;max-height:420px;overflow:auto;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.7);border:1px solid rgba(29,51,64,.1);font-size:14.5px}
+.script.open{display:block}
+.script p{margin:0 0 8px}
+.script b{color:var(--teal)}
+.script b.k{color:var(--lilac)}
+.script .sv-note{font-size:13px;color:var(--soft)}
+
+/* coming soon */
+.soon{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.soon div{padding:10px 14px;font-size:14px;color:var(--soft)}
+.soon span{display:block;font-size:11px;color:var(--lilac);font-weight:700}
+
+/* help */
+.help{padding:18px;border:1px solid rgba(42,140,140,.35);background:linear-gradient(160deg,rgba(255,255,255,.72),rgba(214,240,236,.6))}
+.help .intro{margin:0 0 12px;color:var(--soft);font-size:14.5px}
+.urgent{
+  display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;margin-bottom:12px;
+  background:rgba(180,40,40,.08);border:1px solid rgba(180,40,40,.3)
+}
+.urgent .n{font-size:28px;font-weight:700;color:#a42828;direction:ltr;min-width:58px;text-align:center}
+.lines{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.line{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.75);border:1px solid rgba(29,51,64,.1)}
+.line .n{font-size:22px;font-weight:700;color:var(--teal);direction:ltr;display:inline-block}
+a.line,a.line:visited{color:inherit;text-decoration:none;display:block}
+.line h4{margin:0;font-size:15px}
+.line p{margin:2px 0 0;font-size:13.5px;color:var(--soft);line-height:1.7}
+.src{font-size:11.5px;color:var(--soft);margin:12px 2px 0}
+
+footer{margin-top:30px;text-align:center;font-size:12.5px;color:var(--soft)}
+[data-sv]{}
+html[lang=sv] .fa-only{display:none}
+html[lang=fa] .sv-only{display:none}
+@media (max-width:480px){
+  .player{height:auto}
+  .player .title{text-shadow:0 2px 10px rgba(0,0,0,.5);font-size:22px}
+}
+
+.ep+.ep{margin-top:14px}
+.ep.playing .player{box-shadow:inset 0 0 0 2px #9fe3d6}
+.ep .script{max-height:none}
+
+.sum{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 6px 18px rgba(29,51,64,.07)}
+.ep[data-i="0"] .sum{background:linear-gradient(135deg,rgba(120,205,170,.5),rgba(120,205,170,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(40,140,100,.5)}.ep[data-i="0"] .sum h3{color:#1d6b4a}
+.ep[data-i="1"] .sum{background:linear-gradient(135deg,rgba(130,190,240,.5),rgba(130,190,240,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(60,120,190,.5)}.ep[data-i="1"] .sum h3{color:#1f4f8a}
+.ep[data-i="2"] .sum{background:linear-gradient(135deg,rgba(250,190,150,.5),rgba(250,190,150,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(210,120,70,.5)}.ep[data-i="2"] .sum h3{color:#8a4a1c}
+.ep[data-i="3"] .sum{background:linear-gradient(135deg,rgba(190,165,235,.5),rgba(190,165,235,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(120,90,190,.5)}.ep[data-i="3"] .sum h3{color:#53389a}
+.ep[data-i="4"] .sum{background:linear-gradient(135deg,rgba(245,215,120,.5),rgba(245,215,120,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(190,150,30,.5)}.ep[data-i="4"] .sum h3{color:#7a5a00}
+.ep[data-i="5"] .sum{background:linear-gradient(135deg,rgba(245,165,190,.5),rgba(245,165,190,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(196,80,120,.5)}.ep[data-i="5"] .sum h3{color:#8f2a55}
+.ep[data-i="6"] .sum{background:linear-gradient(135deg,rgba(120,210,205,.5),rgba(120,210,205,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(30,130,130,.5)}.ep[data-i="6"] .sum h3{color:#176b6b}
+.ep[data-i="7"] .sum{background:linear-gradient(135deg,rgba(175,175,230,.5),rgba(175,175,230,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(95,95,170,.5)}.ep[data-i="7"] .sum h3{color:#3f3f8a}
+.ep[data-i="8"] .sum{background:linear-gradient(135deg,rgba(185,220,130,.5),rgba(185,220,130,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(110,150,40,.5)}.ep[data-i="8"] .sum h3{color:#4a6b12}
+.ep[data-i="9"] .sum{background:linear-gradient(135deg,rgba(140,215,235,.5),rgba(140,215,235,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(40,140,170,.5)}.ep[data-i="9"] .sum h3{color:#155f78}
+.ep[data-i="10"] .sum{background:linear-gradient(135deg,rgba(230,200,160,.5),rgba(230,200,160,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(170,120,60,.5)}.ep[data-i="10"] .sum h3{color:#6e4a1a}
+.ep[data-i="11"] .sum{background:linear-gradient(135deg,rgba(225,170,225,.5),rgba(225,170,225,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(160,80,160,.5)}.ep[data-i="11"] .sum h3{color:#7a2f7a}
+.ep[data-i="12"] .sum{background:linear-gradient(135deg,rgba(150,200,230,.5),rgba(150,200,230,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(60,120,170,.5)}.ep[data-i="12"] .sum h3{color:#1f5480}
+.ep[data-i="13"] .sum{background:linear-gradient(135deg,rgba(240,175,140,.5),rgba(240,175,140,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(200,110,70,.5)}.ep[data-i="13"] .sum h3{color:#8a3f1c}
+.ep[data-i="14"] .sum{background:linear-gradient(135deg,rgba(150,210,170,.5),rgba(150,210,170,.2) 55%,rgba(255,255,255,.5));border:1px solid rgba(50,140,90,.5)}.ep[data-i="14"] .sum h3{color:#1f6640}
+.task{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 6px 18px rgba(29,51,64,.08)}
+.ep[data-i="0"] .task{background:linear-gradient(135deg,rgba(255,196,120,.38),rgba(255,236,200,.5));border:1px solid rgba(214,140,40,.45)}
+.ep[data-i="1"] .task{background:linear-gradient(135deg,rgba(240,140,170,.32),rgba(255,220,230,.5));border:1px solid rgba(196,80,120,.4)}
+.ep[data-i="2"] .task{background:linear-gradient(135deg,rgba(110,170,240,.34),rgba(210,230,255,.5));border:1px solid rgba(60,110,190,.4)}
+.ep[data-i="3"] .task{background:linear-gradient(135deg,rgba(110,200,150,.34),rgba(215,245,225,.5));border:1px solid rgba(40,140,90,.4)}
+.ep[data-i="4"] .task{background:linear-gradient(135deg,rgba(170,140,230,.36),rgba(230,220,255,.5));border:1px solid rgba(120,90,190,.4)}
+.ep[data-i="5"] .task{background:linear-gradient(135deg,rgba(120,210,215,.36),rgba(215,245,245,.5));border:1px solid rgba(30,130,140,.42)}
+.ep[data-i="6"] .task{background:linear-gradient(135deg,rgba(240,150,110,.34),rgba(255,225,210,.5));border:1px solid rgba(200,90,50,.4)}
+.ep[data-i="6"] .task h3{color:#9a3f1c}
+.ep[data-i="7"] .task{background:linear-gradient(135deg,rgba(150,160,185,.34),rgba(225,230,242,.55));border:1px solid rgba(90,100,135,.4)}
+.ep[data-i="7"] .task h3{color:#3f4a6e}
+.ep[data-i="0"] .task h3{color:#8a4b00}.ep[data-i="1"] .task h3{color:#9a2c58}.ep[data-i="2"] .task h3{color:#1f4f9a}.ep[data-i="3"] .task h3{color:#1d6b43}.ep[data-i="4"] .task h3{color:#5a3b9e}.ep[data-i="5"] .task h3{color:#176e74}
+.srcbox{padding:16px 18px;font-size:13.5px;line-height:1.8}.srcbox ul{margin:0;padding-inline-start:1.2em}.srcbox li{margin:.35em 0}.srcbox a{color:#2a8c8c;overflow-wrap:anywhere}
+.player .meta{top:0!important;padding-top:9px!important}.player .meta>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}.player .meta .num,.player .meta .title{margin:0!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back bzg bzg-attr" href="../index.html" data-fa="بازگشت به صفحهٔ اصلی" data-sv="Tillbaka till startsidan">بازگشت به صفحهٔ اصلی</a>
+    <div class="lang" role="group" aria-label="زبان"><button class="on" data-l="fa">فارسی</button><button data-l="sv">Svenska</button></div>
+  </div>
+  <header class="banner">
+    <h1 data-fa="دام‌های گفت‌وگو" data-sv="Samtalets fällor">دام‌های گفت‌وگو</h1>
+    <p data-fa="مغالطه‌ها در گفت‌وگوهای هر روز" data-sv="Argumentationsfel i vardagens samtal">مغالطه‌ها در گفت‌وگوهای هر روز</p>
+  </header>
+  <h2 class="sec"><span data-fa="پادکست سیمین و فرهاد" data-sv="Podden med Simin och Farhad">پادکست سیمین و فرهاد</span><small data-fa="هر قسمت حدود سه دقیقه" data-sv="Varje avsnitt cirka tre minuter, på persiska">هر قسمت حدود سه دقیقه</small></h2>
+  <div id="eps"></div>
+  <h2 class="sec"><span data-fa="منابع" data-sv="Källor">منابع</span></h2>
+<section class="glass srcbox" dir="rtl"><ul>
+<li>مغالطه‌ها: <a href="https://plato.stanford.edu/entries/fallacies/"><bdi>plato.stanford.edu</bdi></a>، <a href="https://iep.utm.edu/fallacy/"><bdi>iep.utm.edu</bdi></a></li>
+<li>حمله به شخص: <a href="https://philosophy.lander.edu/logic/person.html"><bdi>philosophy.lander.edu</bdi></a></li>
+</ul><p class="src" data-fa="تعریف‌ها با این منابع سنجیده شده است. سیمین، فرهاد و ماجراهایشان ساختگی است." data-sv="Definitionerna är kontrollerade mot dessa källor. Simin, Farhad och deras upplevelser är påhittade.">تعریف‌ها با این منابع سنجیده شده است. سیمین، فرهاد و ماجراهایشان ساختگی است.</p></section>
+  <footer data-fa="انجمن ایرانیان سوندبی‌بری" data-sv="Iranska föreningen i Sundbyberg">انجمن ایرانیان سوندبی‌بری</footer>
+</div>
+<script id="data" type="application/json">
+[{"n": "۱", "fa": "کی گفته، یا چی گفته؟", "sv": "Vem sa det, eller vad sades?", "src": "seda/01.mp3", "dur": 211, "chips": [["حمله به شخص", "Personangrepp"], ["سیگار", "Rökning"], ["همسایه‌ها", "Grannar"]], "sumFa": ["حمله به شخص یعنی به‌جای جواب دادن به حرف، به خود گوینده گیر بدهیم.", "وقتی فقط قول خود آدم را داریم، راستگو بودنش مهم است. وقتی می‌شود رفت و دید، باید رفت و دید."], "sumSv": ["Personangrepp: man angriper den som talar i stället för att svara på det som sägs.", "Har vi bara någons ord spelar trovärdigheten roll. Går det att kontrollera, så kontrollera."], "taskFa": "آخرین بار کی به‌جای جواب دادن به حرفی، به خود گوینده گیر دادید؟", "taskSv": "När angrep du senast personen i stället för att bemöta det som sades?", "lines": [["سیمین", "شنوندگان عزیز، درود. من سیمینم."], ["فرهاد", "من هم فرهادم. امروز با سیمین سر یه چیزی اختلاف داریم."], ["سیمین", "اختلافمون اینه: وقتی یکی حرفی می‌زنه، باید به حرفش نگاه کنیم، یا به خودش؟"], ["فرهاد", "من می‌گم اول به خودش! کسی که سیگار می‌کشه، نباید به من بگه نکش!"], ["سیمین", "من مخالفم. سیگار برای ریه‌ت بده، چه آدم سیگاری بگه، چه ورزشکار. ریه‌ت که نمی‌پرسه کی گفت!"], ["فرهاد", "ولی اگه خودش باور داشت، ترک می‌کرد!"], ["سیمین", "شاید باور داره و زورش نمی‌رسه. اتفاقاً کسی که سی ساله سرفه می‌کنه، خوب می‌دونه چی داره می‌گه."], ["فرهاد", "(مکث) خب، این رو قبول دارم. ولی یه مثال دیگه. برادرزن من سه بار ورشکست شده. حالا به من می‌گه همه‌ی پولت رو یه جا نذار. من باید به حرف اون گوش کنم؟"], ["سیمین", "حرفش غلطه؟"], ["فرهاد", "نمی‌دونم! ولی سه بار ورشکست شده!"], ["سیمین", "این جواب حرفش نیست، سابقه‌ی خودشه."], ["فرهاد", "یعنی سابقه مهم نیست؟ تو برای عمل قلب، می‌ری پیش جراحی که سه بار خراب کرده؟"], ["سیمین", "معلومه که نمی‌رم!"], ["فرهاد", "(پیروز) پس خودت هم به آدم نگاه می‌کنی!"], ["سیمین", "آره، چون اونجا دارم خود جراح رو انتخاب می‌کنم. موضوع، خود اون آدمه. ولی وقتی یکی دلیل میاره، باید دلیلش رو بسنجم."], ["فرهاد", "قشنگ گفتی، ولی تو زندگی واقعی کی وقت این کارها رو داره؟ یکی تو مهمونی می‌گه این قرص معجزه می‌کنه. بعد می‌فهمم خودش فروشنده‌ی همون قرصه. من همون‌جا می‌گم دروغه، تموم!"], ["سیمین", "حق داری شک کنی. ولی شک با رد کردن فرق داره. فروشنده بودنش ثابت نمی‌کنه که قرص بده. فقط می‌گه برو از یه داروساز هم بپرس."], ["فرهاد", "پس قبول داری که فروشنده بودنش مهمه!"], ["سیمین", "مهمه، ولی مثل زنگ خطر. نه مثل حکم آخر."], ["فرهاد", "باشه. حالا این یکی رو جواب بده. یه همسایه داریم که همه می‌دونن زیاد دروغ می‌گه. اومده می‌گه: با چشم خودم دیدم کی به ماشینت زده. باز هم فقط به حرفش نگاه کنم؟"], ["سیمین", "(مکث) نه. اینجا حق با توئه."], ["فرهاد", "ببخشید، نشنیدم. یه بار دیگه بگو؟"], ["سیمین", "(می‌خندد) گفتم حق با توئه! چون اینجا هیچی نداریم جز قول خودش. پس راستگو بودنش، بخشی از موضوعه."], ["فرهاد", "پس من بردم!"], ["سیمین", "نه‌خیر! تو گفتی همیشه اول خود آدم. من می‌گم فقط وقتی که به موضوع ربط داره."], ["فرهاد", "(نرم‌تر) راستش، خیلی وقت‌ها ربط نداره. هفته‌ی پیش تو جلسه‌ی ساختمون، یه جوون گفت چراغ راه‌پله خرابه، خطرناکه. من گفتم: تو تازه یه ماهه اومدی اینجا!"], ["سیمین", "خب، چراغ چی شد؟"], ["فرهاد", "هنوز خرابه. دیشب خودم نزدیک بود بیفتم."], ["سیمین", "(می‌خندد) بهترین مثال امروز رو خودت زدی! تو منطق و فلسفه به این می‌گن: مغالطه‌ی حمله به شخص. یعنی به‌جای جواب دادن به حرف، به خود گوینده گیر بدیم."], ["فرهاد", "مغالطه هم یعنی استدلالی که درست به نظر میاد، ولی یه جاش می‌لنگه."], ["سیمین", "آفرین. جالبه که تو دانشگاه هم سرش بحث می‌کنن. بحثشون اینه که کجا رواست به خود گوینده نگاه کنیم، کجا نه."], ["فرهاد", "یعنی درست همین دعوای من و تو!"], ["سیمین", "درست همین! خب، بیا ببینیم سر چی توافق داریم."], ["فرهاد", "اگه فقط قول خود آدم رو داریم، راستگو بودنش مهمه."], ["سیمین", "اگه هم می‌شه رفت و دید، باید رفت و دید. چراغ یا خرابه، یا نیست. فرقی نمی‌کنه کی گفته."], ["فرهاد", "این رو قبول دارم. ولی هنوز می‌گم آدم سیگاری نباید نصیحت کنه!"], ["سیمین", "من هم هنوز می‌گم ریه گوش نداره که بشنوه کی گفت!"], ["فرهاد", "شنوندگان عزیز، شما طرف کدوممون هستین؟"], ["سیمین", "این هفته تو خونه سرش بحث کنین. فقط یادتون باشه، به حرف جواب بدین، نه به آدم! تا دیداری دیگر."], ["فرهاد", "تا دیداری دیگر. من برم از اون جوون عذرخواهی کنم. (مکث) نردبون هم داره!"]]}, {"n": "۲", "fa": "همه می‌گن!", "sv": "Alla säger det!", "src": "seda/02.mp3", "dur": 150, "chips": [["توسل به اکثریت", "Majoritetsargument"], ["شایعه", "Rykten"], ["رأی‌گیری", "Omröstning"]], "sumFa": ["توسل به اکثریت یعنی چون همه می‌گویند، پس درست است.", "اکثریت می‌تواند تصمیم بگیرد، ولی نمی‌تواند چیزی را راست کند.", "پرسش نجات‌بخش: همه می‌گویند، ولی از کجا می‌دانند؟"], "sumSv": ["Majoritetsargument: något måste vara sant för att många säger det.", "En majoritet kan fatta beslut, men den kan inte göra något sant.", "Fråga: Alla säger det, men hur vet de det?"], "taskFa": "کدام حرف را همه می‌گفتند و بعد معلوم شد درست نیست؟", "taskSv": "Vad har ”alla” sagt som sedan visade sig vara fel?", "lines": [["فرهاد", "شنوندگان عزیز، درود. فرهادم، و امروز حق با منه. چون همه با من موافقن!"], ["سیمین", "درود. من هم سیمینم، همون یه نفری که موافق نیست. حالا همه یعنی کی؟"], ["فرهاد", "همه‌ی گروه خانوادگی! نوشتن اگه شب سیر بذاری تو جورابت، سرما نمی‌خوری. چهل نفر هم تأیید کردن!"], ["سیمین", "چهل نفر امتحان کردن، یا چهل نفر دکمه‌ی پسندیدن رو زدن؟"], ["فرهاد", "(مکث) خب... دکمه زدن. ولی چهل نفر که اشتباه نمی‌کنن!"], ["سیمین", "چرا نکنن؟ قرن‌ها بیشتر مردم فکر می‌کردن خورشید دور زمین می‌چرخه. خورشید که به خاطرشون راه نیفتاد!"], ["فرهاد", "اون مال قدیم بود. ببین، من یه سؤال دارم. وقتی می‌ری یه شهر غریب، دو تا رستوران می‌بینی. یکی پره، یکی خالی. کدوم رو می‌ری؟"], ["سیمین", "خب، اونی که پره."], ["فرهاد", "(پیروز) پس تو هم دنبال اکثریت می‌ری!"], ["سیمین", "می‌رم، چون یه نشونه‌ست. اونا غذا رو خوردن و راضی بودن. ولی باز هم ممکنه اون شب دلم درد بگیره."], ["فرهاد", "پس قبول داری که نظر مردم ارزش داره!"], ["سیمین", "وقتی خودشون تجربه کردن، آره، ارزش داره. ولی وقتی چهل نفر یه حرف رو از روی دست هم نوشتن، اون چهل تا حرف نیست. یه حرفه، چهل بار!"], ["فرهاد", "(آهسته) این رو خوب گفتی. از دست تو!"], ["سیمین", "(می‌خندد) تازه، دخترخاله‌ت از کجا شنیده بود؟"], ["فرهاد", "از گروه همسایه‌هاشون."], ["سیمین", "اونا از کجا؟"], ["فرهاد", "از... فکر کنم از گروه ما!"], ["سیمین", "دیدی؟ حرف یه دور زده، برگشته پیش خودتون!"], ["فرهاد", "باشه. ولی رأی‌گیری چی؟ تو انجمن رأی می‌گیریم، هر چی اکثریت گفت همون می‌شه. اونجا هم غلطه؟"], ["سیمین", "نه، اونجا درسته. چون رأی می‌گیریم که چی کار کنیم. مثلاً جشن رو کی بگیریم. ولی با رأی‌گیری نمی‌شه فهمید فردا بارون میاد یا نه!"], ["فرهاد", "پس اکثریت می‌تونه تصمیم بگیره، ولی نمی‌تونه چیزی رو راست کنه."], ["سیمین", "آفرین! این جمله رو قاب کن. اسم این اشتباه تو منطق و فلسفه اینه: توسل به اکثریت."], ["فرهاد", "توسل یعنی چی دیگه؟"], ["سیمین", "یعنی به چیزی آویزون شدن. دلیل نداری، آویزون می‌شی به اینکه همه می‌گن."], ["فرهاد", "مثل تبلیغ‌ها: یک میلیون نفر خریدن، شما هم بخرین!"], ["سیمین", "درست همین. یک میلیون نفر خریدن. نمی‌گه چند نفر پشیمون شدن!"], ["فرهاد", "ولی من هنوز می‌گم اگه همه از یه کوچه فرار می‌کنن، من هم می‌دوم! دلیل نمی‌پرسم!"], ["سیمین", "(می‌خندد) این رو قبول دارم. اونجا اول فرار کن، بعد بپرس. ولی برای سیر و جوراب وقت داری که بپرسی."], ["فرهاد", "پس پرسش امروز چیه؟"], ["سیمین", "اینه: همه می‌گن، ولی از کجا می‌دونن؟"], ["فرهاد", "شنوندگان عزیز، این هفته هر جا شنیدین همه می‌گن، همین رو بپرسین."], ["سیمین", "تا دیداری دیگر. فرهاد... این بوی چیه؟"], ["فرهاد", "تا دیداری دیگر! (دستپاچه) هیچی! جورابمه!"]]}, {"n": "۳", "fa": "یا این، یا اون؟", "sv": "Antingen eller?", "src": "seda/03.mp3", "dur": 153, "chips": [["دوراهی کاذب", "Falskt dilemma"], ["خانواده", "Familj"], ["خرید", "Köp"]], "sumFa": ["دوراهی کاذب یعنی فقط دو راه نشان بدهند و راه‌های دیگر را پنهان کنند.", "گاهی واقعاً دو راه بیشتر نیست: چراغ یا روشن است یا خاموش.", "پرسش نجات‌بخش: مطمئنی راه دیگری نیست؟"], "sumSv": ["Falskt dilemma: man visar bara två val och döljer resten.", "Ibland finns det verkligen bara två: lampan är tänd eller släckt.", "Fråga: Är du säker på att det inte finns en väg till?"], "taskFa": "آخرین بار کی میان دو راه گیر کردید و بعد راه سومی پیدا شد؟", "taskSv": "När hittade du senast en tredje väg?", "lines": [["سیمین", "شنوندگان عزیز، درود. سیمینم. امروز اعتراف می‌کنم که دیشب یه حرف بدی به فرهاد زدم."], ["فرهاد", "درود. فرهادم، قربانی ماجرا."], ["سیمین", "گفتم: فردا یا با من میای خونه‌ی خواهرم، یا معلومه خانواده‌ی من برات مهم نیست!"], ["فرهاد", "و من تمام شب دنبال راه سوم گشتم."], ["سیمین", "خب، من هنوز سر حرفم هستم. آدم یا اهمیت می‌ده، یا نمی‌ده!"], ["فرهاد", "نه! من خواهرت رو دوست دارم. فقط فردا نوبت دندون‌پزشکی دارم!"], ["سیمین", "(مکث) این رو دیشب نگفتی!"], ["فرهاد", "تو فقط دو تا در به من نشون دادی. من پشت در سوم داشتم داد می‌زدم!"], ["سیمین", "باشه، ولی بعضی وقت‌ها واقعاً فقط دو تا راه هست. چراغ یا روشنه، یا خاموشه."], ["فرهاد", "قبول. زن همسایه هم یا حامله‌ست، یا نیست. ولی دوست داشتن که کلید چراغ نیست!"], ["سیمین", "از کجا بفهمیم کدوم به کدومه؟"], ["فرهاد", "من یه راه دارم. از خودم می‌پرسم: می‌شه هیچ‌کدوم نباشه؟ یا می‌شه هر دو با هم باشه؟"], ["سیمین", "مثلاً؟"], ["فرهاد", "مثلاً می‌گن: یا جوون‌ها درس می‌خونن، یا خوش می‌گذرونن. خب می‌شه هر دو! یا مثل من، هیچ‌کدوم!"], ["سیمین", "(می‌خندد) این رو از نمره‌هات می‌شد فهمید. ولی من یه ایراد دارم. گاهی آدم باید تصمیم بگیره. اگه هی بگی راه سوم، راه چهارم، تا شب وایستادی دم در!"], ["فرهاد", "این هم درسته. وقتی خونه آتیش گرفته، نمی‌شینم گزینه‌ها رو بشمرم."], ["سیمین", "پس گاهی دو تا راه گذاشتن، کار رو راحت می‌کنه."], ["فرهاد", "آره، اگه راه‌های دیگه رو دیده باشیم و کنار گذاشته باشیم. نه اینکه قایمشون کنیم!"], ["سیمین", "قایم کردن... فروشنده‌ها هم همین کار رو می‌کنن. می‌گه: مدل آبی رو می‌برین، یا قرمز رو؟"], ["فرهاد", "و تو یادت می‌ره که می‌تونی هیچی نخری!"], ["سیمین", "(می‌خندد) برای همین دو تا جارو برقی داریم!"], ["فرهاد", "تو سیاست هم زیاد می‌شنویم. می‌گن: یا با مایی، یا بر ما. آدم می‌مونه که من فقط یه سؤال داشتم!"], ["سیمین", "خب، قبول. دیشب من فقط دو تا راه گذاشتم جلوت. تو منطق و فلسفه به این می‌گن: دوراهی کاذب."], ["فرهاد", "کاذب یعنی دروغین. یعنی جاده هزار تا راه داره، ولی تابلوش فقط دو تا نشون می‌ده."], ["سیمین", "ولی تو هم یه اشتباه کردی. باید همون دیشب می‌گفتی دندون‌پزشک داری. راه سوم رو باید بلند گفت!"], ["فرهاد", "(نرم) این یکی رو قبول دارم. هر دومون یه کم حق داشتیم، یه کم نداشتیم."], ["سیمین", "دیدی؟ این هم راه سوم! نه تو بردی، نه من."], ["فرهاد", "پس پرسش امروز: مطمئنی راه دیگه‌ای نیست؟"], ["سیمین", "شنوندگان عزیز، این هفته هر وقت شنیدین یا این یا اون، دنبال در سوم بگردین. تا دیداری دیگر."], ["فرهاد", "تا دیداری دیگر. سیمین، حالا شام چی داریم؟"], ["سیمین", "یا املت، یا املت!"]]}, {"n": "۴", "fa": "من کی همچین حرفی زدم؟", "sv": "När har jag sagt det?", "src": "seda/04.mp3", "dur": 169, "chips": [["پهلوان‌پنبه", "Halmgubbe"], ["خرج خانه", "Hushållskassan"], ["گوش دادن", "Lyssna"]], "sumFa": ["پهلوان‌پنبه یعنی حرف طرف را عوض کنیم و به همان حرف عوض‌شده جواب بدهیم.", "قبل از مخالفت، حرف او را با زبان خودتان بازگو کنید.", "پرسش نجات‌بخش: یعنی منظورت این است که...؟"], "sumSv": ["Halmgubbe: man förvränger vad någon sagt och bemöter förvrängningen.", "Återge den andres åsikt med egna ord innan du säger emot.", "Fråga: Menar du alltså att …?"], "taskFa": "کدام حرفتان را بیشتر از همه عوضی می‌فهمند؟", "taskSv": "Vad av det du säger blir oftast missförstått?", "lines": [["فرهاد", "سیمین، من فقط گفتم این ماه یه کم کمتر خرج کنیم!"], ["سیمین", "یعنی می‌خوای گرسنه بمونیم؟"], ["فرهاد", "من کی همچین حرفی زدم؟!"], ["سیمین", "شنوندگان عزیز، درود. من سیمینم. این هم فرهاده، که می‌خواد ما رو از غذا بندازه."], ["فرهاد", "درود! دروغه! من گفتم کمتر خرج کنیم، نگفتم غذا نخوریم!"], ["سیمین", "خب، من نتیجه‌ی حرفت رو گفتم."], ["فرهاد", "نه، تو یه حرف دیگه ساختی، گذاشتی تو دهن من، بعد به همون جواب دادی!"], ["سیمین", "ببین، آدم حق داره بپرسه ته این حرف به کجا می‌رسه!"], ["فرهاد", "بپرسه، آره. بپرس: فرهاد، از کجا کم کنیم؟ اون‌وقت می‌گم از سه تا اشتراک فیلم که هیچ‌کدوم رو نگاه نمی‌کنیم!"], ["سیمین", "(مکث) سه تا داریم؟"], ["فرهاد", "سه تا!"], ["سیمین", "باشه، این بار حق داشتی. ولی خودت هم همین کار رو می‌کنی! پریروز من گفتم خوبه بچه‌ها کمتر پای موبایل باشن. تو گفتی: یعنی برگردیم به عصر حجر؟"], ["فرهاد", "(می‌خندد) خب، بامزه بود!"], ["سیمین", "بامزه بود، ولی جواب من نبود. من گفتم کمتر. تو به هیچ‌وقت جواب دادی."], ["فرهاد", "آخه جواب دادن به کمتر سخته. به هیچ‌وقت راحت می‌شه خندید!"], ["سیمین", "همینه! آدم یه پهلوون از پنبه درست می‌کنه، چون پهلوون واقعی زورش زیاده."], ["فرهاد", "پهلوون پنبه‌ای؟"], ["سیمین", "آره. تو منطق و فلسفه اسمش همینه: مغالطه‌ی پهلوان‌پنبه. حرف طرف رو شل و مسخره می‌کنی، بعد می‌زنی زمین، بعد هم برای خودت دست می‌زنی."], ["فرهاد", "و پهلوون واقعی هنوز اون گوشه وایستاده، داره نگات می‌کنه!"], ["سیمین", "(می‌خندد) با سه تا اشتراک فیلم زیر بغلش!"], ["فرهاد", "ولی من یه مخالفت دارم. گاهی آدم حرف طرف رو عوض نمی‌کنه، واقعاً بد فهمیده."], ["سیمین", "درسته. همه‌ش هم از بدجنسی نیست. عصبانی هستیم، نصفه گوش می‌دیم."], ["فرهاد", "پس از کجا بفهمیم درست فهمیدیم؟"], ["سیمین", "یه راه ساده داره. قبل از جواب، حرفش رو با زبون خودت پس بده. بگو: یعنی منظورت اینه که...؟ اگه گفت آره، اون‌وقت مخالفت کن."], ["فرهاد", "این‌جوری که دعواها نصف می‌شه!"], ["سیمین", "نصف نه، ولی کوتاه‌تر می‌شه. فیلسوف‌ها حتی یه قدم جلوتر می‌رن. می‌گن بهترین شکل حرف طرف رو پیدا کن، بعد به همون جواب بده."], ["فرهاد", "یعنی کمکش کنم که حرفش قوی‌تر بشه؟ بعد باهاش بجنگم؟ این که دیوونگیه!"], ["سیمین", "نه، جوونمردیه. اگه بهترین حرفش رو جواب دادی، واقعاً جواب دادی."], ["فرهاد", "خب، بذار امتحان کنم. سیمین، یعنی منظورت اینه که با خرج کمتر مشکلی نداری، فقط نمی‌خوای سفره کوچیک بشه؟"], ["سیمین", "(با تعجب) آره! دقیقاً همین!"], ["فرهاد", "من هم همین رو می‌خوام!"], ["سیمین", "پس ما ده دقیقه سر چی دعوا کردیم؟"], ["فرهاد", "سر یه پهلوون پنبه‌ای!"], ["سیمین", "شنوندگان عزیز، این هفته قبل از جواب دادن بپرسین: یعنی منظورت اینه؟ تا دیداری دیگر."], ["فرهاد", "تا دیداری دیگر. حالا کدوم اشتراک رو حذف کنیم؟"], ["سیمین", "یعنی می‌خوای من دیگه هیچ‌وقت فیلم نبینم؟!"]]}, {"n": "۵", "fa": "اگه امروز، پس فردا...", "sv": "Om i dag, så i morgon …", "src": "seda/05.mp3", "dur": 152, "chips": [["شیب لغزنده", "Sluttande plan"], ["نوه", "Barnbarn"], ["نگرانی", "Oro"]], "sumFa": ["شیب لغزنده یعنی از یک قدم کوچک، بی‌دلیل به فاجعه برسیم.", "اگر برای هر پله دلیل داشته باشیم، هشدار درست است.", "پرسش نجات‌بخش: از این پله به آن پله، چرا؟"], "sumSv": ["Sluttande plan: ett litet steg påstås leda till katastrof, utan skäl.", "Finns det skäl för varje steg är varningen befogad.", "Fråga: Varför skulle det ena leda till det andra?"], "taskFa": "کدام نگرانی‌تان هیچ‌وقت اتفاق نیفتاد؟", "taskSv": "Vilken av dina farhågor blev aldrig verklighet?", "lines": [["سیمین", "شنوندگان عزیز، درود. سیمینم، و نگرانم. نوه‌مون دیشب به‌جای ساعت نُه، ساعت ده اومد خونه."], ["فرهاد", "درود. فرهادم، و نگران نیستم. یه ساعت دیر اومد، زنگ هم زده بود."], ["سیمین", "امروز یه ساعت، فردا دو ساعت! بعد شب نمیاد. بعد درس رو ول می‌کنه. بعد کار پیدا نمی‌کنه. بعد..."], ["فرهاد", "صبر کن! بچه هنوز کفشش رو درنیاورده، تو بیکارش کردی!"], ["سیمین", "تو خوش‌خیالی. همه‌چی از یه قدم کوچیک شروع می‌شه!"], ["فرهاد", "ولی هر قدم کوچیکی به چاه نمی‌رسه. من هم جوون بودم دیر می‌اومدم. الان ساعت نُه خوابم!"], ["سیمین", "خب تو شانس آوردی. ولی قبول کن که بعضی چیزها واقعاً سُر می‌خوره. یه نخ سیگار، دو نخ، بعد یه پاکت."], ["فرهاد", "قبول دارم. سیگار آدم رو معتاد می‌کنه. اونجا معلومه چرا قدم اول به قدم دوم می‌رسه."], ["سیمین", "پس من هم درست می‌گم!"], ["فرهاد", "نه! چون دیر اومدن اعتیاد نداره. تو باید برای هر پله بگی چرا به پله‌ی بعد می‌رسه."], ["سیمین", "یعنی چی؟"], ["فرهاد", "یعنی بشمریم. دیر اومدن، چرا می‌شه شب نیومدن؟"], ["سیمین", "خب... شاید عادت کنه."], ["فرهاد", "شاید. شب نیومدن، چرا می‌شه ول کردن درس؟"], ["سیمین", "شاید صبح خواب بمونه."], ["فرهاد", "شاید. حالا ببین چند تا شاید روی هم گذاشتی! هر کدوم یه کم احتمال داره. همه‌شون با هم، خیلی کم."], ["سیمین", "(مکث) مثل برج لیوان. هر چی بالاتر می‌ره، شل‌تر می‌شه."], ["فرهاد", "آفرین! تو منطق و فلسفه به این می‌گن: مغالطه‌ی شیب لغزنده. آدم وانمود می‌کنه اگه یه قدم برداری، دیگه تا ته دره سُر می‌خوری."], ["سیمین", "پس من دیگه حق ندارم نگران باشم؟"], ["فرهاد", "چرا، حق داری. نگرانی خوبه. ولی باید نشون بدی واقعاً سُره، نه اینکه فقط داد بزنی دره!"], ["سیمین", "خب من یه چیزی می‌گم که جوابش رو نداری. اگه هیچ‌وقت نگیم کجا باید وایستاد، یه روز می‌بینیم خیلی پایین رفتیم. قرار و قاعده برای همینه."], ["فرهاد", "(فکر می‌کند) این رو قبول دارم. برای همین راهش این نیست که بترسیم. راهش اینه که روی شیب، نرده بذاریم."], ["سیمین", "نرده؟"], ["فرهاد", "آره. باهاش قرار بذار: آخر هفته تا ده، وسط هفته تا نُه. دیر شد، زنگ بزنه."], ["سیمین", "که دیشب زد."], ["فرهاد", "که دیشب زد!"], ["سیمین", "پس هم من یه کم حق داشتم، که قاعده لازمه. هم تو، که دنیا هنوز تموم نشده."], ["فرهاد", "پس پرسش امروز: از این پله به اون پله، چرا؟"], ["سیمین", "شنوندگان عزیز، این هفته هر وقت شنیدین اگه امروز این، پس فردا اون، پله‌ها رو بشمرین."], ["فرهاد", "تا دیداری دیگر. من یه تیکه شیرینی بردارم."], ["سیمین", "امروز یه تیکه، فردا یه جعبه، پس‌فردا..."], ["فرهاد", "(با دهن پر) سیمین! نرده!"], ["سیمین", "(می‌خندد) تا دیداری دیگر!"]]}, {"n": "۶", "fa": "همه‌شون همین‌طورن!", "sv": "De är alla likadana!", "src": "seda/06.mp3", "dur": 164, "chips": [["تعمیم شتاب‌زده", "Förhastad generalisering"], ["همسایه", "Grannen"], ["آسانسور", "Hissen"]], "sumFa": ["تعمیم شتاب‌زده یعنی از یکی دو نفر، برای همه حکم بدهیم.", "احتیاط کردن با حکم دادن فرق دارد.", "پرسش نجات‌بخش: چند نفر را دیدی که می‌گویی همه؟"], "sumSv": ["Förhastad generalisering: man dömer alla utifrån en eller två.", "Att vara försiktig är inte samma sak som att döma.", "Fråga: Hur många har du träffat när du säger ”alla”?"], "taskFa": "چه کسی نظرتان را دربارهٔ یک گروه عوض کرد؟", "taskSv": "Vem fick dig att ändra uppfattning om en grupp?", "lines": [["فرهاد", "شنوندگان عزیز، درود. فرهادم. من بالاخره سوئدی‌ها رو شناختم. همه‌شون سردن!"], ["سیمین", "درود. سیمینم. با چند نفرشون حرف زدی؟"], ["فرهاد", "با همسایه‌ی جدید. تو آسانسور سلام کردم، جواب نداد!"], ["سیمین", "یه نفر! کشور ده میلیون نفر جمعیت داره!"], ["فرهاد", "یه نفر، ولی خیلی سرد بود!"], ["سیمین", "شاید گوشی تو گوشش بود."], ["فرهاد", "(مکث) یه سیم سفید داشت... ولی نه! دو سال پیش هم یکی تو اتوبوس نشست اون‌طرف، کنار من ننشست!"], ["سیمین", "شد دو نفر. هنوز چند میلیون مونده!"], ["فرهاد", "ببین، آدم نمی‌تونه با ده میلیون نفر حرف بزنه! بالاخره باید از یه جایی بفهمه!"], ["سیمین", "حرف حساب زدی. ما هر روز از چند نمونه نتیجه می‌گیریم. یه قاشق از آش می‌چشی، می‌فهمی شوره."], ["فرهاد", "دیدی! یه قاشق بسه!"], ["سیمین", "برای آش بسه، چون هم خورده. همه‌جاش یه‌جوره. ولی مردم رو کسی هم نزده!"], ["فرهاد", "(می‌خندد) این خوب بود. ولی اگه یه سگ گازم بگیره، دفعه‌ی بعد مراقبم. باید صبر کنم صد تا سگ گازم بگیرن؟"], ["سیمین", "نه، مراقب باش. احتیاط کردن با حکم دادن فرق داره. تو می‌گی مراقبم، این عاقلانه‌ست. ولی اگه بگی همه‌ی سگ‌ها هارن، این دیگه غلطه."], ["فرهاد", "پس می‌تونم از همسایه دوری کنم، ولی نمی‌تونم بگم همه‌شون این‌جورن."], ["سیمین", "یه چیز دیگه. وقتی نظرت این شد که همه سردن، دیگه فقط سردها رو می‌بینی. اون خانمی که پارسال ماشینت رو از برف درآورد چی شد؟"], ["فرهاد", "(آهسته) اون... خیلی مهربون بود. قهوه هم داد."], ["سیمین", "اون رو نشمردی!"], ["فرهاد", "گفتم استثناست!"], ["سیمین", "هر کی به نظرت نمی‌خوره، می‌شه استثنا؟ این‌جوری که همیشه حق با توئه!"], ["فرهاد", "(مکث) یه چیزی بگم؟ چند وقت پیش یکی به من گفت: شما ایرانی‌ها همه‌تون دیر میاین."], ["سیمین", "چی گفتی؟"], ["فرهاد", "عصبانی شدم! گفتم تو چند تا ایرانی می‌شناسی؟!"], ["سیمین", "(آرام) خب..."], ["فرهاد", "(آه می‌کشد) خب. همون کاری رو کردم که خودم ازش بدم اومد."], ["سیمین", "این اسم داره. تو منطق و فلسفه بهش می‌گن: تعمیم شتاب‌زده. یعنی با عجله، از یکی دو نفر، برای همه حکم بدیم."], ["فرهاد", "تعمیم یعنی به همه چسبوندن."], ["سیمین", "آره. کسایی که کارشون آماره، دو تا سؤال می‌پرسن: چند نفر بودن؟ و از همه‌جور آدم بودن، یا فقط از یه گوشه؟"], ["فرهاد", "من فقط از گوشه‌ی آسانسور!"], ["سیمین", "ولی یه حق هم بهت می‌دم. شاید عادت‌ها واقعاً فرق داشته باشه. شاید تو آسانسور کمتر حرف بزنن. این رو می‌شه با پرس‌وجو فهمید. ولی کم‌حرف، سرد نیست."], ["فرهاد", "پس پرسش امروز: چند نفر رو دیدی که می‌گی همه؟"], ["سیمین", "شنوندگان عزیز، این هفته هر وقت خواستین بگین همه‌شون، یه لحظه بشمرین."], ["فرهاد", "تا دیداری دیگر. راستی، امروز صبح دوباره همسایه رو دیدم."], ["سیمین", "خب؟"], ["فرهاد", "گوشیش رو درآورد، گفت سلام. اسمش هم یادم رفت بپرسم!"], ["سیمین", "(می‌خندد) تا دیداری دیگر. ای مرد سرد!"]]}, {"n": "۷", "fa": "دمنوش معجزه کرد!", "sv": "Örtteet gjorde underverk!", "src": "seda/07.mp3", "dur": 170, "chips": [["علت دروغین", "Falsk orsak"], ["سرماخوردگی", "Förkylning"], ["خروس", "Tuppen"]], "sumFa": ["علت دروغین یعنی چون این بعد از آن آمد، پس به خاطر آن بود.", "گاهی چیز سومی پشت پرده است: گرما هم بستنی را پرفروش می‌کند، هم شنا را.", "پرسش نجات‌بخش: اگر این نبود، باز هم می‌شد؟"], "sumSv": ["Falsk orsak: det kom efteråt, alltså berodde det på det.", "Ibland finns en tredje orsak: värmen ger både mer glass och fler badare.", "Fråga: Hade det hänt ändå?"], "taskFa": "پیراهن آبی شما چیست؟ همان چیزی که فکر می‌کنید شانس می‌آورد.", "taskSv": "Vad är din blå tröja, det du tror ger tur?", "lines": [["سیمین", "شنوندگان عزیز، درود. سیمینم. هفته‌ی پیش سرما خورده بودم. دمنوش مادربزرگم رو خوردم، یه‌هفته‌ای خوب شدم!"], ["فرهاد", "درود. فرهادم. من هم سرما خوردم. هیچی نخوردم. یه‌هفته‌ای خوب شدم!"], ["سیمین", "(دلخور) تو همیشه باید خرابش کنی؟"], ["فرهاد", "خراب نکردم! فقط می‌گم شاید سرماخوردگی خودش خوب شد. معمولاً همینه."], ["سیمین", "ولی من خوردم، بعد خوب شدم! از این روشن‌تر؟"], ["فرهاد", "تو روستای ما، خروس همسایه هر صبح می‌خوند، بعد آفتاب می‌زد. خروس آفتاب رو آورده بود؟"], ["سیمین", "(می‌خندد) نه! ولی دمنوش با خروس فرق داره. گلوم نرم شد، حالم بهتر شد!"], ["فرهاد", "این رو قبول دارم. نوشیدنی گرم گلو رو آروم می‌کنه. من می‌گم از کجا می‌دونی مریضی رو هم اون خوب کرد؟"], ["سیمین", "خب، تو بگو از کجا باید بدونم؟"], ["فرهاد", "باید ببینی اگه نمی‌خوردی چی می‌شد."], ["سیمین", "من که نمی‌تونم هم بخورم، هم نخورم!"], ["فرهاد", "برای همین دانشمندها دو گروه درست می‌کنن. به یه گروه می‌دن، به یه گروه نمی‌دن. بعد مقایسه می‌کنن."], ["سیمین", "پس تا دانشمند نیاد، من حق ندارم به تجربه‌ی خودم اعتماد کنم؟ این که زندگی نشد!"], ["فرهاد", "(مکث) نه، حق داری. تجربه می‌تونه سرنخ باشه. اگه هر بار بادوم بخوری و لبت باد کنه، دیگه نباید منتظر دانشمند بمونی!"], ["سیمین", "دیدی! پس گاهی اول این، بعد اون، یه چیزی رو نشون می‌ده!"], ["فرهاد", "نشون می‌ده که بری دنبالش. باید از پزشک بپرسی. ولی یه بار اتفاق افتادن، ثابت نمی‌کنه."], ["سیمین", "باشه، یه مثال دیگه. تو هر وقت پیراهن آبیت رو می‌پوشی، تیمت می‌بره!"], ["فرهاد", "(جدی) اون فرق داره. اون پیراهن واقعاً کار می‌کنه."], ["سیمین", "(قهقهه) فرهاد!"], ["فرهاد", "چیه؟ پنج بار پوشیدم، چهار بار بردن!"], ["سیمین", "و تیم‌ملی از کجا می‌دونه تو چی پوشیدی؟"], ["فرهاد", "(مکث طولانی) ای وای. من خروسم."], ["سیمین", "شنوندگان عزیز، ایشون خروسن! بذار اسمش رو هم بگم. تو منطق و فلسفه بهش می‌گن: علت دروغین. یعنی چون این بعد از اون اومد، پس به خاطر اون بود."], ["فرهاد", "بعد از اون، با به خاطر اون فرق داره."], ["سیمین", "آفرین. گاهی هم یه چیز سومی پشت پرده‌ست. مثلاً وقتی بستنی بیشتر فروش می‌ره، آدم بیشتری هم تو آب غرق می‌شه."], ["فرهاد", "یعنی بستنی خطرناکه؟"], ["سیمین", "نه! هوا گرمه. هم بستنی می‌خورن، هم می‌رن شنا."], ["فرهاد", "پس سه تا سؤال داریم. اگه این نبود، باز هم می‌شد؟ چیز سومی نبود؟ و چند بار دیدم؟"], ["سیمین", "و من هنوز می‌گم دمنوشم خوشمزه‌ست!"], ["فرهاد", "این رو قبول دارم! خوشمزه بودنش آزمایش نمی‌خواد. یکی برام بریز."], ["سیمین", "شنوندگان عزیز، این هفته هر وقت گفتین این کار رو کردم و خوب شد، یاد خروس بیفتین. تا دیداری دیگر."], ["فرهاد", "تا دیداری دیگر. من برم، بازی داره شروع می‌شه."], ["سیمین", "چرا داری پیراهن آبی می‌پوشی؟!"], ["فرهاد", "محض احتیاط!"]]}]
+</script>
+<script>
+{
+const E=JSON.parse(document.getElementById('data').textContent);
+const box=document.getElementById('eps');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+('0'+s%60).slice(-2)};
+const ICB='<svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/><text x="12" y="15.1" text-anchor="middle" font-size="5.4" letter-spacing="-.2" font-weight="700" font-family="Vazirmatn,Arial,sans-serif" fill="#fff">-10</text></svg>', ICF='<svg viewBox="0 0 24 24"><path d="M12 5V2l5 4-5 4V7a6 6 0 1 0 6 6h2a8 8 0 1 1-8-8z"/><text x="12" y="15.1" text-anchor="middle" font-size="5.4" letter-spacing="-.2" font-weight="700" font-family="Vazirmatn,Arial,sans-serif" fill="#fff">+10</text></svg>', ICST='<svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>';
+const ICP='<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>', ICS='<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+box.innerHTML=E.map((e,i)=>`
+<article class="glass ep" data-i="${i}">
+  <div class="player" style="background-image:linear-gradient(180deg,rgba(15,25,45,.4) 0%,rgba(15,25,45,0) 28%,rgba(15,25,45,0) 80%,rgba(15,25,45,.45) 100%),url(tasvir/ghesmat-${('0'+(i+1)).slice(-2)}.webp?v=1)">
+    <canvas></canvas>
+    <div class="meta"><div><div class="num" data-fa="قسمت ${fa(e.n)}" data-sv="${e.sp?'Specialavsnitt':'Avsnitt '+(i+1)}">قسمت ${fa(e.n)}</div>
+      <div class="title" data-fa="${esc(e.fa)}" data-sv="${esc(e.sv)}">${esc(e.fa)}</div></div></div>
+    <audio src="${esc(e.src)}" preload="none"></audio>
+    <div class="cbar">
+      <div class="track"><div class="fill"></div></div>
+      <div class="crow">
+        <button data-a="play" aria-label="پخش">${ICP}</button>
+        <button data-a="back" aria-label="۱۰ ثانیه عقب">${ICB}</button>
+        <button data-a="fwd" aria-label="۱۰ ثانیه جلو">${ICF}</button>
+        <span class="time">0:00 / ${fmt(e.dur)}</span>
+      </div>
+    </div>
+  </div>
+  <div class="ep-body">
+    <div class="chips">${e.chips.map(c=>`<span class="chip" data-fa="${esc(c[0])}" data-sv="${esc(c[1])}">${esc(c[0])}</span>`).join('')}</div>
+    <div class="blk sum"><h3 data-fa="در یک نگاه" data-sv="I korthet">در یک نگاه</h3>
+      <ul class="fa-only">${e.sumFa.map(s=>'<li>'+esc(s)+'</li>').join('')}</ul>
+      <ul class="sv-only">${e.sumSv.map(s=>'<li>'+esc(s)+'</li>').join('')}</ul></div>
+    <div class="blk task"><h3 data-fa="یک پرسش برای شما" data-sv="En fråga till dig">یک پرسش برای شما</h3>
+      <p class="fa-only" style="margin:0">${esc(e.taskFa)}</p><p class="sv-only" style="margin:0">${esc(e.taskSv)}</p></div>
+    <button class="more" data-fa="بیشتر بخوانید: متن کامل گفت‌وگو" data-sv="Läs mer: hela samtalet (på persiska)">بیشتر بخوانید: متن کامل گفت‌وگو</button>
+    <div class="script" dir="rtl" lang="fa"><p class="sv-note sv-only" dir="ltr" lang="sv">Samtalet är på persiska.</p>
+      ${e.lines.map(l=>`<p><b class="${l[0]==='سیمین'?'k':''}">${esc(l[0])}:</b> ${esc(l[1]).replace(/[A-Za-zÅÄÖåäöé]+(?:[ ][A-Za-zÅÄÖåäöé]+)*/g,'<bdi lang="sv">$&</bdi>')}</p>`).join('')}</div>
+  </div>
+</article>`).join('');
+
+let ac=null, cur=null, idle=0;
+const eps=[...box.querySelectorAll('.ep')].map(el=>{
+  const o={el,aud:el.querySelector('audio'),cv:el.querySelector('canvas'),fill:el.querySelector('.fill'),time:el.querySelector('.time'),track:el.querySelector('.track'),an:null,data:null};
+  o.ctx=o.cv.getContext('2d');return o;
+});
+function size(){eps.forEach(o=>{const r=o.cv.getBoundingClientRect(),d=window.devicePixelRatio||1;o.cv.width=r.width*d;o.cv.height=r.height*d})}
+window.addEventListener('resize',size);size();
+function hook(o){
+  if(o.an) return;
+  try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    const src=ac.createMediaElementSource(o.aud); o.an=ac.createAnalyser(); o.an.fftSize=256; o.an.smoothingTimeConstant=.8;
+    src.connect(o.an); o.an.connect(ac.destination); o.data=new Uint8Array(o.an.frequencyBinCount);
+  }catch(e){o.an=null}
+}
+function drawOne(o){
+  const c=o.ctx,w=o.cv.width,h=o.cv.height,n=48,gap=w/n,base=h-52*(window.devicePixelRatio||1);
+  c.clearRect(0,0,w,h); const live=o.an&&!o.aud.paused; if(live) o.an.getByteFrequencyData(o.data);
+  for(let i=0;i<n;i++){
+    const v=live?o.data[Math.floor(i*o.data.length*0.7/n)]/255:0.08+0.05*Math.sin(idle+i*0.45);
+    const bh=Math.max(4,v*h*0.32),x=i*gap+gap*0.25,bw=gap*0.5,r=bw/2;
+    const g=c.createLinearGradient(0,base-bh,0,base); g.addColorStop(0,'rgba(159,227,214,.95)'); g.addColorStop(1,'rgba(196,182,240,.35)');
+    c.fillStyle=g; c.beginPath(); c.moveTo(x,base); c.lineTo(x,base-bh+r); c.arc(x+r,base-bh+r,r,Math.PI,0); c.lineTo(x+bw,base); c.closePath(); c.fill();
+  }
+}
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function loop(){idle+=0.03;eps.forEach(o=>{if(!still||!o.aud.paused)drawOne(o)});requestAnimationFrame(loop)}
+eps.forEach(drawOne); loop();
+function toggle(o){
+  hook(o); if(ac&&ac.state==='suspended') ac.resume();
+  if(o.aud.paused){ eps.forEach(x=>{if(x!==o&&!x.aud.paused)x.aud.pause()}); o.aud.play().catch(()=>{}); } else o.aud.pause();
+}
+eps.forEach(o=>{
+  o.el.querySelector('.player').addEventListener('click',ev=>{if(!ev.target.closest('.cbar'))toggle(o)});
+  const mainB=o.el.querySelector('.crow [data-a=play]');
+  o.aud.addEventListener('play',()=>{mainB.innerHTML=ICS;mainB.setAttribute('aria-label','مکث');o.el.classList.add('playing')});
+  o.aud.addEventListener('pause',()=>{mainB.innerHTML=ICP;mainB.setAttribute('aria-label','پخش');o.el.classList.remove('playing')});
+  o.aud.addEventListener('ended',()=>{o.aud.currentTime=0});
+  const ready=fn=>{if(o.aud.readyState<1){o.aud.addEventListener('loadedmetadata',fn,{once:true});o.aud.load()}else fn()};
+  const seekBy=d=>ready(()=>{o.aud.currentTime=Math.max(0,Math.min((o.aud.duration||0)-0.2,o.aud.currentTime+d))});
+  o.el.querySelector('.crow').addEventListener('click',ev=>{
+    ev.stopPropagation();const b=ev.target.closest('button');if(!b)return;const a=b.dataset.a;
+    if(a==='play') toggle(o);
+    else if(a==='back') seekBy(-10);
+    else if(a==='fwd') seekBy(10);
+  });
+  o.aud.addEventListener('timeupdate',()=>{const d=o.aud.duration||E[+o.el.dataset.i].dur;o.fill.style.width=(o.aud.currentTime/d*100)+'%';o.time.textContent=fmt(o.aud.currentTime)+' / '+fmt(d)});
+  o.track.addEventListener('click',ev=>{
+    ev.stopPropagation(); const r=o.track.getBoundingClientRect(); const p=Math.max(0,Math.min(1,(ev.clientX-r.left)/r.width));
+    ready(()=>{o.aud.currentTime=p*o.aud.duration});
+  });
+  const more=o.el.querySelector('.more'), sc=o.el.querySelector('.script');
+  more.addEventListener('click',()=>{const open=sc.classList.toggle('open');
+    more.dataset.fa=open?'بستن متن':'بیشتر بخوانید: متن کامل گفت‌وگو'; more.dataset.sv=open?'Stäng texten':'Läs mer: hela samtalet (på persiska)';
+    more.textContent=document.documentElement.lang==='sv'?more.dataset.sv:more.dataset.fa});
+});
+function setLang(l){
+  const h=document.documentElement; h.lang=l; h.dir=l==='sv'?'ltr':'rtl';
+  document.querySelectorAll('[data-fa]').forEach(el=>{if(!el.classList.contains('bzg-attr'))el.textContent=el.dataset[l]});
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+  try{localStorage.setItem('lang',l)}catch(e){}
+}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+try{if(localStorage.getItem('lang')==='sv')setLang('sv')}catch(e){}
+}
+</script>
+</body>
+</html>
