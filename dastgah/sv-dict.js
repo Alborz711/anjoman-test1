@@ -1,6 +1,7 @@
 window.SV_PAGE = {
   title: "Iranska musikens dastgah · Iranska Föreningen i Sundbyberg",
   dict: {
+    "هفت دستگاه و پنج آواز": "Sju dastgah och fem avaz",
     "دستگاه‌های موسیقی ایرانی": "Iranska musikens dastgah",
     "برای شنیدن گفتارها، جاوااسکریپت مرورگر را روشن کنید.": "Slå på JavaScript i webbläsaren för att lyssna på föredragen.",
     "پیش‌گفتار": "Inledning",
