@@ -591,6 +591,11 @@ nav.menu{position:relative;isolation:isolate}
 #sher .sh-box{max-width:640px;margin:0 auto}
 #sher h2{font-size:17px;margin:0 0 6px;color:var(--lapis)}
 #sher p{margin:0 0 10px;font-size:14.5px;color:var(--muted)}
+#sher .sh-ban{position:relative;overflow:hidden;border-radius:18px;aspect-ratio:16/9;max-width:860px;margin:0 auto 16px;box-shadow:0 12px 30px rgba(120,50,10,.25)}
+#sher .sh-ban[hidden]{display:none}
+#sher .sh-ban img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#sher .sh-ban h2{position:absolute;inset:4% 12px auto;margin:0;text-align:center;color:#fff;font-family:"Lalezar",Vazirmatn,Tahoma,sans-serif;font-weight:400;font-size:clamp(28px,7.6vw,60px);line-height:1.3;text-shadow:0 2px 0 #8a3206,0 4px 16px rgba(70,20,0,.6)}
+html[lang="sv"] #sher .sh-ban h2{font-family:Vazirmatn,Tahoma,sans-serif;font-weight:900}
 #sher .sh-lbl{font-weight:800;font-size:14px;margin:10px 0 6px}
 #sher .sh-chips{display:flex;flex-wrap:wrap;gap:6px}
 #sher .sh-chips button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:3px 13px;font-size:14px;font-weight:600}
@@ -2983,9 +2988,9 @@ function beytHTML(q,reveal){var b=BEYTS[q.b],a=esc(b[1]),c=esc(b[2]);
  else if(q.type==="word"){var w2=b[q.m].split(" ").map(function(x,i){return i===q.wi?'<span class="gap">'+esc(x)+"</span>":esc(x)}).join(" ");if(q.m===1)a=w2;else c=w2}
  return'<div class="sh-beyt" dir="rtl" lang="fa"><div>'+a+"</div><div>"+c+"</div></div>"}
 function render(){
- var box=$("#sher .sh-box"),h;
+ var box=$("#sher .sh-box"),h;$("#sher .sh-ban").hidden=!!G.list;$("#sher .sh-ban h2").textContent=T("شعر را کامل کنید","Komplettera dikten");
  if(!G.list){
-  h="<h2>"+T("شعر را کامل کنید","Komplettera dikten")+"</h2><p>"+T("چهارصد بیت از هشت شاعر بزرگ. هر دور ده پرسش دارد و هر پاسخ درست ده امتیاز.","Fyrahundra verspar av åtta stora persiska poeter. Varje omgång har tio frågor och varje rätt svar ger tio poäng. Dikterna visas på persiska.")+"</p>"+
+  h="<p>"+T("چهارصد بیت از هشت شاعر بزرگ. هر دور ده پرسش دارد و هر پاسخ درست ده امتیاز.","Fyrahundra verspar av åtta stora persiska poeter. Varje omgång har tio frågor och varje rätt svar ger tio poäng. Dikterna visas på persiska.")+"</p>"+
   '<div class="sh-lbl">'+T("نوع بازی","Speltyp")+'</div><div class="sh-chips sh-modes">'+MODES.map(function(m){return'<button type="button" data-v="'+m[0]+'" aria-pressed="'+(G.mode===m[0])+'">'+T(m[1],m[2])+"</button>"}).join("")+"</div>"+
   '<div class="sh-lbl">'+T("شاعر","Poet")+'</div><div class="sh-chips sh-poets"><button type="button" data-v="-1" aria-pressed="'+(G.poet<0)+'"'+(G.mode==="poet"?" disabled":"")+">"+T("همه","Alla")+"</button>"+
   POETS.map(function(p,i){return'<button type="button" data-v="'+i+'" aria-pressed="'+(G.poet===i)+'"'+(G.mode==="poet"?" disabled":"")+">"+T(p[0],p[1])+"</button>"}).join("")+"</div>"+
@@ -3010,7 +3015,7 @@ function render(){
  box.innerHTML=h;
  root.querySelectorAll("#sher .sh-opts button").forEach(function(x){x.onclick=function(){if(G.pick>=0)return;G.pick=+x.getAttribute("data-i");if(G.pick===q.ans){G.score+=10;G.right++}render()}});
  if(done){$("#sher .sh-next").onclick=function(){G.i++;G.pick=-1;render();var t=$("#sher");if(t.getBoundingClientRect().top<0)t.scrollIntoView({block:"start"})};$("#sher .sh-quit").onclick=function(){G.list=null;G.pick=-1;render()}}}
-function html(){return'<div id="sher"><div class="sh-box"></div><p class="sh-note"></p></div>'}
+function html(){return'<div id="sher"><div class="sh-ban"><img src="tasvir/sher-banner.webp?v=1" srcset="tasvir/sher-banner-960.webp?v=1 960w, tasvir/sher-banner.webp?v=1 1600w" sizes="(max-width:1000px) 100vw, 960px" width="1600" height="900" alt=""><h2></h2></div><div class="sh-box"></div><p class="sh-note"></p></div>'}
 function mount(el,opts){root=el;if(opts&&opts.lang)lang=opts.lang;
  $("#sher .sh-note").textContent=T("متن بیت‌ها از گنجور (ganjoor.net) است.","Verstexterna kommer från Ganjoor (ganjoor.net).");render()}
 return{html:html,mount:mount,_B:BEYTS}})();
