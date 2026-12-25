@@ -28,10 +28,13 @@ var au=document.getElementById("au"),app=document.getElementById("app");
 var items=[],cur=null,autoNext=false;
 var ICON_PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
 var ICON_PAUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>';
+/* رنگ کارت هر دستگاه و آواز */
+var COLORS={pishgoftar:"#1f3b73",shur:"#7a3cc8",mahur:"#a16a00",homayun:"#2456cc",segah:"#c2255c",chahargah:"#c2410c",nava:"#0b7f8c","rast-panjgah":"#23803a",abuata:"#b32d8c","bayat-tork":"#4650c8",afshari:"#0a7a62",dashti:"#b3264a","bayat-esfahan":"#0c6fa8"};
 function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
 
 function build(it,label,hero,sub){
  var c=el("div","card"+(hero?" hero":""));
+ if(COLORS[it.id])c.style.setProperty("--c",COLORS[it.id]);
  var n=el("div","num",label);n.setAttribute("aria-hidden","true");
  var info=el("div","info");
  info.appendChild(el("h3",null,it.t));
