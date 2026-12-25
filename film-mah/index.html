@@ -33,8 +33,14 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
  border-bottom:5px solid;border-image:linear-gradient(90deg,#ff3d6e,#ffb400,#2ebd59,#00b3a4,#2a6df4,#8e3ccb) 1}
 .top a{color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:600;white-space:nowrap}
 @media (max-width:420px){.top a{font-size:12px;white-space:normal;max-width:34%}.top{gap:6px;padding:8px 10px}}
-.top h1{flex:1;margin:0;text-align:center;font-family:"Lalezar","Vazirmatn",sans-serif;font-weight:400;font-size:clamp(19px,5vw,30px);color:var(--lapis);line-height:1.3}
-.top h1 small{display:block;font-family:"Vazirmatn",sans-serif;font-size:11px;font-weight:600;color:var(--muted);line-height:1.2}
+.top{justify-content:space-between}
+.ban{position:relative;margin:0 0 16px;border-radius:24px;overflow:hidden;border:1px solid #fff;box-shadow:0 12px 30px rgba(60,20,50,.3);text-align:center}
+.ban img{display:block;width:100%;height:auto}
+.ban::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,50,.3),rgba(8,12,50,0) 34%,rgba(25,0,8,0) 76%,rgba(25,0,8,.72))}
+.ban h1,.ban p{position:absolute;z-index:1;inset-inline:0;margin:0;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.65),0 0 3px rgba(0,0,0,.5)}
+.ban h1{top:6%;font-family:"Lalezar","Vazirmatn",sans-serif;font-weight:400;font-size:clamp(25px,6.6vw,60px);line-height:1.35}
+html[lang=sv] .ban h1{font-weight:900;font-size:clamp(23px,6vw,52px)}
+.ban p{bottom:3%;font-weight:700;font-size:clamp(13px,2.3vw,20px);line-height:1.7}
 .lng{border:0;background:linear-gradient(180deg,#ffd25c,#ffb400);color:#2a1d00;border-radius:999px;padding:3px 14px;min-height:36px;cursor:pointer;font-size:13px;font-weight:800;box-shadow:inset 0 1px 0 #fff9,0 3px 8px #ffb40055}
 .wrap{max-width:900px;margin:0 auto;padding:14px 12px 30px}
 .lead{text-align:center;font-size:14.5px;color:var(--muted);margin:2px auto 14px;max-width:640px;line-height:1.9}
@@ -178,10 +184,10 @@ body.locked .m-bar{position:static}
 <body>
 <header class="top">
  <a class="bzg" href="../index.html" id="back"></a>
- <h1 id="h1"></h1>
  <button class="lng" id="lng" type="button">Svenska</button>
 </header>
 <main class="wrap">
+ <div class="ban"><img src="banner.webp" srcset="banner-960.webp 960w, banner.webp 1600w" sizes="(max-width:900px) 100vw, 876px" width="1600" height="862" alt="" fetchpriority="high"><h1 id="h1"></h1><p id="hsub"></p></div>
  <p class="pv" id="pv" hidden></p>
  <div class="flt" id="flt" role="group"></div>
  <p class="lead" id="lead"></p>
@@ -282,7 +288,8 @@ function li(x){return "<li>"+esc(L(x))+"</li>"}
 function render(){var r=document.documentElement;r.lang=LANG==="sv"?"sv":"fa";r.dir=LANG==="sv"?"ltr":"rtl";
  document.title=L(F.title)+" · "+T("معرفی فیلم‌های ماندگار · انجمن ایرانیان سوندبی‌بری","Minnesvärda filmer · Iranska föreningen i Sundbyberg");
  $("back").textContent=T("→ بازگشت به تارنمای انجمن","← Till föreningens webbplats");
- $("h1").innerHTML=T("معرفی فیلم‌های ماندگار","Minnesvärda filmer")+"<small>"+T("Minnesvärda filmer","معرفی فیلم‌های ماندگار")+"</small>";
+ $("h1").innerHTML=T("معرفی فیلم‌های ماندگار","Minnesvärda filmer");
+ $("hsub").textContent=T("سینمای ایران، سوئد و جهان","Film från Iran, Sverige och världen");
  $("lng").textContent=LANG==="sv"?"فارسی":"Svenska";
  $("pv").hidden=!ADMIN;$("pv").textContent=T("نمای مدیر: پرامپت نگاره‌ها پایین صفحه دیده می‌شوند.","Adminvy: bildprompter visas längst ned.");
  $("lead").textContent=T("معرفی فیلم‌های ماندگار سینمای ایران، سوئد و جهان. روی هر پوستر یا دکمهٔ «داستان و معرفی فیلم» بزنید تا داستان، دانستنی‌ها و شناسنامهٔ آن فیلم باز شود.","Minnesvärda filmer från Iran, Sverige och världen. Tryck på en affisch eller på ”Läs om filmen” för att läsa handling, fakta och medverkande.");
