@@ -95,18 +95,28 @@ footer{background:#0a1a36;border-top:1px solid var(--line);padding:16px;font-siz
 .pnlm-load-box,.pnlm-about-msg{display:none!important}
 @media (max-width:900px){main,.atlas{grid-template-columns:minmax(0,1fr)}aside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media (max-width:600px){aside{grid-template-columns:minmax(0,1fr)}.stage{aspect-ratio:4/5}.hint{font-size:12px}}
+@font-face{font-family:"Lalezar";src:url("../takhte-shatranj/fonts/Lalezar-arabic.woff2") format("woff2");font-display:swap}
+header{padding-block:14px 12px}header>div{width:100%;max-width:980px;margin:auto;justify-content:space-between}
+.ban{position:relative;overflow:hidden;border-radius:22px;aspect-ratio:1600/877;max-width:980px;margin:0 auto 18px;border:1px solid rgba(255,255,255,.22);box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.ban img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ban::after{content:"";position:absolute;inset:78% 0 0;background:linear-gradient(transparent,rgba(8,16,40,.82))}
+.ban h1{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:2.2% 14px 2.4%;font-family:"Lalezar",Vazirmatn,sans-serif;font-weight:400;font-size:clamp(29px,8vw,68px);line-height:1.25;text-shadow:0 2px 14px rgba(0,10,40,.8)}
+html[lang="sv"] .ban h1{font-family:Vazirmatn,sans-serif;font-weight:800;font-size:clamp(25px,6.6vw,56px)}
+.ban h1 small{font-family:Vazirmatn,sans-serif;font-weight:700;font-size:clamp(12px,2.4vw,18px);line-height:1.5;color:#fff;opacity:1}
 </style>
 <link rel="stylesheet" href="../bazgasht/bazgasht.css">
 </head>
 <body>
 <div class="wrap">
 <header>
-  <h1 id="title">جهان‌گردی مجازی<small id="subtitle">از اصفهان تا توکیو و ژوهانسبورگ، بی‌سفر و بی‌بلیت</small></h1>
   <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><a class="chip bzg" id="back" href="../index.html" style="text-decoration:none;display:inline-flex;align-items:center">بازگشت به سایت</a><div class="lang" role="group" aria-label="زبان">
     <button id="bFa" aria-pressed="true">فارسی</button>
     <button id="bSv" aria-pressed="false">Svenska</button>
   </div></div>
 </header>
+<div class="ban"><img src="banner.webp?v=1" srcset="banner-960.webp?v=1 960w, banner.webp?v=1 1600w" sizes="(max-width:1000px) 100vw, 980px" width="1600" height="877" alt="" fetchpriority="high">
+  <h1 id="title">جهان‌گردی مجازی<small id="subtitle">از اصفهان تا توکیو و ژوهانسبورگ، بی‌سفر و بی‌بلیت</small></h1>
+</div>
 
 <section class="atlas">
   <div class="card">
