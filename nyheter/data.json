@@ -172,6 +172,17 @@
    "svs": "Viruset är mycket smittsamt och smittspridningen har nu tagit fart."
   },
   {
+   "cat": "hoshdar",
+   "status": "",
+   "date": "2026-12-14",
+   "src": "Läkemedelsverket",
+   "url": "https://via.tt.se/pressmeddelande/4688012/harfargningsschampon-med-otillatna-amnen-kan-ge-livslang-allergi?publisherId=3235477&lang=sv",
+   "fa": "هشدار: برخی شامپوهای رنگ مو می‌توانند آلرژی همیشگی بدهند",
+   "fas": "در برخی شامپوهای رنگ مو که در اینترنت فروخته می‌شوند، مواد غیرمجاز هست. ادارهٔ دارو می‌گوید پیش از خرید ببینید نام و نشانی شرکت مسئول در اتحادیهٔ اروپا در سایت فروشنده آمده باشد.",
+   "sv": "Hårfärgningsschampon med otillåtna ämnen kan ge livslång allergi",
+   "svs": "Vissa hårfärgningsschampon som säljs på nätet innehåller otillåtna ämnen. Kontrollera att det finns ett ansvarigt företag inom EU innan du köper."
+  },
+  {
    "cat": "ghanun",
    "status": "beslut",
    "date": "2026-12-02",
@@ -181,6 +192,17 @@
    "fas": "مجلس به پیشنهاد دولت برای پشتیبانی قوی‌تر و درازمدت‌تر از استقلال دادگاه‌ها و قاضی‌ها رأی مثبت داد.",
    "sv": "Skyddet för domstolarnas och domarnas oberoende stärks",
    "svs": "Riksdagen sa ja till regeringens förslag."
+  },
+  {
+   "cat": "behdasht",
+   "status": "beslut",
+   "date": "2026-11-25",
+   "src": "Läkemedelsverket",
+   "url": "https://via.tt.se/pressmeddelande/4654361/ny-kategori-av-receptfria-lakemedel-infors-den-1-januari?publisherId=3235477&lang=sv",
+   "fa": "گروه تازه‌ای از داروهای بی‌نسخه از ۱ ژانویهٔ ۲۰۲۷",
+   "fas": "این داروها تنها در داروخانه و پس از راهنمایی ویژهٔ داروساز فروخته می‌شوند. هنوز روشن نیست کدام داروها در این گروه جای می‌گیرند.",
+   "sv": "Ny kategori av receptfria läkemedel införs den 1 januari",
+   "svs": "Läkemedlen får bara säljas på öppenvårdsapotek efter särskild rådgivning av en farmaceut. Det är ännu inte klart vilka läkemedel som omfattas."
   }
  ]
 }

@@ -17,7 +17,8 @@ CATS = ("behdasht", "ghanun", "bime", "hoshdar")
 SOURCES = [
     ("Socialstyrelsen", "https://www.socialstyrelsen.se/om-socialstyrelsen/pressrum/press/RssFeed/?url=https://www.socialstyrelsen.se/om-socialstyrelsen/pressrum/press/", "rss", None),
     ("Folkhälsomyndigheten", "https://www.folkhalsomyndigheten.se/nyheter-och-press/", "html", r"/nyhetsarkiv/\d{4}/"),
-    ("Läkemedelsverket", "https://www.lakemedelsverket.se/sv/om-lakemedelsverket/press-och-nyheter https://www.lakemedelsverket.se/sv", "html", r"/sv/nyheter/[^/?#]+"),
+    # سایت خود اداره فهرست خبرها را بی مرورگر نشان نمی‌دهد؛ این خوراک اتاق خبر رسمی آن است
+    ("Läkemedelsverket", "https://via.tt.se/rss/releases/latest?publisherId=3235477", "rss", None),
     ("Regeringen", "https://www.regeringen.se/pressmeddelanden/", "html", r"/pressmeddelanden/\d{4}/\d{2}/"),
     ("Riksdagen", "https://www.riksdagen.se/sv/aktuellt/", "riksdag", None),
     ("Försäkringskassan", "https://www.forsakringskassan.se/privatperson/nyhetsarkiv https://www.forsakringskassan.se/press/pressmeddelanden", "html", r"/(nyhetsarkiv|pressmeddelanden)/[^?#]+"),
@@ -62,6 +63,8 @@ def find_date(text):
 def official(url):
     p = urllib.parse.urlparse(url)
     h = (p.hostname or "").lower()
+    if h == "via.tt.se" and p.path.startswith("/pressmeddelande/"):
+        return p.scheme == "https"
     return p.scheme == "https" and any(h == x or h.endswith("." + x) for x in HOSTS)
 
 
@@ -73,7 +76,7 @@ def rss(src, url):
             d = parsedate_to_datetime(f("pubDate")).date()
         except (TypeError, ValueError):
             d = find_date(f("pubDate"))
-        out.append(dict(src=src, sv=clean(f("title"), 220), url=f("link").strip(), date=d,
+        out.append(dict(src=src, sv=clean(f("title"), 220), url=f("link").strip().replace("http://", "https://", 1), date=d,
                         ing=clean(BeautifulSoup(f("description"), "html.parser").get_text(" "))))
     return out
 
