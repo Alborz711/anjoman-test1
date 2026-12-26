@@ -17,10 +17,10 @@ CATS = ("behdasht", "ghanun", "bime", "hoshdar")
 SOURCES = [
     ("Socialstyrelsen", "https://www.socialstyrelsen.se/om-socialstyrelsen/pressrum/press/RssFeed/?url=https://www.socialstyrelsen.se/om-socialstyrelsen/pressrum/press/", "rss", None),
     ("Folkhälsomyndigheten", "https://www.folkhalsomyndigheten.se/nyheter-och-press/", "html", r"/nyhetsarkiv/\d{4}/"),
-    ("Läkemedelsverket", "https://www.lakemedelsverket.se/sv/nyheter", "html", r"/sv/nyheter/[^/?#]+"),
+    ("Läkemedelsverket", "https://www.lakemedelsverket.se/sv/om-lakemedelsverket/press-och-nyheter https://www.lakemedelsverket.se/sv", "html", r"/sv/nyheter/[^/?#]+"),
     ("Regeringen", "https://www.regeringen.se/pressmeddelanden/", "html", r"/pressmeddelanden/\d{4}/\d{2}/"),
     ("Riksdagen", "https://www.riksdagen.se/sv/aktuellt/", "riksdag", None),
-    ("Försäkringskassan", "https://www.forsakringskassan.se/nyhetsarkiv", "html", r"/nyhetsarkiv/[^?#]+"),
+    ("Försäkringskassan", "https://www.forsakringskassan.se/privatperson/nyhetsarkiv https://www.forsakringskassan.se/press/pressmeddelanden", "html", r"/(nyhetsarkiv|pressmeddelanden)/[^?#]+"),
     ("Pensionsmyndigheten", "https://www.pensionsmyndigheten.se/nyheter-och-press/pressrum", "html", r"/nyheter-och-press/[^/?#]+/[^/?#]+"),
     ("Krisinformation", "https://api.krisinformation.se/v3/news?days=10", "kris", None),
 ]
@@ -36,6 +36,12 @@ def get(url):
 
 def clean(s, n=600):
     return re.sub(r"\s+", " ", (s or "").replace("\u00ad", "")).strip()[:n]
+
+
+def norm(url):
+    """یک نشانی برای یک خبر، با www یا بی آن و با / یا بی آن"""
+    p = urllib.parse.urlparse(url)
+    return (p.netloc.lower().removeprefix("www.") + urllib.parse.unquote(p.path).rstrip("/")).lower()
 
 
 def find_date(text):
@@ -85,6 +91,9 @@ def html(src, url, pat):
             if d or box.parent is None or box.parent is root:
                 break
             box = box.parent
+            # قابی که چند خبر در آن است، تاریخ این یک خبر را نشان نمی‌دهد
+            if len({norm(urllib.parse.urljoin(url, b["href"])) for b in box.find_all("a", href=True) if re.search(pat, b["href"])}) > 1:
+                break
             d = find_date(box.get_text(" "))
         if len(title) < 12 or not d:
             continue
@@ -112,7 +121,8 @@ def riksdag(src, url):
         label = clean(p.find("strong").get_text())
         if label not in ("Beslut", "Förslag till beslut"):
             continue
-        out.append(dict(src=src, sv=clean(h.get_text(" "), 220), url=urllib.parse.urljoin(url, a["href"]),
+        many = len(box.find_all("a", href=re.compile("/dokument-och-lagar/"))) > 1
+        out.append(dict(src=src, sv=clean(h.get_text(" "), 220), url=url + "#" + str(find_date(box.find("time").get_text(" "))) if many else urllib.parse.urljoin(url, a["href"]),
                         date=find_date(box.find("time").get_text(" ")), ing=clean(p.get_text(" ")),
                         status="beslut" if label == "Beslut" else "forslag"))
     return out
@@ -186,11 +196,12 @@ def main():
     data = json.loads((HERE / "data.json").read_text("utf-8"))
     sp = HERE / "status.json"
     old = json.loads(sp.read_text("utf-8")) if sp.exists() else {}
-    seen, have = list(old.get("seen", [])), {x["url"].rstrip("/") for x in data["items"]}
+    seen, have = list(old.get("seen", [])), {norm(x["url"]) for x in data["items"]}
+    titles = {x["sv"].casefold() for x in data["items"]}
     st, cand, good = {}, [], 0
     for src, url, kind, pat in SOURCES:
         try:
-            got = {"rss": lambda: rss(src, url), "html": lambda: html(src, url, pat), "riksdag": lambda: riksdag(src, url), "kris": lambda: kris(src, url)}[kind]()
+            got = {"rss": lambda: rss(src, url), "html": lambda: [x for u in url.split() for x in html(src, u, pat)], "riksdag": lambda: riksdag(src, url), "kris": lambda: kris(src, url)}[kind]()
             got = [x for x in got if x["date"] and x["sv"] and official(x["url"])]
             st[src] = dict(ok=True, found=len(got), newest=str(max((x["date"] for x in got), default="")))
             good += bool(got) or kind == "kris"
@@ -199,10 +210,12 @@ def main():
             st[src] = dict(ok=False, error=f"{type(e).__name__}: {str(e)[:120]}")
     new, urls = [], set()
     for x in sorted(cand, key=lambda x: x["date"], reverse=True):
-        u = x["url"].rstrip("/")
-        if u in have or u in seen or u in urls or not 0 <= (TODAY - x["date"]).days <= FRESH:
+        u = norm(x["url"]) + ("#" + x["url"].split("#")[1] if "#" in x["url"] else "")
+        if u in have or u in seen or u in urls or x["sv"].casefold() in titles or not 0 <= (TODAY - x["date"]).days <= FRESH:
             continue
         urls.add(u)
+        titles.add(x["sv"].casefold())
+        x["key"] = u
         new.append(x)
     new = new[:50]
     for x in new:
@@ -233,7 +246,7 @@ def main():
                 x = new[i]
                 data["items"].append(dict(cat=p["cat"], status=status_of(x), date=str(x["date"]), src=x["src"], url=x["url"], sv=x["sv"], auto=True, **t))
                 added += 1
-            seen = (seen + [x["url"].rstrip("/") for x in new])[-500:]
+            seen = (seen + [x["key"] for x in new])[-500:]
             lim = str(TODAY - dt.timedelta(days=KEEP))
             its = sorted(data["items"], key=lambda x: x["date"], reverse=True)
             data = dict(updated=str(TODAY), items=[x for n, x in enumerate(its) if n < 10 or (x["date"] >= lim and n < MAX_ITEMS)])
