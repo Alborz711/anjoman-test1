@@ -1,7 +1,7 @@
 {
- "run": "2026-12-26T15:45:19+00:00",
+ "run": "2026-12-26T15:47:02+00:00",
  "note": "translated with models/gemini-flash-latest",
- "added": 6,
+ "added": 0,
  "sources": {
   "Socialstyrelsen": {
    "ok": true,
@@ -67,6 +67,7 @@
   "socialstyrelsen.se/link/e944acefbe604fdebd3007832c37cf48.aspx",
   "folkhalsomyndigheten.se/nyheter-och-press/nyhetsarkiv/2026/december/ny-undersokning-svenskarna-upplever-sin-halsa-som-god",
   "riksdagen.se/sv/aktuellt#2026-12-16",
-  "pensionsmyndigheten.se/nyheter-och-press/pressrum/vetenskapligt-rad-starker-pensionsmyndigheten"
+  "pensionsmyndigheten.se/nyheter-och-press/pressrum/vetenskapligt-rad-starker-pensionsmyndigheten",
+  "regeringen.se/pressmeddelanden/2026/12/ny-kunskap-om-hur-barns-och-ungas-umgange-paverkar-den-psykiska-halsan"
  ]
 }
