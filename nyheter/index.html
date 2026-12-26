@@ -28,7 +28,7 @@ header.hd p{margin:4px 0 0;font-size:15px}
 .tabs{flex-wrap:wrap;justify-content:center;background:none;border:0;backdrop-filter:none;gap:8px;margin:18px 0 14px;padding:0}
 .tabs button{font:inherit;font-weight:700;font-size:14.5px;min-height:44px;padding:4px 16px;border-radius:999px;cursor:pointer;color:var(--k);background:linear-gradient(#ffffffd9,#ffffff8c);border:1px solid var(--k)}
 .tabs button.on{background:linear-gradient(#ffffff38,#fff0),var(--k);color:#fff}
-.behdasht{--k:#0b7468}.ghanun{--k:#1f4fb0}.bime{--k:#96500a}.all{--k:#5a34ad}
+.behdasht{--k:#0b7468}.ghanun{--k:#1f4fb0}.bime{--k:#96500a}.hoshdar{--k:#a8231c}.all{--k:#5a34ad}
 .it{position:relative;margin:0 0 14px;padding:14px 20px 14px 16px;border-radius:20px;overflow:hidden;border:1px solid #ffffffd0;background:linear-gradient(170deg,#ffffffe0,#ffffff90),var(--k);box-shadow:0 8px 22px #1d2b4016}
 .it::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:7px;background:linear-gradient(#ffffff80,#fff0 40%),var(--k)}
 .mt{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:13px;color:#33435a}
@@ -53,7 +53,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #f0b429;outline-offset:2p
  <p class="note" data-fa="ترجمه و خلاصهٔ این خبرها راهنماست و سند رسمی نیست. برای تصمیم‌گیری، متن اصلی را از پیوند سوئدی زیر هر خبر بخوانید. «پیشنهاد» یعنی هنوز قانون نشده است." data-sv="Sammanfattningarna är en vägledning och inte officiell information. Läs originaltexten via länken under varje nyhet. ”Förslag” betyder att beslut ännu inte är fattat.">ترجمه و خلاصهٔ این خبرها راهنماست و سند رسمی نیست. برای تصمیم‌گیری، متن اصلی را از پیوند سوئدی زیر هر خبر بخوانید. «پیشنهاد» یعنی هنوز قانون نشده است.</p>
 </div>
 <script>{
-const C={all:['همه','Alla'],behdasht:['بهداشت و درمان','Hälsa och vård'],ghanun:['قانون و دولت','Lagar och regering'],bime:['بیمه و بازنشستگی','Försäkring och pension']},
+const C={all:['همه','Alla'],behdasht:['بهداشت و درمان','Hälsa och vård'],ghanun:['قانون و دولت','Lagar och regering'],bime:['بیمه و بازنشستگی','Försäkring och pension'],hoshdar:['هشدار','Varningar']},
  S={forslag:['پیشنهاد','Förslag'],beslut:['تصویب‌شده','Beslutat']},
  M=['ژانویه','فوریه','مارس','آوریل','مه','ژوئن','ژوئیه','اوت','سپتامبر','اکتبر','نوامبر','دسامبر'],
  MS=['januari','februari','mars','april','maj','juni','juli','augusti','september','oktober','november','december'],
@@ -61,18 +61,20 @@ const C={all:['همه','Alla'],behdasht:['بهداشت و درمان','Hälsa oc
 let D=null,cat='all',L='fa',err=false;
 const i=()=>L==='sv'?1:0,date=d=>{const [y,m,n]=d.split('-').map(Number);return i()?`${n} ${MS[m-1]} ${y}`:`${n} ${M[m-1]} ${y}`.replace(/\d/g,c=>'۰۱۲۳۴۵۶۷۸۹'[c])};
 function draw(){
- $('.tabs').innerHTML=Object.keys(C).map(k=>`<button class="${k}${k===cat?' on':''}" data-k="${k}" aria-pressed="${k===cat}">${C[k][i()]}</button>`).join('');
+ $('.tabs').innerHTML=Object.keys(C).filter(k=>k==='all'||!D||D.items.some(x=>x.cat===k)).map(k=>`<button class="${k}${k===cat?' on':''}" data-k="${k}" aria-pressed="${k===cat}">${C[k][i()]}</button>`).join('');
  if(!D){$('#ls').innerHTML=err?`<p class="note">${i()?'Nyheterna kunde inte läsas in. Försök igen senare.':'خبرها باز نشد. کمی بعد دوباره امتحان کنید.'}</p>`:'';return}
  $('#upd').textContent=(i()?'Uppdaterad: ':'به‌روزشده: ')+date(D.updated);
  $('#ls').innerHTML=D.items.filter(x=>cat==='all'||x.cat===cat).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0).map(x=>{const u=/^https:\/\//.test(x.url)?esc(x.url):'#',a=`<a href="${u}" target="_blank" rel="noopener" lang="sv">`;
-  return `<article class="it ${esc(x.cat)}"><div class="mt"><b>${(C[x.cat]||['',''])[i()]}</b>${S[x.status]?`<span class="st ${esc(x.status)}">${S[x.status][i()]}</span>`:''}<span>${date(x.date)}</span></div><h2>${esc(i()?x.sv:x.fa)}</h2><p>${esc(i()?x.svs:x.fas)}</p><div class="org">${a}${esc(x.src)}${i()?' – läs originalet':': '+esc(x.sv)}</a></div></article>`}).join('')}
+  return `<article class="it ${esc(x.cat)}"><div class="mt"><b>${(C[x.cat]||['',''])[i()]}</b>${S[x.status]?`<span class="st ${esc(x.status)}">${S[x.status][i()]}</span>`:''}<span>${date(x.date)}</span>${x.auto?`<span>${i()?'Automatisk översättning':'ترجمهٔ خودکار'}</span>`:''}</div><h2>${esc(i()?x.sv:x.fa)}</h2><p>${esc(i()?x.svs:x.fas)}</p><div class="org">${a}${esc(x.src)}${i()?' – läs originalet':': '+esc(x.sv)}</a></div></article>`}).join('')}
 function setLang(l){L=l;const h=document.documentElement;h.lang=l;h.dir=l==='sv'?'ltr':'rtl';
  document.querySelectorAll('[data-fa]').forEach(e=>{if(!e.classList.contains('bzg-attr'))e.textContent=e.dataset[l]});
  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));try{localStorage.setItem('lang',l)}catch(e){}draw()}
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 $('.tabs').onclick=e=>{const b=e.target.closest('button');if(b){cat=b.dataset.k;draw()}};
 let l0='fa';try{if(localStorage.getItem('lang')==='sv')l0='sv'}catch(e){}setLang(l0);
-fetch('data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;draw()}).catch(()=>{err=true;draw()});
+/* داده‌ها را مستقیم از مخزن هم می‌خواند، چون به‌روزرسانی خودکار صفحهٔ GitHub Pages را از نو نمی‌سازد */
+const get=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{if(!Array.isArray(d.items))throw 0;if(!D||d.updated>D.updated||(d.updated===D.updated&&d.items.length>=D.items.length)){D=d;draw()}});
+Promise.allSettled([get('data.json'),get('https://raw.githubusercontent.com/Alborz711/anjoman-test1/main/nyheter/data.json')]).then(()=>{if(!D){err=true;draw()}});
 }</script>
 </body>
 </html>
