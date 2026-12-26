@@ -46,28 +46,6 @@
    "svs": "Umgänge via skärm kan vara ett komplement men ersätter inte att ses på riktigt, enligt en ny kunskapssammanställning."
   },
   {
-   "cat": "behdasht",
-   "status": "",
-   "date": "2026-12-17",
-   "src": "Socialstyrelsen",
-   "url": "https://www.socialstyrelsen.se/om-socialstyrelsen/pressrum/press/rehabilitering-vid-kronisk-sjukdom-har-stora-brister/",
-   "fa": "کمبودهای جدی در توان‌بخشی بیماران مزمن",
-   "fas": "بیماران کمتر از آنچه سفارش شده توان‌بخشی می‌گیرند و تفاوت میان استان‌ها زیاد است. این ارزیابی پنج بیماری مزمن را دربرمی‌گیرد.",
-   "sv": "Rehabilitering vid kronisk sjukdom har stora brister",
-   "svs": "För få patienter får rekommenderad rehabilitering och skillnaderna mellan regionerna är stora."
-  },
-  {
-   "cat": "behdasht",
-   "status": "",
-   "date": "2026-12-14",
-   "src": "Folkhälsomyndigheten",
-   "url": "https://www.folkhalsomyndigheten.se/nyheter-och-press/nyhetsarkiv/2026/december/sasongen-for-vinterkraksjuka-ar-igang/",
-   "fa": "فصل بیماری استفراغ زمستانی آغاز شده است",
-   "fas": "این ویروس (vinterkräksjuka) بسیار واگیردار است و اکنون در جامعه رو به گسترش است.",
-   "sv": "Säsongen för vinterkräksjuka är igång",
-   "svs": "Viruset är mycket smittsamt och smittspridningen har nu tagit fart."
-  },
-  {
    "cat": "ghanun",
    "status": "forslag",
    "date": "2026-12-21",
@@ -79,26 +57,40 @@
    "svs": "Förslaget innebär en sänkning från 36,2 till 36,0 öre per kilowattimme från den 1 februari 2027. Riksdagen har ännu inte beslutat."
   },
   {
-   "cat": "ghanun",
-   "status": "beslut",
-   "date": "2026-12-16",
-   "src": "Riksdagen",
-   "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/betankande/utgiftsomrade-9-halsovard-sjukvard-och-social_he01sou1/",
-   "fa": "مجلس بودجهٔ بهداشت، درمان و خدمات اجتماعی ۲۰۲۷ را تصویب کرد",
-   "fas": "این بخشی از شانزده بخش بودجهٔ کشور است که مجلس همان روز دربارهٔ آن‌ها تصمیم گرفت.",
-   "sv": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
-   "svs": "Riksdagen beslutade samma dag om 16 utgiftsområden i statens budget för 2027."
+   "cat": "behdasht",
+   "status": "",
+   "date": "2026-12-21",
+   "src": "Regeringen",
+   "url": "https://www.regeringen.se/pressmeddelanden/2026/12/ny-kunskap-om-hur-barns-och-ungas-umgange-paverkar-den-psykiska-halsan/",
+   "sv": "Ny kunskap om hur barns och ungas umgänge påverkar den psykiska hälsan",
+   "auto": true,
+   "fa": "بررسی تأثیر روابط حضوری و مجازی بر سلامت روان کودکان و نوجوانان",
+   "fas": "اداره بهداشت عمومی گزارش خود را درباره چگونگی تأثیر ارتباطات حضوری و دیجیتال بر سلامت روان کودکان و نوجوانان به دولت ارائه کرده است.",
+   "svs": "Folkhälsomyndigheten har redovisat ett uppdrag om hur fysiskt och digitalt umgänge påverkar barns och ungas psykiska hälsa."
   },
   {
    "cat": "ghanun",
-   "status": "beslut",
-   "date": "2026-12-02",
-   "src": "Riksdagen",
-   "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/betankande/starkt-skydd-for-domstolarnas-och-domarnas_he01juu3/",
-   "fa": "پشتیبانی قانونی بیشتر از استقلال دادگاه‌ها و قاضی‌ها",
-   "fas": "مجلس به پیشنهاد دولت برای پشتیبانی قوی‌تر و درازمدت‌تر از استقلال دادگاه‌ها و قاضی‌ها رأی مثبت داد.",
-   "sv": "Skyddet för domstolarnas och domarnas oberoende stärks",
-   "svs": "Riksdagen sa ja till regeringens förslag."
+   "status": "",
+   "date": "2026-12-21",
+   "src": "Regeringen",
+   "url": "https://www.regeringen.se/pressmeddelanden/2026/12/medel-till-kommuner-och-regioner-for-att-starka-beredskapen-infor-kris-och-krig/",
+   "sv": "Medel till kommuner och regioner för att stärka beredskapen inför kris och krig",
+   "auto": true,
+   "fa": "قانون جدید برای آمادگی شهرداری‌ها و استان‌ها در بحران و جنگ",
+   "fas": "از ۱ ژانویه ۲۰۲۷ قانون جدیدی درباره آمادگی پایه‌ای شهرداری‌ها و استان‌ها در شرایط بحران و جنگ به اجرا درمی‌آید.",
+   "svs": "Den 1 januari 2027 träder en ny lag i kraft om kommuners och regioners grundläggande beredskap inför kris och krig."
+  },
+  {
+   "cat": "ghanun",
+   "status": "",
+   "date": "2026-12-21",
+   "src": "Regeringen",
+   "url": "https://www.regeringen.se/pressmeddelanden/2026/12/det-statliga-stodet-till-arbetet-med-stadigvarande-boende-for-valdsutsatta-forlangs/",
+   "sv": "Det statliga stödet till arbetet med stadigvarande boende för våldsutsatta förlängs",
+   "auto": true,
+   "fa": "تمدید کمک دولتی برای تأمین مسکن امن قربانیان خشونت",
+   "fas": "دولت سوئد کمک‌هزینه دولتی را برای کمک به افرادی که در معرض خشونت بوده‌اند تا بتوانند مسکن دائمی و امن پیدا کنند، تمدید کرده است.",
+   "svs": "Regeringen förlänger det statliga bidraget som ska hjälpa våldsutsatta personer att få en trygg och stadigvarande bostad."
   },
   {
    "cat": "bime",
@@ -121,6 +113,86 @@
    "fas": "درآمد ماهانهٔ بیشتر بازنشستگان پس از مالیات ۱۱۰ تا ۶۷۰ کرون بیشتر می‌شود. از ۳ ژانویه می‌توانید مبلغ خودتان را در سایت ادارهٔ بازنشستگی ببینید.",
    "sv": "Så blir pensionen 2027",
    "svs": "De flesta får 110–670 kronor mer i månaden efter skatt. Från den 3 januari syns det egna beloppet på myndighetens webbplats."
+  },
+  {
+   "cat": "behdasht",
+   "status": "",
+   "date": "2026-12-17",
+   "src": "Socialstyrelsen",
+   "url": "https://www.socialstyrelsen.se/om-socialstyrelsen/pressrum/press/rehabilitering-vid-kronisk-sjukdom-har-stora-brister/",
+   "fa": "کمبودهای جدی در توان‌بخشی بیماران مزمن",
+   "fas": "بیماران کمتر از آنچه سفارش شده توان‌بخشی می‌گیرند و تفاوت میان استان‌ها زیاد است. این ارزیابی پنج بیماری مزمن را دربرمی‌گیرد.",
+   "sv": "Rehabilitering vid kronisk sjukdom har stora brister",
+   "svs": "För få patienter får rekommenderad rehabilitering och skillnaderna mellan regionerna är stora."
+  },
+  {
+   "cat": "ghanun",
+   "status": "beslut",
+   "date": "2026-12-16",
+   "src": "Riksdagen",
+   "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/betankande/utgiftsomrade-9-halsovard-sjukvard-och-social_he01sou1/",
+   "fa": "مجلس بودجهٔ بهداشت، درمان و خدمات اجتماعی ۲۰۲۷ را تصویب کرد",
+   "fas": "این بخشی از شانزده بخش بودجهٔ کشور است که مجلس همان روز دربارهٔ آن‌ها تصمیم گرفت.",
+   "sv": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+   "svs": "Riksdagen beslutade samma dag om 16 utgiftsområden i statens budget för 2027."
+  },
+  {
+   "cat": "behdasht",
+   "status": "",
+   "date": "2026-12-16",
+   "src": "Socialstyrelsen",
+   "url": "https://www.socialstyrelsen.se/link/f199b7173d3c49fa872f7a2498e7b113.aspx",
+   "sv": "Nytt avtal ska säkra svensk tillverkning av kritiska läkemedel vid kris eller krig",
+   "auto": true,
+   "fa": "تضمین تولید داروهای حیاتی در سوئد در زمان بحران",
+   "fas": "اداره کل بهداشت و رفاه قراردادی با یک شرکت داروسازی امضا کرده است تا تولید داروهای بسیار حیاتی در زمان بحران یا جنگ در داخل سوئد تضمین شود.",
+   "svs": "Socialstyrelsen har tecknat avtal för att säkra tillverkning av vissa kritiska läkemedel i Sverige vid kris eller krig."
+  },
+  {
+   "cat": "behdasht",
+   "status": "",
+   "date": "2026-12-16",
+   "src": "Socialstyrelsen",
+   "url": "https://www.socialstyrelsen.se/link/e944acefbe604fdebd3007832c37cf48.aspx",
+   "sv": "Nytt stöd ska hjälpa vården förebygga suicid",
+   "auto": true,
+   "fa": "دستورالعمل جدید برای پیشگیری از خودکشی در بخش درمان",
+   "fas": "اداره کل بهداشت و رفاه راهنمای جدیدی منتشر کرده است تا کادر درمان با برخورد بهتر و مشارکت دادن نزدیکان، مانع از خودکشی بیماران شوند.",
+   "svs": "Socialstyrelsen har tagit fram ett nytt kunskapsstöd för att vården ska bli bättre på att bemöta personer med självmordstankar och förebygga suicid."
+  },
+  {
+   "cat": "behdasht",
+   "status": "",
+   "date": "2026-12-16",
+   "src": "Folkhälsomyndigheten",
+   "url": "https://www.folkhalsomyndigheten.se/nyheter-och-press/nyhetsarkiv/2026/december/ny-undersokning-svenskarna-upplever-sin-halsa-som-god/",
+   "sv": "Ny undersökning: Svenskarna upplever sin hälsa som god",
+   "auto": true,
+   "fa": "اکثر بزرگسالان در سوئد وضعیت سلامت خود را خوب می‌دانند",
+   "fas": "بر اساس نتایج نظرسنجی ملی سلامت در سال ۲۰۲۶، از هر ۱۰ فرد بزرگسال در سوئد تقریباً ۷ نفر اعلام کرده‌اند که از سلامت خوب یا بسیار خوبی برخوردارند.",
+   "svs": "Enligt den nationella folkhälsoenkäten 2026 uppger nästan sju av tio vuxna i Sverige att de har god eller mycket god hälsa."
+  },
+  {
+   "cat": "behdasht",
+   "status": "",
+   "date": "2026-12-14",
+   "src": "Folkhälsomyndigheten",
+   "url": "https://www.folkhalsomyndigheten.se/nyheter-och-press/nyhetsarkiv/2026/december/sasongen-for-vinterkraksjuka-ar-igang/",
+   "fa": "فصل بیماری استفراغ زمستانی آغاز شده است",
+   "fas": "این ویروس (vinterkräksjuka) بسیار واگیردار است و اکنون در جامعه رو به گسترش است.",
+   "sv": "Säsongen för vinterkräksjuka är igång",
+   "svs": "Viruset är mycket smittsamt och smittspridningen har nu tagit fart."
+  },
+  {
+   "cat": "ghanun",
+   "status": "beslut",
+   "date": "2026-12-02",
+   "src": "Riksdagen",
+   "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/betankande/starkt-skydd-for-domstolarnas-och-domarnas_he01juu3/",
+   "fa": "پشتیبانی قانونی بیشتر از استقلال دادگاه‌ها و قاضی‌ها",
+   "fas": "مجلس به پیشنهاد دولت برای پشتیبانی قوی‌تر و درازمدت‌تر از استقلال دادگاه‌ها و قاضی‌ها رأی مثبت داد.",
+   "sv": "Skyddet för domstolarnas och domarnas oberoende stärks",
+   "svs": "Riksdagen sa ja till regeringens förslag."
   }
  ]
 }
