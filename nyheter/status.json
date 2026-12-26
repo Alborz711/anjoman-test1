@@ -1,5 +1,5 @@
 {
- "run": "2026-12-26T11:27:22+00:00",
+ "run": "2026-12-26T11:29:10+00:00",
  "note": "GEMINI_API_KEY is not set; the page was left unchanged",
  "added": 0,
  "sources": {
@@ -30,12 +30,12 @@
   },
   "Försäkringskassan": {
    "ok": true,
-   "found": 0,
-   "newest": ""
+   "found": 20,
+   "newest": "2026-12-10"
   },
   "Pensionsmyndigheten": {
    "ok": true,
-   "found": 31,
+   "found": 25,
    "newest": "2026-12-18"
   },
   "Krisinformation": {
@@ -47,7 +47,6 @@
  "waiting": [
   "2026-12-23 | Regeringen |  | Ministrar medverkade när svenskfinansierade lokomotiv överläts till Ukraina | Bistånds- och utrikeshandelsminister Johan Forssell, infrastruktur- och bostadsminister Pa",
   "2026-12-22 | Regeringen |  | Arbetet i Rådet för kvinnofrid fortsätter | Kampen mot mäns våld mot kvinnor är fortsatt högt prioriterad av regeringen. Genom Rådet f",
-  "2026-12-21 | Socialstyrelsen |  | Fler barn än någonsin behandlas med obesitasläkemedel | Allt fler personer - och allt fler barn - behandlas med läkemedel mot obesitas. Bland barn",
   "2026-12-21 | Regeringen |  | Sverige ansluter till FN:s nya globala havsavtal BBNJ | Vid årsskiftet träder FN:s nya globala havsavtal (BBNJ) i kraft för Sverige. Avtalet är en",
   "2026-12-21 | Regeringen |  | Ny kunskap om hur barns och ungas umgänge påverkar den psykiska hälsan | Folkhälsomyndigheten har nu slutredovisat regeringens uppdrag att kartlägga hur fysiskt oc",
   "2026-12-21 | Regeringen |  | Medel till kommuner och regioner för att stärka beredskapen inför kris och krig | Den 1 januari 2027 träder en ny lag om kommuners och regioners grundläggande beredskap i k",
@@ -63,13 +62,6 @@
   "2026-12-18 | Regeringen |  | 715 miljoner för materiel och ammunition till Ukrainas försvar | Sverige bidrar med ytterligare cirka 715 miljoner kronor i militärt stöd till Ukraina geno",
   "2026-12-18 | Regeringen |  | Regeringen ger Försvarsmakten uppdrag att fortsätta stödja Ukraina | Regeringen har gett Försvarsmakten förnyade uppdrag för det fortsatta militära stödet till",
   "2026-12-18 | Riksdagen | beslut | Pengar har fördelats inom sex utgiftsområden i statens budget | Beslut Riksdagen har fattat beslut om sex utgiftsområden i statens budget för 2027. Beslut",
-  "2026-12-18 | Pensionsmyndigheten |  | Presskontakt | De flesta pensionärer får en höjning av sin totala pension på mellan 110 kronor och 670 kr",
-  "2026-12-18 | Pensionsmyndigheten |  | Korta pensionsfakta | De flesta pensionärer får en höjning av sin totala pension på mellan 110 kronor och 670 kr",
-  "2026-12-18 | Pensionsmyndigheten |  | Talespersoner | De flesta pensionärer får en höjning av sin totala pension på mellan 110 kronor och 670 kr",
-  "2026-12-18 | Pensionsmyndigheten |  | Pensionsmyndighetens ledningsgrupp | De flesta pensionärer får en höjning av sin totala pension på mellan 110 kronor och 670 kr",
-  "2026-12-18 | Pensionsmyndigheten |  | Bildmaterial | De flesta pensionärer får en höjning av sin totala pension på mellan 110 kronor och 670 kr",
-  "2026-12-18 | Pensionsmyndigheten |  | Informatörer | De flesta pensionärer får en höjning av sin totala pension på mellan 110 kronor och 670 kr",
-  "2026-12-17 | Socialstyrelsen |  | Rehabilitering vid kronisk sjukdom har stora brister | Alltför få patienter får den rehabilitering som rekommenderas. Dessutom är skillnaderna st",
   "2026-12-17 | Riksdagen | beslut | Pengar har fördelats inom fem utgiftsområden i statens budget | Beslut Riksdagen har fattat beslut om fem utgiftsområden i statens budget för 2027. Beslut",
   "2026-12-16 | Socialstyrelsen |  | Nytt avtal ska säkra svensk tillverkning av kritiska läkemedel vid kris eller krig | Socialstyrelsen har tecknat ett avtal med Fresenius Kabi AB om tillverkningsberedskap för ",
   "2026-12-16 | Socialstyrelsen |  | Nytt stöd ska hjälpa vården förebygga suicid | Vården behöver bli bättre på att möta personer med självmordstankar. Ett lyhört bemötande,",
