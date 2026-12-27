@@ -192,6 +192,9 @@ def gemini(key, items, already):
                 err = f"{name}: HTTP {e.code}"
                 if e.code not in (429, 500, 503):
                     break
+            except OSError as e:  # کندی یا قطع شدن سرور: برو سراغ مدل بعدی
+                err = f"{name}: {type(e).__name__}"
+                break
             except (KeyError, IndexError, ValueError) as e:
                 err = f"{name}: {type(e).__name__}"
     raise RuntimeError(err)
