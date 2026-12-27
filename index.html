@@ -1781,7 +1781,7 @@ setInterval(function(){if(vis&&!document.hidden&&!playing&&Date.now()-last>18000
   </div>
   <div class="radios">
    <div class="p1">
-    <button type="button" class="p1radio" data-stream="https://sverigesradio.se/topsy/direkt/132-hi.mp3" data-fa-idle="پخش زندهٔ رادیو P1" data-sv-idle="Lyssna på P1 live" data-fa-stop="توقف رادیو P1" data-sv-stop="Stoppa P1" aria-pressed="false" aria-label="پخش زندهٔ رادیو P1">
+    <button type="button" class="p1radio" data-stream="https://live1.sr.se/p1-mp3-192 https://live1.sr.se/p1-aac-128 https://www.sverigesradio.se/topsy/direkt/srapi/132.mp3" data-fa-idle="پخش زندهٔ رادیو P1" data-sv-idle="Lyssna på P1 live" data-fa-stop="توقف رادیو P1" data-sv-stop="Stoppa P1" aria-pressed="false" aria-label="پخش زندهٔ رادیو P1">
      <img src="tasvir/radio-p1.webp" width="600" height="383" alt="" loading="lazy" decoding="async">
      <span class="p1glow" aria-hidden="true"></span>
      <span class="p1grill" aria-hidden="true">
@@ -3267,15 +3267,22 @@ if(DATA_URL){try{useData(JSON.parse(localStorage.getItem("dyn")||"null"))}catch(
 (function(){var cur=null;
  function fa(){return typeof lang==="undefined"||lang==="fa"}
  document.querySelectorAll(".p1radio").forEach(function(b){
-  var l=b.parentNode.querySelector(".p1lbl"),a=null,on=false;
+  var l=b.parentNode.querySelector(".p1lbl"),a=null,on=false,tm=0,rt=0;
   function set(st){var t={idle:[b.dataset.faIdle,b.dataset.svIdle],load:["در حال اتصال…","Ansluter…"],play:[b.dataset.faStop,b.dataset.svStop],err:["پخش ممکن نشد؛ دوباره بزنید","Kunde inte spela; försök igen"]}[st];
    l.setAttribute("data-fa",t[0]);l.setAttribute("data-sv",t[1]);l.textContent=fa()?t[0]:t[1];b.setAttribute("aria-pressed",st==="play"||st==="load"?"true":"false");b.classList.toggle("is-play",st==="play");b.classList.toggle("is-load",st==="load");b.setAttribute("aria-label",fa()?t[0]:t[1])}
-  function stop(){if(a){a.pause();a.removeAttribute("src");a.load();a=null}on=false;if(cur===stop)cur=null;set("idle");document.dispatchEvent(new Event("radiochange"))}
+  function stop(){clearTimeout(tm);if(a){a.pause();a.removeAttribute("src");a.load();a=null}on=false;if(cur===stop)cur=null;set("idle");document.dispatchEvent(new Event("radiochange"))}
   stop.src=b.parentNode.querySelector(".p1src").textContent;
-  b.onclick=function(){if(on){stop();return}if(cur)cur();cur=stop;on=true;set("load");a=new Audio();a.preload="none";
-   a.addEventListener("playing",function(){set("play");document.dispatchEvent(new Event("radiochange"))});
-   a.addEventListener("error",function(){if(on){on=false;a=null;set("err")}});
-   a.src=b.dataset.stream;var p=a.play();if(p&&p.catch)p.catch(function(){if(on){on=false;a=null;set("err")}})}})
+  /* چند نشانی پشت سر هم: اگر یکی پاسخ نداد یا پخش میان کار قطع شد، نشانی بعدی امتحان می‌شود */
+  var L=b.dataset.stream.split(" "),n=0,left=0;
+  function next(){clearTimeout(tm);if(!on)return;
+   if(left<=0){on=false;if(cur===stop)cur=null;if(a){a.pause();a.removeAttribute("src")}a=null;set("err");document.dispatchEvent(new Event("radiochange"));return}
+   left--;var my=++rt,x=a;set("load");x.src=L[n++%L.length];
+   var fail=function(){if(on&&a===x&&my===rt)next()};x._f=fail;tm=setTimeout(fail,12000);
+   var p=x.play();if(p&&p.catch)p.catch(function(e){if(e&&e.name==="AbortError")return;fail()})}
+  b.onclick=function(){if(on){stop();return}if(cur)cur();cur=stop;on=true;n=0;left=L.length+1;var x=a=new Audio();a.preload="none";
+   x.addEventListener("playing",function(){if(a!==x)return;clearTimeout(tm);left=L.length+1;set("play");document.dispatchEvent(new Event("radiochange"))});
+   ["error","ended"].forEach(function(v){x.addEventListener(v,function(){if(a===x&&x._f)x._f()})});
+   next()}})
  window.RADIO={on:function(){return !!cur},stop:function(){if(cur)cur()},name:function(){return cur?cur.src:""}}})();
 /* ===== رادیو هنگام رفتن به صفحه‌های دیگر قطع نشود: صفحه درون یک قاب تمام‌صفحه باز می‌شود و پخش ادامه دارد ===== */
 (function(){
