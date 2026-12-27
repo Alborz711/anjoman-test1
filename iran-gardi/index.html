@@ -594,7 +594,7 @@ function renderStops(){
 /* روایت صوتی: فقط ایستگاه‌هایی که فایلشان در seda/ هست دکمهٔ پخش می‌گیرند */
 const SEDA={esfahan:5,shiraz:4,yazd:2,samarkand:2,bukhara:3,stockholm:2};
 const narr=new Audio();narr.preload='none';
-function sedaFile(){return (lang==='fa'&&SEDA[city.id]>=cur+1)?`seda/${city.id}-${cur+1}-fa.mp3?v=3`:''}
+function sedaFile(){return (lang==='fa'&&SEDA[city.id]>=cur+1)?`seda/${city.id}-${cur+1}-fa.mp3?v=4`:''}
 function audioHTML(){
   const f=sedaFile();if(!f){narr.pause();return ''}
   if(!narr.src.endsWith(f)){narr.pause();narr.src=f}
