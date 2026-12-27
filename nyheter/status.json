@@ -1,6 +1,6 @@
 {
- "run": "2026-12-27T16:00:58+00:00",
- "note": "Gemini failed, page unchanged: TimeoutError: The read operation timed out",
+ "run": "2026-12-27T16:07:45+00:00",
+ "note": "Gemini failed, page unchanged: RuntimeError: models/gemini-3.7-flash: TimeoutError",
  "added": 0,
  "sources": {
   "Socialstyrelsen": {
