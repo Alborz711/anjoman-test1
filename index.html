@@ -398,6 +398,11 @@ h1.bn-tt{margin:0;font-size:inherit;font-weight:inherit}
 #festbar[data-fest=mehregan]{--neon:#ffb23e}
 #festbar[data-fest=christmas]{--neon:#ff4d4d}
 #festbar[data-fest=newyear]{--neon:#4fd8ff}
+#festbar[data-fest=charshanbe]{--neon:#ff7a2e}
+#festbar[data-fest=sizdah]{--neon:#5dff6e}
+#festbar[data-fest=nationaldag]{--neon:#4a9dff}
+#festbar[data-fest=midsommar]{--neon:#b6ff4a}
+#festbar[data-fest=pasklov]{--neon:#ffe14a}
 .fb-frame{position:relative;padding:9px;border-radius:6px;
  background:linear-gradient(180deg,var(--gold1),var(--gold2) 45%,var(--gold3) 55%,var(--gold2) 80%,var(--gold1));
  box-shadow:0 6px 18px rgba(60,35,0,.35),inset 0 0 0 1px rgba(255,255,255,.5)}
@@ -427,7 +432,7 @@ html[dir=ltr] .fb-item{direction:ltr}
 @media (prefers-reduced-motion:reduce){
  .fb-track{animation:none;width:auto;justify-content:center}
  .fb-item{animation:none;white-space:normal;text-align:center}
- .fb-track .fb-dup{display:none}}
+ .fb-track .fb-dup{display:none!important}}
 @media (max-width:560px){.fb-top,.fb-bot{width:70px;height:24px}.fb-c{width:28px;height:28px}}
 /* ===== festbar: end ===== */
 
@@ -3341,19 +3346,47 @@ var FB=(function(){
   mehregan:{fa:"فرا رسیدن مهرگان، جشن ستایش مهر، دوستی، پیمان‌داری و روشنایی را به هموندان انجمن خجسته باد می‌گوییم.",
           sv:"Vi önskar alla föreningens medlemmar ett glatt mehregan, högtiden för kärlek, vänskap, trohet och ljus."},
   yalda:{fa:"از راه رسیدن یلدا، مجالی برای پاسداشت مهر، همدلی و پیوند میان نسل‌ها را خجسته می‌داریم.",
-          sv:"Vi önskar alla en glad yaldanatt, ett tillfälle att vårda kärlek, samhörighet och banden mellan generationer."}
+          sv:"Vi önskar alla en glad yaldanatt, ett tillfälle att vårda kärlek, samhörighet och banden mellan generationer."},
+  /* این پنج پیام شادباش نیستند؛ فقط گرامی‌داشت. روزهایشان در moving() حساب می‌شود */
+  charshanbe:{fa:"چهارشنبه‌سوری را گرامی می‌داریم.",sv:"Vi uppmärksammar chaharshanbe suri."},
+  sizdah:{fa:"سیزده‌بدر، روز طبیعت، را گرامی می‌داریم.",sv:"Vi uppmärksammar sizdah bedar, naturens dag."},
+  pasklov:{fa:"تعطیلات پاک (Påsklov) را گرامی می‌داریم.",sv:"Vi uppmärksammar påsklovet."},
+  nationaldag:{fa:"روز ملی سوئد را گرامی می‌داریم.",sv:"Vi uppmärksammar Sveriges nationaldag."},
+  midsommar:{fa:"میدسومار، جشن میانهٔ تابستان، را گرامی می‌داریم.",sv:"Vi uppmärksammar midsommar."}
  };
- var bar=document.getElementById("festbar"),track=document.getElementById("fb-track"),cur=null;
- function today(){var q=(location.search.match(/[?&]fest=(\w+)/)||[])[1];if(q&&MSG[q])return q;
-  var d=new Date(),v=(d.getMonth()+1)*100+d.getDate();
-  for(var i=0;i<WIN.length;i++){var w=WIN[i];if(v>=w[1]*100+w[2]&&v<=w[3]*100+w[4])return w[0]}return null}
+ /* مناسبت‌هایی که تاریخشان هر سال جابه‌جا می‌شود: [کد, روز آغاز, روز پایان] */
+ function moving(y){
+  function U(m,d){return new Date(Date.UTC(y,m-1,d))}
+  function add(d,n){return new Date(d.getTime()+n*864e5)}
+  var out=[["nationaldag",U(6,5),U(6,6)]];
+  /* میدسومار: جمعهٔ میان ۱۹ تا ۲۵ ژوئن و شنبهٔ پس از آن */
+  var ms=U(6,19);while(ms.getUTCDay()!==5)ms=add(ms,1);out.push(["midsommar",ms,add(ms,1)]);
+  /* påsklov سوندبی‌بری: سه‌شنبه تا جمعهٔ پس از عید پاک */
+  var a=y%19,b=Math.floor(y/100),c=y%100,h=(19*a+b-Math.floor(b/4)-Math.floor((b-Math.floor((b+8)/25)+1)/3)+15)%30,
+   l=(32+2*(b%4)+2*Math.floor(c/4)-h-c%4)%7,m=Math.floor((a+11*h+22*l)/451),q=h+l-7*m+114,ea=U(Math.floor(q/31),q%31+1);
+  out.push(["pasklov",add(ea,2),add(ea,5)]);
+  /* چهارشنبه‌سوری (دوشنبه و سه‌شنبه) و سیزده‌بدر (۱۲ و ۱۳ فروردین) */
+  try{var jf=new Intl.DateTimeFormat("en-u-ca-persian-nu-latn",{month:"numeric",day:"numeric",timeZone:"UTC"}),nw=null;
+   for(var i=18;i<24&&!nw;i++){var o={};jf.formatToParts(U(3,i)).forEach(function(x){o[x.type]=x.value});if(o.month==="1"&&o.day==="1")nw=U(3,i)}
+   if(nw){var w=add(nw,-1);while(w.getUTCDay()!==3)w=add(w,-1);out.push(["charshanbe",add(w,-2),add(w,-1)],["sizdah",add(nw,11),add(nw,12)])}
+  }catch(e){}
+  return out}
+ var bar=document.getElementById("festbar"),track=document.getElementById("fb-track"),cur=[];
+ /* همهٔ پیام‌های امروز؛ اگر چند مناسبت هم‌زمان باشد پشت سر هم می‌آیند */
+ function today(){var q=(location.search.match(/[?&]fest=(\w+)/)||[])[1];if(q&&MSG[q])return [q];
+  var d=new Date(),v=(d.getMonth()+1)*100+d.getDate(),t=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()),k=[];
+  moving(d.getFullYear()).forEach(function(w){if(t>=+w[1]&&t<=+w[2])k.push(w[0])});
+  WIN.forEach(function(w){if(v>=w[1]*100+w[2]&&v<=w[3]*100+w[4])k.push(w[0])});return k}
  function lang(){return (document.documentElement.lang||"fa").slice(0,2)==="sv"?"sv":"fa"}
- function build(){if(!cur){bar.hidden=true;return}
-  var m=MSG[cur],l=lang(),one='<span class="fb-item" data-fa="'+m.fa+'" data-sv="'+m.sv+'">'+m[l]+'</span><span class="fb-sep fb-item" aria-hidden="true">❁</span>';
-  /* text repeated so the loop is seamless; second half is a duplicate */
-  track.innerHTML='<span style="display:flex">'+one+one+'</span><span class="fb-dup" style="display:flex" aria-hidden="true">'+one+one+'</span>';
-  bar.setAttribute("data-fest",cur);bar.hidden=false}
- function show(k){cur=k;build()}
+ function build(){if(!cur.length){bar.hidden=true;return}
+  var l=lang(),one=cur.map(function(c){var m=MSG[c];return '<span class="fb-item" data-fa="'+m.fa+'" data-sv="'+m.sv+'">'+m[l]+'</span><span class="fb-sep fb-item" aria-hidden="true">❁</span>'}).join("");
+  function grp(c){return '<span'+(c?' class="fb-dup" aria-hidden="true"':'')+' style="display:flex">'+one+'</span>'}
+  bar.setAttribute("data-fest",cur[0]);bar.hidden=false;
+  /* text repeated until one half is wider than the frame, so the loop is seamless */
+  track.innerHTML=grp(0);var w=track.firstChild.offsetWidth||600,n=Math.max(2,Math.ceil(1300/w)),h=grp(0);
+  for(var i=1;i<n*2;i++)h+=grp(1);
+  track.innerHTML=h;track.style.animationDuration=Math.max(20,Math.round(w*n/45))+"s"}
+ function show(k){cur=[].concat(k);build()}
  cur=today();build();
  /* rebuild when the site switches language */
  new MutationObserver(function(){build()}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
