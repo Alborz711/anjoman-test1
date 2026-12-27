@@ -174,14 +174,18 @@ def gemini(key, items, already):
     names = [m["name"] for m in api("models?pageSize=200", key).get("models", []) if "generateContent" in m.get("supportedGenerationMethods", [])]
     ok = [n for n in names if re.fullmatch(r"models/gemini-(flash-latest|[\d.]+-flash)", n)]
     ok.sort(key=lambda n: (n.endswith("flash-latest"), [int(v) for v in re.findall(r"\d+", n)]), reverse=True)
+    # پشتیبان: مدل سبک، وقتی مدل‌های اصلی کندند یا سهمیه تمام است
+    lite = [n for n in names if re.fullmatch(r"models/gemini-(flash-lite-latest|[\d.]+-flash-lite)", n)]
+    lite.sort(key=lambda n: (n.endswith("latest"), [int(v) for v in re.findall(r"\d+", n)]), reverse=True)
+    ok = ok[:2] + lite[:2]
     if not ok:
         raise RuntimeError("no suitable Gemini model")
     data = [dict(i=i, source=x["src"], date=str(x["date"]), title=x["sv"], text=x["ing"], stage=status_of(x)) for i, x in enumerate(items)]
     body = {"systemInstruction": {"parts": [{"text": PROMPT % MAX_NEW}]},
             "contents": [{"role": "user", "parts": [{"text": json.dumps(dict(already=already, news=data), ensure_ascii=False)}]}],
             "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"}}
-    err = None
-    for name in ok[:3]:
+    err = []
+    for name in ok:
         for wait in (0, 20, 60):
             time.sleep(wait)
             try:
@@ -189,15 +193,15 @@ def gemini(key, items, already):
                 txt = "".join(p.get("text", "") for p in r["candidates"][0]["content"]["parts"] if not p.get("thought"))
                 return name, json.loads(txt)
             except urllib.error.HTTPError as e:
-                err = f"{name}: HTTP {e.code}"
+                err.append(f"{name[14:]} HTTP {e.code}")
                 if e.code not in (429, 500, 503):
                     break
             except OSError as e:  # کندی یا قطع شدن سرور: برو سراغ مدل بعدی
-                err = f"{name}: {type(e).__name__}"
+                err.append(f"{name[14:]} {type(e).__name__}")
                 break
             except (KeyError, IndexError, ValueError) as e:
-                err = f"{name}: {type(e).__name__}"
-    raise RuntimeError(err)
+                err.append(f"{name[14:]} {type(e).__name__}")
+    raise RuntimeError("; ".join(err))
 
 
 def main():
@@ -260,7 +264,7 @@ def main():
             data = dict(updated=str(TODAY), items=[x for n, x in enumerate(its) if n < 10 or (x["date"] >= lim and n < MAX_ITEMS)])
             (HERE / "data.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", "utf-8")
         except Exception as e:
-            note = f"Gemini failed, page unchanged: {type(e).__name__}: {str(e)[:150]}"
+            note = f"Gemini failed, page unchanged: {type(e).__name__}: {str(e)[:400]}"
     sp.write_text(json.dumps(dict(run=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), note=note, added=added, sources=st,
                                   waiting=[f'{x["date"]} | {x["src"]} | {status_of(x)} | {x["sv"]} | {x["ing"][:90]}' for x in new] if not key else [], seen=seen),
                              ensure_ascii=False, indent=1) + "\n", "utf-8")
