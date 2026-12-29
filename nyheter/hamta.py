@@ -68,6 +68,24 @@ def official(url):
     return p.scheme == "https" and any(h == x or h.endswith("." + x) for x in HOSTS)
 
 
+def body_text(url, n):
+    """متن خود خبر، بی منو و پانویس؛ اگر پیدا نشود رشتهٔ خالی"""
+    soup = BeautifulSoup(get(url), "html.parser")
+    root = soup.find("article") or soup.find("main") or soup
+    if len(root.get_text(" ", strip=True)) < 200:
+        root = soup.find("main") or soup
+    for t in root.find_all(["script", "style", "nav", "header", "footer", "aside", "form", "button"]):
+        t.decompose()
+    out = []
+    for t in root.find_all(["p", "li", "h2", "h3"]):
+        if t.name == "li" and t.find(["p", "li"]):
+            continue
+        x = clean(t.get_text(" "), 1500)
+        if len(x) >= (4 if t.name in ("h2", "h3") else 25) and x not in out:
+            out.append(x)
+    return clean(" ".join(out), n)
+
+
 def rss(src, url):
     out = []
     for it in ET.fromstring(get(url).encode()).iter("item"):
@@ -154,8 +172,9 @@ For each chosen item return an object with:
  "i": the item's number,
  "cat": "behdasht" (health), "ghanun" (laws, taxes, government), "bime" (social insurance, benefits, pensions) or "hoshdar" (warnings),
  "fa": a short plain Persian headline that says the same thing as the Swedish title,
- "fas": one or two short, simple Persian sentences,
- "svs": one or two short, simple Swedish sentences in your own words.
+ "fas": two or three short, simple Persian sentences with the most useful concrete facts in the text: what changes, for whom, from when,
+   how much. Never write only that "several changes" are coming when the text names them; name the two or three that matter most,
+ "svs": two or three short, simple Swedish sentences in your own words, with the same facts as "fas".
 Rules: use only facts stated in the item, never add or guess; keep numbers and dates exactly; use Persian digits in Persian text and Gregorian
 dates with Persian month names (ژانویه, فوریه ...); call region استان, riksdagen مجلس, regeringen دولت, kronor کرون;
 if something is only proposed or being investigated, say so clearly; neutral tone, no emojis, no religious phrases.
@@ -180,7 +199,7 @@ def gemini(key, items, already):
     ok = ok[:2] + lite[:2]
     if not ok:
         raise RuntimeError("no suitable Gemini model")
-    data = [dict(i=i, source=x["src"], date=str(x["date"]), title=x["sv"], text=x["ing"], stage=status_of(x)) for i, x in enumerate(items)]
+    data = [dict(i=i, source=x["src"], date=str(x["date"]), title=x["sv"], text=x.get("text") or x["ing"], stage=status_of(x)) for i, x in enumerate(items)]
     body = {"systemInstruction": {"parts": [{"text": PROMPT % MAX_NEW}]},
             "contents": [{"role": "user", "parts": [{"text": json.dumps(dict(already=already, news=data), ensure_ascii=False)}]}],
             "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"}}
@@ -191,7 +210,7 @@ def gemini(key, items, already):
             try:
                 r = api(name + ":generateContent", key, body)
                 txt = "".join(p.get("text", "") for p in r["candidates"][0]["content"]["parts"] if not p.get("thought"))
-                return name, json.loads(txt)
+                return name, json.loads(txt), err
             except urllib.error.HTTPError as e:
                 err.append(f"{name[14:]} HTTP {e.code}")
                 if e.code not in (429, 500, 503):
@@ -237,6 +256,16 @@ def main():
                 x["ing"] = clean(m.get("content")) if m else ""
             except Exception:
                 pass
+    # متن کامل‌تر هر خبر؛ سهم هر خبر با زیاد شدن خبرها کم می‌شود تا درخواست سنگین و کند نشود
+    share = max(600, min(3000, 30000 // max(1, len(new))))
+    for x in new:
+        if "#" not in x["url"]:
+            try:
+                t = body_text(x["url"], share)
+                x["text"] = clean(x["ing"] + " " + t, share + 600) if len(t) > 80 else x["ing"]
+            except Exception:
+                pass
+    fails = []
     key, note, added = os.environ.get("GEMINI_API_KEY", "").strip(), "", 0
     if not key:
         note = "GEMINI_API_KEY is not set; the page was left unchanged"
@@ -246,7 +275,7 @@ def main():
         try:
             picks = []
             if new:
-                model, picks = gemini(key, new, [f'{x["sv"]}: {x["svs"]}' for x in data["items"]])
+                model, picks, fails = gemini(key, new, [f'{x["sv"]}: {x["svs"]}' for x in data["items"]])
                 note = "translated with " + model
             used = set()
             for p in picks[:MAX_NEW] if isinstance(picks, list) else []:
@@ -265,10 +294,11 @@ def main():
             (HERE / "data.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", "utf-8")
         except Exception as e:
             note = f"Gemini failed, page unchanged: {type(e).__name__}: {str(e)[:400]}"
-    sp.write_text(json.dumps(dict(run=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), note=note, added=added, sources=st,
+    sp.write_text(json.dumps(dict(run=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), note=note, failed_tries=fails, text_lengths=[len(x.get("text") or x["ing"]) for x in new],
+                                  added=added, sources=st,
                                   waiting=[f'{x["date"]} | {x["src"]} | {status_of(x)} | {x["sv"]} | {x["ing"][:90]}' for x in new] if not key else [], seen=seen),
                              ensure_ascii=False, indent=1) + "\n", "utf-8")
-    print(note, json.dumps(st, ensure_ascii=False))
+    print(note, "| failed tries:", fails, "| text lengths:", [len(x.get("text") or x["ing"]) for x in new], json.dumps(st, ensure_ascii=False))
 
 
 if __name__ == "__main__":
