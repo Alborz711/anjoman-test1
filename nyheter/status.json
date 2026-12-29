@@ -1,7 +1,13 @@
 {
- "run": "2026-12-28T23:48:34+00:00",
- "note": "",
- "added": 0,
+ "run": "2026-12-29T12:27:45+00:00",
+ "note": "translated with models/gemini-3.8-flash",
+ "failed_tries": [
+  "flash-latest TimeoutError"
+ ],
+ "text_lengths": [
+  1703
+ ],
+ "added": 1,
  "sources": {
   "Socialstyrelsen": {
    "ok": true,
@@ -69,6 +75,7 @@
   "riksdagen.se/sv/aktuellt#2026-12-16",
   "pensionsmyndigheten.se/nyheter-och-press/pressrum/vetenskapligt-rad-starker-pensionsmyndigheten",
   "regeringen.se/pressmeddelanden/2026/12/ny-kunskap-om-hur-barns-och-ungas-umgange-paverkar-den-psykiska-halsan",
-  "via.tt.se/pressmeddelande/4701344/webbinarium-om-eus-nya-lakemedelslagstiftning"
+  "via.tt.se/pressmeddelande/4701344/webbinarium-om-eus-nya-lakemedelslagstiftning",
+  "forsakringskassan.se/nyhetsarkiv/nyheter-press/2026-12-28-lagandringar-som-paverkar-socialforsakringen-2027"
  ]
 }

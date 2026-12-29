@@ -1,6 +1,18 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "items": [
+  {
+   "cat": "bime",
+   "status": "",
+   "date": "2026-12-28",
+   "src": "Försäkringskassan",
+   "url": "https://www.forsakringskassan.se/nyhetsarkiv/nyheter-press/2026-12-28-lagandringar-som-paverkar-socialforsakringen-2027",
+   "sv": "Lagändringar som påverkar socialförsäkringen 2027",
+   "auto": true,
+   "fa": "تغییرات قوانین بیمه همگانی از سال ۲۰۲۷",
+   "fas": "از ۱ ژانویه ۲۰۲۷، افرادی که به سوئد مهاجرت می‌کنند برای دریافت کمک‌هزینه پایه والدین، مستمری تضمینی بیماری و کمک‌هزینه تأمین سالمندان باید مدت مشخصی در سوئد زندگی کرده یا درآمد معینی داشته باشند. همچنین کمک‌هزینه مسکن برای درخواست‌های جدید بر اساس درآمد ماهانه سنجیده می‌شود تا افراد دچار بدهی به بیمه نشوند. علاوه بر این، والدین هنگام شرکت در اقدامات حمایتی خدمات اجتماعی برای کودک می‌توانند کمک‌هزینه مراقبت از کودک (vab) دریافت کنند.",
+   "svs": "Från den 1 januari 2027 måste personer som flyttar till Sverige bo här en viss tid eller ha en viss inkomst för att få bland annat föräldrapenning på grundnivå och äldreförsörjningsstöd. Bostadsbidraget anpassas efter månadsinkomst i stället för årsinkomst för nya ansökningar för att minska risken för återkrav. Dessutom kan föräldrar få vab-ersättning om de deltar i socialtjänstens insatser för att skydda eller stödja barnet."
+  },
   {
    "cat": "behdasht",
    "status": "",
