@@ -1,14 +1,8 @@
 {
- "run": "2026-12-30T11:01:57+00:00",
- "note": "translated with models/gemini-flash-lite-latest",
- "failed_tries": [
-  "flash-latest TimeoutError",
-  "3.8-flash TimeoutError"
- ],
- "text_lengths": [
-  1908,
-  2142
- ],
+ "run": "2026-12-30T14:40:50+00:00",
+ "note": "",
+ "failed_tries": [],
+ "text_lengths": [],
  "added": 0,
  "sources": {
   "Socialstyrelsen": {
