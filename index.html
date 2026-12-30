@@ -802,6 +802,9 @@ footer.ft{--fbg:#1b2147;--fbg2:#141938;--fac:#ffc83d;--flink:#8fd8ec;--ftxt:#d7d
 .ft h4{color:#fff;font-size:17px;font-weight:900;margin:0 0 12px;position:relative;padding-bottom:6px}
 .ft h4::after{content:"";position:absolute;inset-inline-start:0;bottom:0;width:28px;height:3px;border-radius:3px;background:var(--fac)}
 .ft ul{list-style:none;margin:0;padding:0}.ft li{margin:5px 0}
+.ft-tg{display:inline-flex;align-items:center;gap:8px;background:none;border:0;margin:0;padding:0;font:inherit;color:var(--flink);cursor:pointer;text-align:start;transition:color .2s}.ft-tg:hover,.ft-tg[aria-expanded=true]{color:var(--fac)}.ft-tg:focus-visible{outline:2px solid var(--fac);outline-offset:3px;border-radius:4px}
+.ft-tg::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s;flex:none}.ft-tg[aria-expanded=true]::after{transform:translateY(1px) rotate(225deg)}
+.ft .ft-sub{margin:4px 0 10px;padding-inline-start:12px;border-inline-start:2px solid var(--fac)}.ft .ft-sub[hidden]{display:none}.ft .ft-sub ul{padding-inline-start:12px}.ft .ft-sub .grp>span{color:#fff}
 .ft a{color:var(--flink);text-decoration:none;transition:color .2s}.ft a:hover{color:var(--fac)}
 .ft .ft-lbl{color:#fff;font-weight:700;font-size:13.5px;margin-top:10px}
 .ft .ft-val{font-size:13.5px;text-align:start}
@@ -1766,7 +1769,7 @@ setInterval(function(){if(vis&&!document.hidden&&!playing&&Date.now()-last>18000
    <div><h4 data-fa="سوئد در گذر زمان" data-sv="Sverige genom tiderna">سوئد در گذر زمان</h4><ul><li><a href="gozar/index.html" data-fa="سوئد از دیروز تا امروز" data-sv="Sverige från igår till idag">سوئد از دیروز تا امروز</a></li><li><a href="adat/index.html" data-fa="یک فنجان سوئد" data-sv="En kopp Sverige">یک فنجان سوئد</a></li><li><a href="sverige/index.html" data-fa="ساختار سیاسی سوئد" data-sv="Sveriges politiska system">ساختار سیاسی سوئد</a></li><li><a href="baham/index.html" data-fa="زندگی انجمنی در سوئد" data-sv="Föreningsliv i Sverige">زندگی انجمنی در سوئد</a></li><li><a href="gardesh/index.html" data-fa="سوئد را بگردیم" data-sv="Upptäck Sverige">سوئد را بگردیم</a></li><li><a href="iransv/index.html" data-fa="ایران و سوئد" data-sv="Iran och Sverige">ایران و سوئد</a></li></ul></div>
   </div>
   <div class="ft-cols ft-anj">
-   <div><h4 data-fa="برنامه‌ها" data-sv="Program">برنامه‌ها</h4><ul><li><a href="#p-sport" data-fa="ورزش" data-sv="Sport">ورزش</a></li><li><a href="#p-fest" data-fa="جشن‌ها" data-sv="Fester">جشن‌ها</a></li><li><a href="#p-lit" data-fa="شب ادبی" data-sv="Litteraturkväll">شب ادبی</a></li><li><a href="#p-talk" data-fa="سخنرانی" data-sv="Föredrag">سخنرانی</a></li><li><a href="#p-film" data-fa="نمایش فیلم" data-sv="Filmvisning">نمایش فیلم</a></li><li><a href="#p-music" data-fa="موسیقی" data-sv="Musik">موسیقی</a></li><li><a href="#mgfx" data-fa="سوئد و ایران، هم‌زمان در تاریخ" data-sv="Sverige och Iran samtidigt i historien">سوئد و ایران، هم‌زمان در تاریخ</a></li><li><a href="radio/index.html" target="anjoman-radio" data-fa="رادیو انجمن" data-sv="Föreningsradion">رادیو انجمن</a></li></ul></div>
+   <div><h4 data-fa="برنامه‌ها" data-sv="Program">برنامه‌ها</h4><ul id="ftprog"><li><a href="#p-sport" data-fa="ورزش" data-sv="Sport">ورزش</a></li><li><a href="#p-fest" data-fa="جشن‌ها" data-sv="Fester">جشن‌ها</a></li><li><a href="#p-lit" data-fa="شب ادبی" data-sv="Litteraturkväll">شب ادبی</a></li><li><a href="#p-talk" data-fa="سخنرانی" data-sv="Föredrag">سخنرانی</a></li><li><a href="#p-film" data-fa="نمایش فیلم" data-sv="Filmvisning">نمایش فیلم</a></li><li><a href="#p-music" data-fa="موسیقی" data-sv="Musik">موسیقی</a></li><li><a href="#mgfx" data-fa="سوئد و ایران، هم‌زمان در تاریخ" data-sv="Sverige och Iran samtidigt i historien">سوئد و ایران، هم‌زمان در تاریخ</a></li><li><a href="radio/index.html" target="anjoman-radio" data-fa="رادیو انجمن" data-sv="Föreningsradion">رادیو انجمن</a></li></ul></div>
    <div><h4 data-fa="هموندان" data-sv="Medlemmar">هموندان</h4><ul><li><a href="dorehami/index.html" data-fa="دورهمی مجازی" data-sv="Digitala träffar">دورهمی مجازی</a></li><li><a href="#p-join" data-fa="برگهٔ هموندی" data-sv="Medlemsansökan">برگهٔ هموندی</a></li><li><a href="#p-events" data-fa="برنامه فعالیت‌ها" data-sv="Aktivitetsprogram">برنامه فعالیت‌ها</a></li><li><a href="nyheter/index.html" data-fa="اخبار سوئد" data-sv="Nyheter från Sverige">اخبار سوئد</a></li><li><a href="#p-news" data-fa="اخبار انجمن" data-sv="Föreningens nyheter">اخبار انجمن</a></li><li><a href="#p-gallery" data-fa="گالری عکس" data-sv="Bildgalleri">گالری عکس</a></li></ul></div>
    <div><h4 data-fa="انجمن" data-sv="Föreningen">انجمن</h4><ul><li><a href="#p-about-us" data-fa="دربارهٔ انجمن" data-sv="Om föreningen">دربارهٔ انجمن</a></li><li><a href="#p-stadgar-fa" data-fa="بنیادنامه" data-sv="Stadgar">بنیادنامه</a></li><li><a href="#p-about-1" data-fa="هیئت مدیره" data-sv="Styrelsen">هیئت مدیره</a></li><li><a href="#p-about-2" data-fa="پروتکل‌های هیئت مدیره" data-sv="Styrelseprotokoll">پروتکل‌های هیئت مدیره</a></li><li><a href="#p-about-3" data-fa="پروتکل‌های مجمع عمومی" data-sv="Årsmötesprotokoll">پروتکل‌های مجمع عمومی</a></li><li><a href="#p-about-4" data-fa="کمیتهٔ انتخابات" data-sv="Valberedningen">کمیتهٔ انتخابات</a></li></ul></div>
    <div><h4 data-fa="راه‌های تماس" data-sv="Kontakt">راه‌های تماس</h4>
@@ -3569,5 +3572,19 @@ document.addEventListener("keydown",function(e){if(lb.hidden)return;if(e.key==="
 })();
 </script>
 <script>(()=>{const d=new Date(),a=new Date(2026,11,17),z=new Date(2027,0,2);if(d>=a&&d<z){const h=document.getElementById('bnhat');if(h)h.removeAttribute('hidden');const h2=document.getElementById('bnhat2');if(h2)h2.removeAttribute('hidden')}})();</script>
+<script>
+/* فوتر: ستون «برنامه‌ها» از روی یازده کارت منو ساخته می‌شود؛ هر تغییر کارت‌ها خودبه‌خود این‌جا هم می‌آید */
+(function(){var ul=document.getElementById("ftprog"),T=document.querySelectorAll("#menu>.tile");if(!ul||!T.length)return;
+var links={};T.forEach(function(t){links["#p-"+t.getAttribute("data-k")]=1});
+[].slice.call(ul.children).forEach(function(li){var a=li.querySelector("a");if(a&&links[a.getAttribute("href")])li.remove()});
+var first=ul.firstChild;
+T.forEach(function(t){var k=t.getAttribute("data-k"),sp=t.querySelector("button>span,a>span"),sub=t.querySelector(".sub"),li=document.createElement("li"),h=document.createElement(sub?"button":"a");
+ if(!sp)return;h.appendChild(sp.cloneNode(true));li.appendChild(h);
+ if(sub){var u=document.createElement("ul");u.className="ft-sub";u.id="ftsub-"+k;u.hidden=true;[].forEach.call(sub.children,function(x){u.appendChild(x.cloneNode(true))});
+  h.type="button";h.className="ft-tg";h.setAttribute("aria-expanded","false");h.setAttribute("aria-controls",u.id);li.appendChild(u);
+  h.onclick=function(){var o=u.hidden;ul.querySelectorAll(".ft-sub").forEach(function(x){x.hidden=true;x.previousSibling.setAttribute("aria-expanded","false")});if(o){u.hidden=false;h.setAttribute("aria-expanded","true")}}}
+ else h.href=t.querySelector("a").getAttribute("href");
+ ul.insertBefore(li,first)})})();
+</script>
 </body>
 </html>
