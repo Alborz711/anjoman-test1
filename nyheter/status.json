@@ -1,8 +1,14 @@
 {
- "run": "2026-12-29T21:52:44+00:00",
- "note": "",
- "failed_tries": [],
- "text_lengths": [],
+ "run": "2026-12-30T11:01:57+00:00",
+ "note": "translated with models/gemini-flash-lite-latest",
+ "failed_tries": [
+  "flash-latest TimeoutError",
+  "3.8-flash TimeoutError"
+ ],
+ "text_lengths": [
+  1908,
+  2142
+ ],
  "added": 0,
  "sources": {
   "Socialstyrelsen": {
@@ -23,7 +29,7 @@
   "Regeringen": {
    "ok": true,
    "found": 20,
-   "newest": "2026-12-29"
+   "newest": "2026-12-30"
   },
   "Riksdagen": {
    "ok": true,
@@ -73,6 +79,8 @@
   "regeringen.se/pressmeddelanden/2026/12/ny-kunskap-om-hur-barns-och-ungas-umgange-paverkar-den-psykiska-halsan",
   "via.tt.se/pressmeddelande/4701344/webbinarium-om-eus-nya-lakemedelslagstiftning",
   "forsakringskassan.se/nyhetsarkiv/nyheter-press/2026-12-28-lagandringar-som-paverkar-socialforsakringen-2027",
-  "regeringen.se/pressmeddelanden/2026/12/regeringen-fordjupar-och-kompletterar-den-finansiella-analysen-av-stegra"
+  "regeringen.se/pressmeddelanden/2026/12/regeringen-fordjupar-och-kompletterar-den-finansiella-analysen-av-stegra",
+  "regeringen.se/pressmeddelanden/2026/12/en-samlad-myndighet-for-tillvaxt--och-transportanalys",
+  "regeringen.se/pressmeddelanden/2026/12/vid-arsskiftet-bildas-digitaliseringsmyndigheten"
  ]
 }
