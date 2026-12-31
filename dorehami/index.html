@@ -74,6 +74,19 @@ input.t{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--lin
 #room .bar button{border:1px solid rgba(255,120,120,.7);background:rgba(220,60,60,.35);border-radius:12px;min-height:38px;padding:0 14px;font-size:14px;cursor:pointer}
 #meet{flex:1;min-height:0}
 #meet iframe{width:100%;height:100%;border:0}
+.guide{margin-top:26px}
+.gl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;counter-reset:g}
+.gl li{counter-increment:g;position:relative;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.15),rgba(255,255,255,.04));border-radius:16px;padding:12px 14px;padding-inline-start:52px;font-size:14px;line-height:1.85}
+.gl li::before{content:counter(g,persian);position:absolute;inset-inline-start:12px;top:13px;width:29px;height:29px;border-radius:50%;background:var(--gold);color:#1b2147;font-weight:800;font-size:15px;line-height:29px;text-align:center}
+[dir=ltr] .gl li::before{content:counter(g)}
+.gl b{display:block;font-size:15.5px;color:var(--gold2)}
+.lbg{border:1px solid var(--line);background:var(--glass);border-radius:12px;margin:0 0 12px}
+.lbg summary{cursor:pointer;padding:10px 14px;min-height:44px;font-size:14px;font-weight:700;color:var(--gold2)}
+.lbg summary:focus-visible{outline:3px solid var(--gold2);outline-offset:2px;border-radius:12px}
+.lbg .gl{display:block;padding:0 12px 10px}
+.lbg .gl li{border:0;background:none;border-top:1px solid var(--line);border-radius:0;padding:9px 0;padding-inline-start:38px;font-size:13px}
+.lbg .gl li::before{inset-inline-start:0;top:10px;width:26px;height:26px;line-height:26px;font-size:13.5px}
+.lbg .gl b{font-size:14px}
 .feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:22px}
 .feat div{border:1px solid var(--line);background:var(--glass);border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.8}
 .feat div b{display:block;font-size:14.5px;color:var(--gold2)}
@@ -96,6 +109,11 @@ input.t{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--lin
   <div class="legend" id="legend"></div>
   <div class="grid" id="grid"></div>
 
+  <section class="guide" aria-labelledby="hGd">
+    <h2 class="sec" id="hGd"></h2>
+    <ol class="gl" id="gd"></ol>
+  </section>
+
   <div class="feat" id="feat"></div>
 </div>
 
@@ -104,6 +122,7 @@ input.t{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--lin
   <div class="box">
     <h3 id="lbT"></h3>
     <p class="sub" id="lbS"></p>
+    <details class="lbg" id="lbG"><summary id="lbGs"></summary><ol class="gl" id="lbGl"></ol></details>
     <div class="prev">
       <video id="vid" playsinline muted autoplay></video>
       <div class="ph" id="ph"><div class="av" id="av">؟</div><span id="phT"></span></div>
@@ -175,6 +194,13 @@ var T={
   eName:"لطفاً نام خود را بنویسید.",ePw:"گذرواژه درست نیست.",
   enter:"ورود به دورهمی",cancel:"بازگشت",app:"یا باز کردن در اپ Jitsi روی گوشی",leave:"ترک دورهمی",
   feat:[["تصویر و صدا","تا ده‌ها نفر هم‌زمان، روی گوشی و رایانه"],["گفت‌وگوی نوشتاری","پیام‌رسانی در کنار تماس"],["دست بالا","برای پرسش در سخنرانی‌ها"],["نمایش صفحه","برای سخنران و نمایش تصویر و نوشته"],["اتاق فقط صوتی","سبک و مناسب شب شعر و کتاب‌خوانی"],["گذرواژه","ورود تنها برای هموندان"]],
+  gdT:"راهنمای دورهمی",gdS:"راهنما: صحبت کردن و نوبت گرفتن",
+  gd:[["ورود","نام خود را بنویسید، دوربین و میکروفون را بیازمایید و «ورود به دورهمی» را بزنید. اگر مرورگر اجازهٔ دوربین و میکروفون خواست، بپذیرید."],
+   ["صحبت کردن","با دکمهٔ میکروفون صدای خود را باز و بسته کنید. وقتی صحبت نمی‌کنید، میکروفون را ببندید تا صدای پیرامون شما پخش نشود."],
+   ["دست بلند کردن","برای صحبت، دکمهٔ دست را بزنید تا دیگران ببینند. اگر پشیمان شدید، دوباره بزنید تا دست پایین بیاید."],
+   ["نوبت گرفتن","پس از بلند کردن دست، منتظر بمانید تا گرداننده نام شما را بگوید. سپس خودتان میکروفون را باز کنید."],
+   ["گفت‌وگوی نوشتاری","اگر نمی‌خواهید صحبت کنید یا صدایتان نمی‌رسد، پرسش خود را در بخش گفت‌وگو بنویسید."],
+   ["دکمه‌ها را نمی‌بینید؟","یک بار روی صفحه بزنید. روی گوشی، برخی دکمه‌ها زیر سه‌نقطه هستند. برای بیرون آمدن «ترک دورهمی» را بزنید."]],
   wd:["یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه","شنبه"],
   mo:["ژانویه","فوریه","مارس","آوریل","مه","ژوئن","ژوئیه","اوت","سپتامبر","اکتبر","نوامبر","دسامبر"],
   at:"ساعت "},
@@ -194,6 +220,13 @@ var T={
   eName:"Skriv ditt namn.",ePw:"Fel lösenord.",
   enter:"Gå in i träffen",cancel:"Tillbaka",app:"eller öppna i Jitsi-appen i mobilen",leave:"Lämna träffen",
   feat:[["Bild och ljud","Många deltagare samtidigt, i mobil och dator"],["Textchatt","Meddelanden vid sidan av samtalet"],["Räck upp handen","För frågor under föredrag"],["Dela skärm","För talaren att visa bilder och text"],["Endast ljud","Lätt och passande för poesi- och läskvällar"],["Lösenord","Bara för medlemmar"]],
+  gdT:"Så fungerar träffen",gdS:"Guide: tala och begära ordet",
+  gd:[["Gå in","Skriv ditt namn, testa kamera och mikrofon och tryck på ”Gå in i träffen”. Om webbläsaren ber om tillgång till kamera och mikrofon, godkänn det."],
+   ["Tala","Slå på och av ljudet med mikrofonknappen. Stäng av mikrofonen när du inte talar, så att bakgrundsljud inte hörs."],
+   ["Räck upp handen","Tryck på handknappen när du vill säga något, så ser de andra det. Tryck igen för att ta ner handen."],
+   ["Begära ordet","När du har räckt upp handen, vänta tills mötesledaren säger ditt namn. Slå sedan själv på mikrofonen."],
+   ["Textchatt","Vill du inte tala, eller hörs du inte? Skriv din fråga i chatten."],
+   ["Ser du inte knapparna?","Tryck en gång på skärmen. I mobilen ligger vissa knappar under de tre punkterna. Tryck på ”Lämna träffen” för att gå ut."]],
   at:"kl. "}
 };
 var lang="fa",cur=null,stream=null,mic=true,cam=true,api=null,raf=0,actx=null;
@@ -229,6 +262,8 @@ function render(){
  else $("grid").innerHTML=EV.map(function(e){var c=cd(e);
   return '<article class="ev" style="--c:var(--'+(u.types[e.type]?e.type:"vid")+')"><span class="tag">'+(u.types[e.type]||u.types.vid)+'</span><h3>'+esc(e[lang])+'</h3><div class="when">'+when(e)+'</div><div class="cd'+(c.live?" live":"")+'" data-cd="'+esc(e.id)+'">'+c.t+'</div>'+(e.pw?'<div class="lock">'+u.lock+'</div>':'')+(c.ended?'':'<button type="button" class="go" data-id="'+esc(e.id)+'">'+u.join+'</button>')+'</article>'}).join("");
  $("feat").innerHTML=u.feat.map(function(f){return '<div><b>'+f[0]+'</b>'+f[1]+'</div>'}).join("");
+ var gh=u.gd.map(function(f){return '<li><b>'+f[0]+'</b>'+f[1]+'</li>'}).join("");
+ $("hGd").textContent=u.gdT;$("gd").innerHTML=gh;$("lbGs").textContent=u.gdS;$("lbGl").innerHTML=gh;
  if(cur)lobbyText();
 }
 function tick(){EV.forEach(function(e){var el=document.querySelector('[data-cd="'+(window.CSS&&CSS.escape?CSS.escape(e.id):e.id)+'"]');if(!el)return;var c=cd(e);el.textContent=c.t;el.classList.toggle("live",!!c.live)})}
@@ -254,7 +289,7 @@ function openLobby(id){
  try{$("nm").value=localStorage.getItem("dorehami-name")||""}catch(x){}
  var r=roomName(cur);$("appLink").style.display=cur.pw?"none":"";
  $("appLink").href=/Android/i.test(navigator.userAgent)?"intent://meet.jit.si/"+r+"#Intent;scheme=org.jitsi.meet;package=org.jitsi.meet;end":"org.jitsi.meet://meet.jit.si/"+r;
- $("lobby").classList.add("on");lobbyText();updAvatar();
+ $("lbG").open=false;$("lobby").classList.add("on");lobbyText();updAvatar();
  startMedia(!audio);
 }
 function startMedia(video){
