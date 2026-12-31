@@ -356,8 +356,6 @@ h1.bn-tt{margin:0;font-size:inherit;font-weight:inherit}
 .swn{font-weight:800;letter-spacing:.5px;white-space:nowrap}
 .swishbtn{display:block;margin:0 0 12px;min-width:0;padding:6px 16px;font-size:15px}.swishbtn[hidden]{display:none}
 .clar{margin:0;padding:10px 12px;border-radius:10px;background:var(--tint);font-size:14px;line-height:1.8}
-.join .nlink{color:#fff;font-weight:800;text-decoration:underline;text-decoration-color:var(--saffron);text-underline-offset:4px;text-decoration-thickness:2px}
-.join .nlink:hover{color:var(--saffron)}
 .swn{display:inline-flex;align-items:center;gap:4px}
 .swi{width:20px;height:20px;flex:none}
 .p1{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:12px}
@@ -769,8 +767,6 @@ html[dir=ltr] #ava details[open] summary::before{rotate:90deg}
  border:1px solid color-mix(in srgb,#fff 65%,transparent);border-bottom:4px solid var(--c);
  box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 80%,transparent),0 10px 26px color-mix(in srgb,var(--c) 22%,transparent)}
 .join h2{color:var(--lapis)}
-.join .nlink{color:var(--lapis)}
-.join .nlink:hover{color:#b87800}
 /* open submenus stay above the cards that follow the menu (the glass cards make their own layers) */
 #menu{position:relative;z-index:30}
 #home2{position:relative;z-index:1}
@@ -867,8 +863,7 @@ footer.ft{--fbg:#1b2147;--fbg2:#141938;--fac:#ffc83d;--flink:#8fd8ec;--ftxt:#d7d
 .jbox{margin:6px 0 26px}.jbox .jlist{margin:0 0 18px;padding-inline-start:20px}.jbox .jlist li{margin:4px 0}
 .jbox a{color:#fff;text-decoration:underline}
 .jbox h2,.jbox p,.jbox li{color:#fff}
-.nbox{background:linear-gradient(135deg,#e2402c,#a3201a)}
-.jbox:not(.nbox){background:linear-gradient(135deg,#6cab25,#3f7a12)}
+.jbox{background:linear-gradient(135deg,#6cab25,#3f7a12)}
 </style>
 <script>function bsImg(i,u){if(!i.dataset.f){i.dataset.f=1;i.src=u}else{i.style.display="none"}}</script>
 <style>
@@ -1862,18 +1857,6 @@ addEventListener("hashchange",go);go();
   <p id="aok" hidden></p>
   <button class="btn" type="submit" data-fa="ورود" data-sv="Logga in">ورود</button>
   <button class="btn alt" type="button" id="aclose" data-fa="بستن" data-sv="Stäng">بستن</button>
- </form>
-</dialog>
-
-<dialog id="ndlg">
- <form method="dialog" id="nf">
-  <h3 style="margin-top:0" data-fa="خبرنامهٔ انجمن" data-sv="Föreningens nyhetsbrev">خبرنامهٔ انجمن</h3>
-  <p class="pnote" style="margin-top:-6px" data-fa="ایمیل‌تان را بنویسید تا برنامه‌ها و اطلاعیه‌های انجمن را برایتان بفرستیم." data-sv="Skriv din e-post så skickar vi föreningens program och meddelanden.">ایمیل‌تان را بنویسید تا برنامه‌ها و اطلاعیه‌های انجمن را برایتان بفرستیم.</p>
-  <label><span data-fa="نام (دلخواه)" data-sv="Namn (valfritt)">نام (دلخواه)</span><input name="name" autocomplete="name"></label>
-  <label><span data-fa="ایمیل" data-sv="E-post">ایمیل</span><input name="email" type="email" required autocomplete="email"></label>
-  <p id="nok" hidden></p>
-  <button class="btn" type="submit" data-fa="ارسال" data-sv="Skicka">ارسال</button>
-  <button class="btn alt" type="button" id="nclose" data-fa="بستن" data-sv="Stäng">بستن</button>
  </form>
 </dialog>
 
@@ -3055,7 +3038,7 @@ function mount(el,opts){root=el;if(opts&&opts.lang)lang=opts.lang;
  $("#sher .sh-note").textContent=T("متن بیت‌ها از گنجور (ganjoor.net) است.","Verstexterna kommer från Ganjoor (ganjoor.net).");render()}
 return{html:html,mount:mount,_B:BEYTS}})();
 
-/* هموندی (صفحهٔ «هموندی در انجمن») و خبرنامه (صفحهٔ «اخبار انجمن») */
+/* هموندی (صفحهٔ «هموندی در انجمن») */
 function tx(fa,sv,tag){tag=tag||"span";return '<'+tag+' data-fa="'+fa+'" data-sv="'+sv+'">'+(lang==="fa"?fa:sv)+'</'+tag+'>'}
 function joinBox(){return '<div class="join jbox">'+tx("هموندی در انجمن","Bli medlem","h2")+
  '<p>'+tx("با هموند شدن، در برنامه‌ها، جشن‌ها و تصمیم‌گیری‌های انجمن همراه ما هستید.","Som medlem är du med i föreningens program, fester och beslut.")+'</p>'+
@@ -3075,12 +3058,8 @@ function aboutBox(){var P=[
  return '<article class="aboutbox">'+tx("انجمن ایرانیان سوندبی‌بری","Iranska föreningen i Sundbyberg","h2")+P.map(function(x){return tx(x[0],x[1],"p")}).join("")+
  '<p class="aboutcta">'+tx("اگر می‌خواهید در این همراهی سهمی داشته باشید، با پر کردن برگهٔ هموندی به ما بپیوندید.","Vill du vara med? Fyll i medlemsansökan och bli medlem.")+'</p>'+
  '<button type="button" class="btn mem" style="background:var(--saffron);color:#1b1b1b">'+tx("می‌خواهم هموند شوم","Jag vill bli medlem")+'</button></article>'}
-function newsBox(){return '<div class="join jbox nbox">'+tx("خبرنامهٔ انجمن","Föreningens nyhetsbrev","h2")+
- '<p>'+tx("ایمیل‌تان را بگذارید تا برنامه‌ها و اطلاعیه‌های انجمن را برایتان بفرستیم.","Lämna din e-post så skickar vi föreningens program och meddelanden till dig.")+'</p>'+
- '<button type="button" class="btn nlink" style="background:var(--saffron);color:#1b1b1b">'+tx("ایمیل‌تان را بگذارید","Lämna din e-post")+'</button></div>'}
-document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#pdyn .mem,#pdyn .nlink");if(!t)return;e.preventDefault();
- if(t.classList.contains("mem")){document.getElementById("mok").hidden=true;document.getElementById("mdlg").showModal()}
- else{document.getElementById("nok").hidden=true;document.getElementById("ndlg").showModal()}});
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#pdyn .mem");if(!t)return;e.preventDefault();
+ document.getElementById("mok").hidden=true;document.getElementById("mdlg").showModal()});
 var pdyn=document.getElementById("pdyn"),blank=document.getElementById("blank");
 function renderPage(){var h=location.hash.slice(1),html="";if(h==="p-poets"){location.replace("sedaye-shaer/index.html");return}
  if(h==="p-events"){var u=upcoming();html=evHTML(u)}
@@ -3093,7 +3072,7 @@ function renderPage(){var h=location.hash.slice(1),html="";if(h==="p-poets"){loc
  else if(h==="p-sher")html=SHER.html();
  else if(h==="p-join")html=joinBox();
  else if(h==="p-about-us")html=aboutBox();
- else if(h==="p-news")html=newsBox()+'<div class="grid" style="margin-bottom:22px">'+nwHTML(newsList())+'</div>';
+ else if(h==="p-news")html='<div class="grid" style="margin-bottom:22px">'+nwHTML(newsList())+'</div>';
  pdyn.innerHTML=html;blank.classList.toggle("hasdyn",!!html);blank.classList.toggle("lzp",/^p-(ava|jadval|iran|sher)$/.test(h)||!!(h&&document.querySelector('a[data-poet][href="#'+h+'"]')));if(h==="p-ava")AVA.mount(pdyn);if(h==="p-jadval")JADVAL.mount(pdyn);if(h==="p-iran")IRAN.mount(pdyn,{lang:lang,noLang:true});if(h==="p-sher")SHER.mount(pdyn,{lang:lang});
  pdyn.querySelectorAll(".reg").forEach(function(b){b.onclick=function(){openReg(upcoming()[+b.getAttribute("data-k")])}});reveal(pdyn);if(h===PP_PAGE)ppShow();if(h==="p-stadgar-sv")showPdf();if(curId===h)loadContent()}
 var pdfU=null,pdfBytes=null;
@@ -3253,10 +3232,6 @@ function wire(form,p,kind,extra){form.addEventListener("submit",function(e){e.pr
   else msg(p,"ارسال نشد. لطفاً اتصال اینترنت را بررسی کنید و دوباره بفرستید.","Det gick inte att skicka. Kontrollera anslutningen och försök igen.","#c62828")})})}
 wire(document.getElementById("f"),ok,"signup",function(o){o.event=curEv?(curEv.title_fa||curEv.title_sv)+" "+curEv.date:""});
 wire(document.getElementById("mf"),mok,"member");
-var ndlg=document.getElementById("ndlg"),nok=document.getElementById("nok");
-document.querySelectorAll(".nlink").forEach(function(a){a.onclick=function(e){e.preventDefault();nok.hidden=true;ndlg.showModal()}});
-document.getElementById("nclose").onclick=function(){ndlg.close()};
-wire(document.getElementById("nf"),nok,"newsletter");
 
 /* scroll reveal */
 var io=null;if("IntersectionObserver" in window&&!window.matchMedia("(prefers-reduced-motion:reduce)").matches)
