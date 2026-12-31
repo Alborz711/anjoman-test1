@@ -791,6 +791,7 @@ html[dir=ltr] #ava details[open] summary::before{rotate:90deg}
 @media (prefers-reduced-motion:reduce){.coin .spin{animation:none}}
 
 /* ===== فوتر لاجوردی ===== */
+.ft-sw{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.ft-sw[href]{min-height:32px;text-decoration:underline;text-underline-offset:4px}
 .ft-band{height:max(52px,5.66vw);margin-top:40px;background:#c738f6}.ft-band+footer.ft{margin-top:0}@font-face{font-family:LalezarLat;src:url(khane/fonts/lalezar-latin-400-normal.woff2) format("woff2");font-display:swap}.ft-name{padding:clamp(34px,4.4vw,64px) 18px;display:flex;align-items:center;justify-content:center;gap:clamp(14px,2vw,28px);text-align:center;border-bottom:1px solid #ffffff2e;color:#fff;font:400 clamp(32px,5.4vw,76px)/1.15 LalezarLat,Vazirmatn,sans-serif}.ft-lgw{flex:none}.ft-lg{display:block;width:64px;height:64px}@media (max-width:480px){.ft-name{font-size:min(32px,8vw)}}
 footer.ft{--fbg:#1b2147;--fbg2:#141938;--fac:#ffc83d;--flink:#8fd8ec;--ftxt:#d7dcf0;background:var(--fbg);color:var(--ftxt);margin-top:40px;padding:0;text-align:start;font-size:14px}
 .ft-in{max-width:1200px;margin:0 auto;padding:40px 22px 18px}
@@ -1764,11 +1765,11 @@ setInterval(function(){if(vis&&!document.hidden&&!playing&&Date.now()-last>18000
    <div><h4 data-fa="هموندان" data-sv="Medlemmar">هموندان</h4><ul><li><a href="dorehami/index.html" data-fa="دورهمی مجازی" data-sv="Digitala träffar">دورهمی مجازی</a></li><li><a href="#p-join" data-fa="برگهٔ هموندی" data-sv="Medlemsansökan">برگهٔ هموندی</a></li><li><a href="#p-events" data-fa="برنامه فعالیت‌ها" data-sv="Aktivitetsprogram">برنامه فعالیت‌ها</a></li><li><a href="nyheter/index.html" data-fa="اخبار سوئد" data-sv="Nyheter från Sverige">اخبار سوئد</a></li><li><a href="#p-news" data-fa="اخبار انجمن" data-sv="Föreningens nyheter">اخبار انجمن</a></li><li><a href="#p-gallery" data-fa="گالری عکس" data-sv="Bildgalleri">گالری عکس</a></li></ul></div>
    <div><h4 data-fa="انجمن" data-sv="Föreningen">انجمن</h4><ul><li><a href="#p-about-us" data-fa="دربارهٔ انجمن" data-sv="Om föreningen">دربارهٔ انجمن</a></li><li><a href="#p-stadgar-fa" data-fa="بنیادنامه" data-sv="Stadgar">بنیادنامه</a></li><li><a href="#p-about-1" data-fa="هیئت مدیره" data-sv="Styrelsen">هیئت مدیره</a></li><li><a href="#p-about-2" data-fa="پروتکل‌های هیئت مدیره" data-sv="Styrelseprotokoll">پروتکل‌های هیئت مدیره</a></li><li><a href="#p-about-3" data-fa="پروتکل‌های مجمع عمومی" data-sv="Årsmötesprotokoll">پروتکل‌های مجمع عمومی</a></li><li><a href="#p-about-4" data-fa="کمیتهٔ انتخابات" data-sv="Valberedningen">کمیتهٔ انتخابات</a></li></ul></div>
    <div id="ft-contact"><h4 data-fa="راه‌های تماس" data-sv="Kontakt">راه‌های تماس</h4>
-    <!-- اطلاعات نمونه: تلفن، نشانی و Swish واقعی انجمن را این‌جا بگذارید (ایمیل واقعی است) -->
+    <!-- اطلاعات نمونه: تلفن واقعی انجمن را این‌جا بگذارید (ایمیل و Swish واقعی‌اند) -->
     <div class="ft-lbl" data-fa="تلفن" data-sv="Telefon">تلفن</div><div class="ft-val"><a href="tel:+46700000000" dir="ltr">070-000 00 00</a></div>
     <div class="ft-lbl" data-fa="پست الکترونیکی" data-sv="E-post">پست الکترونیکی</div><div class="ft-val"><a href="mailto:anjoman.iranian.se@gmail.com" dir="ltr">anjoman.iranian.se<wbr>@gmail.com</a></div>
     <div class="ft-lbl" data-fa="نشانی" data-sv="Adress">نشانی</div><div class="ft-val"><span dir="ltr">Sundbyberg</span></div>
-    <div class="ft-lbl">Swish</div><div class="ft-val"><span dir="ltr">123 000 00 00</span></div>
+    <div class="ft-lbl">Swish</div><div class="ft-val"><a id="ftswish" class="ft-sw" dir="ltr"><img src="tasvir/swish-icon.webp" alt="" width="20" height="20">123 059 66 68</a></div>
    </div>
   </div>
   <div class="ft-row2">
@@ -2322,6 +2323,10 @@ route();
 var SWISH_NUMBER="1230596668",SWISH_AMOUNT="200";
 (function(){var b=document.getElementById("swishbtn");if(!/Android|iPhone|iPad/i.test(navigator.userAgent))return;b.hidden=false;
  b.href="swish://payment?data="+encodeURIComponent(JSON.stringify({version:1,payee:{value:SWISH_NUMBER,editable:false},amount:{value:SWISH_AMOUNT,editable:false},message:{value:"Medlemsavgift",editable:false}}))})();
+/* فوتر: زدن روی شمارهٔ Swish در گوشی برنامه را با شمارهٔ انجمن و مبلغ باز (دلخواه پرداخت‌کننده) باز می‌کند */
+(function(){var a=document.getElementById("ftswish"),ua=navigator.userAgent;if(!a||!/Android|iPhone|iPad/i.test(ua))return;
+ var u="app.swish.nu/1/p/sw/?sw="+SWISH_NUMBER;
+ a.href=/Android/i.test(ua)?"intent://"+u+"#Intent;scheme=https;package=se.bankgirot.swish;S.browser_fallback_url="+encodeURIComponent("https://"+u)+";end":"https://"+u})();
 document.querySelectorAll(".dlink").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();mdlg.close();location.hash=lang==="fa"?"p-stadgar-fa":"p-stadgar-sv"})});
 /* ================= dynamic content =================
    DATA_URL: paste the Google Apps Script web-app URL here (ends with /exec).
