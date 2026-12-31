@@ -809,7 +809,7 @@ footer.ft{--fbg:#1b2147;--fbg2:#141938;--fac:#ffc83d;--flink:#8fd8ec;--ftxt:#d7d
 .ft .ft-lbl{color:#fff;font-weight:700;font-size:13.5px;margin-top:10px}
 .ft .ft-val{font-size:13.5px;text-align:start}
 .ft p{margin:0 0 10px;font-size:13.5px;color:var(--ftxt)}
-.ft-row2{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:24px;margin-top:34px;padding-top:28px;border-top:1px solid rgba(255,255,255,.1)}
+.ft-row2{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:34px;padding-top:28px;border-top:1px solid rgba(255,255,255,.1)}
 .ft .ft-btn{display:inline-block;background:var(--fac);color:#1b2147;font-weight:800;padding:9px 24px;border-radius:12px;transition:transform .2s}
 .ft .ft-btn:hover{color:#1b2147;transform:translateY(-2px)}
 .ft-social{display:flex;gap:9px;flex-wrap:wrap}
@@ -817,18 +817,13 @@ footer.ft{--fbg:#1b2147;--fbg2:#141938;--fac:#ffc83d;--flink:#8fd8ec;--ftxt:#d7d
 .ft-social a:hover{background:var(--fac)}
 .ft-social svg{width:21px;height:21px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ft-social svg .fill{fill:#fff;stroke:none}.ft-social a:hover svg{stroke:#1b2147}.ft-social a:hover svg .fill{fill:#1b2147}
-.ft-news{display:flex;max-width:380px}
-.ft-news input{flex:1;margin:0;border:0;border-radius:0 12px 12px 0;background:#fff;color:#1b2147;direction:ltr;padding:10px 14px}
-.ft-news button{background:var(--fac);color:#1b2147;border:0;padding:0 18px;border-radius:12px 0 0 12px;font-weight:900;font-size:18px;cursor:pointer}
-html[dir="ltr"] .ft-news input{border-radius:12px 0 0 12px}html[dir="ltr"] .ft-news button{border-radius:0 12px 12px 0}
-.ft-msg{font-size:12.5px;color:var(--fac);margin-top:6px;min-height:1.2em}
 .ft .radios{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:18px clamp(14px,4vw,40px);margin:26px 0 0}.ft .p1{margin:0;width:min(200px,40vw)}.ft .p1src{color:var(--ftxt)}
 .ft-bottom{background:var(--fbg2);padding:14px 22px}
 .ft-in2{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:13px}
 .ft-logo{color:#fff;font-weight:900;font-size:15px}.ft-in2 .sp{flex:1}
 .ft .admlink{display:inline;margin:0;color:var(--ftxt)}
-@media (max-width:980px){.ft-row2{grid-template-columns:1fr 1fr}.ft-row2>div:last-child{grid-column:1/-1}}
-@media (max-width:620px){.ft-cols{grid-template-columns:1fr 1fr;gap:30px 18px}.ft-row2{grid-template-columns:1fr}}
+@media (max-width:980px){.ft-row2{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.ft-cols{grid-template-columns:1fr 1fr;gap:30px 18px}.ft-row2{grid-template-columns:1fr 1fr;gap:18px}}
 
 /* ===== باشگاه سرگرمی: بنر + چهار گل ===== */
 #bashgah{margin:22px 0 34px}
@@ -1787,9 +1782,6 @@ setInterval(function(){if(vis&&!document.hidden&&!playing&&Date.now()-last>18000
     <div class="ft-social">
      <a href="#" title="Telegram" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/><path d="M9 13l12-9"/></svg></a>
     </div></div>
-   <div><h4 data-fa="خبرنامه" data-sv="Nyhetsbrev">خبرنامه</h4><p data-fa="خبرها و برنامه‌های انجمن را در صندوق نامه‌تان بگیرید." data-sv="Få föreningens nyheter och program i din inkorg.">خبرها و برنامه‌های انجمن را در صندوق نامه‌تان بگیرید.</p>
-    <form class="ft-news" id="ftnews" novalidate><input type="email" name="email" placeholder="you@example.se" aria-label="E-post"><button type="submit" aria-label="ارسال / Skicka">‹</button></form>
-    <div class="ft-msg" id="ftmsg" role="status"></div></div>
   </div>
   <div class="radios">
    <div class="p1">
@@ -1847,10 +1839,6 @@ setInterval(function(){if(vis&&!document.hidden&&!playing&&Date.now()-last>18000
 /* «راه‌های تماس» در منو → رفتن به فوتر */
 function go(){if(location.hash==="#p-contact"){history.replaceState(null,"",location.pathname+location.search);window.dispatchEvent(new HashChangeEvent("hashchange"));setTimeout(function(){if(window.cancelHomeRestore)cancelHomeRestore();document.getElementById("tamas").scrollIntoView({behavior:"smooth"})},450)}}
 addEventListener("hashchange",go);go();
-var f=document.getElementById("ftnews"),m=document.getElementById("ftmsg");
-f.addEventListener("submit",function(e){e.preventDefault();var v=f.email.value.trim(),fa=document.documentElement.lang!=="sv";
- if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){m.textContent=fa?"لطفاً نشانی درست وارد کنید.":"Ange en giltig e-postadress.";return}
- m.textContent=fa?"سپاس! خبرنامه به‌زودی راه می‌افتد.":"Tack! Nyhetsbrevet startar snart.";f.reset()});
 })();</script>
 
 
