@@ -794,7 +794,8 @@ html[dir=ltr] #ava details[open] summary::before{rotate:90deg}
 .ft-band{height:max(52px,5.66vw);margin-top:40px;background:#c738f6}.ft-band+footer.ft{margin-top:0}@font-face{font-family:LalezarLat;src:url(khane/fonts/lalezar-latin-400-normal.woff2) format("woff2");font-display:swap}.ft-name{padding:clamp(34px,4.4vw,64px) 18px;display:flex;align-items:center;justify-content:center;gap:clamp(14px,2vw,28px);text-align:center;border-bottom:1px solid #ffffff2e;color:#fff;font:400 clamp(32px,5.4vw,76px)/1.15 LalezarLat,Vazirmatn,sans-serif}.ft-lgw{flex:none}.ft-lg{display:block;width:64px;height:64px}@media (max-width:480px){.ft-name{font-size:min(32px,8vw)}}
 footer.ft{--fbg:#1b2147;--fbg2:#141938;--fac:#ffc83d;--flink:#8fd8ec;--ftxt:#d7dcf0;background:var(--fbg);color:var(--ftxt);margin-top:40px;padding:0;text-align:start;font-size:14px}
 .ft-in{max-width:1200px;margin:0 auto;padding:40px 22px 18px}
-.ft-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 24px}.ft-anj{margin-top:34px;padding-top:30px;border-top:1px solid #ffffff2e}
+.ft-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 24px}#ft-contact{align-self:start;border-radius:8px;outline:2px solid transparent;outline-offset:9px;transition:outline-color .5s}#ft-contact.hit{outline-color:var(--fac)}
+.ft-anj{margin-top:34px;padding-top:30px;border-top:1px solid #ffffff2e}
 .ft h4{color:#fff;font-size:17px;font-weight:900;margin:0 0 12px;position:relative;padding-bottom:6px}
 .ft h4::after{content:"";position:absolute;inset-inline-start:0;bottom:0;width:28px;height:3px;border-radius:3px;background:var(--fac)}
 .ft ul{list-style:none;margin:0;padding:0}.ft li{margin:5px 0}
@@ -1762,7 +1763,7 @@ setInterval(function(){if(vis&&!document.hidden&&!playing&&Date.now()-last>18000
    <div><h4 data-fa="برنامه‌ها" data-sv="Program">برنامه‌ها</h4><ul id="ftprog"><li><a href="#p-sport" data-fa="ورزش" data-sv="Sport">ورزش</a></li><li><a href="#p-fest" data-fa="جشن‌ها" data-sv="Fester">جشن‌ها</a></li><li><a href="#p-lit" data-fa="شب ادبی" data-sv="Litteraturkväll">شب ادبی</a></li><li><a href="#p-talk" data-fa="سخنرانی" data-sv="Föredrag">سخنرانی</a></li><li><a href="#p-film" data-fa="نمایش فیلم" data-sv="Filmvisning">نمایش فیلم</a></li><li><a href="#p-music" data-fa="موسیقی" data-sv="Musik">موسیقی</a></li><li><a href="#mgfx" data-fa="سوئد و ایران، هم‌زمان در تاریخ" data-sv="Sverige och Iran samtidigt i historien">سوئد و ایران، هم‌زمان در تاریخ</a></li><li><a href="radio/index.html" target="anjoman-radio" data-fa="رادیو انجمن" data-sv="Föreningsradion">رادیو انجمن</a></li></ul></div>
    <div><h4 data-fa="هموندان" data-sv="Medlemmar">هموندان</h4><ul><li><a href="dorehami/index.html" data-fa="دورهمی مجازی" data-sv="Digitala träffar">دورهمی مجازی</a></li><li><a href="#p-join" data-fa="برگهٔ هموندی" data-sv="Medlemsansökan">برگهٔ هموندی</a></li><li><a href="#p-events" data-fa="برنامه فعالیت‌ها" data-sv="Aktivitetsprogram">برنامه فعالیت‌ها</a></li><li><a href="nyheter/index.html" data-fa="اخبار سوئد" data-sv="Nyheter från Sverige">اخبار سوئد</a></li><li><a href="#p-news" data-fa="اخبار انجمن" data-sv="Föreningens nyheter">اخبار انجمن</a></li><li><a href="#p-gallery" data-fa="گالری عکس" data-sv="Bildgalleri">گالری عکس</a></li></ul></div>
    <div><h4 data-fa="انجمن" data-sv="Föreningen">انجمن</h4><ul><li><a href="#p-about-us" data-fa="دربارهٔ انجمن" data-sv="Om föreningen">دربارهٔ انجمن</a></li><li><a href="#p-stadgar-fa" data-fa="بنیادنامه" data-sv="Stadgar">بنیادنامه</a></li><li><a href="#p-about-1" data-fa="هیئت مدیره" data-sv="Styrelsen">هیئت مدیره</a></li><li><a href="#p-about-2" data-fa="پروتکل‌های هیئت مدیره" data-sv="Styrelseprotokoll">پروتکل‌های هیئت مدیره</a></li><li><a href="#p-about-3" data-fa="پروتکل‌های مجمع عمومی" data-sv="Årsmötesprotokoll">پروتکل‌های مجمع عمومی</a></li><li><a href="#p-about-4" data-fa="کمیتهٔ انتخابات" data-sv="Valberedningen">کمیتهٔ انتخابات</a></li></ul></div>
-   <div><h4 data-fa="راه‌های تماس" data-sv="Kontakt">راه‌های تماس</h4>
+   <div id="ft-contact"><h4 data-fa="راه‌های تماس" data-sv="Kontakt">راه‌های تماس</h4>
     <!-- اطلاعات نمونه: تلفن، نشانی و Swish واقعی انجمن را این‌جا بگذارید (ایمیل واقعی است) -->
     <div class="ft-lbl" data-fa="تلفن" data-sv="Telefon">تلفن</div><div class="ft-val"><a href="tel:+46700000000" dir="ltr">070-000 00 00</a></div>
     <div class="ft-lbl" data-fa="پست الکترونیکی" data-sv="E-post">پست الکترونیکی</div><div class="ft-val"><a href="mailto:anjoman.iranian.se@gmail.com" dir="ltr">anjoman.iranian.se<wbr>@gmail.com</a></div>
@@ -1832,7 +1833,16 @@ setInterval(function(){if(vis&&!document.hidden&&!playing&&Date.now()-last>18000
 </footer>
 <script>(function(){
 /* «راه‌های تماس» در منو → رفتن به فوتر */
-function go(){if(location.hash==="#p-contact"){history.replaceState(null,"",location.pathname+location.search);window.dispatchEvent(new HashChangeEvent("hashchange"));setTimeout(function(){if(window.cancelHomeRestore)cancelHomeRestore();document.getElementById("tamas").scrollIntoView({behavior:"smooth"})},450)}}
+function go(){if(location.hash==="#p-contact"){history.replaceState(null,"",location.pathname+location.search);window.dispatchEvent(new HashChangeEvent("hashchange"));setTimeout(function(){if(window.cancelHomeRestore)cancelHomeRestore();toContact()},450)}}
+/* خود بخش تلفن و ایمیل را وسط صفحه می‌آورد؛ اگر در راه، بارگذاری عکس‌ها جایش را عوض کرد، دوباره میزان می‌کند */
+function toContact(){var c=document.getElementById("ft-contact"),n=0,last=null,stop=false;if(!c)return;
+ ["wheel","touchstart","keydown"].forEach(function(t){addEventListener(t,function(){stop=true},{once:true,passive:true})});
+ c.scrollIntoView({behavior:"smooth",block:"center"});
+ (function chk(){if(stop||n++>24)return;var y=Math.round(c.getBoundingClientRect().top),still=last!==null&&Math.abs(y-last)<2;last=y;
+  if(still){var b=c.getBoundingClientRect(),off=Math.abs((b.top+b.bottom)/2-innerHeight/2),end=innerHeight+scrollY>=document.documentElement.scrollHeight-3;
+   if(off>40&&!end)c.scrollIntoView({behavior:"instant",block:"center"});
+   else if(!c.classList.contains("hit")){c.classList.add("hit");setTimeout(function(){c.classList.remove("hit")},2200)}}
+  setTimeout(chk,250)})()}
 addEventListener("hashchange",go);go();
 })();</script>
 
