@@ -1,8 +1,8 @@
 /* کتابخانهٔ در گردش — پیش‌نمایش: داده‌ها نمونه‌اند و فقط در همین مرورگر می‌مانند */
 (function(){
 "use strict";
-var D=864e5,DAYS=30,MAX=2,KEY="kb-demo",WHO=["رضا","نسرین","سارا"],root=document.getElementById("kb");
-var S={me:WHO[0],view:"all",f:"",q:"",msg:{},done:"",fd:{},bad:""};
+var D=864e5,DAYS=30,MAX=2,KEY="kb-demo2",WHO=["رضا","نسرین","سارا","مینا"],ADM="مینا",root=document.getElementById("kb");
+var S={me:WHO[0],view:"how",step:0,f:"",q:"",msg:{},done:"",fd:{},bad:""};
 function seed(){var n=Date.now();return[
  {id:1,t:"بوف کور",a:"صادق هدایت",l:"fa",o:"نسرین",q:[],rv:[["کاوه","کوتاه است، ولی تا چند روز رهایم نکرد."]],rd:["کاوه"]},
  {id:2,t:"سووشون",a:"سیمین دانشور",l:"fa",o:"سارا",q:["نسرین"],rv:[],rd:[]},
@@ -22,18 +22,22 @@ function num(n){return fa()?String(n).replace(/\d/g,function(d){return"۰۱۲۳�
 function day(ms){return new Intl.DateTimeFormat(fa()?"fa-IR-u-ca-gregory":"sv-SE",{timeZone:"Europe/Stockholm",day:"numeric",month:"long"}).format(ms)}
 function norm(x){return String(x||"").replace(/[\u200c\s]+/g,"").replace(/ي/g,"ی").replace(/ك/g,"ک").replace(/[أإآ]/g,"ا").toLowerCase()}
 function busy(w){return B.filter(function(b){return(b.loan&&b.loan.to===w)||b.q.indexOf(w)>=0}).length}
-function late(b){return b.loan&&b.loan.due<Date.now()}
+function late(b){return b.loan&&!b.claim&&b.loan.due<Date.now()}
 function state(b){
+ if(b.claim)return["wait",T(b.loan.to+" می‌گوید پس داده؛ منتظر تأیید "+b.o,b.loan.to+" säger att boken är återlämnad; väntar på "+b.o)];
  if(late(b)){var n=Math.max(1,Math.floor((Date.now()-b.loan.due)/D));return["late",T("نزد "+b.loan.to+"، "+num(n)+" روز دیرکرد","Hos "+b.loan.to+", "+n+(n>1?" dagar":" dag")+" försenad")]}
  if(b.loan)return["out",T("نزد "+b.loan.to+" تا "+day(b.loan.due),"Hos "+b.loan.to+" till "+day(b.loan.due))];
  if(b.q.length)return["wait",T("در نوبت "+b.q[0],"Reserverad för "+b.q[0])];
  return["free",T("آزاد","Ledig")]}
 function btn(a,t,main){return '<button type="button" class="'+(main?"hp-btn":a==="del"?"hp-lite bad":"hp-lite")+'" data-a="'+a+'">'+esc(t)+'</button>'}
 function card(b){var s=state(b),me=S.me,mine=b.o===me,pos=b.q.indexOf(me),x="",c=b.k?"#d9660f":b.l==="sv"?"#2a6df4":"#2a8c8c";
- if(mine){
-  if(b.loan)x+=btn("back",T("کتاب برگشت","Boken är tillbaka"),1);
+ if(me===ADM){if(b.loan||b.q.length)x+=btn("free",T("آزاد کردن کتاب","Gör ledig"));x+=btn("del",T("برداشتن از فهرست","Ta bort"))}
+ else if(mine){
+  if(b.claim)x+=btn("back",T("بله، کتاب رسید","Ja, boken är här"),1)+btn("nope",T("هنوز نرسیده","Inte än"));
+  else if(b.loan)x+=btn("back",T("کتاب برگشت","Boken är tillbaka"),1);
   else{if(b.q.length)x+=btn("lend",T("به "+b.q[0]+" امانت دادم","Jag har lånat ut den till "+b.q[0]),1);x+=btn("del",T("برداشتن از فهرست","Ta bort"))}}
- else if(b.loan&&b.loan.to===me){if(!b.q.length&&!b.loan.ext&&!late(b))x+=btn("ext",T("۳۰ روز دیگر می‌خواهم","Förläng 30 dagar"))}
+ else if(b.loan&&b.loan.to===me){if(!b.claim){x+=btn("gave",T("پس دادم","Jag har lämnat tillbaka"),1);if(!b.q.length&&!b.loan.ext&&!late(b))x+=btn("ext",T("۳۰ روز دیگر می‌خواهم","Förläng 30 dagar"))}}
+ else if(pos===0&&!b.loan)x+=btn("got",T("کتاب را گرفتم","Jag har fått boken"),1)+btn("msg",T("کپی پیام برای "+b.o,"Kopiera meddelande till "+b.o))+btn("un",T("دیگر نمی‌خواهم","Avboka"));
  else if(pos>=0)x+=btn("un",T("دیگر نمی‌خواهم","Avboka"));
  else x+=btn("want",b.loan||b.q.length?T("در نوبت می‌ایستم","Ställ mig i kö"):T("می‌خواهم","Jag vill låna"),1);
  var qn=b.loan?b.q:b.q.slice(1),m=S.msg[b.id];
@@ -44,35 +48,81 @@ function card(b){var s=state(b),me=S.me,mine=b.o===me,pos=b.q.indexOf(me),x="",c
   (x?'<div class="hp-row">'+x+'</div>':"")+
   (b.rd.indexOf(me)>=0&&!b.rv.some(function(r){return r[0]===me})?'<form class="say"><input name="x" maxlength="100" autocomplete="off" aria-label="'+T("یک جمله دربارهٔ کتاب","En mening om boken")+'" placeholder="'+T("یک جمله دربارهٔ کتاب","En mening om boken")+'"><button class="hp-lite" type="submit">'+T("بنویس","Skriv")+'</button></form>':"")+
   (m?'<p class="hp-msg'+(m[1]?" ok":"")+'" role="status">'+esc(m[0])+'</p>':"")+'</article>'}
+function note(b,w){/* متن آمادهٔ تلگرام */
+ return w==="late"?T("درود "+b.loan.to+"، زمان برگرداندن کتاب «\u2068"+b.t+"\u2069» "+day(b.loan.due)+" بود. لطفاً با "+b.o+" برای پس دادن آن هماهنگ کن.","Hej "+b.loan.to+"! Boken ”"+b.t+"” skulle ha lämnats tillbaka "+day(b.loan.due)+". Kontakta gärna "+b.o+".")
+ :T("درود "+b.o+"، من "+S.me+" هستم و کتاب «\u2068"+b.t+"\u2069» را از کتابخانهٔ انجمن می‌خواهم. کی و کجا می‌توانم آن را بگیرم؟","Hej "+b.o+"! Det är "+S.me+". Jag vill låna ”"+b.t+"”. När och var kan vi ses?")}
+function copy(t,done){function old(){var a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove();done()}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,old);else old()}
+/* ---------- چطور کار می‌کند؟ ---------- pos: جای کتاب (o نزد صاحب، m در راه، b نزد گیرنده)؛ who: چه کسی دکمه را می‌زند */
+function steps(){var due=Date.now()+DAYS*D,d=day(due),F=T("آزاد","Ledig");return fa()?[
+ {h:"نسرین کتابش را ثبت می‌کند",pos:"o",st:["free",F],who:"o",b:"گذاشتن در کتابخانه",x:"کتاب در خانهٔ خود نسرین می‌ماند. فقط نامش در سایت می‌آید.",row:["آزاد","نسرین",""]},
+ {h:"رضا کتاب را می‌خواهد",pos:"o",st:["wait","در نوبت رضا"],who:"b",b:"می‌خواهم",x:"کتاب برای رضا کنار گذاشته می‌شود تا کس دیگری هم‌زمان قرار نگذارد.",row:["در نوبت رضا","نسرین",""]},
+ {h:"رضا در تلگرام پیام می‌دهد",pos:"o",st:["wait","در نوبت رضا"],who:"b",b:"کپی پیام برای نسرین",x:"سایت خودش به نسرین خبر نمی‌دهد. رضا پیام آماده را کپی می‌کند و در تلگرام برایش می‌فرستد. با هم قرار می‌گذارند، مثلاً در شب ادبی.",say:"درود نسرین، من رضا هستم و کتاب «بوف کور» را می‌خواهم. کی و کجا می‌توانم آن را بگیرم؟",row:["در نوبت رضا","نسرین",""]},
+ {h:"دیدار: کتاب دست‌به‌دست می‌شود",pos:"b",st:["out","نزد رضا تا "+d],who:"o",b:"به رضا امانت دادم",b2:"کتاب را گرفتم",x:"یکی از دو نفر دکمه‌اش را بزند کافی است. ۳۰ روز از همین لحظه شمرده می‌شود.",row:["امانت","رضا",d]},
+ {h:"رضا کتاب را می‌خواند",pos:"b",st:["out","نزد رضا تا "+d],who:"b",b:"۳۰ روز دیگر می‌خواهم",x:"اگر وقت بیشتری بخواهد و کسی در نوبت نباشد، یک بار تمدید می‌کند. اگر دیر کند، نشان کتاب نارنجی می‌شود.",opt:1,row:["امانت","رضا",d]},
+ {h:"رضا کتاب را پس می‌دهد",pos:"o",st:["wait","رضا می‌گوید پس داده؛ منتظر تأیید نسرین"],who:"b",b:"پس دادم",x:"رضا کتاب را در دیدار بعدی به نسرین می‌دهد. این دکمه به‌تنهایی کافی نیست، چون نسرین هم باید تأیید کند.",row:["منتظر تأیید","رضا",d]},
+ {h:"نسرین تأیید می‌کند",pos:"o",st:["free",F],who:"o",b:"بله، کتاب رسید",x:"کتاب دوباره آزاد است. اگر سارا در نوبت باشد، همان لحظه نوبت او می‌شود.",row:["آزاد","نسرین",""]}]:[
+ {h:"Nasrin lägger till sin bok",pos:"o",st:["free",F],who:"o",b:"Lägg till",x:"Boken stannar hemma hos Nasrin. Bara titeln syns på sidan.",row:["Ledig","Nasrin",""]},
+ {h:"Reza vill låna boken",pos:"o",st:["wait","Reserverad för Reza"],who:"b",b:"Jag vill låna",x:"Boken reserveras för Reza.",row:["Reserverad","Nasrin",""]},
+ {h:"Reza skriver i Telegram",pos:"o",st:["wait","Reserverad för Reza"],who:"b",b:"Kopiera meddelande",x:"Sidan meddelar inte Nasrin automatiskt. Reza kopierar det färdiga meddelandet och skickar det i Telegram. De bestämmer tid och plats.",say:"Hej Nasrin! Det är Reza. Jag vill låna ”Blinda ugglan”. När och var kan vi ses?",row:["Reserverad","Nasrin",""]},
+ {h:"De träffas och boken byter händer",pos:"b",st:["out","Hos Reza till "+d],who:"o",b:"Jag har lånat ut den",b2:"Jag har fått boken",x:"Det räcker att en av dem trycker. Lånetiden är 30 dagar.",row:["Utlånad","Reza",d]},
+ {h:"Reza läser",pos:"b",st:["out","Hos Reza till "+d],who:"b",b:"Förläng 30 dagar",x:"Han kan förlänga en gång om ingen står i kö. Blir han sen syns det i orange.",opt:1,row:["Utlånad","Reza",d]},
+ {h:"Reza lämnar tillbaka boken",pos:"o",st:["wait","Väntar på Nasrins bekräftelse"],who:"b",b:"Jag har lämnat tillbaka",x:"Boken lämnas vid nästa träff. Nasrin måste också bekräfta.",row:["Väntar","Reza",d]},
+ {h:"Nasrin bekräftar",pos:"o",st:["free",F],who:"o",b:"Ja, boken är här",x:"Boken är ledig igen. Står Sara i kö är det genast hennes tur.",row:["Ledig","Nasrin",""]}]}
+function how(){var A=steps(),i=S.step,a=A[i],done=S.hit===i,prev=A[i-1],pos=done||!prev?a.pos:prev.pos,st=done||!prev&&i?a.st:prev?prev.st:["none",T("هنوز ثبت نشده","Inte tillagd än")],row=done?a.row:prev?prev.row:["","",""],N=T(["نسرین","رضا"],["Nasrin","Reza"]),t=T("بوف کور","Blinda ugglan");
+ function ph(k){var on=a.who===k,lab=on?a.b:a.b2;return '<div class="ph'+(on?" on":"")+'"><p class="pn">'+T("گوشی ","Telefon: ")+(k==="o"?N[0]:N[1])+'</p><b>'+t+'</b><span class="st '+st[0]+'">'+esc(st[1])+'</span>'+(lab?(on||a.b2?'<button type="button" class="hp-btn'+(on?"":" two")+'" data-hit="1"'+(done?" disabled":"")+'>'+esc(lab)+'</button>':""):'<p class="nil">'+T("کاری لازم نیست","Behöver inget göra")+'</p>')+'</div>'}
+ return '<div class="hp-box how" style="--c:#2a8c8c"><p class="hp-sub" style="margin:0">'+T("گام "+num(i+1)+" از "+num(A.length),"Steg "+(i+1)+" av "+A.length)+'</p><h2>'+esc(a.h)+'</h2>'+
+  '<div class="road" aria-hidden="true"><span class="hm">'+HOUSE+N[0]+'</span><span class="ln"></span><span class="hm">'+HOUSE+N[1]+'</span><span class="bk" data-pos="'+pos+'">'+BOOK+'</span></div>'+
+  '<div class="phs">'+ph("o")+ph("b")+'</div>'+
+  '<p class="ex" role="status">'+(done||a.opt?esc(a.x):T("دکمهٔ رنگی را بزنید تا ببینید چه می‌شود.","Tryck på knappen och se vad som händer."))+'</p>'+
+  (a.say&&done?'<p class="rv"><b>'+T("پیام تلگرام:","Telegram:")+'</b> '+esc(a.say)+'</p>':"")+
+  '<div class="sh"><p>'+T("در گوگل شیت خودکار نوشته می‌شود:","Sparas automatiskt i Google Sheets:")+'</p><table><tr>'+T(["کتاب","وضعیت","نزد","تا روز"],["Bok","Status","Hos","Till"]).map(function(x){return"<th>"+x+"</th>"}).join("")+'</tr><tr><td>'+(row[0]?t:"–")+'</td>'+row.map(function(x){return"<td>"+esc(x||"–")+"</td>"}).join("")+'</tr></table></div>'+
+  '<div class="hp-row"><button type="button" class="hp-btn" data-go="1"'+(!done&&!a.opt?" disabled":"")+'>'+(i<A.length-1?T("گام بعدی","Nästa steg"):T("از اول ببینم","Från början"))+'</button>'+(i?'<button type="button" class="hp-lite" data-go="-1">'+T("گام قبلی","Föregående")+'</button>':"")+'</div></div>'}
+var HOUSE='<svg viewBox="0 0 48 44" width="52" height="48"><path d="M4 22 24 5l20 17" fill="none" stroke="#a8492f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 21v20h30V21L24 9z" fill="#f7d9a8"/><rect x="20" y="27" width="9" height="14" rx="1" fill="#7a4a24"/></svg>',
+ BOOK='<svg viewBox="0 0 34 40" width="34" height="40"><rect x="2" y="2" width="30" height="36" rx="3" fill="#8e2f5f"/><rect x="2" y="2" width="6" height="36" rx="2" fill="#5f1c3e"/><rect x="12" y="10" width="15" height="4" rx="1" fill="#ffd84d"/><rect x="12" y="17" width="11" height="3" rx="1" fill="#fff" opacity=".7"/></svg>';
+/* ---------- صفحهٔ مسئول ---------- */
+function adm(){var L=B.filter(late),C=B.filter(function(b){return b.claim}),W=B.filter(function(b){return!b.loan&&b.q.length}),n=function(k,t){return '<div><b>'+num(k)+'</b><span>'+t+'</span></div>'};
+ return '<div class="nums">'+n(B.length,T("کتاب","böcker"))+n(B.filter(function(b){return b.loan}).length,T("در امانت","utlånade"))+n(W.length,T("منتظر تحویل","väntar"))+n(L.length,T("دیرکرد","försenade"))+'</div>'+
+ '<h2 class="kh">'+T("دیرکردها","Försenade")+'</h2>'+(L.length?L.map(function(b){var m=S.msg[b.id];return '<article class="hp-card" data-id="'+b.id+'" style="--c:#c2511a"><h3 dir="auto">'+esc(b.t)+'</h3><span class="st late">'+esc(state(b)[1])+'</span><p class="nt">'+T("صاحب کتاب: ","Ägare: ")+esc(b.o)+'</p><p class="rv">'+esc(note(b,"late"))+'</p><div class="hp-row">'+btn("rem",T("کپی این پیام برای تلگرام","Kopiera meddelandet"),1)+btn("free",T("کتاب برگشته است","Boken är tillbaka"))+'</div>'+(m?'<p class="hp-msg ok" role="status">'+esc(m[0])+'</p>':"")+'</article>'}).join(""):'<p class="hp-empty">'+T("کسی دیر نکرده است.","Inga förseningar.")+'</p>')+
+ (C.length?'<h2 class="kh">'+T("منتظر تأیید صاحب کتاب","Väntar på bekräftelse")+'</h2>'+C.map(card).join(""):"")+
+ (W.length?'<h2 class="kh">'+T("منتظر تحویل","Väntar på överlämning")+'</h2>'+W.map(card).join(""):"")}
 function list(L,e){return L.length?L.map(card).join(""):'<p class="hp-empty">'+e+'</p>'}
 function results(){var k=norm(S.q),L=B.filter(function(b){return(!S.f||(S.f==="free"?state(b)[0]==="free":S.f==="kid"?b.k:b.l===S.f))&&(!k||norm(b.t+b.a).indexOf(k)>=0)});
  return '<p class="cnt" role="status">'+num(L.length)+T(" کتاب",L.length===1?" bok":" böcker")+'</p>'+list(L,T("کتابی با این نشانی پیدا نشد.","Ingen bok hittades."))}
 function seg(a,v,o){return o.map(function(x){return '<button type="button" data-'+a+'="'+x[0]+'" aria-pressed="'+(v===x[0])+'"'+(a==="f"?' style="--c:#16304a"':"")+'>'+esc(x[1])+'</button>'}).join("")}
-function draw(){var h='<div class="demo"><p>'+T("<b>پیش‌نمایش با کتاب‌ها و نام‌های نمونه.</b> نقش یکی را بگیرید تا ببینید او چه می‌بیند:","<b>Förhandsvisning med exempelböcker.</b> Välj vem du vill vara:")+'</p><div class="seg">'+seg("w",S.me,WHO.map(function(w){return[w,w]}))+'<button type="button" class="re" data-re="1">'+T("شروع دوباره","Börja om")+'</button></div></div>'+
-  '<div class="nav" role="group">'+seg("v",S.view,[["all",T("همهٔ کتاب‌ها","Alla böcker")],["my",T("کتاب‌های من","Mina böcker")],["new",T("افزودن کتاب","Lägg till bok")]])+'</div>';
+function draw(){var h=(S.view==="how"?"":'<div class="demo"><p>'+T("<b>پیش‌نمایش با کتاب‌ها و نام‌های نمونه.</b> نقش یکی را بگیرید تا ببینید او چه می‌بیند:","<b>Förhandsvisning med exempelböcker.</b> Välj vem du vill vara:")+'</p><div class="seg">'+seg("w",S.me,WHO.map(function(w){return[w,w===ADM?T("مینا، مسئول","مینا, ansvarig"):w]}))+'<button type="button" class="re" data-re="1">'+T("شروع دوباره","Börja om")+'</button></div></div>')+
+  '<div class="nav" role="group">'+seg("v",S.view,[["how",T("چطور کار می‌کند؟","Så fungerar det")],["all",T("همهٔ کتاب‌ها","Alla böcker")]].concat(S.me===ADM?[["adm",T("صفحهٔ مسئول","För ansvarig")]]:[["my",T("کتاب‌های من","Mina böcker")],["new",T("افزودن کتاب","Lägg till bok")]]))+'</div>';
  if(S.done)h+='<p class="hp-msg ok" role="status" style="margin:0 0 12px">'+esc(S.done)+'</p>';
- if(S.view==="all")h+='<input class="find" type="search" id="fq" autocomplete="off" aria-label="'+T("جست‌وجوی کتاب یا نویسنده","Sök bok eller författare")+'" placeholder="'+T("نام کتاب یا نویسنده","Titel eller författare")+'" value="'+esc(S.q)+'"><div class="hp-tabs" role="group">'+seg("f",S.f,[["",T("همه","Alla")],["free",T("آزاد","Lediga")],["fa",T("فارسی","Persiska")],["sv",T("سوئدی","Svenska")],["kid",T("کودک","Barn")]])+'</div><div id="res">'+results()+'</div>';
+ if(S.view==="how")h+=how();
+ else if(S.view==="adm")h+=adm();
+ else if(S.view==="all")h+='<input class="find" type="search" id="fq" autocomplete="off" aria-label="'+T("جست‌وجوی کتاب یا نویسنده","Sök bok eller författare")+'" placeholder="'+T("نام کتاب یا نویسنده","Titel eller författare")+'" value="'+esc(S.q)+'"><div class="hp-tabs" role="group">'+seg("f",S.f,[["",T("همه","Alla")],["free",T("آزاد","Lediga")],["fa",T("فارسی","Persiska")],["sv",T("سوئدی","Svenska")],["kid",T("کودک","Barn")]])+'</div><div id="res">'+results()+'</div>';
  else if(S.view==="my"){var me=S.me,g=function(t,L,e){h+='<h2 class="kh">'+t+'</h2>'+list(L,e)};
   g(T("گرفته‌ام","Jag har lånat"),B.filter(function(b){return b.loan&&b.loan.to===me}),T("کتابی نزد شما نیست.","Du har inga lån."));
   g(T("در نوبتم","Jag står i kö"),B.filter(function(b){return b.q.indexOf(me)>=0}),T("در نوبت کتابی نیستید.","Du står inte i kö."));
   g(T("کتاب‌های خودم","Mina egna böcker"),B.filter(function(b){return b.o===me}),T("هنوز کتابی نگذاشته‌اید.","Du har inte lagt till någon bok."))}
  else{var f=S.fd;h+='<form class="hp-box" id="nb" novalidate style="--c:#2a8c8c"><h2>'+T("افزودن کتاب","Lägg till bok")+'</h2><div class="hp-f"><label>'+T("نام کتاب","Titel")+'<input name="t" dir="auto" maxlength="100" autocomplete="off" value="'+esc(f.t)+'"></label><label>'+T("نویسنده","Författare")+'<input name="a" dir="auto" maxlength="80" autocomplete="off" value="'+esc(f.a)+'"></label><div class="hp-ch"><label><input type="radio" name="l" value="fa"'+(f.l==="sv"?"":" checked")+'>'+T("فارسی","Persiska")+'</label><label><input type="radio" name="l" value="sv"'+(f.l==="sv"?" checked":"")+'>'+T("سوئدی","Svenska")+'</label><label><input type="checkbox" name="k"'+(f.k?" checked":"")+'>'+T("کتاب کودک","Barnbok")+'</label></div><label>'+T("یک جمله دربارهٔ کتاب (دلخواه)","En mening om boken (valfritt)")+'<input name="nt" dir="auto" maxlength="100" autocomplete="off" value="'+esc(f.nt)+'"></label></div>'+(S.bad?'<p class="hp-msg" role="alert">'+esc(S.bad)+'</p>':"")+'<div class="hp-row"><button class="hp-btn" type="submit">'+T("گذاشتن در کتابخانه","Lägg till")+'</button></div></form>'}
  h+='<details class="rules"><summary>'+T("قاعده‌ها","Regler")+'</summary><ul>'+(fa()?["هر کتاب ۳۰ روز امانت داده می‌شود و اگر کسی در نوبت نباشد، یک بار ۳۰ روز دیگر تمدید می‌شود.","هر نفر هم‌زمان ۲ کتاب می‌تواند بگیرد یا در نوبتش باشد.","زمان و جای تحویل را دو نفر در تلگرام با هم هماهنگ می‌کنند.","انجمن مسئول گم شدن یا آسیب دیدن کتاب‌ها نیست."]:["Lånetiden är 30 dagar och kan förlängas en gång om ingen står i kö.","Man kan låna eller stå i kö för högst 2 böcker samtidigt.","Kom överens om tid och plats i Telegram.","Föreningen ansvarar inte för förlorade eller skadade böcker."]).map(function(x){return"<li>"+x+"</li>"}).join("")+'</ul></details>';
- var tb=root.querySelector(".hp-tabs"),sx=tb?tb.scrollLeft:0;root.innerHTML=h;tb=root.querySelector(".hp-tabs");if(tb)tb.scrollLeft=sx}
+ var tb=root.querySelector(".hp-tabs"),sx=tb?tb.scrollLeft:0;var ob=root.querySelector(".bk"),op=ob&&ob.dataset.pos;root.innerHTML=h;ob=root.querySelector(".bk");if(ob&&op&&op!==ob.dataset.pos){var np=ob.dataset.pos;ob.dataset.pos=op;ob.getBoundingClientRect();ob.dataset.pos=np}tb=root.querySelector(".hp-tabs");if(tb)tb.scrollLeft=sx}
 function keep(){var f=document.getElementById("nb");if(f){var e=f.elements;S.fd={t:e.t.value,a:e.a.value,l:e.l.value,k:e.k.checked,nt:e.nt.value}}}
 function book(el){var id=+el.closest(".hp-card").dataset.id;return B.filter(function(b){return b.id===id})[0]}
 root.addEventListener("click",function(e){var x=e.target.closest("button");if(!x||x.type==="submit")return;var d=x.dataset,me=S.me;keep();
  if(!d.a){S.msg={};S.done="";S.bad=""}
- if(d.re){B=seed();save();S.me=WHO[0];S.view="all";S.f=S.q="";S.fd={}}
- else if(d.w)S.me=d.w;
+ if(d.hit)S.hit=S.step;
+ else if(d.go){var n=steps().length;if(d.go==="1"){S.step=(S.step+1)%n;S.hit=-1}else{S.step--;S.hit=S.step}}
+ else if(d.re){B=seed();save();S.me=WHO[0];S.view="how";S.step=0;S.hit=-1;S.f=S.q="";S.fd={}}
+ else if(d.w){S.me=d.w;if(d.w===ADM)S.view="adm";else if(S.view==="adm"||S.view==="how")S.view="all"}
  else if(d.v)S.view=d.v;
  else if(d.f!==undefined)S.f=d.f;
  else if(d.a){var b=book(x);S.msg={};S.done="";
+  if(d.a==="msg"||d.a==="rem"){copy(note(b,d.a==="rem"?"late":""),function(){S.msg[b.id]=[T("پیام کپی شد. آن را در تلگرام بچسبانید.","Kopierat. Klistra in i Telegram."),1];draw()});return}
+  if(d.a==="gave"){b.claim=1;S.msg[b.id]=[T("ثبت شد. "+b.o+" هم باید تأیید کند.","Klart. "+b.o+" måste bekräfta."),1]}
+  if(d.a==="nope"){delete b.claim;S.msg[b.id]=[T("کتاب هنوز نزد "+b.loan.to+" نوشته می‌شود.","Boken står kvar hos "+b.loan.to+"."),1]}
+  if(d.a==="free"){if(b.loan){delete b.loan;delete b.claim}else b.q=[];S.msg[b.id]=[T("درست شد.","Klart."),1]}
   if(d.a==="want"){if(busy(me)>=MAX)S.msg[b.id]=[T("شما اکنون ۲ کتاب دارید یا در نوبتشان هستید. اول یکی را پس بدهید.","Du har redan 2 böcker eller köplatser. Lämna tillbaka en först.")];
-   else{b.q.push(me);S.msg[b.id]=[b.loan||b.q.length>1?T("در نوبت نوشته شدید.","Du står nu i kö."):T("برای شما کنار گذاشته شد. در تلگرام با "+b.o+" قرار بگذارید.","Reserverad för dig. Kontakta "+b.o+" i Telegram."),1]}}
+   else{b.q.push(me);S.msg[b.id]=[b.loan||b.q.length>1?T("در نوبت نوشته شدید.","Du står nu i kö."):T("برای شما کنار گذاشته شد. پیام آماده را کپی کنید و در تلگرام برای "+b.o+" بفرستید.","Reserverad för dig. Kontakta "+b.o+" i Telegram."),1]}}
   if(d.a==="un")b.q=b.q.filter(function(n){return n!==me});
-  if(d.a==="lend"){var to=b.q.shift();b.loan={to:to,due:Date.now()+DAYS*D};if(b.rd.indexOf(to)<0)b.rd.push(to);S.msg[b.id]=[T("ثبت شد. روز برگشت: ","Klart. Åter senast ")+day(b.loan.due),1]}
-  if(d.a==="back"){delete b.loan;S.msg[b.id]=[b.q.length?T("برگشت. نوبت "+b.q[0]+" است.","Tillbaka. "+b.q[0]+" står på tur."):T("برگشت و دوباره آزاد است.","Tillbaka och ledig igen."),1]}
+  if(d.a==="lend"||d.a==="got"){var to=b.q.shift();b.loan={to:to,due:Date.now()+DAYS*D};if(b.rd.indexOf(to)<0)b.rd.push(to);S.msg[b.id]=[T("ثبت شد. روز برگشت: ","Klart. Åter senast ")+day(b.loan.due),1]}
+  if(d.a==="back"){delete b.loan;delete b.claim;S.msg[b.id]=[b.q.length?T("برگشت. نوبت "+b.q[0]+" است.","Tillbaka. "+b.q[0]+" står på tur."):T("برگشت و دوباره آزاد است.","Tillbaka och ledig igen."),1]}
   if(d.a==="ext"){b.loan.due+=DAYS*D;b.loan.ext=1;S.msg[b.id]=[T("تا "+day(b.loan.due)+" تمدید شد.","Förlängd till "+day(b.loan.due)+"."),1]}
   if(d.a==="del"){if(!confirm(T("«"+b.t+"» از فهرست برداشته شود؟","Ta bort ”"+b.t+"”?")))return;B=B.filter(function(y){return y!==b})}
   save()}

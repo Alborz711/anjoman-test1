@@ -32,7 +32,7 @@ html[lang=sv] .ban h1{font-size:clamp(25px,7vw,52px)}
 .seg{display:flex;flex-wrap:wrap;gap:8px}
 .seg button,.demo .re{font:inherit;font-weight:700;font-size:15px;min-height:42px;border-radius:999px;border:1px solid #b9a36a;background:#fff;color:#1d3340;padding:4px 16px;cursor:pointer}
 .seg button[aria-pressed=true]{background:#7a5200;color:#fff;border-color:transparent}
-.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.nav{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px}
 .nav button{font:inherit;font-weight:700;font-size:15px;min-height:50px;line-height:1.35;border-radius:16px;border:1px solid #fff;background:rgba(255,255,255,.6);color:#1d3340;cursor:pointer;padding:4px 6px}
 .nav button[aria-pressed=true]{background:linear-gradient(180deg,#2f9090,#1f6c6c);color:#fff;border-color:transparent}
 .find{width:100%;min-height:48px;font:inherit;border:1px solid #9fb3bd;border-radius:14px;background:#fff;color:inherit;padding:6px 14px;margin-bottom:8px}
@@ -48,6 +48,23 @@ html[lang=sv] .ban h1{font-size:clamp(25px,7vw,52px)}
 .rules ul{margin:4px 0 8px;padding-inline-start:20px}
 .kh{font:400 24px/1.4 "Lalezar",sans-serif;margin:18px 0 8px}
 .say{display:flex;gap:8px;margin-top:8px}.say input{flex:1;min-width:0;min-height:46px;font:inherit;border:1px solid #9fb3bd;border-radius:12px;padding:6px 12px;background:#fff;color:inherit}
+@media (min-width:600px){.nav{grid-template-columns:repeat(4,1fr)}}
+.road{position:relative;display:flex;align-items:flex-end;justify-content:space-between;padding:14px 4px 4px;margin:6px 0 12px}
+.hm{display:flex;flex-direction:column;align-items:center;font-weight:700;width:64px}
+.ln{flex:1;border-top:4px dotted #2a8c8c88;margin-bottom:44px}
+.bk{position:absolute;bottom:46px;width:34px;height:40px;transition:inset-inline-start 1.1s ease-in-out;filter:drop-shadow(0 3px 5px #0005)}
+.bk[data-pos=o]{inset-inline-start:66px}.bk[data-pos=b]{inset-inline-start:calc(100% - 100px)}
+.phs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ph{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;border:2px solid #c3d2d6;border-radius:18px;background:rgba(255,255,255,.72);padding:10px}
+.ph.on{border-color:#2a8c8c;background:#fff}.pn{margin:0;font-size:13.5px;color:#4b6472;font-weight:700}
+.ph .st{font-size:13.5px;line-height:1.5;padding:4px 9px}.st.none{background:#e8edef;color:#4b6472}
+.hp .ph .hp-btn{font-size:17px;width:100%;padding:8px 6px;margin-top:auto}.hp .ph .hp-btn.two{background:#fff;color:#1f6c6c;border:2px solid #2a8c8c;box-shadow:none}
+.nil{margin:auto 0 0;font-size:13.5px;color:#4b6472}
+.ex{min-height:4.9em;margin:12px 0 6px;font-weight:700}
+.sh{border-radius:14px;background:#fff;border:1px solid #b9d8c4;padding:8px 10px;margin-top:8px}.sh p{margin:0 0 4px;font-size:13.5px;color:#14643a;font-weight:700}
+.sh table{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed}.sh th,.sh td{border:1px solid #cfe2d6;padding:4px 5px;text-align:start;overflow-wrap:anywhere}.sh th{background:#e6f4ea}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.nums div{text-align:center;border-radius:16px;background:rgba(255,255,255,.7);border:1px solid #fff;padding:8px 2px}.nums b{display:block;font:400 30px/1.2 "Lalezar",sans-serif}.nums span{font-size:13px}
+@media (prefers-reduced-motion:reduce){.bk{transition:none}}
 </style>
 </head>
 <body>
@@ -58,7 +75,7 @@ html[lang=sv] .ban h1{font-size:clamp(25px,7vw,52px)}
  <p class="lead" data-fa="کتاب‌هایتان را به هم امانت بدهید." data-sv="Låna böcker av varandra.">کتاب‌هایتان را به هم امانت بدهید.</p>
  <main id="kb" class="hp"></main>
 </div>
-<script src="ketabkhane.js?v=1"></script>
+<script src="ketabkhane.js?v=2"></script>
 <script src="../hamvand.js"></script>
 </body>
 </html>
