@@ -8,6 +8,11 @@
 var SEC=[["all","همهٔ انجمن","Hela föreningen","#2a8c8c"],["pingpong","پینگ‌پنگ","Bordtennis","#8e3ccb"],["volleyball","والیبال","Volleyboll","#d9660f"],["badminton","بدمینتون","Badminton","#1f9d55"],
  ["fest","جشن‌ها","Fester","#e02f60"],["lit","شب ادبی","Litteraturkväll","#b37a00"],["games","بازی‌های رومیزی","Sällskapsspel","#2a6df4"],["talk","سخنرانی","Föredrag","#6b4fc4"],["film","نمایش فیلم","Filmvisning","#c2511a"],["music","موسیقی","Musik","#26854a"]];
 var DEMO_CODE="1234";
+/* عنوان دلخواه (گردش علمی، پیک‌نیک...): پیش از پرسش و با نشانهٔ ‖ در همان خانهٔ پرسش ذخیره می‌شود */
+var CC="#a8327e";
+function cut(q){var m=/^(.*?)\s*‖\s*([\s\S]*)$/.exec(q||"");return m?[m[1].trim(),m[2].trim()]:["",(q||"").trim()]}
+function join(t,q){t=t.replace(/‖/g," ").trim();q=q.replace(/‖/g," ").trim();return t?t+" ‖ "+q:q}
+function head(p){var a=cut(p.q_fa)[0],b=cut(p.q_sv)[0];return a||b?[a||b,b||a]:null}
 function sec(k){return SEC.filter(function(s){return s[0]===k})[0]||SEC[0]}
 function fa(){return document.documentElement.lang!=="sv"}
 function T(a,b){return fa()?a:b}
@@ -50,9 +55,9 @@ function mount(root,opt){opt=opt||{};
   return api(o).then(function(r){if(r&&r.polls){S.polls=r.polls;S.msg.top=""}else if(o.kind==="hp"&&r&&r.error==="auth"&&opt.onAuth)opt.onAuth();else if(!done)S.msg[id||"top"]=T("انجام نشد؛ دوباره امتحان کنید.","Det gick inte; försök igen.");done&&done(r||{});if(o.kind==="hp"&&busy())return;draw()},function(){S.msg[id||"top"]=T("اتصال برقرار نشد؛ دوباره امتحان کنید.","Ingen anslutning; försök igen.");draw()})}
  /* تازه شدن خودکار نباید فرم نیمه‌پر را پاک کند */
  function busy(){var a=document.activeElement;return S.form||(a&&root.contains(a)&&/^(INPUT|SELECT)$/.test(a.tagName))}
- function q(p){return fa()?(p.q_fa||p.q_sv):(p.q_sv||p.q_fa)}
+ function q(p){var a=cut(p.q_fa)[1],b=cut(p.q_sv)[1];return fa()?(a||b):(b||a)}
  function ot(o){return fa()?(o[0]||o[1]):(o[1]||o[0])}
- function card(p){var s=sec(p.section),end=p.closes<=Date.now(),voted=!!p.mine,ask=!end&&(!voted||S.edit[p.id]),m=S.msg[p.id],h='<article class="hp-card" data-id="'+esc(p.id)+'" style="--c:'+s[3]+'"><div class="hp-head"><span class="hp-tag sec">'+esc(T(s[1],s[2]))+'</span><span class="hp-tag">'+(p.named?T("رأی با نام","Öppen röstning"):T("رأی بی‌نام","Anonym röstning"))+'</span>'+(end?'<span class="hp-tag">'+T("پایان‌یافته","Avslutad")+'</span>':"")+'</div><h3 id="'+uid+p.id+'">'+esc(q(p))+'</h3>'+
+ function card(p){var hd=head(p),s=hd?[p.section,hd[0],hd[1],CC]:sec(p.section),end=p.closes<=Date.now(),voted=!!p.mine,ask=!end&&(!voted||S.edit[p.id]),m=S.msg[p.id],h='<article class="hp-card" data-id="'+esc(p.id)+'" style="--c:'+s[3]+'"><div class="hp-head"><span class="hp-tag sec">'+esc(T(s[1],s[2]))+'</span><span class="hp-tag">'+(p.named?T("رأی با نام","Öppen röstning"):T("رأی بی‌نام","Anonym röstning"))+'</span>'+(end?'<span class="hp-tag">'+T("پایان‌یافته","Avslutad")+'</span>':"")+'</div><h3 id="'+uid+p.id+'">'+esc(q(p))+'</h3>'+
   '<p class="hp-sub">'+(end?T("پایان: ","Avslutades: "):T("مهلت رأی: ","Rösta senast: "))+esc(when(p.closes))+(p.total?T("، "," · ")+num(p.total)+T(" نفر رأی داده‌اند"," har röstat"):"")+'</p>';
   if(ask){var pk=S.pick[p.id]||p.mine||[];
    h+='<form class="hp-vf"><fieldset class="hp-opts" aria-labelledby="'+uid+p.id+'">'+p.opts.map(function(o,i){return '<label class="hp-opt"><input type="'+(p.multi?"checkbox":"radio")+'" name="'+uid+p.id+'o" value="'+i+'"'+(pk.indexOf(i)>=0?" checked":"")+'><span>'+esc(ot(o))+'</span></label>'}).join("")+'</fieldset>'+
@@ -70,8 +75,9 @@ function mount(root,opt){opt=opt||{};
  function may(k){if(!S.admin)return true;var a=S.admin.sections||[];return a.indexOf("*")>=0||a.indexOf(k)>=0||(/^(pingpong|volleyball|badminton)$/.test(k)&&a.indexOf("sport")>=0)}
  function form(){var f=S.fd,d=SEC.filter(function(s){return may(s[0])});
   return '<form class="hp-box hp-new" novalidate><h2>'+T("همه‌پرسی تازه","Ny omröstning")+'</h2><div class="hp-f">'+
-   '<label>'+T("برای کدام بخش؟","För vilken del?")+'<select name="section">'+d.map(function(s){return '<option value="'+s[0]+'"'+(f.section===s[0]?" selected":"")+'>'+esc(T(s[1],s[2]))+'</option>'}).join("")+'</select></label>'+
-   '<div class="hp-two"><label>'+T("پرسش به فارسی","Fråga på persiska")+'<input name="q_fa" dir="rtl" maxlength="200" value="'+esc(f.q_fa)+'"></label><label>'+T("پرسش به سوئدی (دلخواه)","Fråga på svenska (valfritt)")+'<input name="q_sv" dir="ltr" lang="sv" maxlength="200" value="'+esc(f.q_sv)+'"></label></div>'+
+   '<label>'+T("برای کدام بخش؟","För vilken del?")+'<select name="section">'+d.map(function(s){return '<option value="'+s[0]+'"'+(f.section===s[0]?" selected":"")+'>'+esc(T(s[1],s[2]))+'</option>'}).join("")+'<option value="other"'+(f.section==="other"?" selected":"")+'>'+T("عنوان دلخواه (خودتان بنویسید)","Egen rubrik (skriv själv)")+'</option></select></label>'+
+   (f.section==="other"?'<div class="hp-two"><label>'+T("عنوان به فارسی","Rubrik på persiska")+'<input name="t_fa" dir="rtl" maxlength="40" placeholder="'+T("مثلاً گردش علمی یا پیک‌نیک","t.ex. utflykt")+'" value="'+esc(f.t_fa)+'"></label><label>'+T("عنوان به سوئدی (دلخواه)","Rubrik på svenska (valfritt)")+'<input name="t_sv" dir="ltr" lang="sv" maxlength="40" value="'+esc(f.t_sv)+'"></label></div>':"")+
+   '<div class="hp-two"><label>'+T("پرسش به فارسی","Fråga på persiska")+'<input name="q_fa" dir="rtl" maxlength="150" value="'+esc(f.q_fa)+'"></label><label>'+T("پرسش به سوئدی (دلخواه)","Fråga på svenska (valfritt)")+'<input name="q_sv" dir="ltr" lang="sv" maxlength="150" value="'+esc(f.q_sv)+'"></label></div>'+
    '<div><span class="lb">'+T("گزینه‌ها","Alternativ")+'</span>'+f.opts.map(function(o,i){return '<div class="hp-oi"><div class="hp-two" style="flex:1"><input data-o="'+i+'" data-l="0" dir="rtl" maxlength="120" placeholder="'+T("گزینهٔ ","Alternativ ")+num(i+1)+'" aria-label="'+T("گزینهٔ ","Alternativ ")+num(i+1)+T(" به فارسی"," på persiska")+'" value="'+esc(o[0])+'"><input data-o="'+i+'" data-l="1" dir="ltr" lang="sv" maxlength="120" placeholder="Svenska" aria-label="'+T("گزینهٔ ","Alternativ ")+num(i+1)+T(" به سوئدی"," på svenska")+'" value="'+esc(o[1])+'"></div>'+(f.opts.length>2?'<button type="button" data-rm="'+i+'" aria-label="'+T("برداشتن گزینهٔ ","Ta bort alternativ ")+num(i+1)+'">×</button>':"")+'</div>'}).join("")+
    (f.opts.length<8?'<button type="button" class="hp-lite" data-a="add">'+T("افزودن گزینه","Lägg till alternativ")+'</button>':"")+'</div>'+
    '<div class="hp-two"><label>'+T("روز پایان","Sista dag")+'<input type="date" name="day" value="'+esc(f.day)+'"></label><label>'+T("ساعت پایان","Klockslag")+'<input type="time" name="time" value="'+esc(f.time)+'"></label></div>'+
@@ -79,21 +85,21 @@ function mount(root,opt){opt=opt||{};
    '<div class="hp-ch"><label><input type="checkbox" name="multi"'+(f.multi?" checked":"")+'>'+T("هر کس بتواند چند گزینه را انتخاب کند","Flera val tillåtna")+'</label></div></div>'+
    (S.msg.form?'<p class="hp-msg" role="alert">'+esc(S.msg.form)+'</p>':"")+
    '<div class="hp-row"><button class="hp-btn" type="submit">'+T("گذاشتن در سایت","Publicera")+'</button><button type="button" class="hp-lite" data-a="cancel">'+T("بازگشت","Avbryt")+'</button></div></form>'}
- function keep(){var f=root.querySelector(".hp-new");if(!f)return;var d=S.fd,e=f.elements;d.section=e.section.value;d.q_fa=e.q_fa.value;d.q_sv=e.q_sv.value;d.day=e.day.value;d.time=e.time.value;d.named=e.named.value==="1";d.multi=e.multi.checked;f.querySelectorAll("[data-o]").forEach(function(i){d.opts[+i.dataset.o][+i.dataset.l]=i.value})}
- function draw(){var h="",P=S.polls;
-  if(!opt.section)h+='<div class="hp-tabs" role="group" aria-label="'+T("بخش‌ها","Delar")+'"><button type="button" data-t="" aria-pressed="'+!S.tab+'" style="--c:#16304a">'+T("همه","Alla")+'</button>'+SEC.map(function(s){return '<button type="button" data-t="'+s[0]+'" aria-pressed="'+(S.tab===s[0])+'" style="--c:color-mix(in srgb,'+s[3]+' 82%,#000)">'+esc(T(s[1],s[2]))+'</button>'}).join("")+'</div>';
+ function keep(){var f=root.querySelector(".hp-new");if(!f)return;var d=S.fd,e=f.elements;d.section=e.section.value;if(e.t_fa){d.t_fa=e.t_fa.value;d.t_sv=e.t_sv.value}d.q_fa=e.q_fa.value;d.q_sv=e.q_sv.value;d.day=e.day.value;d.time=e.time.value;d.named=e.named.value==="1";d.multi=e.multi.checked;f.querySelectorAll("[data-o]").forEach(function(i){d.opts[+i.dataset.o][+i.dataset.l]=i.value})}
+ function draw(){var h="",P=S.polls,own=[];(P||[]).forEach(function(p){var t=head(p);if(t&&!own.some(function(x){return x[0]===t[0]}))own.push(t)});if(S.tab.indexOf("t:")===0&&!own.some(function(x){return"t:"+x[0]===S.tab}))S.tab="";
+  if(!opt.section)h+='<div class="hp-tabs" role="group" aria-label="'+T("بخش‌ها","Delar")+'"><button type="button" data-t="" aria-pressed="'+!S.tab+'" style="--c:#16304a">'+T("همه","Alla")+'</button>'+SEC.map(function(s){return '<button type="button" data-t="'+s[0]+'" aria-pressed="'+(S.tab===s[0])+'" style="--c:color-mix(in srgb,'+s[3]+' 82%,#000)">'+esc(T(s[1],s[2]))+'</button>'}).join("")+own.map(function(t){return '<button type="button" data-t="t:'+esc(t[0])+'" aria-pressed="'+(S.tab==="t:"+t[0])+'" style="--c:'+CC+'">'+esc(T(t[0],t[1]))+'</button>'}).join("")+'</div>';
   if(S.admin&&SEC.some(function(s){return may(s[0])}))h+=S.form?form():'<div class="hp-box"><h2>'+T("بخش سرگروه","För ansvariga")+'</h2><p class="hp-sub">'+T("همه‌پرسی تازه بسازید یا همه‌پرسی‌های پایین را ببندید و پاک کنید.","Skapa en ny omröstning eller avsluta och ta bort dem nedan.")+'</p><button type="button" class="hp-btn" data-a="new">'+T("همه‌پرسی تازه","Ny omröstning")+'</button></div>';
   if(S.msg.top)h+='<p class="hp-msg" role="alert">'+esc(S.msg.top)+'</p>';
   if(!P&&S.msg.top);else if(!P)h+='<p class="hp-empty">'+T("در حال بارگذاری…","Laddar…")+'</p>';
-  else{var L=P.filter(function(p){return !S.tab||p.section===S.tab}),n=Date.now();L.sort(function(a,b){var x=a.closes<=n,y=b.closes<=n;return x-y||(x?b.closes-a.closes:a.closes-b.closes)});
+  else{var L=P.filter(function(p){return !S.tab||(S.tab.indexOf("t:")===0?(head(p)||[])[0]===S.tab.slice(2):p.section===S.tab&&(opt.section||!head(p)))}),n=Date.now();L.sort(function(a,b){var x=a.closes<=n,y=b.closes<=n;return x-y||(x?b.closes-a.closes:a.closes-b.closes)});
    h+=L.length?L.map(card).join(""):'<p class="hp-empty">'+T("اکنون همه‌پرسی‌ای در این بخش نیست.","Just nu finns ingen omröstning här.")+'</p>'}
   if(opt.quiet)h=P&&L&&L.length?'<h2 class="hp-sec">'+T("همه‌پرسی","Omröstning")+'</h2>'+L.map(card).join(""):"";
   var tb=root.querySelector(".hp-tabs"),sx=tb?tb.scrollLeft:0;root.innerHTML=h;tb=root.querySelector(".hp-tabs");if(tb)tb.scrollLeft=sx}
  root.addEventListener("submit",function(e){e.preventDefault();var f=e.target;
   if(f.classList.contains("hp-new")){keep();var d=S.fd,o=d.opts.map(function(x){return[x[0].trim(),x[1].trim()]}).filter(function(x){return x[0]||x[1]}),c=Date.parse(d.day+"T"+(d.time||"20:00"));
-   S.msg.form=!(d.q_fa.trim()||d.q_sv.trim())?T("پرسش را بنویسید.","Skriv en fråga."):o.length<2?T("دست‌کم دو گزینه بنویسید.","Skriv minst två alternativ."):!(c>Date.now())?T("روز و ساعت پایان باید در آینده باشد.","Sluttiden måste ligga i framtiden."):"";
+   S.msg.form=d.section==="other"&&!(d.t_fa.trim()||d.t_sv.trim())?T("عنوان را بنویسید.","Skriv en rubrik."):!(d.q_fa.trim()||d.q_sv.trim())?T("پرسش را بنویسید.","Skriv en fråga."):o.length<2?T("دست‌کم دو گزینه بنویسید.","Skriv minst två alternativ."):!(c>Date.now())?T("روز و ساعت پایان باید در آینده باشد.","Sluttiden måste ligga i framtiden."):"";
    if(S.msg.form)return draw();
-   return call({kind:"hpnew",poll:{section:d.section,q_fa:d.q_fa.trim(),q_sv:d.q_sv.trim(),opts:o,multi:d.multi,named:d.named,closes:c}},"form",function(r){if(r.ok){S.form=false;if(!opt.section)S.tab=""}else S.msg.form=r.error==="forbidden"?T("شما برای این بخش اجازه ندارید.","Du har inte behörighet för den delen."):T("ذخیره نشد؛ دوباره امتحان کنید.","Kunde inte spara; försök igen.")})}
+   return call({kind:"hpnew",poll:{section:d.section==="other"?SEC.filter(function(s){return may(s[0])})[0][0]:d.section,q_fa:join(d.section==="other"?d.t_fa:"",d.q_fa),q_sv:join(d.section==="other"?d.t_sv:"",d.q_sv),opts:o,multi:d.multi,named:d.named,closes:c}},"form",function(r){if(r.ok){S.form=false;if(!opt.section)S.tab=""}else S.msg.form=r.error==="forbidden"?T("شما برای این بخش اجازه ندارید.","Du har inte behörighet för den delen."):T("ذخیره نشد؛ دوباره امتحان کنید.","Kunde inte spara; försök igen.")})}
   var id=f.closest(".hp-card").dataset.id,p=S.polls.filter(function(x){return x.id===id})[0],ch=Array.prototype.filter.call(f.querySelectorAll(".hp-opt input"),function(i){return i.checked}).map(function(i){return+i.value});
   S.pick[id]=ch;S.msg[id]="";if(!ch.length){S.msg[id]=T("یک گزینه را انتخاب کنید.","Välj ett alternativ.");return draw()}
   var ci=f.elements.code,ni=f.elements.nm;if(ni){var v=ni.value.replace(/\s+/g," ").trim();if(!v)return;set("hp-name",v)}
@@ -105,13 +111,14 @@ function mount(root,opt){opt=opt||{};
   if(b.dataset.t!==undefined){keep();S.tab=b.dataset.t;draw()}
   else if(b.dataset.rm){keep();S.fd.opts.splice(+b.dataset.rm,1);draw()}
   else if(a==="add"){keep();S.fd.opts.push(["",""]);draw();var i=root.querySelectorAll('.hp-new [data-l="0"]');i[i.length-1].focus()}
-  else if(a==="new"){var t=new Date(Date.now()+7*D),z=function(x){return String(x).padStart(2,"0")},m=SEC.filter(function(s){return may(s[0])})[0][0];S.fd={section:S.tab&&may(S.tab)?S.tab:m,q_fa:"",q_sv:"",opts:[["",""],["",""]],day:t.getFullYear()+"-"+z(t.getMonth()+1)+"-"+z(t.getDate()),time:"20:00",named:false,multi:false};S.msg.form="";S.form=true;draw();root.querySelector(".hp-new select").focus()}
+  else if(a==="new"){var t=new Date(Date.now()+7*D),z=function(x){return String(x).padStart(2,"0")},m=SEC.filter(function(s){return may(s[0])})[0][0];S.fd={section:S.tab&&may(S.tab)?S.tab:m,t_fa:"",t_sv:"",q_fa:"",q_sv:"",opts:[["",""],["",""]],day:t.getFullYear()+"-"+z(t.getMonth()+1)+"-"+z(t.getDate()),time:"20:00",named:false,multi:false};S.msg.form="";S.form=true;draw();root.querySelector(".hp-new select").focus()}
   else if(a==="cancel"){S.form=false;draw()}
   else if(a==="edit"){S.edit[id]=1;S.msg[id]="";draw()}
   else if(a==="back"){delete S.edit[id];delete S.pick[id];draw()}
   else if(a==="end"&&confirm(T("این همه‌پرسی پایان یابد؟ پس از آن کسی نمی‌تواند رأی بدهد.","Avsluta omröstningen? Därefter kan ingen rösta.")))call({kind:"hpend",id:id},id)
   else if(a==="del"&&confirm(T("این همه‌پرسی با همهٔ رأی‌هایش پاک شود؟","Ta bort omröstningen med alla röster?")))call({kind:"hpdel",id:id},id)});
- root.addEventListener("change",function(e){var c=e.target.closest(".hp-vf");if(c){var k=c.closest(".hp-card").dataset.id;S.pick[k]=Array.prototype.filter.call(c.querySelectorAll(".hp-opt input"),function(i){return i.checked}).map(function(i){return+i.value})}});
+ root.addEventListener("change",function(e){if(e.target.name==="section"){var was=S.fd.section;keep();if((was==="other")!==(S.fd.section==="other")){draw();root.querySelector(S.fd.section==="other"?"[name=t_fa]":"[name=section]").focus()}return}
+  var c=e.target.closest(".hp-vf");if(c){var k=c.closest(".hp-card").dataset.id;S.pick[k]=Array.prototype.filter.call(c.querySelectorAll(".hp-opt input"),function(i){return i.checked}).map(function(i){return+i.value})}});
  draw();call({kind:"hp"});
  return{redraw:function(){keep();draw()},reload:function(){if(!busy())return call({kind:"hp"})},admin:function(a){S.admin=a;S.form=false;call({kind:"hp"})}}}
 window.Hamepors={mount:mount,live:live,sections:SEC,demoCode:DEMO_CODE,resetDemo:function(){["hp-demo","hp-code","hp-name","hp-tok"].forEach(function(k){set(k,"")})}};
