@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
+<meta name="description" content="همه‌پرسی هموندان انجمن ایرانیان سوندبی‌بری: رأی بدهید و نتیجه را ببینید. Medlemsomröstningar i Iranska föreningen i Sundbyberg.">
 <title>همه‌پرسی هموندان | انجمن ایرانیان سوندبی‌بری</title>
 <link rel="stylesheet" href="../bazgasht/bazgasht.css">
 <link rel="stylesheet" href="hamepors.css">
@@ -27,10 +27,11 @@ body{font-family:"Vazirmatn",system-ui,sans-serif;color:#1d3340;line-height:1.8;
 .ban h1{font:400 clamp(30px,8.6vw,62px)/1.2 "Lalezar",sans-serif;margin:0;text-shadow:0 2px 12px rgba(10,5,50,.7)}
 html[lang=sv] .ban h1{font-size:clamp(25px,7vw,52px)}
 .lead{margin:0 0 14px;text-align:center;font-weight:700;font-size:17px}
-.demo{border:2px dashed #8a7a3a;background:#fffbe9;border-radius:18px;padding:12px 16px;margin-bottom:16px;font-size:15px}
-.demo p{margin:0 0 8px}.demo div{display:flex;flex-wrap:wrap;gap:8px}
-.demo button{font:inherit;font-weight:700;font-size:14px;min-height:42px;border-radius:12px;border:1px solid #b8a558;background:#fff;color:#3d3510;padding:4px 14px;cursor:pointer}
-.demo button[aria-pressed=true]{background:#5b4c12;color:#fff}
+.adm{text-align:center;margin-top:22px}
+.adm button,dialog button{font:inherit;font-weight:700;min-height:44px;border-radius:12px;border:1px solid #9fb3bd;background:rgba(255,255,255,.75);color:#1d3340;padding:6px 20px;cursor:pointer}
+dialog{border:0;border-radius:20px;padding:22px;width:min(92vw,380px);color:#1d3340;box-shadow:0 20px 60px rgba(10,5,50,.4)}dialog::backdrop{background:rgba(15,10,50,.55)}
+dialog h2{font:400 26px/1.3 "Lalezar",sans-serif;margin:0 0 8px}dialog input{width:100%;min-height:46px;font:inherit;border:1px solid #9fb3bd;border-radius:12px;padding:6px 12px;margin:4px 0 12px}
+dialog button[type=submit]{background:#1f7474;color:#fff;border-color:transparent}dialog p{margin:0 0 10px;color:#b3261e;font-weight:700}
 </style>
 </head>
 <body>
@@ -39,19 +40,33 @@ html[lang=sv] .ban h1{font-size:clamp(25px,7vw,52px)}
   <div class="lang" role="group" aria-label="زبان / Språk"><button type="button" class="on" data-l="fa">فارسی</button><button type="button" data-l="sv">Svenska</button></div></div>
  <header class="ban"><h1 data-fa="همه‌پرسی هموندان" data-sv="Medlemsomröstning">همه‌پرسی هموندان</h1></header>
  <p class="lead" data-fa="رأی بدهید و نتیجه را همان‌جا ببینید." data-sv="Rösta och se resultatet direkt.">رأی بدهید و نتیجه را همان‌جا ببینید.</p>
- <section class="demo" id="demo"><p data-fa="پیش‌نمایش: همه‌پرسی‌ها نمونه‌اند و رأی‌ها فقط در همین گوشی می‌مانند. کد آزمایشی هموندان: 1234" data-sv="Förhandsvisning: omröstningarna är exempel och rösterna sparas bara i den här telefonen. Medlemskod för test: 1234">پیش‌نمایش: همه‌پرسی‌ها نمونه‌اند و رأی‌ها فقط در همین گوشی می‌مانند. کد آزمایشی هموندان: 1234</p>
-  <div role="group" aria-label="نما / Vy"><button type="button" data-v="m" aria-pressed="true" data-fa="نمای هموند" data-sv="Som medlem">نمای هموند</button><button type="button" data-v="v" aria-pressed="false" data-fa="نمای سرگروه والیبال" data-sv="Som volleybollansvarig">نمای سرگروه والیبال</button><button type="button" data-v="a" aria-pressed="false" data-fa="نمای مدیر اصلی" data-sv="Som huvudadmin">نمای مدیر اصلی</button><button type="button" data-v="r" data-fa="از نو" data-sv="Börja om">از نو</button></div></section>
  <main id="hp"></main>
+ <p class="adm"><button type="button" id="admb"></button></p>
 </div>
 <script src="hamepors.js"></script>
+<dialog id="ad" aria-labelledby="adh"><form id="af"><h2 id="adh" data-fa="ورود سرگروه‌ها" data-sv="Inloggning för ansvariga">ورود سرگروه‌ها</h2>
+ <label><span data-fa="گذرواژهٔ مدیر" data-sv="Lösenord">گذرواژهٔ مدیر</span><input type="password" name="pass" required autocomplete="current-password"></label><p id="ae" role="alert" hidden></p>
+ <button type="submit" data-fa="ورود" data-sv="Logga in">ورود</button> <button type="button" id="ax" data-fa="بستن" data-sv="Stäng">بستن</button></form></dialog>
 <script>
-(function(){var m=Hamepors.mount(document.getElementById("hp"),{section:new URLSearchParams(location.search).get("bakhsh")||""});
+(function(){
+ var DATA_URL="https://script.google.com/macros/s/AKfycbxTY5XGhbIv4WIOHRrBdFmSCSUaCqU-5s4d04ldAM3NOp5N1e1Sd3ULMzghJqOuhXMj/exec"; /* همان نشانی DATA_URL در index.html */
+ var $=function(i){return document.getElementById(i)},ADM=null,api=Hamepors.live(DATA_URL),sv=function(){return document.documentElement.lang==="sv"};
+ try{ADM=JSON.parse(sessionStorage.getItem("adm")||"null")}catch(e){}
+ function out(){ADM=null;try{sessionStorage.removeItem("adm")}catch(e){}lab();m.admin(null)}
+ function lab(){$("admb").textContent=ADM?(sv()?"Logga ut ("+ADM.name+")":"خروج ("+ADM.name+")"):(sv()?"Inloggning för ansvariga":"ورود سرگروه‌ها")}
+ var m=Hamepors.mount($("hp"),{api:api,onAuth:out});if(ADM)m.admin(ADM);
+ $("admb").onclick=function(){if(ADM)return out();$("ae").hidden=true;$("af").reset();$("ad").showModal()};
+ $("ax").onclick=function(){$("ad").close()};
+ $("af").onsubmit=function(e){e.preventDefault();var pw=this.elements.pass.value.trim(),b=this.querySelector("[type=submit]");b.disabled=true;
+  function bad(a,c){b.disabled=false;$("ae").textContent=sv()?c:a;$("ae").hidden=false}
+  fetch(DATA_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({kind:"login",pass:pw})}).then(function(r){return r.json()}).then(function(r){
+   if(!r||!r.ok)return bad("گذرواژه درست نیست.","Fel lösenord.");b.disabled=false;ADM={name:r.name,sections:r.sections||[],pass:pw};try{sessionStorage.setItem("adm",JSON.stringify(ADM))}catch(x){}$("ad").close();lab();m.admin(ADM)},
+   function(){bad("اتصال برقرار نشد.","Ingen anslutning.")})};
  function setLang(l){var h=document.documentElement;h.lang=l;h.dir=l==="sv"?"ltr":"rtl";document.querySelectorAll("[data-fa]").forEach(function(e){e.textContent=e.getAttribute("data-"+l)});
-  document.querySelectorAll(".lang button").forEach(function(b){b.classList.toggle("on",b.dataset.l===l)});try{localStorage.setItem("lang",l)}catch(e){}m.redraw()}
+  document.querySelectorAll(".lang button").forEach(function(b){b.classList.toggle("on",b.dataset.l===l)});try{localStorage.setItem("lang",l)}catch(e){}lab();m.redraw()}
  document.querySelectorAll(".lang button").forEach(function(b){b.onclick=function(){setLang(b.dataset.l)}});
- document.querySelectorAll("#demo button").forEach(function(b){b.onclick=function(){var v=b.dataset.v;if(v==="r"){Hamepors.resetDemo();m.reload();return}
-  document.querySelectorAll("#demo button[aria-pressed]").forEach(function(x){x.setAttribute("aria-pressed",x===b)});m.admin(v==="m"?null:{sections:v==="a"?["*"]:["volleyball"]})}});
- try{if(localStorage.getItem("lang")==="sv")setLang("sv")}catch(e){}})();
+ lab();try{if(localStorage.getItem("lang")==="sv")setLang("sv")}catch(e){}
+ setInterval(function(){if(!document.hidden)m.reload()},60000)})();
 </script>
 <script src="../hamvand.js"></script>
 </body>

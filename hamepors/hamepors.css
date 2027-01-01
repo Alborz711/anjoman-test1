@@ -44,3 +44,5 @@
 .hp-manage{border-top:1px dashed color-mix(in srgb,var(--c) 45%,#fff);margin-top:14px;padding-top:4px}
 @media (max-width:480px){.hp-two{grid-template-columns:1fr}}
 .hp-oi+.hp-oi{margin-top:12px}
+.hp-hint{display:block;font-weight:400;font-size:13.5px;color:var(--hps)}
+.hp-sec{font:400 27px/1.4 "Lalezar","Vazirmatn",sans-serif;margin:4px 0 10px}

@@ -1,7 +1,8 @@
 /* همه‌پرسی — یک ابزار برای کل سایت.
-   Hamepors.mount(عنصر, {section:"volleyball"})  فقط همه‌پرسی‌های آن بخش (و همهٔ انجمن)
+   Hamepors.mount(عنصر, {section:"volleyball",quiet:true})  فقط همه‌پرسی‌های آن بخش؛ اگر نبود، هیچ
    Hamepors.mount(عنصر)                           همهٔ بخش‌ها با دکمه‌های جداکننده
-   تا وقتی api داده نشده، با داده‌های نمونه و فقط در همین مرورگر کار می‌کند. */
+   بدون api، با داده‌های نمونه و فقط در همین مرورگر کار می‌کند.
+   api: Hamepors.live(نشانی Web app) — پشت صحنه: hamepors-apps-script.gs */
 (function(){
 "use strict";
 var SEC=[["all","همهٔ انجمن","Hela föreningen","#2a8c8c"],["pingpong","پینگ‌پنگ","Bordtennis","#8e3ccb"],["volleyball","والیبال","Volleyboll","#d9660f"],["badminton","بدمینتون","Badminton","#1f9d55"],
@@ -37,11 +38,18 @@ function demo(o){var P=load(),t=tok(),p=P.filter(function(x){return x.id===o.id}
    if(x.named)r.names=x.opts.map(function(_,i){return ks.filter(function(k){return x.v[k].c.indexOf(i)>=0}).map(function(k){return x.v[k].n})})}
   return r})})}
 
+/* ---------- گوگل شیت ---------- */
+function live(url){var f=function(o){var q={};for(var k in o)if(k!=="admin")q[k]=o[k];if(o.admin)q.pass=o.admin.pass;
+  return fetch(url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(q)}).then(function(r){return r.json()}).then(function(r){if(r&&r.polls&&!o.admin)set("hp-cache",JSON.stringify(r.polls));return r})};
+ f.cache=function(){try{var x=JSON.parse(get("hp-cache"));return Array.isArray(x)?x:null}catch(e){return null}};return f}
+
 function mount(root,opt){opt=opt||{};
- var api=opt.api||demo,S={polls:null,tab:opt.section||"",edit:{},pick:{},msg:{},admin:null,form:false,fd:null},uid="h"+Math.random().toString(36).slice(2,7);
+ var api=opt.api||demo,S={polls:api.cache?api.cache():null,tab:opt.section||"",edit:{},pick:{},msg:{},admin:null,form:false,fd:null},uid="h"+Math.random().toString(36).slice(2,7);
  root.classList.add("hp");
  function call(o,id,done){o.token=tok();o.code=get("hp-code");o.admin=S.admin||undefined;
-  return api(o).then(function(r){if(r&&r.polls)S.polls=r.polls;done&&done(r||{});draw()},function(){S.msg[id||"top"]=T("اتصال برقرار نشد؛ دوباره امتحان کنید.","Ingen anslutning; försök igen.");draw()})}
+  return api(o).then(function(r){if(r&&r.polls){S.polls=r.polls;S.msg.top=""}else if(o.kind==="hp"&&r&&r.error==="auth"&&opt.onAuth)opt.onAuth();else if(!done)S.msg[id||"top"]=T("انجام نشد؛ دوباره امتحان کنید.","Det gick inte; försök igen.");done&&done(r||{});if(o.kind==="hp"&&busy())return;draw()},function(){S.msg[id||"top"]=T("اتصال برقرار نشد؛ دوباره امتحان کنید.","Ingen anslutning; försök igen.");draw()})}
+ /* تازه شدن خودکار نباید فرم نیمه‌پر را پاک کند */
+ function busy(){var a=document.activeElement;return S.form||(a&&root.contains(a)&&/^(INPUT|SELECT)$/.test(a.tagName))}
  function q(p){return fa()?(p.q_fa||p.q_sv):(p.q_sv||p.q_fa)}
  function ot(o){return fa()?(o[0]||o[1]):(o[1]||o[0])}
  function card(p){var s=sec(p.section),end=p.closes<=Date.now(),voted=!!p.mine,ask=!end&&(!voted||S.edit[p.id]),m=S.msg[p.id],h='<article class="hp-card" data-id="'+esc(p.id)+'" style="--c:'+s[3]+'"><div class="hp-head"><span class="hp-tag sec">'+esc(T(s[1],s[2]))+'</span><span class="hp-tag">'+(p.named?T("رأی با نام","Öppen röstning"):T("رأی بی‌نام","Anonym röstning"))+'</span>'+(end?'<span class="hp-tag">'+T("پایان‌یافته","Avslutad")+'</span>':"")+'</div><h3 id="'+uid+p.id+'">'+esc(q(p))+'</h3>'+
@@ -50,7 +58,7 @@ function mount(root,opt){opt=opt||{};
    h+='<form class="hp-vf"><fieldset class="hp-opts" aria-labelledby="'+uid+p.id+'">'+p.opts.map(function(o,i){return '<label class="hp-opt"><input type="'+(p.multi?"checkbox":"radio")+'" name="'+uid+p.id+'o" value="'+i+'"'+(pk.indexOf(i)>=0?" checked":"")+'><span>'+esc(ot(o))+'</span></label>'}).join("")+'</fieldset>'+
     (p.multi?'<p class="hp-sub" style="margin:8px 0 0">'+T("می‌توانید چند گزینه را انتخاب کنید.","Du kan välja flera alternativ.")+'</p>':"");
    var nc=!get("hp-code"),nn=p.named&&(!get("hp-name")||S.edit.name);
-   if(nc||nn)h+='<div class="hp-f">'+(nc?'<label>'+T("کد هموندان","Medlemskod")+'<input name="code" autocomplete="off" required></label>':"")+(nn?'<label>'+T("نام شما (دیگران آن را کنار رأی‌تان می‌بینند)","Ditt namn (visas bredvid din röst)")+'<input name="nm" maxlength="40" autocomplete="name" required></label>':"")+'</div>';
+   if(nc||nn)h+='<div class="hp-f">'+(nc?'<label>'+T("کد هموندان","Medlemskod")+'<input name="code" autocomplete="off" autocapitalize="off" required><small class="hp-hint">'+(opt.api?T("کد را از گروه تلگرام انجمن بگیرید؛ فقط یک بار لازم است.","Koden finns i föreningens Telegramgrupp och behövs bara en gång."):T("کد آزمایشی: 1234","Testkod: 1234"))+'</small></label>':"")+(nn?'<label>'+T("نام شما (دیگران آن را کنار رأی‌تان می‌بینند)","Ditt namn (visas bredvid din röst)")+'<input name="nm" maxlength="40" autocomplete="name" required></label>':"")+'</div>';
    else if(p.named)h+='<p class="hp-sub" style="margin:10px 0 0">'+T("رأی با این نام ثبت می‌شود: ","Du röstar som: ")+'<b>'+esc(get("hp-name"))+'</b></p>';
    h+='<div class="hp-row"><button class="hp-btn" type="submit">'+(voted?T("ثبت رأی تازه","Ändra rösten"):T("رأی می‌دهم","Rösta"))+'</button>'+(voted?'<button type="button" class="hp-lite" data-a="back">'+T("رأی قبلی بماند","Behåll min röst")+'</button>':"")+'</div></form>'}
   if(p.counts&&(!ask||S.admin)){h+='<ul class="hp-res"'+(ask?' style="margin-top:14px"':"")+'>'+p.opts.map(function(o,i){var c=p.counts[i],w=p.total?Math.round(c*100/p.total):0,me=voted&&p.mine.indexOf(i)>=0,ns=p.names&&p.names[i];
@@ -59,7 +67,7 @@ function mount(root,opt){opt=opt||{};
   if(m)h+='<p class="hp-msg" role="alert">'+esc(m)+'</p>';
   if(S.admin&&may(p.section))h+='<div class="hp-manage">'+(end?"":'<button type="button" class="hp-lite" data-a="end">'+T("پایان دادن به همه‌پرسی","Avsluta nu")+'</button>')+'<button type="button" class="hp-lite bad" data-a="del">'+T("پاک کردن","Ta bort")+'</button></div>';
   return h+'</article>'}
- function may(k){return !S.admin||S.admin.sections.indexOf("*")>=0||S.admin.sections.indexOf(k)>=0}
+ function may(k){if(!S.admin)return true;var a=S.admin.sections||[];return a.indexOf("*")>=0||a.indexOf(k)>=0||(/^(pingpong|volleyball|badminton)$/.test(k)&&a.indexOf("sport")>=0)}
  function form(){var f=S.fd,d=SEC.filter(function(s){return may(s[0])});
   return '<form class="hp-box hp-new" novalidate><h2>'+T("همه‌پرسی تازه","Ny omröstning")+'</h2><div class="hp-f">'+
    '<label>'+T("برای کدام بخش؟","För vilken del?")+'<select name="section">'+d.map(function(s){return '<option value="'+s[0]+'"'+(f.section===s[0]?" selected":"")+'>'+esc(T(s[1],s[2]))+'</option>'}).join("")+'</select></label>'+
@@ -74,16 +82,18 @@ function mount(root,opt){opt=opt||{};
  function keep(){var f=root.querySelector(".hp-new");if(!f)return;var d=S.fd,e=f.elements;d.section=e.section.value;d.q_fa=e.q_fa.value;d.q_sv=e.q_sv.value;d.day=e.day.value;d.time=e.time.value;d.named=e.named.value==="1";d.multi=e.multi.checked;f.querySelectorAll("[data-o]").forEach(function(i){d.opts[+i.dataset.o][+i.dataset.l]=i.value})}
  function draw(){var h="",P=S.polls;
   if(!opt.section)h+='<div class="hp-tabs" role="group" aria-label="'+T("بخش‌ها","Delar")+'"><button type="button" data-t="" aria-pressed="'+!S.tab+'" style="--c:#16304a">'+T("همه","Alla")+'</button>'+SEC.map(function(s){return '<button type="button" data-t="'+s[0]+'" aria-pressed="'+(S.tab===s[0])+'" style="--c:color-mix(in srgb,'+s[3]+' 82%,#000)">'+esc(T(s[1],s[2]))+'</button>'}).join("")+'</div>';
-  if(S.admin)h+=S.form?form():'<div class="hp-box"><h2>'+T("بخش سرگروه","För ansvariga")+'</h2><p class="hp-sub">'+T("همه‌پرسی تازه بسازید یا همه‌پرسی‌های پایین را ببندید و پاک کنید.","Skapa en ny omröstning eller avsluta och ta bort dem nedan.")+'</p><button type="button" class="hp-btn" data-a="new">'+T("همه‌پرسی تازه","Ny omröstning")+'</button></div>';
-  if(!P)h+='<p class="hp-empty">'+T("در حال بارگذاری…","Laddar…")+'</p>';
-  else{var L=P.filter(function(p){return !S.tab||p.section===S.tab||(opt.section&&p.section==="all")}),n=Date.now();L.sort(function(a,b){var x=a.closes<=n,y=b.closes<=n;return x-y||(x?b.closes-a.closes:a.closes-b.closes)});
+  if(S.admin&&SEC.some(function(s){return may(s[0])}))h+=S.form?form():'<div class="hp-box"><h2>'+T("بخش سرگروه","För ansvariga")+'</h2><p class="hp-sub">'+T("همه‌پرسی تازه بسازید یا همه‌پرسی‌های پایین را ببندید و پاک کنید.","Skapa en ny omröstning eller avsluta och ta bort dem nedan.")+'</p><button type="button" class="hp-btn" data-a="new">'+T("همه‌پرسی تازه","Ny omröstning")+'</button></div>';
+  if(S.msg.top)h+='<p class="hp-msg" role="alert">'+esc(S.msg.top)+'</p>';
+  if(!P&&S.msg.top);else if(!P)h+='<p class="hp-empty">'+T("در حال بارگذاری…","Laddar…")+'</p>';
+  else{var L=P.filter(function(p){return !S.tab||p.section===S.tab}),n=Date.now();L.sort(function(a,b){var x=a.closes<=n,y=b.closes<=n;return x-y||(x?b.closes-a.closes:a.closes-b.closes)});
    h+=L.length?L.map(card).join(""):'<p class="hp-empty">'+T("اکنون همه‌پرسی‌ای در این بخش نیست.","Just nu finns ingen omröstning här.")+'</p>'}
+  if(opt.quiet)h=P&&L&&L.length?'<h2 class="hp-sec">'+T("همه‌پرسی","Omröstning")+'</h2>'+L.map(card).join(""):"";
   var tb=root.querySelector(".hp-tabs"),sx=tb?tb.scrollLeft:0;root.innerHTML=h;tb=root.querySelector(".hp-tabs");if(tb)tb.scrollLeft=sx}
  root.addEventListener("submit",function(e){e.preventDefault();var f=e.target;
   if(f.classList.contains("hp-new")){keep();var d=S.fd,o=d.opts.map(function(x){return[x[0].trim(),x[1].trim()]}).filter(function(x){return x[0]||x[1]}),c=Date.parse(d.day+"T"+(d.time||"20:00"));
    S.msg.form=!(d.q_fa.trim()||d.q_sv.trim())?T("پرسش را بنویسید.","Skriv en fråga."):o.length<2?T("دست‌کم دو گزینه بنویسید.","Skriv minst två alternativ."):!(c>Date.now())?T("روز و ساعت پایان باید در آینده باشد.","Sluttiden måste ligga i framtiden."):"";
    if(S.msg.form)return draw();
-   return call({kind:"hpnew",poll:{section:d.section,q_fa:d.q_fa.trim(),q_sv:d.q_sv.trim(),opts:o,multi:d.multi,named:d.named,closes:c}},"form",function(r){if(r.ok){S.form=false;if(!opt.section)S.tab=""}else S.msg.form=T("ذخیره نشد؛ دوباره امتحان کنید.","Kunde inte spara; försök igen.")})}
+   return call({kind:"hpnew",poll:{section:d.section,q_fa:d.q_fa.trim(),q_sv:d.q_sv.trim(),opts:o,multi:d.multi,named:d.named,closes:c}},"form",function(r){if(r.ok){S.form=false;if(!opt.section)S.tab=""}else S.msg.form=r.error==="forbidden"?T("شما برای این بخش اجازه ندارید.","Du har inte behörighet för den delen."):T("ذخیره نشد؛ دوباره امتحان کنید.","Kunde inte spara; försök igen.")})}
   var id=f.closest(".hp-card").dataset.id,p=S.polls.filter(function(x){return x.id===id})[0],ch=Array.prototype.filter.call(f.querySelectorAll(".hp-opt input"),function(i){return i.checked}).map(function(i){return+i.value});
   S.pick[id]=ch;S.msg[id]="";if(!ch.length){S.msg[id]=T("یک گزینه را انتخاب کنید.","Välj ett alternativ.");return draw()}
   var ci=f.elements.code,ni=f.elements.nm;if(ni){var v=ni.value.replace(/\s+/g," ").trim();if(!v)return;set("hp-name",v)}
@@ -103,6 +113,6 @@ function mount(root,opt){opt=opt||{};
   else if(a==="del"&&confirm(T("این همه‌پرسی با همهٔ رأی‌هایش پاک شود؟","Ta bort omröstningen med alla röster?")))call({kind:"hpdel",id:id},id)});
  root.addEventListener("change",function(e){var c=e.target.closest(".hp-vf");if(c){var k=c.closest(".hp-card").dataset.id;S.pick[k]=Array.prototype.filter.call(c.querySelectorAll(".hp-opt input"),function(i){return i.checked}).map(function(i){return+i.value})}});
  draw();call({kind:"hp"});
- return{redraw:function(){keep();draw()},reload:function(){return call({kind:"hp"})},admin:function(a){S.admin=a;S.form=false;call({kind:"hp"})}}}
-window.Hamepors={mount:mount,sections:SEC,demoCode:DEMO_CODE,resetDemo:function(){["hp-demo","hp-code","hp-name","hp-tok"].forEach(function(k){set(k,"")})}};
+ return{redraw:function(){keep();draw()},reload:function(){if(!busy())return call({kind:"hp"})},admin:function(a){S.admin=a;S.form=false;call({kind:"hp"})}}}
+window.Hamepors={mount:mount,live:live,sections:SEC,demoCode:DEMO_CODE,resetDemo:function(){["hp-demo","hp-code","hp-name","hp-tok"].forEach(function(k){set(k,"")})}};
 })();
