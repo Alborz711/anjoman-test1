@@ -46,3 +46,7 @@
 .hp-oi+.hp-oi{margin-top:12px}
 .hp-hint{display:block;font-weight:400;font-size:13.5px;color:var(--hps)}
 .hp-sec{font:400 27px/1.4 "Lalezar","Vazirmatn",sans-serif;margin:4px 0 10px}
+
+.hp-quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.hp-quick button{font:inherit;font-size:.9rem;min-height:40px;padding:4px 14px;border:1px solid #2a8c8c66;border-radius:999px;background:#fff;color:#16304a;cursor:pointer}
+.hp-quick button:focus-visible{outline:3px solid #e8b030;outline-offset:2px}
