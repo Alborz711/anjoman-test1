@@ -22,10 +22,11 @@ body{font-family:"Vazirmatn",system-ui,sans-serif;color:#1d3340;line-height:1.8;
 .lang{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.8)}
 .lang button{font:inherit;font-size:13px;border:0;border-radius:999px;padding:4px 12px;cursor:pointer;background:transparent;color:#4b6472}
 .lang button.on{background:#1f7474;color:#fff}
-.ban{border-radius:22px;padding:30px 18px 26px;text-align:center;color:#fff;margin-bottom:16px;background:radial-gradient(circle at 85% 10%,#8d4fc9 0,transparent 52%),radial-gradient(circle at 8% 95%,#0f7f7c 0,transparent 55%),#1d1650;box-shadow:0 10px 30px rgba(29,51,64,.22)}
-.ban h1{font:400 clamp(36px,10vw,58px)/1.25 "Lalezar",sans-serif;margin:0}
-html[lang=sv] .ban h1{font-size:clamp(26px,8vw,50px)}
-.ban p{margin:2px 0 0;font-size:16px}
+.ban{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/9;text-align:center;color:#fff;margin-bottom:16px;padding:3.2% 14px 0;background:#1d1650 url(banner-960.webp) center/cover no-repeat;box-shadow:0 10px 30px rgba(29,51,64,.25)}
+@media (min-width:600px){.ban{background-image:url(banner.webp)}}
+.ban h1{font:400 clamp(30px,8.6vw,62px)/1.2 "Lalezar",sans-serif;margin:0;text-shadow:0 2px 12px rgba(10,5,50,.7)}
+html[lang=sv] .ban h1{font-size:clamp(25px,7vw,52px)}
+.lead{margin:0 0 14px;text-align:center;font-weight:700;font-size:17px}
 .demo{border:2px dashed #8a7a3a;background:#fffbe9;border-radius:18px;padding:12px 16px;margin-bottom:16px;font-size:15px}
 .demo p{margin:0 0 8px}.demo div{display:flex;flex-wrap:wrap;gap:8px}
 .demo button{font:inherit;font-weight:700;font-size:14px;min-height:42px;border-radius:12px;border:1px solid #b8a558;background:#fff;color:#3d3510;padding:4px 14px;cursor:pointer}
@@ -36,7 +37,8 @@ html[lang=sv] .ban h1{font-size:clamp(26px,8vw,50px)}
 <div class="wrap">
  <div class="top"><a class="bzg" href="../index.html">بازگشت به صفحهٔ اصلی</a>
   <div class="lang" role="group" aria-label="زبان / Språk"><button type="button" class="on" data-l="fa">فارسی</button><button type="button" data-l="sv">Svenska</button></div></div>
- <header class="ban"><h1 data-fa="همه‌پرسی هموندان" data-sv="Medlemsomröstning">همه‌پرسی هموندان</h1><p data-fa="رأی بدهید و نتیجه را همان‌جا ببینید." data-sv="Rösta och se resultatet direkt.">رأی بدهید و نتیجه را همان‌جا ببینید.</p></header>
+ <header class="ban"><h1 data-fa="همه‌پرسی هموندان" data-sv="Medlemsomröstning">همه‌پرسی هموندان</h1></header>
+ <p class="lead" data-fa="رأی بدهید و نتیجه را همان‌جا ببینید." data-sv="Rösta och se resultatet direkt.">رأی بدهید و نتیجه را همان‌جا ببینید.</p>
  <section class="demo" id="demo"><p data-fa="پیش‌نمایش: همه‌پرسی‌ها نمونه‌اند و رأی‌ها فقط در همین گوشی می‌مانند. کد آزمایشی هموندان: 1234" data-sv="Förhandsvisning: omröstningarna är exempel och rösterna sparas bara i den här telefonen. Medlemskod för test: 1234">پیش‌نمایش: همه‌پرسی‌ها نمونه‌اند و رأی‌ها فقط در همین گوشی می‌مانند. کد آزمایشی هموندان: 1234</p>
   <div role="group" aria-label="نما / Vy"><button type="button" data-v="m" aria-pressed="true" data-fa="نمای هموند" data-sv="Som medlem">نمای هموند</button><button type="button" data-v="v" aria-pressed="false" data-fa="نمای سرگروه والیبال" data-sv="Som volleybollansvarig">نمای سرگروه والیبال</button><button type="button" data-v="a" aria-pressed="false" data-fa="نمای مدیر اصلی" data-sv="Som huvudadmin">نمای مدیر اصلی</button><button type="button" data-v="r" data-fa="از نو" data-sv="Börja om">از نو</button></div></section>
  <main id="hp"></main>
