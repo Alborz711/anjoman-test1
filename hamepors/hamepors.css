@@ -1,0 +1,46 @@
+/* همه‌پرسی — همهٔ بخش‌های سایت از همین یک فایل استفاده می‌کنند */
+.hp{--hpi:#1d3340;--hps:#4b6472;--hpc:#2a8c8c;font-family:"Vazirmatn",system-ui,sans-serif;color:var(--hpi);line-height:1.8;text-align:start}
+.hp *{box-sizing:border-box}
+.hp button,.hp input,.hp select{font:inherit;color:inherit}
+.hp button{cursor:pointer}
+.hp :focus-visible{outline:3px solid #f0b429;outline-offset:2px}
+.hp-tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin}
+.hp-tabs button{flex:none;border:1px solid rgba(255,255,255,.85);border-radius:999px;padding:6px 16px;min-height:42px;background:rgba(255,255,255,.55);backdrop-filter:blur(10px);font-weight:700;font-size:15px}
+.hp-tabs button[aria-pressed=true]{background:var(--c,#2a8c8c);color:#fff;border-color:transparent}
+.hp-box,.hp-card{position:relative;border-radius:22px;padding:18px;margin:0 0 16px;border:1.5px solid transparent;
+ background:linear-gradient(140deg,rgba(255,255,255,.86),rgba(255,255,255,.62)) padding-box,linear-gradient(135deg,var(--c,#2a8c8c),color-mix(in srgb,var(--c,#2a8c8c) 35%,#fff)) border-box;
+ box-shadow:0 10px 26px color-mix(in srgb,var(--c,#2a8c8c) 20%,transparent),inset 0 1px 0 #fff}
+.hp-head{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.hp-tag{font-size:13px;font-weight:700;border-radius:999px;padding:1px 12px;background:color-mix(in srgb,var(--c) 13%,#fff);color:color-mix(in srgb,var(--c) 62%,#000)}
+.hp-tag.sec{background:color-mix(in srgb,var(--c) 82%,#000);color:#fff}
+.hp-card h3{font:400 25px/1.45 "Lalezar","Vazirmatn",sans-serif;margin:2px 0 4px;overflow-wrap:anywhere}
+.hp-sub{margin:0 0 12px;font-size:14.5px;color:var(--hps)}
+.hp-opts{display:grid;gap:9px;margin:0;padding:0;border:0;min-width:0}
+.hp-opt{display:flex;align-items:center;gap:12px;min-height:50px;padding:8px 14px;border-radius:15px;border:2px solid color-mix(in srgb,var(--c) 28%,#fff);background:rgba(255,255,255,.8);cursor:pointer;font-weight:700;overflow-wrap:anywhere}
+.hp-opt:has(input:checked){border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff)}
+.hp-opt input{flex:none;width:21px;height:21px;accent-color:var(--c);margin:0}
+.hp-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.hp-btn{border:0;border-radius:14px;min-height:48px;padding:8px 24px;color:#fff;font:400 20px/1.4 "Lalezar","Vazirmatn",sans-serif;background:linear-gradient(180deg,color-mix(in srgb,var(--c,#2a8c8c) 80%,#fff 0%),color-mix(in srgb,var(--c,#2a8c8c) 74%,#000));box-shadow:0 6px 16px color-mix(in srgb,var(--c,#2a8c8c) 35%,transparent),inset 0 1px 0 rgba(255,255,255,.5)}
+.hp button.hp-btn{color:#fff;font:400 20px/1.4 "Lalezar","Vazirmatn",sans-serif}
+.hp-btn:disabled{opacity:.55;cursor:default}
+.hp button.hp-lite{background:none;border:0;padding:8px 6px;min-height:44px;color:#1b5f74;text-decoration:underline;font-weight:700}
+.hp button.hp-lite.bad{color:#b3261e}
+.hp-res{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.hp-rl{display:flex;justify-content:space-between;gap:12px;font-weight:700}
+.hp-rl span:first-child{overflow-wrap:anywhere}.hp-rl span:last-child{flex:none}
+.hp-bar{height:14px;border-radius:99px;background:color-mix(in srgb,var(--c) 14%,#fff);overflow:hidden;margin-top:3px}
+.hp-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 60%,#fff))}
+.hp-mine{font-size:13px;color:color-mix(in srgb,var(--c) 62%,#000)}
+.hp-names{margin:4px 0 0;font-size:14px;color:var(--hps);overflow-wrap:anywhere}
+.hp-msg{margin:10px 0 0;font-weight:700;color:#b3261e}.hp-msg.ok{color:#17624b}
+.hp-empty{text-align:center;padding:26px 10px;color:var(--hps)}
+.hp-f{display:grid;gap:12px;margin-top:8px}
+.hp-f label,.hp-f .lb{display:block;font-weight:700;font-size:15px}
+.hp-f input:not([type=radio]):not([type=checkbox]),.hp-f select{width:100%;min-height:46px;border-radius:12px;border:1px solid #9fb3bd;background:#fff;padding:6px 12px;margin-top:3px;font-weight:400}
+.hp-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hp-oi{display:flex;gap:6px;align-items:center}.hp-oi button{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid #d9b3b0;background:#fff;color:#b3261e;font-size:22px;line-height:1;margin-top:3px}
+.hp-ch{display:flex;flex-wrap:wrap;gap:6px 18px}.hp-ch label{display:flex;gap:7px;align-items:center;font-weight:400;min-height:40px}.hp-ch input{width:20px;height:20px;accent-color:#2a8c8c}
+.hp-box h2{font:400 25px/1.4 "Lalezar","Vazirmatn",sans-serif;margin:0 0 4px}
+.hp-manage{border-top:1px dashed color-mix(in srgb,var(--c) 45%,#fff);margin-top:14px;padding-top:4px}
+@media (max-width:480px){.hp-two{grid-template-columns:1fr}}
+.hp-oi+.hp-oi{margin-top:12px}
