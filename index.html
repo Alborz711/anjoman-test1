@@ -1881,7 +1881,7 @@ addEventListener("hashchange",go);go();
   <label><span data-fa="ایمیل (e-post)" data-sv="E-post">ایمیل (e-post)</span><input name="email" type="email" required autocomplete="email"></label>
   <div class="chks">
   <label class="chk"><input type="checkbox" name="read_statutes" value="ja" required><span><span data-fa="مطالعهٔ بنیادنامهٔ انجمن" data-sv="Jag har läst föreningens stadgar">مطالعهٔ بنیادنامهٔ انجمن</span> <a class="dlink" href="#p-stadgar-fa" data-fa="(خواندن)" data-sv="(läs)">(خواندن)</a></span></label>
-  <label class="chk"><input type="checkbox" name="paid_swish" value="ja" required><span><span data-fa="پرداخت سهم هموندی به بهای ۱۲۰ کرون به شمارهٔ Swish" data-sv="Jag har betalat medlemsavgiften 120 kr till Swish">پرداخت سهم هموندی به بهای ۱۲۰ کرون به شمارهٔ Swish</span> <b dir="ltr" class="swn">1230596668<img class="swi" src="tasvir/swish-icon.webp" alt="Swish" width="20" height="20"></b></span></label>
+  <label class="chk"><input type="checkbox" name="paid_swish" value="ja" required><span><span data-fa="پرداخت سهم هموندی به بهای ۲۰۰ کرون به شمارهٔ Swish" data-sv="Jag har betalat medlemsavgiften 200 kr till Swish">پرداخت سهم هموندی به بهای ۲۰۰ کرون به شمارهٔ Swish</span> <b dir="ltr" class="swn">1230596668<img class="swi" src="tasvir/swish-icon.webp" alt="Swish" width="20" height="20"></b></span></label>
   <a class="btn swishbtn" id="swishbtn" hidden href="#" data-fa="پرداخت با Swish" data-sv="Betala med Swish">پرداخت با Swish</a>
   <label class="chk"><input type="checkbox" name="gdpr_consent" value="ja" required><span><span data-fa="با رضایت خود می‌پذیرم که نام، نشانی، شماره تلفن و آدرس ایمیلم تنها برای انجام کارهای انجمن، از جمله فهرست هموندان، آگاهی‌رسانی و هماهنگی امور انجمن، نگهداری و استفاده شود. این داده‌ها در اختیار دیگران قرار نخواهد گرفت و هر زمان بخواهم، می‌توانم درخواست پاک‌کردن آن‌ها را بدهم." data-sv="Jag godkänner frivilligt att mitt namn, min adress, mitt telefonnummer och min e-postadress sparas och används endast för föreningens verksamhet, bland annat medlemsregister, information och samordning av föreningens angelägenheter. Uppgifterna lämnas inte ut till andra, och jag kan när som helst begära att de raderas.">با رضایت خود می‌پذیرم که نام، نشانی، شماره تلفن و آدرس ایمیلم تنها برای انجام کارهای انجمن، از جمله فهرست هموندان، آگاهی‌رسانی و هماهنگی امور انجمن، نگهداری و استفاده شود. این داده‌ها در اختیار دیگران قرار نخواهد گرفت و هر زمان بخواهم، می‌توانم درخواست پاک‌کردن آن‌ها را بدهم.</span></span></label>
   <p class="clar"><b data-fa="روشنگری: پرداخت هزینهٔ هموندی، به‌منزلهٔ پذیرش و پایبندی به بندهای بنیادنامهٔ انجمن است." data-sv="Förtydligande: Betalning av medlemsavgiften innebär att man godkänner och förbinder sig att följa föreningens stadgar.">روشنگری: پرداخت هزینهٔ هموندی، به‌منزلهٔ پذیرش و پایبندی به بندهای بنیادنامهٔ انجمن است.</b></p>
@@ -2320,7 +2320,7 @@ route();
  fr.addEventListener("touchend",function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40){go(i+(dx<0?1:-1));restart()}},{passive:true});
  restart()})();
 /* payments: Swish button (mobile only) */
-var SWISH_NUMBER="1230596668",SWISH_AMOUNT="120";
+var SWISH_NUMBER="1230596668",SWISH_AMOUNT="200";
 (function(){var b=document.getElementById("swishbtn");if(!/Android|iPhone|iPad/i.test(navigator.userAgent))return;b.hidden=false;
  b.href="swish://payment?data="+encodeURIComponent(JSON.stringify({version:1,payee:{value:SWISH_NUMBER,editable:false},amount:{value:SWISH_AMOUNT,editable:false},message:{value:"Medlemsavgift",editable:false}}))})();
 /* فوتر: زدن روی شمارهٔ Swish در گوشی برنامه را با شمارهٔ انجمن و مبلغ باز (دلخواه پرداخت‌کننده) باز می‌کند */
@@ -3057,7 +3057,7 @@ return{html:html,mount:mount,_B:BEYTS}})();
 function tx(fa,sv,tag){tag=tag||"span";return '<'+tag+' data-fa="'+fa+'" data-sv="'+sv+'">'+(lang==="fa"?fa:sv)+'</'+tag+'>'}
 function joinBox(){return '<div class="join jbox">'+tx("هموندی در انجمن","Bli medlem","h2")+
  '<p>'+tx("با هموند شدن، در برنامه‌ها، جشن‌ها و تصمیم‌گیری‌های انجمن همراه ما هستید.","Som medlem är du med i föreningens program, fester och beslut.")+'</p>'+
- '<ul class="jlist"><li>'+tx("سهم هموندی: ۱۲۰ کرون، پرداخت با Swish","Medlemsavgift: 120 kr, betalas med Swish")+'</li>'+
+ '<ul class="jlist"><li>'+tx("سهم هموندی: ۲۰۰ کرون، پرداخت با Swish","Medlemsavgift: 200 kr, betalas med Swish")+'</li>'+
  '<li>'+tx("پیش از نام‌نویسی، بنیادنامهٔ انجمن را بخوانید:","Läs föreningens stadgar innan du ansöker:")+' <a href="#p-stadgar-fa">'+tx("ترجمهٔ فارسی","Persisk översättning")+'</a> · <a href="#p-stadgar-sv">'+tx("متن سوئدی","Svensk text")+'</a></li>'+
  '<li>'+tx("داده‌های شما فقط برای کارهای انجمن نگهداری می‌شود.","Dina uppgifter används endast för föreningens verksamhet.")+'</li></ul>'+
  '<button type="button" class="btn mem" style="background:var(--saffron);color:#1b1b1b">'+tx("می‌خواهم هموند شوم","Jag vill bli medlem")+'</button></div>'}
