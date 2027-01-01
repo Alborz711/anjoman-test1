@@ -12,10 +12,13 @@ var DEMO_CODE="1234";
 var CC="#a8327e";
 function cut(q){var m=/^(.*?)\s*‖\s*([\s\S]*)$/.exec(q||"");return m?[m[1].trim(),m[2].trim()]:["",(q||"").trim()]}
 function join(t,q){t=t.replace(/‖/g," ").trim();q=q.replace(/‖/g," ").trim();return t?t+" ‖ "+q:q}
+/* شکل‌های دیگر نام بخش‌ها (بی‌فاصله و بی‌نیم‌فاصله) */
+var ALT={pingpong:["پینگپونگ","پینگپنگ","تنیسرویمیز","pingpong","pingis"],volleyball:["والیبال","volleyball","volleyboll"],badminton:["بدمینتون","بدمینگتون"],fest:["جشن","fest"],lit:["ادبی","ادبیات","شعر","litteratur","poesi"],games:["رومیزی","شطرنج","تختهنرد","sällskapsspel","schack"],talk:["سخنرانی","föredrag"],film:["فیلم","سینما","film"],music:["موسیقی","موزیک","کنسرت","musik","konsert"]};
 function head(p){var a=cut(p.q_fa)[0],b=cut(p.q_sv)[0];return a||b?[a||b,b||a]:null}
 function sec(k){return SEC.filter(function(s){return s[0]===k})[0]||SEC[0]}
 function fa(){return document.documentElement.lang!=="sv"}
 function T(a,b){return fa()?a:b}
+function title(p){var t=head(p);if(t)return t;t=sec(p.section);return[t[1],t[2]]}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function num(n){return fa()?String(n).replace(/\d/g,function(d){return"۰۱۲۳۴۵۶۷۸۹"[d]}):String(n)}
 function en(s){return String(s).replace(/[۰-۹]/g,function(d){return"۰۱۲۳۴۵۶۷۸۹".indexOf(d)}).replace(/[٠-٩]/g,function(d){return"٠١٢٣٤٥٦٧٨٩".indexOf(d)})}
@@ -77,7 +80,6 @@ function mount(root,opt){opt=opt||{};
   return '<form class="hp-box hp-new" novalidate><h2>'+T("همه‌پرسی تازه","Ny omröstning")+'</h2><div class="hp-f">'+
    /* بخش: متن آزاد؛ دکمه‌ها فقط برای پر کردن سریع‌اند */
    '<div class="hp-two"><label>'+T("برای کدام بخش؟ (هر چه می‌خواهید بنویسید)","För vad? (skriv vad du vill)")+'<input name="t_fa" dir="auto" maxlength="40" autocomplete="off" placeholder="'+T("مثلاً گردش علمی، پیک‌نیک، والیبال","t.ex. Utflykt, Picknick, Volleyboll")+'" value="'+esc(f.t_fa)+'"></label><label>'+T("همان به سوئدی (دلخواه)","Samma på svenska (valfritt)")+'<input name="t_sv" dir="ltr" lang="sv" maxlength="40" autocomplete="off" placeholder="t.ex. Studieutflykt" value="'+esc(f.t_sv)+'"></label></div>'+
-   '<div><span class="hp-hint">'+T("یا یکی را بزنید تا خودش نوشته شود:","Eller tryck för att fylla i:")+'</span><div class="hp-quick">'+d.map(function(s){return '<button type="button" data-q="'+s[0]+'">'+esc(T(s[1],s[2]))+'</button>'}).join("")+'</div></div>'+
    '<div class="hp-two"><label>'+T("پرسش به فارسی","Fråga på persiska")+'<input name="q_fa" dir="rtl" maxlength="150" value="'+esc(f.q_fa)+'"></label><label>'+T("پرسش به سوئدی (دلخواه)","Fråga på svenska (valfritt)")+'<input name="q_sv" dir="ltr" lang="sv" maxlength="150" value="'+esc(f.q_sv)+'"></label></div>'+
    '<div><span class="lb">'+T("گزینه‌ها","Alternativ")+'</span>'+f.opts.map(function(o,i){return '<div class="hp-oi"><div class="hp-two" style="flex:1"><input data-o="'+i+'" data-l="0" dir="rtl" maxlength="120" placeholder="'+T("گزینهٔ ","Alternativ ")+num(i+1)+'" aria-label="'+T("گزینهٔ ","Alternativ ")+num(i+1)+T(" به فارسی"," på persiska")+'" value="'+esc(o[0])+'"><input data-o="'+i+'" data-l="1" dir="ltr" lang="sv" maxlength="120" placeholder="Svenska" aria-label="'+T("گزینهٔ ","Alternativ ")+num(i+1)+T(" به سوئدی"," på svenska")+'" value="'+esc(o[1])+'"></div>'+(f.opts.length>2?'<button type="button" data-rm="'+i+'" aria-label="'+T("برداشتن گزینهٔ ","Ta bort alternativ ")+num(i+1)+'">×</button>':"")+'</div>'}).join("")+
    (f.opts.length<8?'<button type="button" class="hp-lite" data-a="add">'+T("افزودن گزینه","Lägg till alternativ")+'</button>':"")+'</div>'+
@@ -88,18 +90,19 @@ function mount(root,opt){opt=opt||{};
    '<div class="hp-row"><button class="hp-btn" type="submit">'+T("گذاشتن در سایت","Publicera")+'</button><button type="button" class="hp-lite" data-a="cancel">'+T("بازگشت","Avbryt")+'</button></div></form>'}
  /* متن آزاد → بخش سایت: نام دقیق بخش، یا نام بخش درون متن («پیک‌نیک والیبال»)، وگرنه نخستین بخش مجاز */
  function norm(x){return String(x||"").replace(/[\u200c\s]+/g,"").replace(/ي/g,"ی").replace(/ك/g,"ک").replace(/هٔ|ۀ/g,"ه").toLowerCase()}
- function where(a,b){var w=[norm(a),norm(b)].filter(Boolean),ex=SEC.filter(function(s){return w.some(function(x){return x===norm(s[1])||x===norm(s[2])})})[0];
-  if(ex&&w.every(function(x){return x===norm(ex[1])||x===norm(ex[2])}))return{k:ex[0],plain:true};
-  var ok=SEC.filter(function(s){return may(s[0])}),inn=ok.filter(function(s){return w.some(function(x){return x.indexOf(norm(s[1]))>=0||x.indexOf(norm(s[2]))>=0})})[0];
-  return{k:(inn||ok[0])[0],plain:false}}
+ function where(a,b){var w=[norm(a),norm(b)].filter(Boolean),names=function(s){return[norm(s[1]),norm(s[2])].concat(ALT[s[0]]||[])},
+   any=function(l,f){return l.filter(function(s){return w.some(function(x){return names(s).some(function(y){return f(x,y)})})})[0]},
+   ex=any(SEC,function(x,y){return x===y}),ok=SEC.filter(function(s){return may(s[0])}),hit=ex||any(ok,function(x,y){return x.indexOf(y)>=0})||ok[0];
+  return{k:hit[0],plain:!!ex&&w.every(function(x){return x===norm(ex[1])||x===norm(ex[2])})}}
  function keep(){var f=root.querySelector(".hp-new");if(!f)return;var d=S.fd,e=f.elements;d.t_fa=e.t_fa.value;d.t_sv=e.t_sv.value;d.q_fa=e.q_fa.value;d.q_sv=e.q_sv.value;d.day=e.day.value;d.time=e.time.value;d.named=e.named.value==="1";d.multi=e.multi.checked;f.querySelectorAll("[data-o]").forEach(function(i){d.opts[+i.dataset.o][+i.dataset.l]=i.value})}
- function draw(){var h="",P=S.polls,own=[];(P||[]).forEach(function(p){var t=head(p);if(t&&!own.some(function(x){return x[0]===t[0]}))own.push(t)});if(S.tab.indexOf("t:")===0&&!own.some(function(x){return"t:"+x[0]===S.tab}))S.tab="";
-  if(!opt.section)h+='<div class="hp-tabs" role="group" aria-label="'+T("بخش‌ها","Delar")+'"><button type="button" data-t="" aria-pressed="'+!S.tab+'" style="--c:#16304a">'+T("همه","Alla")+'</button>'+SEC.map(function(s){return '<button type="button" data-t="'+s[0]+'" aria-pressed="'+(S.tab===s[0])+'" style="--c:color-mix(in srgb,'+s[3]+' 82%,#000)">'+esc(T(s[1],s[2]))+'</button>'}).join("")+own.map(function(t){return '<button type="button" data-t="t:'+esc(t[0])+'" aria-pressed="'+(S.tab==="t:"+t[0])+'" style="--c:'+CC+'">'+esc(T(t[0],t[1]))+'</button>'}).join("")+'</div>';
+ function draw(){var h="",P=S.polls,own=[];(P||[]).forEach(function(p){var t=title(p);if(!own.some(function(x){return x[0]===t[0]}))own.push(t)});if(!opt.section&&S.tab&&!own.some(function(x){return x[0]===S.tab}))S.tab="";
+  /* دکمه‌های جداکننده فقط از عنوان همه‌پرسی‌های موجود ساخته می‌شوند */
+  if(!opt.section&&own.length>1)h+='<div class="hp-tabs" role="group" aria-label="'+T("عنوان‌ها","Rubriker")+'">'+[["","همه","Alla"]].concat(own.map(function(t){return[t[0],t[0],t[1]]})).map(function(t){return '<button type="button" data-t="'+esc(t[0])+'" aria-pressed="'+(S.tab===t[0])+'" style="--c:#16304a">'+esc(T(t[1],t[2]))+'</button>'}).join("")+'</div>';
   if(S.admin&&SEC.some(function(s){return may(s[0])}))h+=S.form?form():'<div class="hp-box"><h2>'+T("بخش سرگروه","För ansvariga")+'</h2><p class="hp-sub">'+T("همه‌پرسی تازه بسازید یا همه‌پرسی‌های پایین را ببندید و پاک کنید.","Skapa en ny omröstning eller avsluta och ta bort dem nedan.")+'</p><button type="button" class="hp-btn" data-a="new">'+T("همه‌پرسی تازه","Ny omröstning")+'</button>'+(S.msg.done?'<p class="hp-msg ok" role="status">'+esc(S.msg.done)+'</p>':"")+'</div>';
   if(S.msg.top)h+='<p class="hp-msg" role="alert">'+esc(S.msg.top)+'</p>';
   if(!P&&S.msg.top);else if(!P)h+='<p class="hp-empty">'+T("در حال بارگذاری…","Laddar…")+'</p>';
-  else{var L=P.filter(function(p){return !S.tab||(S.tab.indexOf("t:")===0?(head(p)||[])[0]===S.tab.slice(2):p.section===S.tab)}),n=Date.now();L.sort(function(a,b){var x=a.closes<=n,y=b.closes<=n;return x-y||(x?b.closes-a.closes:a.closes-b.closes)});
-   h+=L.length?L.map(card).join(""):'<p class="hp-empty">'+T("اکنون همه‌پرسی‌ای در این بخش نیست.","Just nu finns ingen omröstning här.")+'</p>'}
+  else{var L=P.filter(function(p){return !S.tab||(opt.section?p.section:title(p)[0])===S.tab}),n=Date.now();L.sort(function(a,b){var x=a.closes<=n,y=b.closes<=n;return x-y||(x?b.closes-a.closes:a.closes-b.closes)});
+   h+=L.length?L.map(card).join(""):'<p class="hp-empty">'+T("اکنون همه‌پرسی‌ای در سایت نیست.","Just nu finns ingen omröstning.")+'</p>'}
   if(opt.quiet)h=P&&L&&L.length?'<h2 class="hp-sec">'+T("همه‌پرسی","Omröstning")+'</h2>'+L.map(card).join(""):"";
   var tb=root.querySelector(".hp-tabs"),sx=tb?tb.scrollLeft:0;root.innerHTML=h;tb=root.querySelector(".hp-tabs");if(tb)tb.scrollLeft=sx}
  root.addEventListener("submit",function(e){e.preventDefault();var f=e.target;
@@ -117,10 +120,9 @@ function mount(root,opt){opt=opt||{};
   else vote()});
  root.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var c=b.closest(".hp-card"),id=c&&c.dataset.id,a=b.dataset.a;
   if(b.dataset.t!==undefined){keep();S.tab=b.dataset.t;draw()}
-  else if(b.dataset.q){var qs=sec(b.dataset.q),qf=b.closest("form").elements;qf.t_fa.value=qs[1];qf.t_sv.value=qs[2];keep()}
   else if(b.dataset.rm){keep();S.fd.opts.splice(+b.dataset.rm,1);draw()}
   else if(a==="add"){keep();S.fd.opts.push(["",""]);draw();var i=root.querySelectorAll('.hp-new [data-l="0"]');i[i.length-1].focus()}
-  else if(a==="new"){var t=new Date(Date.now()+7*D),z=function(x){return String(x).padStart(2,"0")},m=S.tab&&S.tab.indexOf("t:")!==0&&may(S.tab)?sec(S.tab):["","",""];S.fd={t_fa:m[1],t_sv:m[2],q_fa:"",q_sv:"",opts:[["",""],["",""]],day:t.getFullYear()+"-"+z(t.getMonth()+1)+"-"+z(t.getDate()),time:"20:00",named:false,multi:false};S.msg.form=S.msg.done="";S.form=true;draw();root.querySelector(".hp-new [name=t_fa]").focus()}
+  else if(a==="new"){var t=new Date(Date.now()+7*D),z=function(x){return String(x).padStart(2,"0")};S.fd={t_fa:"",t_sv:"",q_fa:"",q_sv:"",opts:[["",""],["",""]],day:t.getFullYear()+"-"+z(t.getMonth()+1)+"-"+z(t.getDate()),time:"20:00",named:false,multi:false};S.msg.form=S.msg.done="";S.form=true;draw();root.querySelector(".hp-new [name=t_fa]").focus()}
   else if(a==="cancel"){S.form=false;draw()}
   else if(a==="edit"){S.edit[id]=1;S.msg[id]="";draw()}
   else if(a==="back"){delete S.edit[id];delete S.pick[id];draw()}
@@ -129,5 +131,5 @@ function mount(root,opt){opt=opt||{};
  root.addEventListener("change",function(e){var c=e.target.closest(".hp-vf");if(c){var k=c.closest(".hp-card").dataset.id;S.pick[k]=Array.prototype.filter.call(c.querySelectorAll(".hp-opt input"),function(i){return i.checked}).map(function(i){return+i.value})}});
  draw();call({kind:"hp"});
  return{redraw:function(){keep();draw()},reload:function(){if(!busy())return call({kind:"hp"})},admin:function(a){S.admin=a;S.form=false;call({kind:"hp"})}}}
-window.Hamepors={mount:mount,live:live,sections:SEC,demoCode:DEMO_CODE,resetDemo:function(){["hp-demo","hp-code","hp-name","hp-tok"].forEach(function(k){set(k,"")})}};
+window.Hamepors={mount:mount,live:live,title:title,sections:SEC,demoCode:DEMO_CODE,resetDemo:function(){["hp-demo","hp-code","hp-name","hp-tok"].forEach(function(k){set(k,"")})}};
 })();

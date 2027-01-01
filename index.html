@@ -161,7 +161,7 @@ a.fdoc.wait{opacity:.5;border-style:dashed;pointer-events:none}
 .hph{display:flex;flex-direction:column;align-items:center;justify-content:space-between;aspect-ratio:2/1;max-height:420px;width:100%;border-radius:20px;overflow:hidden;margin:0 0 22px;padding:10px 14px 12px;text-decoration:none;color:#fff;background:#1d1650 url(hamepors/banner.webp) center 12%/cover no-repeat;box-shadow:0 8px 24px #1d165055}
 .hph b{font:400 clamp(27px,6.4vw,54px)/1.2 "Lalezar",LalezarLat,sans-serif;text-shadow:0 2px 12px #0a0532cc}
 html[lang=sv] .hph b{font-size:clamp(23px,5.4vw,46px)}
-.hph #hphn{background:#ffd84d;color:#2b1a55;font-weight:700;border-radius:12px;padding:6px 18px;box-shadow:0 4px 14px #0006}
+.hph #hphn{background:#ffd84d;color:#2b1a55;font-weight:700;border-radius:12px;padding:6px 18px;box-shadow:0 4px 14px #0006;max-width:100%;text-align:center;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
 .hph:hover{filter:brightness(1.06)}.hph:focus-visible{outline:3px solid #ffd84d;outline-offset:3px}
 #hpsec.none{display:none}
 #hpsec:not(:empty){margin:6px 0 26px}
@@ -3519,15 +3519,17 @@ lb.onclick=function(e){if(e.target===lb)lb.hidden=true};
 document.addEventListener("keydown",function(e){if(lb.hidden)return;if(e.key==="Escape")lb.hidden=true;var r=document.documentElement.dir==="rtl";if(e.key==="ArrowLeft")show(i+(r?1:-1));if(e.key==="ArrowRight")show(i+(r?-1:1))});
 })();
 </script>
-<link rel="stylesheet" href="hamepors/hamepors.css?v=4">
-<script src="hamepors/hamepors.js?v=4"></script>
+<link rel="stylesheet" href="hamepors/hamepors.css?v=5">
+<script src="hamepors/hamepors.js?v=5"></script>
 <script>
-/* همه‌پرسی: شمار همه‌پرسی‌های باز روی کارت صفحهٔ اصلی + همه‌پرسی هر بخش در صفحهٔ خودش */
+/* همه‌پرسی: عنوان همه‌پرسی‌های باز روی کارت صفحهٔ اصلی + همه‌پرسی هر بخش در صفحهٔ خودش */
 (function(){if(!DATA_URL)return;
  var SECP={"p-sport-0":"pingpong","p-sport-1":"volleyball","p-sport-2":"badminton","p-talk":"talk","p-film":"film"},api=Hamepors.live(DATA_URL),box=document.getElementById("hpsec"),n=document.getElementById("hphn"),cur="",m=null;
  function secOfPage(h){var x=/^p-(fest|lit|games|music)(-\d+)?$/.exec(h);return SECP[h]||(x?x[1]:"")}
- function count(){var c=(api.cache()||[]).filter(function(p){return p.closes>Date.now()}).length,f=String(c).replace(/\d/g,function(d){return"۰۱۲۳۴۵۶۷۸۹"[d]});
-  n.setAttribute("data-fa",c?f+" همه‌پرسی باز: رأی بدهید":"رأی بدهید و نتیجه را ببینید");n.setAttribute("data-sv",c?c+(c>1?" öppna omröstningar":" öppen omröstning")+": rösta":"Rösta och se resultatet");n.textContent=n.getAttribute(lang==="fa"?"data-fa":"data-sv")}
+ /* عنوان همه‌پرسی‌های باز (تا سه تا) روی کارت */
+ function count(){var L=[];(api.cache()||[]).filter(function(p){return p.closes>Date.now()}).sort(function(a,b){return a.closes-b.closes}).forEach(function(p){var t=Hamepors.title(p);if(!L.some(function(x){return x[0]===t[0]}))L.push(t)});
+  var k=L.length-3,j=function(i,sep){return L.slice(0,3).map(function(x){return x[i]}).join(sep)},f=String(k).replace(/\d/g,function(d){return"۰۱۲۳۴۵۶۷۸۹"[d]});
+  n.setAttribute("data-fa",L.length?"رأی بدهید: "+j(0,"، ")+(k>0?" و "+f+" عنوان دیگر":""):"رأی بدهید و نتیجه را ببینید");n.setAttribute("data-sv",L.length?"Rösta: "+j(1,", ")+(k>0?" och "+k+" till":""):"Rösta och se resultatet");n.textContent=n.getAttribute(lang==="fa"?"data-fa":"data-sv")}
  function page(){var s=secOfPage(location.hash.slice(1));if(s===cur)return;cur=s;m=null;var d=document.createElement("div");box.textContent="";if(!s)return;box.appendChild(d);m=Hamepors.mount(d,{section:s,quiet:true,api:api})}
  window.addEventListener("hashchange",page);page();count();
  setTimeout(function(){api({kind:"hp"}).then(count,function(){})},2500);
