@@ -70,6 +70,15 @@ html[lang=sv] .ban h1{font-size:clamp(25px,7vw,52px)}
 .au{display:flex;align-items:center;gap:10px;border-radius:16px;background:rgba(255,255,255,.8);padding:7px 10px;margin:2px 0 8px}.au>div{flex:1;min-width:0}.au b{display:block;font-size:14.5px;line-height:1.5}.au input{width:100%;margin:0;height:22px;accent-color:#6b4fc4}
 .hp .au .ab{flex:none;width:46px;height:46px;border:0;border-radius:50%;background:#6b4fc4;color:#fff;display:grid;place-items:center}.tm{flex:none;font-size:14px;font-weight:700;color:#4b6472;min-width:36px;text-align:center}
 @media (prefers-reduced-motion:reduce){.bk{transition:none}}
+.adm{text-align:center;margin-top:22px}
+.adm button,dialog button{font:inherit;font-weight:700;min-height:44px;border-radius:12px;border:1px solid #9fb3bd;background:rgba(255,255,255,.75);color:#1d3340;padding:6px 20px;cursor:pointer}
+dialog{border:0;border-radius:20px;padding:22px;width:min(92vw,380px);color:#1d3340;box-shadow:0 20px 60px rgba(10,5,50,.4)}dialog::backdrop{background:rgba(15,10,50,.55)}
+dialog h2{font:400 26px/1.3 "Lalezar",sans-serif;margin:0 0 8px}dialog input{width:100%;min-height:46px;font:inherit;border:1px solid #9fb3bd;border-radius:12px;padding:6px 12px;margin:4px 0 12px}
+dialog button[type=submit]{background:#1f7474;color:#fff;border-color:transparent}dialog p{margin:0 0 10px;color:#b3261e;font-weight:700}
+.mebar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 2px 10px}.mebar .hp-lite{margin-inline-start:auto}
+.tgb{display:inline-flex;align-items:center;min-height:44px;padding:4px 18px;border-radius:999px;background:#1c7ab5;color:#fff;font-weight:700;text-decoration:none}.tgb:focus-visible{outline:3px solid #e8b030;outline-offset:2px}
+.hp .hp-f input.pin{display:block;max-width:150px;letter-spacing:.35em;text-align:center;direction:ltr;-webkit-text-security:disc}
+.mm{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #2a8c8c33}.mm:last-child{border:0}
 </style>
 </head>
 <body>
@@ -79,9 +88,29 @@ html[lang=sv] .ban h1{font-size:clamp(25px,7vw,52px)}
  <header class="ban"><h1 data-fa="کتابخانهٔ در گردش" data-sv="Vandrande bibliotek">کتابخانهٔ در گردش</h1></header>
  <p class="lead" data-fa="کتاب‌هایتان را به هم امانت بدهید." data-sv="Låna böcker av varandra.">کتاب‌هایتان را به هم امانت بدهید.</p>
  <main id="kb" class="hp"></main>
+ <p class="adm"><button type="button" id="admb" hidden></button></p>
 </div>
+<script>window.KB_API=window.KB_API||"";/* نشانی Web app؛ تا خالی است، پیش‌نمایش با کتاب‌های نمونه نشان داده می‌شود */</script>
 <script src="seda.js?v=1"></script>
-<script src="ketabkhane.js?v=4"></script>
+<script src="ketabkhane.js?v=5"></script>
+<dialog id="ad" aria-labelledby="adh"><form id="af"><h2 id="adh" data-fa="ورود سرگروه‌ها" data-sv="Inloggning för ansvariga">ورود سرگروه‌ها</h2>
+ <label><span data-fa="گذرواژهٔ مدیر" data-sv="Lösenord">گذرواژهٔ مدیر</span><input type="password" name="pass" required autocomplete="current-password"></label><p id="ae" role="alert" hidden></p>
+ <button type="submit" data-fa="ورود" data-sv="Logga in">ورود</button> <button type="button" id="ax" data-fa="بستن" data-sv="Stäng">بستن</button></form></dialog>
+<script>
+(function(){if(!window.KB_API)return;
+ var $=function(i){return document.getElementById(i)},ADM=null,sv=function(){return document.documentElement.lang==="sv"};
+ try{ADM=JSON.parse(sessionStorage.getItem("adm")||"null")}catch(e){}
+ function lab(){$("admb").hidden=false;$("admb").textContent=ADM?(sv()?"Logga ut ("+ADM.name+")":"خروج مسئول ("+ADM.name+")"):(sv()?"Inloggning för ansvariga":"ورود مسئول کتابخانه")}
+ function keep(a){ADM=a;try{a?sessionStorage.setItem("adm",JSON.stringify(a)):sessionStorage.removeItem("adm")}catch(e){}lab();KB.admin(a)}
+ $("admb").onclick=function(){if(ADM)return keep(null);$("ae").hidden=true;$("af").reset();$("ad").showModal()};
+ $("ax").onclick=function(){$("ad").close()};
+ $("af").onsubmit=function(e){e.preventDefault();var pw=this.elements.pass.value.trim(),b=this.querySelector("[type=submit]");b.disabled=true;
+  function bad(a,c){b.disabled=false;$("ae").textContent=sv()?c:a;$("ae").hidden=false}
+  function post(o){return fetch(KB_API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)}).then(function(r){return r.json()})}
+  post({kind:"login",pass:pw}).then(function(r){if(!r||!r.ok)return bad("گذرواژه درست نیست.","Fel lösenord.");
+   return post({kind:"kb",pass:pw}).then(function(k){if(!k||!k.ok)return bad("این گذرواژه برای کتابخانه نیست.","Lösenordet gäller inte biblioteket.");b.disabled=false;$("ad").close();keep({name:r.name,sections:r.sections||[],pass:pw})})}).catch(function(){bad("اتصال برقرار نشد.","Ingen anslutning.")})};
+ document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",lab)});lab()})();
+</script>
 <script src="../hamvand.js"></script>
 </body>
 </html>
